@@ -1,14 +1,34 @@
-# CastBench — Catastrophic-Risk Monitoring + LLM Causal Reasoning
+# CastBench — Multi-Agent Reasoning Chains for Catastrophic-Risk Event Causality
 
-A live news-event monitoring stack that ingests RSS / Wikipedia / GDELT,
-scores events on five catastrophic-risk axes (DISEMP / LOSSC / POWER /
-SOCID / MISUSE), and chains them into candidate causal narratives that
-Qwen3-8B verifies with step-by-step reasoning.
+A multi-agent system that builds, verifies, and explains **causal-effect
+chains between real-world events relevant to catastrophic risk**. The
+core contribution is a pipeline of specialised agents that decide, for
+any candidate pair *(A, B)* of news events, whether A plausibly caused
+B — and how confident we should be:
 
-The page (`THEATER-2.5d.html`, served by `serve_theater.py`) renders a
-stock-market-style chart of the risk index, a live news sidebar, and a
-left panel showing per-event "causal ancestry" with LLM verification
-badges and reasoning traces.
+| Agent | Role | Backend |
+|---|---|---|
+| **Retrieval agent** | Embeds *(A, B)* and pulls the top-*K* most-similar labelled cause-effect patterns from MAVEN-ERE (24k expert-annotated pairs) + a fuzzy cluster layer over 35k live events. Surfaces both YES and NO anchors for contrastive in-context learning. | `sentence-transformers/all-MiniLM-L6-v2` over a numpy kNN index |
+| **Reasoning agent** | Applies a 5-point causal checklist with step-by-step reasoning (`think:true`): shared actors → mechanism → lag plausibility → counterfactual → same-event detection. Emits verdict, confidence, and a full `<think>…</think>` trace. | Qwen3-8B (fast) / gpt-oss:20b (balanced) / qwen3.5-abliterated:35b (max recall) — interchangeable, ensemble-ready |
+| **Fusion agent (TRIANGULATE)** | Combines three independent streams into a calibrated posterior: (i) MAVEN kNN empirical prior, (ii) reasoning agent verdict + confidence, (iii) regex features over the reasoning trace text. Naive-Bayes log-odds fusion with held-out calibration. | pure-numpy logistic regression + Bayesian update |
+| **Indexing layer** | Ingests RSS (Reuters/AP/BBC/AJ/GNews), Wikipedia portal + year articles, GDELT keyword feeds; scores each event on five catastrophic-risk axes (DISEMP / LOSSC / POWER / SOCID / MISUSE); maintains a 60-cluster fuzzy topic graph. | SQLite + Flask, K-means over BoW or semantic embeddings |
+
+### Headline result
+
+On **EventStoryLine v1.5** (160-pair balanced sample), the cheap stack
+**Qwen3-8B reasoning agent + TRIANGULATE fusion** reaches **F1 = 0.663**
+— within 0.008 F1 of a single 264-minute run of the 35B reasoning agent
+(F1 = 0.671), at roughly **1/15th the compute**. The reasoning trace,
+treated as a *feature* rather than just output text, is the under-explored
+ingredient: weights on the trace regex features are interpretable
+(`mechanism_verb +0.49`, `same_event +0.35`, `no_shared -0.28`, etc.).
+
+The page (`THEATER-2.5d.html`, served by `serve_theater.py`) is the
+live demonstration layer for the reasoning pipeline: a stock-market-style
+chart of the catastrophic-risk index, a live news sidebar, and a left
+panel exposing **per-event causal ancestry** with each agent's verdict,
+the Bayesian posterior, the cluster pills the event belongs to, and the
+full reasoning trace on demand.
 
 ---
 
