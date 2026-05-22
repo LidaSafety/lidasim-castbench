@@ -1,0 +1,40 @@
+# SQLite event store — large + machine-generated. Rebuild with
+# `python3 serve_theater.py --build-only`.
+events.db
+events.db-shm
+events.db-wal
+
+# Cached embeddings / dataset derivatives — regeneratable from the
+# build scripts; too large for source control.
+maven_bank.npz
+maven_patterns.jsonl
+
+# External datasets cloned/downloaded by the build scripts.
+esl/
+maven_ere/
+
+# Generated SVG / PDF reports.
+*.svg
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Editor / tooling state
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Local environment
+.env
+.env.*
+venv/
+.venv/
+
+# Eval scratch files
+/tmp/

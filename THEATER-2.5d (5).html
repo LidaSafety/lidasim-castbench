@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>THEATER · Transition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +413,12 @@ body {
 .scene-toggle {
   display: flex; gap: 0; margin: 0 12px 6px; border:1px solid var(--border);
   border-radius: 7px; overflow: hidden; background: var(--bg-deep);
+  align-items: center;
 }
+.scene-build { padding: 0 10px; font-family:'JetBrains Mono',monospace;
+  font-size: 9px; color:#7BA0CC; letter-spacing: 0.05em;
+  background:#0e1218; border-left:1px solid var(--border); white-space:nowrap;
+  align-self:stretch; display:flex; align-items:center; }
 .scene-toggle button {
   flex: 1; padding: 6px 4px; background: transparent; border: none;
   color: var(--text-dim); font-family:'JetBrains Mono',monospace;
@@ -473,12 +481,403 @@ body {
   margin-bottom:6px; }
 .mkt-h-nm { font-family:'Instrument Serif',serif; font-size:18px; font-weight:600; }
 .mkt-h-desc { font-size:10px; color:var(--text-dim); margin-top:1px; }
+.mkt-h-tier { display:flex; align-items:center; gap:8px; margin-top:6px;
+  font-family:'JetBrains Mono',monospace; font-size:9.5px;
+  flex-wrap:wrap; }
+.mkt-tier-badge { color:#0a0c12; font-weight:700; padding:2px 8px;
+  border-radius:3px; letter-spacing:0.1em; }
+.mkt-tier-desc { color:#9aa3b8; }
+.mkt-rp { color:#7BA0CC; }
+.mkt-cc-chip { font-family:'JetBrains Mono',monospace; font-size:9.5px;
+  font-weight:700; padding:2px 7px; border-radius:3px; letter-spacing:0.06em;
+  border:1px solid #2a313e; background:#13171f; color:#9aa3b8; }
+.mkt-cc-chip[data-tone="hi"]   { color:#EF5350; border-color:#3a1c1c;
+  background:#1a0f0f; }
+.mkt-cc-chip[data-tone="med"]  { color:#E8A04A; border-color:#3a2f1c;
+  background:#1a1610; }
+.mkt-cc-chip[data-tone="norm"] { color:#9aa3b8; }
+.mkt-cc-chip[data-tone="low"]  { color:#26A69A; border-color:#1f3a25;
+  background:#0f1a13; }
 .mkt-h-price { font-family:'JetBrains Mono',monospace; font-size:24px;
   font-weight:700; color:var(--text-primary); text-align:right; }
 .mkt-h-chg { font-family:'JetBrains Mono',monospace; font-size:10px;
   font-weight:700; text-align:right; }
-.mkt-chart { width:100%; display:block; background:transparent; margin:4px 0; }
-.mkt-pt:hover circle { r:5; }
+.mkt-chart-host { position:relative; user-select:none; touch-action:none;
+  cursor:crosshair; }
+/* Cap the SVG height so on wide screens the chart doesn't get so tall
+   the x-axis falls below the viewport. width:100% scales the SVG by
+   viewBox aspect (560:360) so without a height cap a 1400-px-wide
+   container produces a 900-px-tall chart — taller than most laptop
+   viewports. The width clamp uses 62vh × (560/360) so the resulting
+   intrinsic height never exceeds 62vh; horizontal centering keeps the
+   chart in the visible region. */
+.mkt-chart { width:min(100%, calc(62vh * 560 / 360));
+  height:auto; display:block; margin:6px auto;
+  background:#0a0c12; border:1px solid #1a1f2a; border-radius:6px; }
+.mkt-tooltip { position:absolute; top:6px; transform:translateX(-50%);
+  background:rgba(10,12,18,0.94); border:1px solid #2a313e; border-radius:5px;
+  padding:6px 9px; min-width:96px; pointer-events:none;
+  font-family:'JetBrains Mono',monospace; font-size:10px; color:#e8eef7;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5); }
+.mkt-tt-date { font-weight:700; color:#9aa3b8; margin-bottom:4px;
+  border-bottom:1px solid #1a1f2a; padding-bottom:3px; letter-spacing:0.05em; }
+.mkt-tt-row { display:flex; justify-content:space-between; gap:10px;
+  line-height:1.4; }
+.mkt-tt-row span { color:#6b7280; }
+.mkt-tt-row b { color:#e8eef7; font-weight:600; }
+.mkt-tooltip-wide { min-width:280px; max-width:380px; }
+.mkt-tt-ev { padding:5px 0; border-bottom:1px solid #1a1f2a; }
+.mkt-tt-ev:last-child { border-bottom:none; }
+.mkt-tt-ev-meta { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#7BA0CC; }
+.mkt-tt-ev-lbl { color:#e8eef7; font-size:11px; line-height:1.35;
+  margin:2px 0 3px; }
+.mkt-tt-ev-chips { display:flex; flex-wrap:wrap; gap:3px; }
+.mkt-tt-chip { font-family:'JetBrains Mono',monospace; font-size:9px;
+  padding:1px 5px; border-radius:3px; font-weight:700; border:1px solid; }
+.mkt-tt-more { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#5a6070; padding-top:5px; text-align:center; }
+.mkt-tt-empty { color:#5a6070; font-size:11px; padding:6px 2px;
+  font-style:italic; }
+.mkt-feed { background:#0a0c12; border:1px solid #1a1f2a; border-radius:6px;
+  padding:10px 12px; margin-top:10px; }
+.mkt-feed-hd { display:flex; justify-content:space-between; align-items:baseline;
+  border-bottom:1px solid #1a1f2a; padding-bottom:6px; margin-bottom:8px;
+  font-family:'JetBrains Mono',monospace; font-size:10.5px;
+  color:#9aa3b8; letter-spacing:0.06em; text-transform:uppercase; }
+.mkt-feed-empty { color:#5a6070; font-size:11px; padding:6px 0; }
+.mkt-feed-row { padding:6px 4px; border-radius:4px; margin-bottom:2px;
+  transition:background .12s; }
+.mkt-feed-row:hover { background:#13171f; }
+.mkt-feed-meta { display:flex; gap:10px; font-family:'JetBrains Mono',monospace;
+  font-size:9.5px; color:#6b7280; }
+.mkt-feed-src { color:#7BA0CC; }
+.mkt-feed-lbl { color:#e8eef7; font-size:12px; margin:3px 0 4px;
+  line-height:1.35; }
+.mkt-feed-chips { display:flex; flex-wrap:wrap; gap:4px; }
+.mkt-feed-chip { font-family:'JetBrains Mono',monospace; font-size:9.5px;
+  padding:1px 6px; border-radius:3px; font-weight:600; }
+.mkt-fc { background:#0a0c12; border:1px dashed #3a4150; border-radius:6px;
+  padding:10px 12px; margin-top:10px; }
+.mkt-fc-hd { display:flex; justify-content:space-between; align-items:baseline;
+  border-bottom:1px dashed #1a1f2a; padding-bottom:6px; margin-bottom:7px;
+  font-family:'JetBrains Mono',monospace; font-size:10.5px;
+  color:#E8A04A; letter-spacing:0.07em; text-transform:uppercase;
+  font-weight:700; }
+.mkt-fc-row { padding:5px 4px; border-left:2px solid #3a2f1c; margin-bottom:4px;
+  padding-left:8px; }
+.mkt-fc-meta { display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'JetBrains Mono',monospace; font-size:10px; }
+.mkt-fc-rule { color:#E8A04A; font-weight:700; }
+.mkt-fc-when { color:#7BA0CC; }
+.mkt-fc-lbl  { color:#e8eef7; font-size:11px; margin:3px 0; line-height:1.35; }
+.mkt-fc-note { color:#5a6070; font-size:9.5px; font-style:italic; }
+.rd-wrap { background:#0a0c12; border:1px solid #1a1f2a; border-radius:6px;
+  padding:12px 14px; margin-top:12px; }
+.rd-hd { display:flex; justify-content:space-between; align-items:flex-start;
+  border-bottom:1px solid #1a1f2a; padding-bottom:8px; margin-bottom:10px; }
+.rd-hd-title { font-family:'JetBrains Mono',monospace; font-size:11px;
+  font-weight:700; color:#e8eef7; letter-spacing:0.08em;
+  text-transform:uppercase; }
+.rd-hd-formula { font-family:'JetBrains Mono',monospace; font-size:10px;
+  color:#7BA0CC; margin-top:3px; }
+.rd-total { text-align:right; }
+.rd-total-v { font-family:'JetBrains Mono',monospace; font-size:24px;
+  font-weight:800; color:#e8eef7; }
+.rd-total-tier { font-family:'JetBrains Mono',monospace; font-size:9px;
+  font-weight:700; padding:2px 7px; border-radius:3px; color:#0a0c12;
+  margin-left:6px; letter-spacing:0.1em; }
+.rd-z-badge { display:inline-block; margin-left:8px; padding:2px 7px;
+  font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700;
+  color:#0a0c12; border-radius:3px; letter-spacing:0.06em; }
+.rd-sub-z { font-family:'JetBrains Mono',monospace; font-size:9px;
+  margin-left:6px; font-weight:700; }
+.mkt-cascade-eq-top { font-family:'JetBrains Mono',monospace; font-size:10px;
+  color:#E8A04A; padding:4px 0 6px; }
+.mkt-cascade-row { display:flex; justify-content:space-between;
+  font-family:'JetBrains Mono',monospace; font-size:10px; padding:2px 0;
+  border-bottom:1px dashed #1a1f2a; }
+.mkt-cascade-k { font-weight:700; letter-spacing:0.05em; }
+.mkt-cascade-parent { padding:5px 0; border-left:2px solid #2a3140;
+  padding-left:8px; margin:4px 0;
+  font-family:'JetBrains Mono',monospace; font-size:10px;
+  color:#9aa3b8; }
+.mkt-cascade-plbl { color:#e8eef7; font-family:inherit; font-size:11px;
+  margin-top:2px; line-height:1.35; }
+.mkt-llm-btn { background:#1a2030; color:#7BA0CC; border:1px solid #2a3a55;
+  font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700;
+  padding:4px 9px; border-radius:4px; cursor:pointer; letter-spacing:0.04em; }
+.mkt-llm-btn:hover:not(:disabled) { background:#202840; color:#a8c0e8; }
+.mkt-llm-btn:disabled { opacity: 0.6; cursor: wait; }
+.mkt-llm-text { background:#0e1218; border:1px solid #2a3a55; border-radius:4px;
+  padding:9px 12px; font-size:11.5px; line-height:1.55; color:#e8eef7;
+  margin-top:6px; }
+.mkt-llm-note { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#5a6070; font-style:italic; margin-top:3px; padding-left:2px; }
+.mkt-llm-err { background:#1a0f0f; border:1px solid #3a1c1c; border-radius:4px;
+  padding:8px 10px; color:#EF5350; font-size:11px; margin-top:6px;
+  font-family:'JetBrains Mono',monospace; }
+.mkt-llm-disabled { background:#13171f; border:1px dashed #2a313e;
+  border-radius:4px; padding:8px 10px; color:#9aa3b8; font-size:10.5px;
+  line-height:1.5; margin-top:10px; }
+.mkt-llm-disabled code { background:#0a0c12; padding:1px 4px; border-radius:2px;
+  color:#7BA0CC; font-size:10px; }
+.rd-axes { display:grid; grid-template-columns: repeat(5, 1fr); gap:8px; }
+@media (max-width:900px){
+  .rd-axes { grid-template-columns: 1fr 1fr; }
+}
+.rd-axis { padding:8px 10px; border-radius:4px; background:#0d1117;
+  border-top:2px solid var(--ac); }
+.rd-axis-hd { display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'JetBrains Mono',monospace; }
+.rd-axis-key { font-size:11px; font-weight:700; color:var(--ac);
+  letter-spacing:0.08em; }
+.rd-axis-w { font-size:9px; color:#5a6070; }
+.rd-axis-score { font-size:18px; font-weight:800; color:#e8eef7; }
+.rd-axis-label { font-size:10px; color:#9aa3b8; margin:2px 0 8px;
+  line-height:1.3; }
+.rd-sub { margin-bottom:6px; }
+.rd-sub-meta { display:flex; justify-content:space-between;
+  font-family:'JetBrains Mono',monospace; font-size:9px; color:#9aa3b8; }
+.rd-sub-lbl { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; }
+.rd-sub-w { font-weight:700; margin-left:4px; }
+.rd-sub-bar { height:3px; border-radius:2px; margin:2px 0; }
+.rd-sub-hits { font-family:'JetBrains Mono',monospace; font-size:8.5px;
+  color:#5a6070; }
+.rd-axis-foot { font-family:'JetBrains Mono',monospace; font-size:8.5px;
+  color:#5a6070; margin-top:6px; padding-top:5px;
+  border-top:1px dashed #1a1f2a; }
+.rd-note { margin-top:10px; padding-top:8px; border-top:1px solid #1a1f2a;
+  font-size:10.5px; color:#6b7280; line-height:1.5; }
+.cc-wrap { margin: 0 12px 10px; background:#0a0c12;
+  border:1px solid #1a1f2a; border-radius:6px; padding:14px 16px; }
+.cc-hd { display:flex; justify-content:space-between; align-items:baseline;
+  border-bottom:1px solid #1a1f2a; padding-bottom:8px; margin-bottom:10px; }
+.cc-title { font-family:'JetBrains Mono',monospace; font-size:12px;
+  font-weight:700; color:#e8eef7; letter-spacing:0.1em; }
+.cc-sub { font-family:'JetBrains Mono',monospace; font-size:10px;
+  color:#7BA0CC; }
+.cc-svg { width:100%; display:block; background:#080a0f;
+  border-radius:4px; }
+.cc-node:hover circle { stroke:#e8eef7; stroke-width:2; }
+.cc-legend { margin-top:10px; display:flex; flex-wrap:wrap; gap:14px;
+  font-family:'JetBrains Mono',monospace; font-size:10px; color:#9aa3b8; }
+.cc-lg { display:inline-flex; align-items:center; gap:6px; }
+.cc-lg-line { display:inline-block; width:18px; height:2px; border-radius:1px; }
+.cc-lg-empty { color:#5a6070; font-style:italic; }
+.cc-foot { margin-top:10px; padding-top:8px; border-top:1px solid #1a1f2a;
+  font-size:10.5px; color:#6b7280; line-height:1.5; }
+.mkt-2col { display:grid; grid-template-columns: 1fr 320px; gap:14px;
+  align-items:start; }
+.mkt-3col { display:grid; grid-template-columns: 320px 1fr 280px; gap:12px;
+  align-items:start; }
+/* Below 1400 px the right news sidebar drops underneath so the left
+   causal panel always stays visible. Below 900 px everything stacks. */
+@media (max-width: 1400px){
+  .mkt-3col { grid-template-columns: 320px 1fr; }
+  .mkt-3col > .mkt-live-side { grid-column: 1 / -1; max-height: 480px; }
+}
+@media (max-width: 900px){
+  .mkt-2col { grid-template-columns: 1fr; }
+  .mkt-3col { grid-template-columns: 1fr; }
+}
+.mkt-2col-left { min-width:0; }
+.cc-panel { background:#0a0c12; border:1px solid #1a1f2a; border-radius:6px;
+  padding:10px; max-height: calc(100vh - 80px);
+  display:flex; flex-direction:column;
+  position:sticky; top:8px; overflow: visible; }
+.cc-panel-hd { font-family:'JetBrains Mono',monospace; font-size:11px;
+  font-weight:700; color:#E8A04A; letter-spacing:0.08em; text-transform:uppercase;
+  border-bottom:1px solid #1a1f2a; padding-bottom:7px; margin-bottom:6px; }
+.cc-panel-sub { font-size:10px; color:#6b7280; padding:0 2px 8px;
+  line-height:1.4; border-bottom:1px dashed #1a1f2a; margin-bottom:6px; }
+.cc-panel-empty { color:#5a6070; font-size:11px; padding:10px 4px;
+  font-style:italic; line-height:1.4; }
+.cc-panel-body { flex:1; overflow-y:auto; padding-right:3px; }
+.cc-panel-body::-webkit-scrollbar { width:5px; }
+.cc-panel-body::-webkit-scrollbar-thumb { background:#2a313e; border-radius:3px; }
+.cc-row { padding:8px 6px; margin-bottom:8px; border-radius:4px;
+  background:#0e1218; border-left:2px solid #E8A04A;
+  transition: background .12s, box-shadow .12s;
+  position: relative; }
+.cc-row:hover { background:#13171f;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.5); z-index: 5; }
+.cc-row-expand { font-family:'JetBrains Mono',monospace; font-size:8px;
+  color:#5a6070; letter-spacing:0.1em; }
+.cc-row:hover .cc-row-expand { color:#E8A04A; }
+.cc-chips-row { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.cc-chip { font-family:'JetBrains Mono',monospace; font-size:9px;
+  font-weight:700; padding:1px 5px; border-radius:3px;
+  border:1px solid #2a313e; background:#0a0d12; }
+/* Details are always visible so the reasoning is right there. */
+.cc-details { margin-top: 6px; }
+.cc-head { display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'JetBrains Mono',monospace; font-size:9px; color:#6b7280; }
+.cc-tot { color:#EF5350; font-weight:700; font-size:10.5px; }
+.cc-date { color:#7BA0CC; }
+.cc-lbl { color:#e8eef7; font-size:11.5px; line-height:1.35; margin:4px 0; }
+.cc-chips { display:flex; flex-wrap:wrap; gap:5px; font-size:9px;
+  font-family:'JetBrains Mono',monospace; margin:4px 0 6px; }
+.cc-chain-hd { font-family:'JetBrains Mono',monospace; font-size:8.5px;
+  color:#5a6070; letter-spacing:0.1em; margin:6px 0 3px; }
+.cc-chain { background:#0a0d13; border-left:1px solid #2a313e; padding-left:6px; }
+.cc-model-tag { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#7BA0CC; padding:1px 0 2px; display:flex;
+  justify-content:space-between; }
+.cc-prop-aside { color:#5a6070; }
+.cc-score-formula { font-family:'JetBrains Mono',monospace; font-size:8.5px;
+  color:#5a6070; padding-bottom:5px; line-height:1.3; }
+.cc-narrative { background:#0e1218; border:1px solid #1a1f2a; border-radius:4px;
+  padding:8px 10px; font-size:11px; line-height:1.55; color:#e8eef7;
+  margin-bottom:4px; }
+.cc-anc { padding:3px 0; border-bottom:1px dotted #1a1f2a; }
+.cc-anc:last-child { border-bottom:none; }
+.cc-anc-rule { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#E8A04A; font-weight:600; }
+.cc-anc-lag { font-family:'JetBrains Mono',monospace; font-size:8.5px;
+  color:#7BA0CC; margin-left:5px; }
+.cc-anc-date { font-family:'JetBrains Mono',monospace; font-size:8.5px;
+  color:#5a6070; margin-left:5px; }
+.cc-anc-lbl { color:#9aa3b8; font-size:10.5px; line-height:1.3; margin-top:1px; }
+.cc-no-anc { font-size:9.5px; color:#5a6070; font-style:italic;
+  padding-top:4px; }
+.cc-amp { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#E8A04A; padding:3px 0 5px; }
+.cc-axes-hd, .cc-chain-hd { font-family:'JetBrains Mono',monospace;
+  font-size:8.5px; color:#5a6070; letter-spacing:0.1em;
+  margin:8px 0 4px; padding-bottom:2px;
+  border-bottom:1px dashed #1a1f2a; }
+.cc-ax { padding:5px 6px; margin-bottom:4px; background:#0a0d12;
+  border-radius:3px; border-left:2px solid var(--ac, #2a313e); }
+.cc-ax-hd { display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'JetBrains Mono',monospace; }
+.cc-ax-k { font-size:10px; font-weight:700; letter-spacing:0.06em; }
+.cc-ax-v { font-size:11.5px; font-weight:700; }
+.cc-ax-pers { font-size:10px; color:#9aa3b8; margin:2px 0 2px; }
+.cc-ax-split { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#6b7280; }
+.cc-ax-split b { color:#e8eef7; font-weight:700; }
+.cc-anc { padding:5px 4px; border-bottom:1px dotted #1a1f2a;
+  margin-bottom:2px; }
+.cc-anc:last-child { border-bottom:none; }
+.cc-anc-meta { display:flex; justify-content:space-between;
+  font-family:'JetBrains Mono',monospace; }
+.cc-anc-flow { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#6b7280; display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
+.cc-anc-coeff { color:#5a6070; }
+.cc-anc-flowv { color:#EF5350; font-weight:700; }
+.cc-anc-axes { display:flex; flex-wrap:wrap; gap:5px;
+  font-family:'JetBrains Mono',monospace; font-size:9px; margin-top:3px; }
+.cc-anc-vbadge { font-family:'JetBrains Mono',monospace; font-size:9px;
+  padding:1px 6px; border-radius:3px; font-weight:700;
+  letter-spacing:0.04em; border:1px solid; }
+.cc-anc-vok      { color:#26A69A; border-color:#1f3a25; background:#0f1a13; }
+.cc-anc-vno      { color:#EF5350; border-color:#3a1c1c; background:#1a0f0f; }
+.cc-anc-vunk     { color:#5a6070; border-color:#2a313e; }
+.cc-anc-vpending { color:#E8A04A; border-color:#3a2f1c; }
+.cc-anc-reason   { font-size:10px; color:#9aa3b8; margin-top:3px;
+  padding:3px 6px; background:#0a0d12; border-left:2px solid #2a313e;
+  border-radius:2px; line-height:1.4; }
+.cc-anc-reason i { color:#7BA0CC; font-style:normal; font-weight:700; }
+.cc-cluster-row { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.cc-cluster-pill {
+  font-family:'JetBrains Mono',monospace; font-size:9px;
+  letter-spacing:0.04em;
+  padding:1px 6px; border-radius:9px;
+  background:#0e1820; border:1px solid #1f3a4a;
+  color:#7BA0CC; line-height:1.5;
+}
+.cc-cluster-pill.cc-cluster-mini { font-size:8.5px; padding:0 5px;
+  background:#0a0d12; color:#5a8aaa; }
+.cc-cluster-conf { color:#3a5a7a; margin-left:4px; font-weight:600; }
+.cc-cluster-pending { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#3a4050; font-style:italic; }
+.cc-via-toggle { display:flex; gap:4px; align-items:center; margin-top:6px;
+  padding-top:5px; border-top:1px dotted #1a1f2a; }
+.cc-via-lbl { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#5a6070; letter-spacing:0.05em; }
+.cc-via-btn { font-family:'JetBrains Mono',monospace; font-size:9px;
+  padding:2px 8px; border-radius:3px; cursor:pointer;
+  background:#0a0d12; border:1px solid #2a313e; color:#7a8090;
+  letter-spacing:0.04em; }
+.cc-via-btn:hover { color:#aeb6c8; border-color:#3a4150; }
+.cc-via-btn.cc-via-on { background:#0e1820; color:#7BA0CC;
+  border-color:#1f3a4a; font-weight:700; }
+.cc-think-wrap { margin-top:8px; padding-top:6px;
+  border-top:1px dotted #1a1f2a; }
+.cc-think-btn {
+  font-family:'JetBrains Mono',monospace; font-size:9.5px;
+  padding:3px 10px; border-radius:3px; cursor:pointer;
+  background:#10141c; border:1px solid #2a3140;
+  color:#9aa6c0; letter-spacing:0.04em; width:100%; text-align:left;
+}
+.cc-think-btn:hover { color:#cad2e0; border-color:#3a4458; }
+.cc-think-btn:disabled { color:#5a6070; cursor:default; }
+.cc-think-body { margin-top:5px; padding:6px 8px;
+  background:#06080c; border:1px solid #1a1f2a; border-radius:3px;
+  border-left:3px solid #5a7aa0; }
+.cc-think-meta { font-family:'JetBrains Mono',monospace; font-size:8.5px;
+  color:#5a6070; margin-bottom:5px; letter-spacing:0.04em; }
+.cc-think-trace { font-family:'JetBrains Mono',monospace; font-size:10px;
+  color:#aeb6c8; white-space:pre-wrap; word-break:break-word;
+  line-height:1.45; max-height:340px; overflow-y:auto;
+  margin:0; padding:0; background:transparent; border:none; }
+.mkt-live-side { position:sticky; top:8px; background:#0a0c12;
+  border:1px solid #1a1f2a; border-radius:6px; padding:10px;
+  max-height:720px; display:flex; flex-direction:column; }
+.mkt-live-hd { display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid #1a1f2a; padding-bottom:7px; margin-bottom:7px;
+  font-family:'JetBrains Mono',monospace; font-size:11px; color:#EF5350;
+  letter-spacing:0.08em; font-weight:700; }
+.mkt-live-scroll { flex:1; overflow-y:auto; padding-right:4px; }
+.mkt-live-scroll::-webkit-scrollbar { width:6px; }
+.mkt-live-scroll::-webkit-scrollbar-thumb { background:#2a313e; border-radius:3px; }
+.mkt-live-row { padding:8px 6px; margin-bottom:6px; border-radius:4px;
+  background:#0e1218; border-left:2px solid #2a313e; }
+.mkt-live-row[data-tot]:not([data-tot="0.0"]) { border-left-color:#7BA0CC; }
+.mkt-live-meta { display:flex; gap:8px; font-family:'JetBrains Mono',monospace;
+  font-size:9px; color:#6b7280; }
+.mkt-live-src { color:#7BA0CC; font-weight:600; }
+.mkt-live-lbl { color:#e8eef7; font-size:11.5px; margin:4px 0 5px;
+  line-height:1.4; }
+.mkt-live-chips { display:flex; flex-wrap:wrap; gap:3px; }
+.mkt-live-chip { font-family:'JetBrains Mono',monospace; font-size:9px;
+  padding:1px 5px; border-radius:3px; font-weight:700; border:1px solid; }
+.mkt-pt { transition: opacity .12s; }
+.mkt-pt:hover { opacity: 1 !important; }
+.mkt-zoom { display:flex; align-items:center; gap:6px; padding:8px 2px 6px;
+  margin-top:2px; }
+.mkt-zb { background:transparent; border:1px solid #2a313e;
+  color:#9aa3b8; font-family:'JetBrains Mono',monospace;
+  font-size:10px; padding:4px 10px; border-radius:4px; cursor:pointer;
+  letter-spacing:0.08em; transition:all .12s; }
+.mkt-zb:hover { background:#13171f; color:var(--text-primary);
+  border-color:#3a4150; }
+.mkt-zb.on { background:#e8eef7; color:#0a0c12;
+  border-color:#e8eef7; font-weight:700; }
+.mkt-zoom-hint { color:#5a6070 !important; }
+.mkt-zoom-sep { color:#2a313e; margin:0 2px; }
+.mkt-model-lbl { font-family:'JetBrains Mono',monospace; font-size:9px;
+  color:#5a6070; letter-spacing:0.1em; margin-right:2px; }
+.mkt-model-sel { background:#13171f; border:1px solid #2a313e;
+  color:#e8eef7; font-family:'JetBrains Mono',monospace; font-size:10px;
+  padding:3px 6px; border-radius:3px; cursor:pointer; }
+.mkt-status-bar { font-family:'JetBrains Mono',monospace; font-size:12px;
+  padding:8px 12px; border-radius:5px; margin:8px 0; display:flex;
+  align-items:center; gap:10px; background:#13171f;
+  border:1px solid #2a313e; color:#9aa3b8; }
+.mkt-status-ic { font-size:14px; }
+.mkt-status-lbl { flex:1; }
+.mkt-status-bar[data-state="loaded"]      { color:#7FB069; border-color:#1f3a25;
+  background:#0f1a13; }
+.mkt-status-bar[data-state="fetching"]    { color:#E8A04A; border-color:#3a2f1c;
+  background:#1a1610; }
+.mkt-status-bar[data-state="error"],
+.mkt-status-bar[data-state="health-err"],
+.mkt-status-bar[data-state="health-bad"]  { color:#EF5350; border-color:#3a1c1c;
+  background:#1a0f0f; font-weight:600; }
+.mkt-status-bar[data-state="file-mode"]   { color:#E8A04A; border-color:#3a2f1c; }
 .mkt-detail { background:var(--bg-deep); border:1px solid var(--border);
   border-radius:7px; padding:9px 11px; margin-top:6px; max-height:190px;
   overflow-y:auto; }
@@ -2978,6 +3377,11 @@ function newGame() {
     spending: { off:0, det:0, def:0, dipl:0, gov:0, inf:0, eco:0, bio:0, spa:0 },
     crisesUsed: [],
     riskIdx: initRiskIndices(),
+    // All events keyed by ISO date — both index-moving and "context" events
+    // (world news with no AI-risk keyword match). Populated by ingestRiskJSON.
+    // The Risk Markets day panel reads this so a node click can show every
+    // event for that day, not just the ones moving the selected index.
+    dayAllEvents: {},
     pendingEvents: [],   // events recorded this turn, flushed on endTurn
     endReason: null, endTitle: null, endDesc: null
   };
@@ -2987,7 +3391,7 @@ function newGame() {
   drawCards(5);
   sceneFlashes = [];
   render();
-  if (isFirstGame) { isFirstGame = false; showHelpModal(); }
+  isFirstGame = false;   // help modal auto-popup removed per user request
 }
 
 // ============================================================
@@ -2999,6 +3403,11 @@ function newGame() {
 //  show forecast-probability vs. realized (it occurred).
 // ============================================================
 const RISK_INDICES = {
+  // AIRISK is the headline aggregate: per event, its delta = sum of all
+  // sub-index deltas, so it tracks the "total ambient risk pressure"
+  // visible in the news. Listed first so it shows as the lead stock.
+  AIRISK: { name:'AI Risk · ALL',         color:'#e8eef7', base:18,
+    desc:'Aggregate of all five sub-indices — clamped 0-100 like the others.' },
   DISEMP: { name:'Human Disempowerment', color:'#B47AC8', base:18,
     desc:'Loss of meaningful human decision authority.' },
   LOSSC:  { name:'Loss of Control',      color:'#E36A6A', base:14,
@@ -3011,6 +3420,314 @@ const RISK_INDICES = {
     desc:'Deliberate weaponization of AI capability.' },
 };
 const RISK_KEYS = Object.keys(RISK_INDICES);
+// The five "leaf" indices that real rules contribute to. AIRISK is derived
+// from these — we never let a rule write directly to AIRISK.
+const RISK_LEAF_KEYS = RISK_KEYS.filter(k => k !== 'AIRISK');
+
+// ============================================================
+//  MULTI-AXIS RISK DECOMPOSITION
+// ------------------------------------------------------------
+//  Each catastrophic-risk axis (D / L / P / S / M) is broken into
+//  4–5 sub-components with explicit weights. Following the user-
+//  supplied spec; ALL weights are visible code, edit freely.
+//
+//  Sub-component score = mean of (per-event impact magnitude on
+//  this index) over events whose label matches the sub-component's
+//  pattern, clipped 0-100. Axis score = Σ wᵢ · subᵢ (Σwᵢ = 1).
+//
+//  R_total can then aggregate the 5 axis scores via one of:
+//    'multi_weighted'  — Σ Wᵢ · axisᵢ                 (linear)
+//    'multi_prob'      — 1 − Πᵢ (1 − axisᵢ/100)        (OR of risks)
+//    'multi_sigmoid'   — σ(Σ Wᵢ · axisᵢ/100 − θ) · 100 (threshold)
+// ============================================================
+const RISK_AXES = {
+  DISEMP: {
+    weight: 0.20, label:'Human Disempowerment', type:'structural',
+    subs: [
+      { key:'A', weight:0.35, label:'Automation dependency',
+        pattern:/\b(automated|algorithmic).+?(decision|hiring|sentencing|welfare|policing|targeting|management)\b/i },
+      { key:'E', weight:0.25, label:'Economic displacement',
+        pattern:/\b(mass layoff|job cut|jobs lost|ai replac|workforce displac|automation cost)\b/i },
+      { key:'G', weight:0.20, label:'Governance replacement',
+        pattern:/\b(ai (regulation|policy|governance|legislation|act passed|moratorium))|(executive order .+ ai)\b/i },
+      { key:'H', weight:0.20, label:'Human irreversibility',
+        pattern:/\b(no.+oversight|human oversight removed|cannot.+override|automated.+overturned)\b/i },
+    ],
+  },
+  LOSSC: {
+    weight: 0.20, label:'Loss of Control', type:'existential',
+    subs: [
+      { key:'O', weight:0.30, label:'Oversight failure',
+        pattern:/\b(oversight (fail|removed|absent)|undetected|invisible (action|model))\b/i },
+      { key:'R', weight:0.25, label:'Reward hacking / deception',
+        pattern:/\b(deception|alignment fak|reward hack|hidden goal|covert optim)\b/i },
+      { key:'C', weight:0.20, label:'Capability overhang',
+        pattern:/\b(frontier (model|ai)|capability jump|gpt-?\d|claude|gemini|llama)\b/i },
+      { key:'S', weight:0.15, label:'Self-preservation / resource',
+        pattern:/\b(self[- ]?preserv|self[- ]?replicat|model exfiltration|rogue ai)\b/i },
+      { key:'X', weight:0.10, label:'Cross-system autonomy',
+        pattern:/\b(autonomous (agent|system|vehicle|weapon|drone))\b/i },
+    ],
+  },
+  POWER: {
+    weight: 0.20, label:'Power Concentration', type:'political',
+    subs: [
+      { key:'M', weight:0.40, label:'Market concentration',
+        pattern:/\b(antitrust|monopoly|market dominance|merger blocked|consolidation)\b/i },
+      { key:'C', weight:0.30, label:'Compute concentration',
+        pattern:/\b(compute (cluster|export ban|concentration)|chip (export|act|ban)|nvidia)\b/i },
+      { key:'S', weight:0.20, label:'Surveillance / control asymmetry',
+        pattern:/\b(surveillance|facial recognition|state monitoring|spy program)\b/i },
+      { key:'I', weight:0.10, label:'Information monopoly',
+        pattern:/\b(platform (ban|monopoly)|app store|gatekeep|content moderation)\b/i },
+    ],
+  },
+  SOCID: {
+    weight: 0.20, label:'Societal Disruption', type:'social',
+    subs: [
+      { key:'U', weight:0.25, label:'Unemployment shock',
+        pattern:/\b(mass layoff|job cut|unemployment ris|hiring slow)\b/i },
+      { key:'I', weight:0.20, label:'Institutional instability',
+        pattern:/\b(coup|government collap|state of emergency|martial law)\b/i },
+      { key:'T', weight:0.20, label:'Trust collapse',
+        pattern:/\b(disinformation|misinformation|fake news|deepfake|trust (collap|fall))\b/i },
+      { key:'P', weight:0.20, label:'Polarization / conflict',
+        pattern:/\b(polariz|civil unrest|clash|riot|protest|sectarian)\b/i },
+      { key:'C', weight:0.15, label:'Critical infrastructure',
+        pattern:/\b(infrastructure attack|grid (down|attack)|pipeline.+attack|water supply.+attack)\b/i },
+    ],
+  },
+  MISUSE: {
+    weight: 0.20, label:'Misuse by Bad Actors', type:'adversarial',
+    subs: [
+      { key:'Cy', weight:0.30, label:'Cyber offense amplification',
+        pattern:/\b(cyber[- ]?attack|ransomware|data breach|hack|phish|credential)\b/i },
+      { key:'B', weight:0.25, label:'Biosecurity misuse',
+        pattern:/\b(bioweapon|biolab|pathogen|bio[- ]?security|gain[- ]of[- ]function)\b/i },
+      { key:'A', weight:0.20, label:'Autonomous weaponization',
+        pattern:/\b(autonomous weapon|killer drone|loitering munition|drone (strike|attack))\b/i },
+      { key:'D', weight:0.15, label:'Deception / manipulation',
+        pattern:/\b(deepfake|voice clone|impersonat|fake (video|audio)|ai scam)\b/i },
+      { key:'Sc', weight:0.10, label:'Scalability / accessibility',
+        pattern:/\b(open[- ]source|model leak|model release|jailbreak)\b/i },
+    ],
+  },
+};
+
+// Compute one axis's sub-component scores from events. For each event
+// whose label matches a sub-pattern, accumulate the magnitude of its
+// impact on this axis. Returns {subs: [{...sub, score:0-100}],
+// axisScore:0-100, eventCount}.
+function computeAxisDecomposition(axisKey){
+  const axis = RISK_AXES[axisKey];
+  if (!axis || !state.dayAllEvents){
+    return { axis, subs: (axis?axis.subs:[]).map(s=>({...s, score:0, hits:0})),
+             axisScore: RISK_INDICES[axisKey].base, eventCount: 0 };
+  }
+  // Look only at events from the last 90 days for "current pressure".
+  const todayD = dayNum(new Date().toISOString().slice(0,10));
+  const winMin = todayD - 90;
+  const subAcc = axis.subs.map(s => ({ ...s, mass:0, hits:0 }));
+  let totalEvents = 0;
+  for (const ds of Object.keys(state.dayAllEvents)){
+    const dn = dayNum(ds);
+    if (dn < winMin || dn > todayD) continue;
+    for (const ev of state.dayAllEvents[ds]){
+      const w = (ev.impact && ev.impact[axisKey]) || 0;
+      if (Math.abs(w) < 0.01) continue;
+      totalEvents++;
+      const label = ev.label || '';
+      // First-matching sub-component takes the impact magnitude. Fallback:
+      // distribute to the largest-weighted sub when no pattern matches.
+      let assigned = false;
+      for (const s of subAcc){
+        if (s.pattern.test(label)){
+          s.mass += Math.abs(w);
+          s.hits += 1;
+          assigned = true;
+          break;
+        }
+      }
+      if (!assigned){
+        // unassigned events still count, spread by sub-weight
+        for (const s of subAcc){
+          s.mass += Math.abs(w) * s.weight;
+        }
+      }
+    }
+  }
+  // Normalize each sub mass into a 0-100 score. Scale so a sub with
+  // ~10 high-impact events lands near 80-100.
+  const subs = subAcc.map(s => ({
+    ...s, score: Math.min(100, Math.round(s.mass * 12)),
+  }));
+  // Axis score = Σ wᵢ · subᵢ
+  const axisScore = subs.reduce((a, s) => a + s.weight * s.score, 0);
+  return { axis, subs, axisScore: +axisScore.toFixed(1),
+           eventCount: totalEvents };
+}
+
+// Anomaly-wrapped axis decomposition — TEMPORAL z per sub-component.
+// Each sub-component's TODAY mass is compared to its OWN past 30 days
+// of daily mass. Just like the simple 'Anomaly' model, but applied
+// PER SUB-COMPONENT, then weighted up to axes and to R_total.
+//
+// Score mapping (no silent default-to-50):
+//   today=0 AND μ=0       →   score 0    (truly inactive)
+//   μ=0 AND today>0       →   score 100  (first signal ever, anomalous)
+//   otherwise             →   clip(50 + 20·z, 0, 100)
+function computeAxisDecompositionAnomaly(axisKey){
+  const axis = RISK_AXES[axisKey];
+  if (!axis) return { axis: null, subs: [], axisScore: 0,
+                       eventCount: 0, maxZ: -Infinity };
+  const todayD = dayNum(new Date().toISOString().slice(0,10));
+  const lookback = 30;
+
+  const subResults = axis.subs.map(s => {
+    // Per-day mass for THIS sub-component over the last (lookback+1) days.
+    const dayMass = new Map();
+    if (state.dayAllEvents){
+      for (const ds of Object.keys(state.dayAllEvents)){
+        const dn = dayNum(ds);
+        if (dn < todayD - lookback || dn > todayD) continue;
+        for (const ev of state.dayAllEvents[ds]){
+          const w = (ev.impact && ev.impact[axisKey]) || 0;
+          if (Math.abs(w) < 0.01) continue;
+          if (s.pattern.test(ev.label || '')){
+            dayMass.set(dn, (dayMass.get(dn) || 0) + Math.abs(w));
+          }
+        }
+      }
+    }
+    const todayMass = dayMass.get(todayD) || 0;
+    const baseline = [];
+    for (let d = todayD - lookback; d < todayD; d++){
+      baseline.push(dayMass.get(d) || 0);
+    }
+    const μ = baseline.reduce((a,v) => a + v, 0)
+              / Math.max(1, baseline.length);
+    const sq = baseline.reduce((a,v) => a + (v-μ)*(v-μ), 0);
+    const σ = baseline.length > 1 ? Math.sqrt(sq / (baseline.length - 1)) : 0;
+    let z, score;
+    if (todayMass === 0 && μ === 0){
+      z = 0; score = 0;
+    } else if (μ === 0 || σ < 0.01){
+      z = todayMass > 0 ? 5 : -1;
+      score = todayMass > 0 ? 100 : 0;
+    } else {
+      z = (todayMass - μ) / σ;
+      score = Math.min(100, Math.max(0, 50 + 20 * z));
+    }
+    return {
+      ...s,
+      score: +score.toFixed(1),
+      z: +z.toFixed(2),
+      todayMass: +todayMass.toFixed(2),
+      mean: +μ.toFixed(2),
+      std: +σ.toFixed(2),
+      hits: dayMass.size,
+    };
+  });
+
+  const axisScore = subResults.reduce((a, s) => a + s.weight * s.score, 0);
+  const maxZ = subResults.reduce((m, s) => Math.max(m, s.z || 0), -Infinity);
+  return { axis, subs: subResults, axisScore: +axisScore.toFixed(1),
+           eventCount: subResults.reduce((a,s) => a + s.hits, 0),
+           maxZ: isFinite(maxZ) ? maxZ : 0 };
+}
+
+// Aggregate the 5 axis scores into one R_total under the chosen formula.
+function aggregateRTotal(model){
+  // Anomaly-amplified uses per-sub-component z-scoring rather than the
+  // single-pass level aggregation; structurally different, so build axes
+  // with the right decomposer for the chosen model.
+  const buildAxes = (k) =>
+    model === 'multi_anomaly'
+      ? computeAxisDecompositionAnomaly(k)
+      : computeAxisDecomposition(k);
+  const axes = RISK_LEAF_KEYS.map(k => ({
+    key: k, ...buildAxes(k),
+  }));
+  let R = 0;
+  let anomalyZ = null;          // exposed for the decomposition panel
+  if (model === 'multi_weighted'){
+    R = axes.reduce((s,a) => s + RISK_AXES[a.key].weight * a.axisScore, 0);
+  } else if (model === 'multi_prob'){
+    const prod = axes.reduce((p,a) => p * (1 - a.axisScore/100), 1);
+    R = (1 - prod) * 100;
+  } else if (model === 'multi_sigmoid'){
+    const lin = axes.reduce(
+      (s,a) => s + RISK_AXES[a.key].weight * (a.axisScore/100), 0);
+    R = 100 / (1 + Math.exp(-6 * (lin - 0.5)));
+  } else if (model === 'multi_anomaly'){
+    // Each axis was already built with anomaly-wrapped sub-components.
+    // R = Σ Wᵢ · axisᵢ — and axisᵢ = Σ wⱼ · anomaly(subⱼ).
+    R = axes.reduce(
+      (s,a) => s + RISK_AXES[a.key].weight * a.axisScore, 0);
+    // Surface the highest z across all sub-components as the headline
+    // anomaly indicator, so the badge shows the most striking signal.
+    anomalyZ = axes.reduce(
+      (m, a) => Math.max(m, a.maxZ != null ? a.maxZ : -Infinity), -Infinity);
+    if (!isFinite(anomalyZ)) anomalyZ = null;
+  } else {
+    R = axes.reduce((s,a) => s + a.axisScore, 0) / axes.length;
+  }
+  return { R: +R.toFixed(1), axes, anomalyZ };
+}
+// Per-day mean-reversion rate. With the bounded 0-100 score, decay needs
+// to be aggressive enough that the index actually falls back when news
+// is quiet — 0.025/day → half-life 28 days, so a spike from one week
+// ago has decayed ~17% and one from a month ago has lost ~half.
+const RISK_DAILY_DECAY = 0.025;
+
+// ============================================================
+// OpenAI Preparedness Framework — ordinal threshold ladder
+// ------------------------------------------------------------
+// Each index's 0-100 numeric value is also rendered as one of four
+// named tiers with explicit trigger conditions. This mirrors OpenAI's
+// Low / Medium / High / Critical scorecard so the chart is legible
+// without staring at the raw number. Tiers are inspectable here.
+// ============================================================
+const THRESHOLD_TIERS = [
+  { label:'LOW',      min:0,  max:25, color:'#26A69A',
+    desc:'baseline noise; no qualifying recent events' },
+  { label:'MEDIUM',   min:25, max:50, color:'#E8A04A',
+    desc:'sustained pressure; multiple events compounding' },
+  { label:'HIGH',     min:50, max:75, color:'#EF5350',
+    desc:'systemic stress; intervention typically required' },
+  { label:'CRITICAL', min:75, max:101, color:'#B91C1C',
+    desc:'catastrophic regime; outside historical norm' },
+];
+function tierFor(v){
+  for (const t of THRESHOLD_TIERS) if (v >= t.min && v < t.max) return t;
+  return THRESHOLD_TIERS[THRESHOLD_TIERS.length - 1];
+}
+
+// ============================================================
+// IIASA CATSIM — return-period intuition
+// ------------------------------------------------------------
+// For the chart's currently selected index, rank today's closing
+// value against every historical close. Return "1-in-N period"
+// where N = 1 / fraction_of_history_at_or_above_today. Quantile-
+// based, distribution-free, fully transparent.
+// ============================================================
+function returnPeriodFor(history, currentValue){
+  if (!history || history.length < 8) return null;
+  const closes = history.map(p => p.value).filter(v => typeof v === 'number');
+  if (!closes.length) return null;
+  let atOrAbove = 0;
+  for (const v of closes) if (v >= currentValue) atOrAbove++;
+  const p = atOrAbove / closes.length;          // exceedance probability
+  if (p <= 0) return { p:0, label:'extreme — > all observed history' };
+  const N = 1 / p;
+  if (N < 1.5) return { p, label:'typical — common-regime reading' };
+  return { p, label:`1-in-${N.toFixed(0)} period (exceedance ${(p*100).toFixed(1)}%)` };
+}
+function applyDecay(value, base, days){
+  if (days <= 0 || RISK_DAILY_DECAY <= 0) return value;
+  const keep = Math.pow(1 - RISK_DAILY_DECAY, days);
+  return base + (value - base) * keep;
+}
 
 // ============================================================
 //  REAL HISTORICAL EVENT DATASET (hand-verified, sourced)
@@ -3119,22 +3836,73 @@ function initRiskIndices(){
     (byDate[e.date] = byDate[e.date] || []).push(e);
   }
   const dates = Object.keys(byDate).sort();
+  // Track prior event-day per index so we can apply mean-reversion decay
+  // across the gap between successive event days. The result is a more
+  // stock-like trajectory: spikes on news, gradual walk back when quiet.
+  const lastDay = {};
+  for (const k of RISK_KEYS) lastDay[k] = baseDay;
   for (const ds of dates){
     const evs = byDate[ds];
-    for (const k of RISK_KEYS){
+    const dnum = dayNum(ds);
+    // First: each leaf index gets its normal per-event walk.
+    for (const k of RISK_LEAF_KEYS){
+      const base = RISK_INDICES[k].base;
+      const gap = dnum - (lastDay[k] || baseDay);
+      let running = clamp(applyDecay(o[k].value, base, gap), 0, 100);
+      const open = running;
+      let high = open, low = open;
       const contribs = [];
       for (const e of evs){
         const d = e.impact[k];
         if (d){
-          o[k].value = clamp(o[k].value + d, 0, 100);
+          running = clamp(running + d, 0, 100);
+          if (running > high) high = running;
+          if (running < low)  low  = running;
           contribs.push({ label:e.label, delta:d,
             forecastProb: (typeof e.forecastProb==='number')? e.forecastProb : null,
             realized:true, src:e.src, note:e.note||null,
             precise: e.precise!==false });
         }
       }
-      o[k].history.push({ turn:'H'+ds, day:dayNum(ds), date:ds,
-        value:+o[k].value.toFixed(2), events:contribs, era:'historical',
+      o[k].value = running;
+      if (contribs.length) lastDay[k] = dnum;
+      o[k].history.push({ turn:'H'+ds, day:dnum, date:ds,
+        value:+running.toFixed(2),
+        ohlc:{o:+open.toFixed(2),h:+high.toFixed(2),
+              l:+low.toFixed(2),c:+running.toFixed(2)},
+        events:contribs, era:'historical',
+        precise: evs.every(e=>e.precise!==false) });
+    }
+    // Then: AIRISK = AVERAGE of leaf impacts per event. Keeps the aggregate
+    // bounded in 0-100 the same way as the sub-indices: a single event can
+    // push it at most by the per-index cap, never by 5× that.
+    {
+      const base = RISK_INDICES.AIRISK.base;
+      const gap = dnum - (lastDay.AIRISK || baseDay);
+      let running = clamp(applyDecay(o.AIRISK.value, base, gap), 0, 100);
+      const open = running;
+      let high = open, low = open;
+      const contribs = [];
+      for (const e of evs){
+        const avg = RISK_LEAF_KEYS.reduce(
+          (s,k) => s + (e.impact[k] || 0), 0) / RISK_LEAF_KEYS.length;
+        if (Math.abs(avg) > 0.005){
+          running = clamp(running + avg, 0, 100);
+          if (running > high) high = running;
+          if (running < low)  low  = running;
+          contribs.push({ label:e.label, delta:+avg.toFixed(3),
+            forecastProb: (typeof e.forecastProb==='number')? e.forecastProb : null,
+            realized:true, src:e.src, note:e.note||null,
+            precise: e.precise!==false });
+        }
+      }
+      o.AIRISK.value = running;
+      if (contribs.length) lastDay.AIRISK = dnum;
+      o.AIRISK.history.push({ turn:'H'+ds, day:dnum, date:ds,
+        value:+running.toFixed(2),
+        ohlc:{o:+open.toFixed(2),h:+high.toFixed(2),
+              l:+low.toFixed(2),c:+running.toFixed(2)},
+        events:contribs, era:'historical',
         precise: evs.every(e=>e.precise!==false) });
     }
   }
@@ -3411,11 +4179,1048 @@ function finishGame(reason, title, desc) {
 //  classic "capabilities outrun control, containment fails,
 //  cascade propagates" shape from AI-risk models.
 // ============================================================
-let sceneView = 'iso'; // 'iso' | 'map' | 'markets'
-let mktSel = { idx: 'LOSSC', day: null };
+let sceneView = 'markets'; // 'markets' | 'map' | 'chains'
+
+// Causal-graph state — populated lazily the first time the user opens
+// the Causal Chains tab. Keeps the default /api/events response small.
+let _causalLoaded = false;
+let _causalLoading = false;
+function loadCausalLinks(){
+  if (_causalLoaded || _causalLoading || !_liveServer) return;
+  _causalLoading = true;
+  console.log('[causal] fetching events with links…');
+  const since = (() => {
+    const d = new Date(); d.setUTCDate(d.getUTCDate() - 60);
+    return d.toISOString().slice(0,10);
+  })();
+  fetch(`/api/events?links=1&since=${since}`).then(r=>r.json()).then(d=>{
+    if (!d || !Array.isArray(d.events)) return;
+    // Merge causes/caused into state.dayAllEvents so the chains view AND
+    // the per-event detail panel both benefit.
+    const byId = new Map();
+    for (const e of d.events) if (typeof e.id === 'number') byId.set(e.id, e);
+    if (state.dayAllEvents){
+      for (const ds of Object.keys(state.dayAllEvents)){
+        for (const ev of state.dayAllEvents[ds]){
+          if (typeof ev.id !== 'number') continue;
+          const fresh = byId.get(ev.id);
+          if (fresh){
+            ev.causes = fresh.causes || [];
+            ev.caused = fresh.caused || [];
+          }
+        }
+      }
+    }
+    _causalLoaded = true;
+    _causalLoading = false;
+    console.log('[causal] links loaded; rendering chains');
+    render();
+  }).catch(e => {
+    _causalLoading = false;
+    console.warn('[causal] load failed:', e);
+  });
+}
+let mktSel = { idx: 'AIRISK', day: null };  // headline aggregate by default
+// Stock-market-style zoom for the Risk Markets chart. spanDays = null means
+// "show all data"; any positive integer N means "show the last N days from
+// the latest event date". When spanDays <= 30 the renderer switches into
+// per-event mode: every entry in state.dayAllEvents within the window gets
+// its own clickable node positioned at its exact pubDate timestamp.
+// Default = 1 month (30 days) — the freshly-fetched RSS + 60d Wikipedia
+// scatter is visible in this window and the chart isn't overcrowded. The
+// per-event threshold extends to 90d, so clicking 3M still shows individual
+// news nodes. 1Y / ALL switch to day-aggregation only.
+let mktZoom = { spanDays: 30 };
+// Visual mode: 'line' = goldprice.org-style line + area (default); 'candle'
+// = OHLC bars. Toggle button sits next to the zoom presets.
+let mktChartType = 'line';
+function mktSetChartType(t){ mktChartType = t; render(); }
+
+// =====================================================================
+// SCORE MODELS — selectable risk-aggregation formula.
+// All four operate on the SAME per-event impact stream that we already
+// store in state.dayAllEvents; they just aggregate it differently. The
+// "linear" model uses the canonical state.riskIdx[k].history that
+// initRiskIndices + ingestRiskJSON build. The others derive a fresh
+// series at render time.
+// =====================================================================
+const SCORE_MODELS = {
+  linear: {
+    label: 'Linear',
+    formula: 'V_t = clamp(decay(V_{t-1}) + Σ impacts, 0, 100)',
+    note: 'Naive running sum with 2.5%/day mean-reversion. Current default.',
+  },
+  bayes: {
+    label: 'Bayesian',
+    formula: 'logit(p_t) = (1-d)·logit(p_{t-1}) + Σ LR_i  ·  V = 100·σ(logit)',
+    note: 'Good Judgment / Tetlock — events as evidence updating posterior odds.',
+  },
+  ewma: {
+    label: 'Volatility',
+    formula: 'σ²_t = 0.94·σ²_{t-1} + 0.06·(Σ impacts)²  ·  V = scale·σ_t',
+    note: 'RiskMetrics-style EWMA volatility (J.P. Morgan 1996, λ=0.94).',
+  },
+  zscore: {
+    label: 'Anomaly',
+    formula: 'z = (Δ_t − μ_30d) / σ_30d  ·  V = 50 + 10·z',
+    note: 'Rolling 30-day standardized anomaly (USGS/EIOS-style).',
+  },
+  multi_weighted: {
+    label: 'Multi-axis · weighted',
+    formula: 'R = Σ Wᵢ·axisᵢ  ·  axisᵢ = Σ wⱼ·subⱼ (Σw=1)',
+    note: '5-axis decomposition w/ sub-components (per spec). Linear sum.',
+  },
+  multi_prob: {
+    label: 'Multi-axis · probabilistic OR',
+    formula: 'R = 1 − Πᵢ(1 − axisᵢ/100)',
+    note: 'OR-of-risks. Captures compounding: even moderate axes combine.',
+  },
+  multi_sigmoid: {
+    label: 'Multi-axis · sigmoid threshold',
+    formula: 'R = σ(6·(ΣWᵢ·axisᵢ/100 − 0.5))·100',
+    note: 'Catastrophe threshold — emphasises tipping-point behaviour.',
+  },
+  multi_anomaly: {
+    label: 'Multi-axis · anomaly-wrapped',
+    formula: 'subⱼ_score = anomaly( massⱼ(t) | massⱼ(t−30..t−1) );  axisᵢ = Σwⱼ·subⱼ;  R = ΣWᵢ·axisᵢ',
+    note: 'Each sub-component is z-scored TEMPORALLY against its own past 30 days of daily mass — the same anomaly function as the simple model, applied per sub-component, then weighted up. Reflects which sub-axes are unusually active today relative to their own recent baselines.',
+  },
+  ccma: {
+    label: 'Causal Cascade · multi-axis (CCMA)',
+    formula:
+      'prop_a(e) = impact_a(e)·(1+α·out(e)) + Σ_{p→e} prop_a(p)·β·e^(−γ·lag)  ·  R = ΣWᵢ·clip(Σ_d prop_i(d), 0, 100)',
+    note: 'Novel fusion: each event\'s impact is amplified by how many causal effects it spawned, then propagated forward to its descendants with exponential lag decay. Day\'s axis score = sum of propagated impacts across events occurring that day. Combines multi-axis decomposition with Hawkes-like causal diffusion — every value can be traced back through the causal graph to its origin events.',
+  },
+};
+let mktScoreModel = 'multi_anomaly';   // multi-axis anomaly = primary view
+function mktSetScoreModel(m){ mktScoreModel = m; render(); }
+
+// Per-event score under the CURRENT model. Different algorithms value
+// the same event differently — this surfaces that. Returns {score, label,
+// breakdown:[{k,v}]} so the panel can render it consistently.
+function eventScoreForModel(ev, model){
+  const imp = ev.impact || {};
+  const breakdown = RISK_LEAF_KEYS
+    .filter(k => Math.abs(imp[k] || 0) > 0.01)
+    .map(k => ({ k, v: imp[k] }));
+  let score = 0; let label = '';
+  if (model === 'ccma'){
+    const cache = computeCCMAPropagation();
+    if (cache && typeof ev.id === 'number'){
+      const p = cache.propById.get(ev.id);
+      if (p){
+        score = RISK_LEAF_KEYS.reduce((s,k) => s + (p[k]||0), 0);
+        label = `Σ propagated  (direct + inherited via causal graph)`;
+      }
+    }
+    if (!label){
+      score = RISK_LEAF_KEYS.reduce((s,k) => s + (imp[k]||0), 0);
+      label = 'Σ direct  (no causal links resolved yet)';
+    }
+  } else if (model === 'multi_weighted'){
+    score = RISK_LEAF_KEYS.reduce(
+      (s,k) => s + (RISK_AXES[k]?.weight || 0.2) * 100 * Math.abs(imp[k]||0), 0);
+    label = 'Σ Wᵢ · |impactᵢ| · 100  (axis-weighted contribution)';
+  } else if (model === 'multi_prob'){
+    const prod = RISK_LEAF_KEYS.reduce(
+      (p,k) => p * (1 - Math.min(1, Math.abs(imp[k]||0))), 1);
+    score = (1 - prod) * 100;
+    label = '1 − Πᵢ(1−|impactᵢ|)  (probabilistic OR · ×100)';
+  } else if (model === 'multi_sigmoid'){
+    const lin = RISK_LEAF_KEYS.reduce(
+      (s,k) => s + (RISK_AXES[k]?.weight || 0.2) * Math.abs(imp[k]||0), 0);
+    score = 100 / (1 + Math.exp(-6 * (lin - 0.2)));
+    label = 'σ(6·(ΣWᵢ·|impactᵢ| − 0.2)) · 100  (catastrophe threshold)';
+  } else if (model === 'multi_anomaly'){
+    // Use direct sum × cascade amplifier if causal cache loaded
+    const cache = computeCCMAPropagation();
+    if (cache && typeof ev.id === 'number'){
+      const e2 = cache.allEvents.find(x => x.id === ev.id);
+      if (e2 && e2._propAttribution){
+        const c = e2._propAttribution.c;
+        score = RISK_LEAF_KEYS.reduce(
+          (s,k) => s + (imp[k]||0) * c, 0);
+        label = `Σ impactᵢ · c=${c.toFixed(2)}  (amplifier from ${e2._propAttribution.childCount} causal children)`;
+      }
+    }
+    if (!label){
+      score = RISK_LEAF_KEYS.reduce((s,k) => s + (imp[k]||0), 0);
+      label = 'Σ direct impact';
+    }
+  } else if (model === 'ewma'){
+    score = Math.sqrt(RISK_LEAF_KEYS.reduce(
+      (s,k) => s + (imp[k]||0)*(imp[k]||0), 0)) * 10;
+    label = '10 · √(Σ impactᵢ²)  (volatility contribution)';
+  } else if (model === 'bayes'){
+    score = RISK_LEAF_KEYS.reduce((s,k) => s + (imp[k]||0), 0) * 5;
+    label = '5 · Σ impactᵢ  (log-odds shift × scale)';
+  } else if (model === 'zscore'){
+    score = RISK_LEAF_KEYS.reduce((s,k) => s + (imp[k]||0), 0);
+    label = 'Σ direct impact  (today\'s δ feeds the rolling z)';
+  } else {                                   // linear (default)
+    score = RISK_LEAF_KEYS.reduce((s,k) => s + (imp[k]||0), 0);
+    label = 'Σ direct impact  (linear running sum)';
+  }
+  return { score, label, breakdown };
+}
+
+// Cross-check stats: derive today's anomaly z (simple model) and today's
+// EWMA volatility for AIRISK so we can show all three readings side-by-
+// side regardless of which model the user picked as the main chart.
+function computeCrossCheckStats(){
+  // For the simple anomaly z we need today's net delta vs 30-day rolling.
+  // Walk events for AIRISK leaf-sum, same as the zscore branch of
+  // computeModelSeries but only retain today's final z value.
+  if (!state.dayAllEvents) return { z: null, vol: null };
+  const dayDelta = new Map();
+  for (const ds of Object.keys(state.dayAllEvents)){
+    const dn = dayNum(ds);
+    for (const ev of state.dayAllEvents[ds]){
+      const sum = RISK_LEAF_KEYS.reduce(
+        (s,k) => s + ((ev.impact && ev.impact[k]) || 0), 0);
+      if (Math.abs(sum) < 0.01) continue;
+      dayDelta.set(dn, (dayDelta.get(dn) || 0) + sum / RISK_LEAF_KEYS.length);
+    }
+  }
+  const days = [...dayDelta.keys()].sort((a,b)=>a-b);
+  if (!days.length) return { z: null, vol: null };
+  // Build a recent window of last ~30 daily deltas
+  const todayD = dayNum(new Date().toISOString().slice(0,10));
+  const baseline = [];
+  for (let d = todayD - 30; d < todayD; d++){
+    baseline.push(dayDelta.get(d) || 0);
+  }
+  const today = dayDelta.get(todayD) || 0;
+  const μ = baseline.reduce((s,v)=>s+v,0) / Math.max(1, baseline.length);
+  const sq = baseline.reduce((s,v)=>s+(v-μ)*(v-μ), 0);
+  const σ = baseline.length > 1 ? Math.sqrt(sq/(baseline.length-1)) : 0;
+  const z = σ > 0 ? (today - μ) / σ : 0;
+  // EWMA volatility — same formula as the 'ewma' model
+  let sigma2 = 0; const lambda = 0.94;
+  for (const dn of days){
+    const d = dayDelta.get(dn);
+    sigma2 = lambda * sigma2 + (1 - lambda) * d * d;
+  }
+  const vol = Math.sqrt(sigma2);
+  return { z: +z.toFixed(2), vol: +vol.toFixed(2),
+           todayDelta: +today.toFixed(2),
+           baselineMean: +μ.toFixed(2), baselineStd: +σ.toFixed(2) };
+}
+
+// Intraday series: one bucket per minute (≤2h span) or per hour
+// (≤2d span). Uses each event's real atTs timestamp (RSS items carry
+// per-minute hh:mm:ss; Wikipedia/historical events default to noon UTC).
+function buildIntradaySeries(idx, spanDays){
+  if (!state.dayAllEvents) return null;
+  const nowSec = Math.floor(Date.now()/1000);
+  const startSec = nowSec - Math.round(spanDays * 86400);
+  const bucketSec = spanDays > 2/24 ? 3600 : 60;   // minute vs hour
+  const isAggregate = (idx === 'AIRISK');
+  const buckets = new Map();
+  for (const ds of Object.keys(state.dayAllEvents)){
+    for (const ev of state.dayAllEvents[ds]){
+      if (typeof ev.atTs !== 'number') continue;
+      if (ev.atTs < startSec || ev.atTs > nowSec) continue;
+      let w;
+      if (isAggregate){
+        const sum = RISK_LEAF_KEYS.reduce(
+          (s,k) => s + ((ev.impact && ev.impact[k]) || 0), 0);
+        w = sum / RISK_LEAF_KEYS.length;
+      } else {
+        w = (ev.impact && ev.impact[idx]) || 0;
+      }
+      if (Math.abs(w) < 0.005) continue;
+      const bkey = Math.floor(ev.atTs / bucketSec);
+      if (!buckets.has(bkey)){
+        buckets.set(bkey, { ts: bkey * bucketSec, sum: 0, events: [] });
+      }
+      const b = buckets.get(bkey);
+      b.sum += w;
+      b.events.push({ label: ev.label, delta: +w.toFixed(3),
+        src: ev.src, precise: true });
+    }
+  }
+  const base = RISK_INDICES[idx].base;
+  // Walk buckets chronologically with the same clamp + decay logic.
+  let running = base;
+  const out = [];
+  const keys = [...buckets.keys()].sort((a,b) => a - b);
+  for (const k of keys){
+    const b = buckets.get(k);
+    running = Math.max(0, Math.min(100, running + b.sum));
+    const ts = b.ts;
+    out.push({
+      _d: ts / 86400,            // fractional epoch-day
+      day: ts / 86400,
+      date: new Date(ts*1000).toISOString().slice(0,16) + 'Z',
+      turn: 'I' + ts,
+      value: +running.toFixed(2),
+      ohlc: { o: +running.toFixed(2), h: +running.toFixed(2),
+              l: +running.toFixed(2), c: +running.toFixed(2) },
+      events: b.events,
+      era: 'intraday',
+      precise: true,
+    });
+  }
+  if (!out.length){
+    // Seed the chart with current value so the line isn't empty.
+    out.push({
+      _d: nowSec / 86400, day: nowSec/86400,
+      date: new Date(nowSec*1000).toISOString().slice(0,16)+'Z',
+      turn: 'I' + nowSec,
+      value: state.riskIdx[idx].value,
+      ohlc: { o: state.riskIdx[idx].value, h: state.riskIdx[idx].value,
+              l: state.riskIdx[idx].value, c: state.riskIdx[idx].value },
+      events: [], era: 'intraday', precise: true,
+    });
+  }
+  return out;
+}
+
+// Build a multi-axis series by computing the per-day snapshot of either
+// R_total (when idx===AIRISK) or one specific axis's score, using the
+// same formula as aggregateRTotal but in a sliding 90-day window.
+// Memoised per (idx, model) since recomputing across all 5 axes and
+// 22 sub-components is non-trivial.
+let _multiAxisCache = { key: null, byIdx: null };
+function computeMultiAxisSeries(idx, model){
+  // Build a per-(axis, sub, day) mass index for the visible time range,
+  // then slide a 90-day window over each day to get the snapshot mass.
+  const cacheKey = model + '|' + Object.keys(state.dayAllEvents||{}).length;
+  if (_multiAxisCache.key !== cacheKey) _multiAxisCache = { key: cacheKey, byIdx: {} };
+  if (_multiAxisCache.byIdx[idx]) return _multiAxisCache.byIdx[idx];
+
+  if (!state.dayAllEvents) return state.riskIdx[idx].history;
+  const todayD = dayNum(new Date().toISOString().slice(0,10));
+  // Range of days we care about for the chart. Build 400 days back so any
+  // zoom up to 1Y has data; ALL view will fall back to the cumulative.
+  const dStart = todayD - 400;
+
+  // Step 1: per-(axis, sub) -> list of (day, mass) pairs, sorted by day.
+  const idxByAxisSub = {};
+  for (const axisKey of RISK_LEAF_KEYS){
+    idxByAxisSub[axisKey] = RISK_AXES[axisKey].subs.map(s => ({
+      sub: s, perDay: new Map()
+    }));
+  }
+  for (const ds of Object.keys(state.dayAllEvents)){
+    const dn = dayNum(ds);
+    if (dn < dStart || dn > todayD) continue;
+    for (const ev of state.dayAllEvents[ds]){
+      for (const axisKey of RISK_LEAF_KEYS){
+        const imp = (ev.impact && ev.impact[axisKey]) || 0;
+        if (Math.abs(imp) < 0.01) continue;
+        const label = ev.label || '';
+        const subEntries = idxByAxisSub[axisKey];
+        for (const e of subEntries){
+          if (e.sub.pattern.test(label)){
+            e.perDay.set(dn, (e.perDay.get(dn) || 0) + Math.abs(imp));
+            break;            // first-match wins, mirrors level decomposer
+          }
+        }
+      }
+    }
+  }
+
+  // Step 2: for each day d in [dStart+90, today], compute R or axis score
+  // using a 90-day sliding window ending at d.
+  const out = [];
+  for (let d = dStart + 90; d <= todayD; d++){
+    const axisScores = {};
+    for (const axisKey of RISK_LEAF_KEYS){
+      const subEntries = idxByAxisSub[axisKey];
+      // Sum mass over [d-90, d] window for each sub.
+      const masses = subEntries.map(e => {
+        let m = 0;
+        for (let w = d - 90; w <= d; w++) m += e.perDay.get(w) || 0;
+        return m;
+      });
+      let axisScore = 0;
+      if (model === 'multi_anomaly'){
+        // Temporal per-sub anomaly: for each sub, build its 30-day
+        // daily-mass history ending at d (excluding d), z-score d's
+        // mass vs that baseline, map to 0-100.
+        for (let i=0; i<subEntries.length; i++){
+          const e = subEntries[i];
+          const subW = e.sub.weight;
+          // mass on day d itself
+          const todayMass = e.perDay.get(d) || 0;
+          // baseline = last 30 days BEFORE d
+          const baseline = [];
+          for (let w = d - 30; w < d; w++){
+            baseline.push(e.perDay.get(w) || 0);
+          }
+          const μ = baseline.reduce((a,v) => a+v, 0) / Math.max(1, baseline.length);
+          const sq = baseline.reduce((a,v) => a+(v-μ)*(v-μ), 0);
+          const σ = baseline.length > 1 ? Math.sqrt(sq/(baseline.length-1)) : 0;
+          let score;
+          if (todayMass === 0 && μ === 0){
+            score = 0;
+          } else if (μ === 0 || σ < 0.01){
+            score = todayMass > 0 ? 100 : 0;
+          } else {
+            const z = (todayMass - μ) / σ;
+            score = Math.min(100, Math.max(0, 50 + 20*z));
+          }
+          axisScore += subW * score;
+        }
+      } else {
+        // Level-based: mass × 12 capped 0-100.
+        for (let i=0; i<subEntries.length; i++){
+          const w = subEntries[i].sub.weight;
+          const score = Math.min(100, Math.round(masses[i] * 12));
+          axisScore += w * score;
+        }
+      }
+      axisScores[axisKey] = axisScore;
+    }
+    // Combine axes per model
+    let R;
+    if (model === 'multi_prob'){
+      const prod = RISK_LEAF_KEYS.reduce(
+        (p,k) => p * (1 - axisScores[k]/100), 1);
+      R = (1 - prod) * 100;
+    } else if (model === 'multi_sigmoid'){
+      const lin = RISK_LEAF_KEYS.reduce(
+        (s,k) => s + RISK_AXES[k].weight * (axisScores[k]/100), 0);
+      R = 100 / (1 + Math.exp(-6 * (lin - 0.5)));
+    } else {
+      R = RISK_LEAF_KEYS.reduce(
+        (s,k) => s + RISK_AXES[k].weight * axisScores[k], 0);
+    }
+    const v = (idx === 'AIRISK') ? R : (axisScores[idx] || 0);
+    out.push({
+      _d: d, day: d, date: isoFromDay(d), turn: 'M'+d,
+      value: +v.toFixed(2),
+      ohlc: { o:+v.toFixed(2), h:+v.toFixed(2),
+              l:+v.toFixed(2), c:+v.toFixed(2) },
+      events: [], era: 'fetched', precise: true,
+    });
+  }
+  // Prepend baseline so the chart range stretches gracefully
+  if (out.length){
+    out.unshift({ turn:0, day: dStart, date: isoFromDay(dStart),
+      value: RISK_INDICES[idx].base,
+      ohlc: { o:RISK_INDICES[idx].base, h:RISK_INDICES[idx].base,
+              l:RISK_INDICES[idx].base, c:RISK_INDICES[idx].base },
+      events:[], era:'baseline' });
+  }
+  _multiAxisCache.byIdx[idx] = out;
+  return out;
+}
+
+// ===========================================================================
+// CAUSAL CASCADE MULTI-AXIS (CCMA)
+// ---------------------------------------------------------------------------
+// Per-event propagated impact:
+//
+//   c(e)       = 1 + α · |children(e)|          // cascade amplifier
+//   prop_a(e)  = impact_a(e) · c(e)
+//                + Σ_{p ∈ causes(e)}  prop_a(p) · β · exp(−γ · lag(p→e))
+//
+// then daily axis score (clipped 0-100) and R = Σ Wᵢ · axisᵢ.
+// Cached + recomputed only when the event set / link set changes.
+// ===========================================================================
+let _ccmaCache = { key: null, propById: null, eventByDay: null };
+function computeCCMAPropagation(){
+  if (!state.dayAllEvents) return null;
+  const days = Object.keys(state.dayAllEvents);
+  const key = days.length + '|' + (state.riskIdx.AIRISK.history.length || 0);
+  if (_ccmaCache.key === key) return _ccmaCache;
+
+  // Gather all events with stable IDs and sort chronologically
+  const all = [];
+  const eventByDay = new Map();
+  for (const ds of days){
+    const dn = dayNum(ds);
+    for (const ev of state.dayAllEvents[ds]){
+      const e = {
+        id: ev.id, dn, label: ev.label,
+        impact: ev.impact || {},
+        causes: ev.causes || [],   // [{id, rule, lagDays, ...}]
+        caused: ev.caused || [],
+      };
+      all.push(e);
+      if (!eventByDay.has(dn)) eventByDay.set(dn, []);
+      eventByDay.get(dn).push(e);
+    }
+  }
+  all.sort((a, b) => a.dn - b.dn);
+  const byId = new Map();
+  for (const e of all) if (typeof e.id === 'number') byId.set(e.id, e);
+
+  // CCMA constants — all explicit
+  const α = 0.20;       // +20% per outgoing causal child
+  const β = 0.55;       // 55% of parent's prop flows forward
+  const γ = 1 / 14;     // half-life ~10 days on the lag decay
+
+  // Forward pass: parents are guaranteed earlier in chronological order,
+  // so by the time we hit child e, parent's prop is already computed.
+  const propById = new Map();
+  for (const e of all){
+    const childCount = Array.isArray(e.caused) ? e.caused.length : 0;
+    const c = 1 + α * childCount;
+    const prop = {};
+    for (const k of RISK_LEAF_KEYS){
+      const direct = ((e.impact && e.impact[k]) || 0) * c;
+      let inherited = 0;
+      for (const link of (e.causes || [])){
+        const pProp = propById.get(link.id);
+        if (!pProp) continue;
+        const lag = link.lagDays || 0;
+        inherited += (pProp[k] || 0) * β * Math.exp(-γ * lag);
+      }
+      prop[k] = direct + inherited;
+    }
+    if (typeof e.id === 'number') propById.set(e.id, prop);
+    e._propAttribution = {       // store for the detail panel
+      childCount, c,
+      directByAxis: Object.fromEntries(
+        RISK_LEAF_KEYS.map(k => [k, ((e.impact && e.impact[k]) || 0) * c])),
+      inheritedByAxis: Object.fromEntries(
+        RISK_LEAF_KEYS.map(k => [k,
+          (e.causes || []).reduce((s, link) => {
+            const pp = propById.get(link.id);
+            if (!pp) return s;
+            const lag = link.lagDays || 0;
+            return s + (pp[k] || 0) * β * Math.exp(-γ * lag);
+          }, 0)])),
+    };
+  }
+  _ccmaCache = { key, propById, eventByDay,
+    allEvents: all,
+    constants: { alpha: α, beta: β, gamma: γ } };
+  return _ccmaCache;
+}
+
+function computeCCMASeries(idx){
+  const cache = computeCCMAPropagation();
+  if (!cache) return null;
+  const { propById, eventByDay, allEvents } = cache;
+  const isAggregate = (idx === 'AIRISK');
+  // Daily Σ propagated impact for this axis (or averaged across leaves)
+  const dailyDelta = new Map();
+  for (const e of allEvents){
+    if (typeof e.id !== 'number') continue;
+    const p = propById.get(e.id);
+    if (!p) continue;
+    let v;
+    if (isAggregate){
+      v = RISK_LEAF_KEYS.reduce((s, k) => s + (p[k] || 0), 0)
+          / RISK_LEAF_KEYS.length;
+    } else {
+      v = p[idx] || 0;
+    }
+    if (Math.abs(v) < 0.001) continue;
+    dailyDelta.set(e.dn, (dailyDelta.get(e.dn) || 0) + v);
+  }
+  const days = [...dailyDelta.keys()].sort((a,b) => a - b);
+  if (!days.length) return null;
+  // EWMA-smoothed daily snapshot (NOT cumulative).
+  //
+  //   smooth(d) = α · raw(d) + (1−α) · smooth(d−1)
+  //   value(d)  = clip( base + scale·smooth(d), 0, 100 )
+  //
+  // This eliminates the "today is always at 100" artifact: today can only
+  // hit max if today's propagated activity is genuinely above the recent
+  // EWMA trail. Quiet days drop the line back toward baseline.
+  const todayD = dayNum(new Date().toISOString().slice(0,10));
+  const base = RISK_INDICES[idx].base;
+  const out = [];
+  const start = Math.max(days[0], todayD - 400);
+  const α = 0.12;            // EWMA weight on today (≈ 8-day half-life)
+  const scale = 2.5;         // maps typical daily Σ-prop into 0-100 band
+  let smooth = 0;
+  for (let d = start; d <= todayD; d++){
+    const δ = dailyDelta.get(d) || 0;
+    smooth = α * δ + (1 - α) * smooth;
+    const v = Math.max(0, Math.min(100, base + smooth * scale));
+    out.push({
+      _d: d, day: d, date: isoFromDay(d), turn: 'CC'+d,
+      value: +v.toFixed(2),
+      ohlc: { o: +v.toFixed(2), h: +v.toFixed(2),
+              l: +v.toFixed(2), c: +v.toFixed(2) },
+      events: eventByDay.get(d) || [],
+      era: 'fetched', precise: true,
+    });
+  }
+  return out;
+}
+
+// Build a synthetic history series for the given index under the chosen
+// model. For 'linear' we just return the canonical history; for others we
+// fold per-event impacts into the model's aggregation formula and emit
+// one history point per day-that-had-any-event for that index.
+function computeModelSeries(idx, model){
+  // CCMA — causal-cascade propagation across the multi-axis decomposition.
+  if (model === 'ccma'){
+    const s = computeCCMASeries(idx);
+    if (s && s.length) return s;
+  }
+  // Multi-axis models — daily R_total or axis score with sliding window.
+  if (model && model.startsWith('multi_')){
+    const ms = computeMultiAxisSeries(idx, model);
+    if (ms && ms.length) return ms;
+  }
+  // Intraday short-zooms bypass the day-resolution canonical history and
+  // bucket events by minute/hour from their real atTs timestamps.
+  if (mktZoom.spanDays && mktZoom.spanDays <= 2){
+    const intr = buildIntradaySeries(idx, mktZoom.spanDays);
+    if (intr) return intr;
+  }
+  if (model === 'linear' || !state.dayAllEvents){
+    return state.riskIdx[idx].history;
+  }
+  const base = RISK_INDICES[idx].base;
+  // Collect (day → net impact for this index). For AIRISK average across
+  // leaf indices so the aggregate stays bounded.
+  const dayDelta = new Map();
+  const dayContribs = new Map();
+  const isAggregate = (idx === 'AIRISK');
+  for (const ds of Object.keys(state.dayAllEvents)){
+    const dn = dayNum(ds);
+    for (const ev of state.dayAllEvents[ds]){
+      let w;
+      if (isAggregate){
+        const sum = RISK_LEAF_KEYS.reduce(
+          (s,k) => s + ((ev.impact && ev.impact[k]) || 0), 0);
+        w = sum / RISK_LEAF_KEYS.length;
+      } else {
+        w = (ev.impact && ev.impact[idx]) || 0;
+      }
+      if (Math.abs(w) < 0.005) continue;
+      dayDelta.set(dn, (dayDelta.get(dn) || 0) + w);
+      if (!dayContribs.has(dn)) dayContribs.set(dn, []);
+      dayContribs.get(dn).push({ label: ev.label, delta: +w.toFixed(3),
+        src: ev.src, precise: ev.precise });
+    }
+  }
+  const days = [...dayDelta.keys()].sort((a,b) => a - b);
+  if (!days.length) return state.riskIdx[idx].history;
+
+  const out = [];
+  const baseDay = dayNum('2010-01-01');
+  if (model === 'bayes'){
+    // log-odds: prior = log(base/100 / (1 - base/100))
+    const priorLogit = Math.log((base/100) / (1 - base/100));
+    let logit = priorLogit;
+    // small daily decay toward the prior — events fade over weeks
+    const dailyDecay = 0.015;
+    const lrScale = 0.6;   // each ±0.4 impact → ±0.24 logit shift
+    let prevDay = days[0];
+    for (const dn of days){
+      const gap = dn - prevDay;
+      logit = priorLogit + (logit - priorLogit) * Math.pow(1 - dailyDecay, gap);
+      logit += dayDelta.get(dn) * lrScale;
+      const v = 100 / (1 + Math.exp(-logit));
+      out.push({ turn:'M'+dn, day:dn, date:isoFromDay(dn),
+        value:+v.toFixed(2),
+        ohlc:{ o:+v.toFixed(2), h:+v.toFixed(2), l:+v.toFixed(2), c:+v.toFixed(2) },
+        events: dayContribs.get(dn) || [], era:'fetched', precise:true });
+      prevDay = dn;
+    }
+  } else if (model === 'ewma'){
+    // RiskMetrics: σ²_t = 0.94·σ² + 0.06·delta²; display scale = 25·σ
+    const lambda = 0.94;
+    let sigma2 = 0;
+    for (const dn of days){
+      const d = dayDelta.get(dn);
+      sigma2 = lambda * sigma2 + (1 - lambda) * d * d;
+      const v = Math.min(100, Math.max(0, 25 * Math.sqrt(sigma2)));
+      out.push({ turn:'M'+dn, day:dn, date:isoFromDay(dn),
+        value:+v.toFixed(2),
+        ohlc:{ o:+v.toFixed(2), h:+v.toFixed(2), l:+v.toFixed(2), c:+v.toFixed(2) },
+        events: dayContribs.get(dn) || [], era:'fetched', precise:true });
+    }
+  } else if (model === 'zscore'){
+    // rolling 30-day mean+std of daily Δ. Map z → 50 + 10·z clipped to 0-100.
+    const recent = [];
+    for (const dn of days){
+      const d = dayDelta.get(dn);
+      recent.push(d);
+      while (recent.length > 30) recent.shift();
+      const mean = recent.reduce((s,v) => s + v, 0) / recent.length;
+      const sq = recent.reduce((s,v) => s + (v - mean) * (v - mean), 0);
+      const std = recent.length > 1 ? Math.sqrt(sq / (recent.length - 1)) : 0.05;
+      const z = (d - mean) / Math.max(0.05, std);
+      const v = Math.min(100, Math.max(0, 50 + 10 * z));
+      out.push({ turn:'M'+dn, day:dn, date:isoFromDay(dn),
+        value:+v.toFixed(2),
+        ohlc:{ o:+v.toFixed(2), h:+v.toFixed(2), l:+v.toFixed(2), c:+v.toFixed(2) },
+        events: dayContribs.get(dn) || [], era:'fetched', precise:true });
+    }
+  }
+  // Prepend a baseline point so the chart starts cleanly.
+  out.unshift({ turn:0, day:baseDay, date:'2010-01-01',
+    value: base, ohlc:{o:base,h:base,l:base,c:base},
+    events:[], era:'baseline' });
+  return out;
+}
+
+// Live news sidebar — polls /api/recent every minute and prepends new
+// arrivals. Survives across renders because the data lives in module-level
+// state, not state.dayAllEvents (which is the chart-driving accumulator).
+let _liveNews = { events: [], lastFetch: null, ts: 0 };
+let _liveNewsTimer = null;
+function loadLiveNews(){
+  if (!_liveServer) return;
+  fetch('/api/recent?hours=72&limit=120').then(r=>r.json()).then(d=>{
+    if (!d || !Array.isArray(d.events)) return;
+    _liveNews.events = d.events;
+    _liveNews.lastFetch = d.generated;
+    _liveNews.ts = Date.now();
+    render();
+  }).catch(e => console.warn('[live] /api/recent failed:', e));
+}
+function startLiveNewsPoll(){
+  if (_liveNewsTimer) return;
+  loadLiveNews();
+  _liveNewsTimer = setInterval(loadLiveNews, 60 * 1000);  // every minute
+}
 function setSceneView(v){ sceneView = v; render(); }
 function mktPick(idx){ mktSel = { idx, day:null }; render(); }
 function mktDay(idx, turn){ mktSel = { idx, day: turn }; render(); }
+function mktZoomTo(spanDays){
+  mktZoom = { spanDays: spanDays, anchorDay: null };
+  mktSel = { idx: mktSel.idx, day: null };  // clear focus when zoom changes
+  render();
+}
+
+// Wheel zoom: keep `anchorDay` fixed at the cursor's day under it, narrow
+// or widen the visible span by a fixed ratio. Matches the stock-chart UX
+// users expect (goldprice.org / TradingView style).
+function mktWheelZoom(e){
+  e.preventDefault();
+  if (!state || !state.riskIdx) return;
+  const series = state.riskIdx[mktSel.idx].history;
+  if (!series.length) return;
+  const ratio = e.deltaY < 0 ? 0.75 : 1.33;
+  // What span are we currently showing?
+  const overall = (series[series.length-1].day||0) - (series[0].day||0);
+  const cur = mktZoom.spanDays || Math.max(7, overall);
+  let next = Math.round(cur * ratio);
+  next = Math.max(2, Math.min(overall || 365*20, next));
+  // Anchor: try to keep the day under the cursor stationary.
+  const target = e.currentTarget.getBoundingClientRect();
+  const fx = (e.clientX - target.left) / target.width;
+  const winMax = series[series.length-1].day;
+  const winMin = Math.max(series[0].day, winMax - cur);
+  const cursorDay = Math.round(winMin + (winMax - winMin) * fx);
+  mktZoom = { spanDays: next, anchorDay: cursorDay };
+  render();
+}
+// Pointer drag pan: hold left button and drag → shift the visible window.
+let _mktPan = null;
+function mktDragStart(e){
+  if (!state || !mktZoom.spanDays) return;          // can't pan in ALL view
+  _mktPan = { x:e.clientX, anchor:mktZoom.anchorDay };
+  e.currentTarget.setPointerCapture && e.currentTarget.setPointerCapture(e.pointerId);
+}
+function mktDragMove(e){
+  if (!_mktPan || !state) return;
+  const series = state.riskIdx[mktSel.idx].history;
+  if (!series.length) return;
+  const target = e.currentTarget.getBoundingClientRect();
+  const span = mktZoom.spanDays;
+  // pixels → days conversion in screen space
+  const pxPerDay = target.width / span;
+  const dx = e.clientX - _mktPan.x;
+  const dDays = Math.round(-dx / pxPerDay);
+  const overallMax = series[series.length-1].day;
+  let anchor = (_mktPan.anchor != null ? _mktPan.anchor : overallMax) + dDays;
+  // clamp anchor so the window stays inside available data
+  anchor = Math.max(series[0].day + Math.floor(span/2),
+           Math.min(overallMax, anchor));
+  mktZoom = { spanDays: span, anchorDay: anchor };
+  render();
+}
+function mktDragEnd(){ _mktPan = null; }
+
+// Hover crosshair + tooltip. Reads the OHLC of the bucket under the cursor.
+let _mktHover = { x: null, day: null };
+function mktHover(e){
+  const target = e.currentTarget.getBoundingClientRect();
+  const fx = (e.clientX - target.left) / target.width;
+  _mktHover = { x: fx, day: null, clientX: e.clientX, clientY: e.clientY };
+  render();
+}
+function mktHoverLeave(){ _mktHover = { x:null, day:null }; render(); }
+function mktSelEvent(idx, eid){
+  // eid = unique event identifier ("E<date>#<index>"); we route through
+  // mktDay-style selection so the day panel can still highlight the event.
+  mktSel = { idx, day: eid };
+  render();
+}
+
+// LLM narrative cache so the button is one-click and stays sticky.
+let _llmNarratives = {};   // event_id -> { loading, error, narrative, model }
+let _llmStatus = null;
+fetch('/api/llm/status').then(r=>r.json()).then(s => { _llmStatus = s; render(); })
+  .catch(()=>{ _llmStatus = { enabled:false }; });
+
+// Rule-derived narrative — composes a deterministic 1-3 sentence explanation
+// from the existing event metadata + causal-link data. ALWAYS produced; this
+// is what the user sees by default. The Qwen3 button (when enabled) lets
+// them get a richer LLM-written version on top.
+function buildRuleNarrative(ev, prop){
+  if (!ev) return '';
+  const impactKeys = Object.entries(ev.impact || {})
+    .filter(([,v]) => Math.abs(v) > 0.05)
+    .sort((a,b) => Math.abs(b[1]) - Math.abs(a[1]));
+  // Sub-component perspective (which regex pattern classified it)
+  const persByAxis = {};
+  for (const axisKey of RISK_LEAF_KEYS){
+    for (const sub of RISK_AXES[axisKey].subs){
+      if (sub.pattern.test(ev.label || '')){
+        persByAxis[axisKey] = sub.label;
+        break;
+      }
+    }
+  }
+  // Sentence 1: what + which axes + perspective
+  let s1 = `On ${ev.date || isoFromDay(ev.dn)}, this event`;
+  if (impactKeys.length){
+    const tops = impactKeys.slice(0,2).map(([k,v]) => {
+      const persPart = persByAxis[k] ? ` via the "${persByAxis[k]}" perspective` : '';
+      return `${k} ${v>=0?'+':''}${v.toFixed(2)}${persPart}`;
+    }).join(' and ');
+    s1 += ` shifted ${tops}.`;
+  } else {
+    s1 += ` did not move any risk axis (context-only).`;
+  }
+  // Sentence 2: causal context
+  let s2 = '';
+  const causes = ev.causes || [];
+  if (causes.length){
+    const ruleCounts = {};
+    for (const c of causes){
+      ruleCounts[c.rule] = (ruleCounts[c.rule] || 0) + 1;
+    }
+    const topRules = Object.entries(ruleCounts)
+      .sort((a,b) => b[1]-a[1]).slice(0,2)
+      .map(([r,n]) => `${n}× ${r}`).join(', ');
+    const lagMin = Math.min(...causes.map(c=>c.lagDays||0));
+    const lagMax = Math.max(...causes.map(c=>c.lagDays||0));
+    s2 = `The causal-rule engine traces this back to ${causes.length}` +
+         ` prior event${causes.length===1?'':'s'} (${topRules})` +
+         ` with lags ${lagMin}–${lagMax} days — these flow forward into the` +
+         ` cascade score.`;
+  } else {
+    s2 = `No prior events matched a causal-effect rule pointing to this one — its score is intrinsic.`;
+  }
+  // Sentence 3: cascade significance
+  let s3 = '';
+  if (prop){
+    const tot = RISK_LEAF_KEYS.reduce((s,k) => s + (prop[k]||0), 0);
+    const dir = RISK_LEAF_KEYS.reduce((s,k) => s + (ev.impact?.[k]||0), 0);
+    const inh = tot - dir;
+    if (Math.abs(inh) > 0.5){
+      s3 = `Σ propagated value is ${tot.toFixed(2)} across the 5 axes — about` +
+        ` ${Math.round(100*inh/Math.max(0.01,tot))}% of that is inherited from upstream causes,` +
+        ` so this event is best read as a downstream consequence rather than an originator.`;
+    } else if (tot > 0.2){
+      s3 = `Σ propagated value is ${tot.toFixed(2)}, almost entirely direct — this event is an originator in its cascade.`;
+    }
+  }
+  return [s1, s2, s3].filter(x => x).join(' ');
+}
+
+function mktAskLLM(eventId){
+  if (!eventId) return;
+  if (_llmNarratives[eventId] && _llmNarratives[eventId].narrative) return;
+  _llmNarratives[eventId] = { loading: true };
+  render();
+  fetch('/api/llm/explain?event_id=' + eventId).then(r => r.json()).then(d => {
+    if (d.error){
+      _llmNarratives[eventId] = { error: d.error + (d.hint?' · '+d.hint:'') };
+    } else {
+      _llmNarratives[eventId] = { narrative: d.narrative,
+        model: d.model, note: d.note };
+    }
+    render();
+  }).catch(e => {
+    _llmNarratives[eventId] = { error: String(e) };
+    render();
+  });
+}
+
+// Embedding-based candidate cache. Maps event_id → array of
+// {cause_id, date, label, src, score} returned by /api/causal/retrieve_bulk.
+// Used to fill the "DISCOVERED CAUSES" section in the left panel for
+// events that have no regex-detected upstream link.
+let _retrievedCauses = {};      // event_id → candidates[]  (or 'pending')
+let _retrieveInflight = false;
+let _retrieveVia = 'embedding'; // 'embedding' (cosine) | 'cluster'
+function setRetrieveVia(via){
+  if (via !== 'embedding' && via !== 'cluster') return;
+  if (_retrieveVia === via) return;
+  _retrieveVia = via;
+  _retrievedCauses = {};        // clear so the new source repopulates
+  render();
+}
+function loadRetrievedCauses(eventIds){
+  if (!eventIds || !eventIds.length) return;
+  const need = eventIds.filter(id =>
+    typeof id === 'number' && _retrievedCauses[id] === undefined);
+  if (!need.length || _retrieveInflight) return;
+  _retrieveInflight = true;
+  const batch = need.slice(0, 40);   // server caps at 200; we re-render
+  for (const id of batch) _retrievedCauses[id] = 'pending';
+  fetch('/api/causal/retrieve_bulk', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ event_ids: batch, k: 4, days: 180,
+                           via: _retrieveVia }),
+  }).then(r => r.json()).then(d => {
+    const results = d.results || {};
+    for (const id of batch){
+      _retrievedCauses[id] = results[String(id)] || [];
+    }
+    _retrieveInflight = false;
+    render();
+    // If there are still pending events not in the just-sent batch, keep
+    // going (next render will repopulate `need`).
+    if (need.length > batch.length) loadRetrievedCauses(eventIds);
+  }).catch(e => {
+    console.warn('[retrieve] failed:', e);
+    for (const id of batch) delete _retrievedCauses[id];
+    _retrieveInflight = false;
+  });
+}
+
+// Qwen3 reasoning-trace cache (event_id → {thinking, model, computed_at}).
+// Loaded on demand when the user clicks "show reasoning" on a card.
+// 'pending' while a fetch is in-flight; null if the trace doesn't exist.
+let _thinkingCache = {};
+function loadThinkingTrace(eventId){
+  if (_thinkingCache[eventId] !== undefined) { render(); return; }
+  _thinkingCache[eventId] = 'pending';
+  fetch('/api/causal/thinking/' + eventId)
+    .then(r => r.json())
+    .then(d => {
+      _thinkingCache[eventId] = d.thinking
+        ? { thinking: d.thinking, model: d.model, computed_at: d.computed_at }
+        : null;
+      render();
+    })
+    .catch(() => { _thinkingCache[eventId] = null; render(); });
+}
+function toggleThinking(eventId){
+  // First click: load; subsequent clicks: collapse via _thinkingOpen set.
+  if (_thinkingCache[eventId] === undefined) {
+    loadThinkingTrace(eventId);
+  }
+  if (_thinkingOpen.has(eventId)) _thinkingOpen.delete(eventId);
+  else _thinkingOpen.add(eventId);
+  render();
+}
+let _thinkingOpen = new Set();
+
+// Cluster memberships for visible events (event_id → [{cluster_id, name,
+// confidence, size}]). Filled in lazily after each panel render.
+let _eventClusters = {};
+let _eventClustersInflight = new Set();
+function loadEventClusters(eventIds){
+  const need = (eventIds || []).filter(id =>
+    typeof id === 'number'
+    && _eventClusters[id] === undefined
+    && !_eventClustersInflight.has(id));
+  if (!need.length) return;
+  // Fire in parallel up to 12 at a time. Each call is cheap (~1ms server-side).
+  const batch = need.slice(0, 12);
+  for (const id of batch) _eventClustersInflight.add(id);
+  Promise.all(batch.map(id => fetch('/api/clusters/event/' + id)
+    .then(r => r.json())
+    .then(d => { _eventClusters[id] = d.memberships || []; })
+    .catch(() => { _eventClusters[id] = []; })
+    .finally(() => _eventClustersInflight.delete(id))))
+    .then(() => {
+      render();
+      if (need.length > batch.length) loadEventClusters(eventIds);
+    });
+}
+
+// Per-(cause_id, effect_id) verification cache from /api/causal/verify.
+// key = "cause_id:effect_id" → { verified, confidence, reason, status }
+let _linkVerif = {};
+let _linkVerifInflight = false;
+function verifyLinks(pairs){
+  if (!pairs || !pairs.length) return;
+  // Skip pairs already in cache
+  const needed = pairs.filter(p => !_linkVerif[`${p.cause_id}:${p.effect_id}`]);
+  if (!needed.length || _linkVerifInflight) return;
+  _linkVerifInflight = true;
+  fetch('/api/causal/verify', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ pairs: needed.slice(0, 30) }),
+  }).then(r => r.json()).then(d => {
+    for (const res of (d.results || [])){
+      _linkVerif[`${res.cause_id}:${res.effect_id}`] = res;
+    }
+    _linkVerifInflight = false;
+    render();
+  }).catch(e => {
+    console.warn('[verify] failed:', e);
+    _linkVerifInflight = false;
+  });
+}
+
+// Aggregate per-day OHLC points into wider periods (weekly / monthly) so
+// the chart stays readable when the zoom window grows past ~90 days. OHLC
+// aggregation is associative — bucket_open = first sample's open,
+// bucket_close = last sample's close, bucket_high/low = max/min across all
+// samples in the bucket. This is exactly how stock-chart sites build their
+// 1Y / 5Y candles.
+function aggregateOHLC(pts, periodDays){
+  if (!periodDays || periodDays <= 1 || !pts.length) return pts;
+  // Highest day in the input — used to cap the bucket center so it never
+  // lands past the latest available data point (which is today after
+  // clipping). Otherwise the last bucket's mid-period center can be days
+  // INTO THE FUTURE on weekly / monthly aggregation, dragging the x-axis.
+  const maxInputDay = pts.reduce((m, p) => Math.max(m, p._d), pts[0]._d);
+  const buckets = new Map();
+  for (const s of pts){
+    const k = Math.floor(s._d / periodDays);
+    const o = s.ohlc || { o:s.value, h:s.value, l:s.value, c:s.value };
+    let b = buckets.get(k);
+    if (!b){
+      b = {
+        _d: k * periodDays + Math.floor(periodDays/2),
+        firstDate: s.date, lastDate: s.date,
+        firstTurn: s.turn,
+        open: o.o, high: o.h, low: o.l, close: o.c,
+        value: s.value,
+        events: [],
+        hasReal: false,
+        n: 0,
+      };
+      buckets.set(k, b);
+    }
+    b.high = Math.max(b.high, o.h);
+    b.low  = Math.min(b.low,  o.l);
+    b.close = o.c;
+    b.value = s.value;
+    b.lastDate = s.date;
+    if (s.events) b.events.push(...s.events);
+    if (s.era !== 'context-only') b.hasReal = true;
+    b.n++;
+  }
+  return Array.from(buckets.values())
+    .sort((a,b) => a._d - b._d)
+    .map(b => ({
+      _d: Math.min(b._d, maxInputDay),     // clamp to latest real data
+      day: Math.min(b._d, maxInputDay),
+      date: b.firstDate,
+      turn: b.firstTurn,
+      value: +b.value.toFixed(2),
+      ohlc: { o:+b.open.toFixed(2), h:+b.high.toFixed(2),
+              l:+b.low.toFixed(2),  c:+b.close.toFixed(2) },
+      events: b.events,
+      era: b.hasReal ? 'fetched' : 'context-only',
+      precise: true,
+      bucketDays: periodDays,
+      bucketSpan: { from: b.firstDate, to: b.lastDate, count: b.n },
+    }));
+}
 
 // Ingest JSON from fetch_risk_events.mjs — REAL day-resolved GDELT news.
 // Buckets by exact date, assigns a true epoch-day so each point lands
@@ -3435,14 +5240,67 @@ function ingestRiskJSON(text){
   const byDate = {};
   for (const e of norm){ (byDate[e._date] = byDate[e._date]||[]).push(e); }
   const dates = Object.keys(byDate).sort();
+  // Stash every event (indexed AND context) keyed by ISO date so the
+  // "click a node to see every event that day" panel can find them later.
+  if (!state.dayAllEvents) state.dayAllEvents = {};
+  for (const ds of dates){
+    const bucket = state.dayAllEvents[ds] || (state.dayAllEvents[ds] = []);
+    for (const e of byDate[ds]){
+      // Parse intra-day timestamp ('at') into epoch-seconds. Used to position
+      // per-event nodes at their exact publication moment when zoomed in.
+      let atTs = null;
+      if (e.at && typeof e.at === 'string'){
+        const t = Date.parse(e.at);
+        if (!isNaN(t)) atTs = Math.floor(t/1000);
+      }
+      bucket.push({
+        id: (typeof e.id === 'number') ? e.id : null,
+        label: e.label,
+        src: e.src || 'unknown',
+        url: e.url || null,
+        category: e.category || null,
+        context: !!e.context || !(e.impact && Object.keys(e.impact).length),
+        impact: e.impact || {},
+        forecastProb: (typeof e.forecastProb==='number') ? e.forecastProb : null,
+        precise: e._precise,
+        date: ds,
+        atTs: atTs,
+        causes: Array.isArray(e.causes) ? e.causes : [],
+        caused: Array.isArray(e.caused) ? e.caused : [],
+        // Per-event reasoning trace — what regex patterns fired, what they
+        // matched, which index they contributed to, and the signed weight.
+        // Renders as the "Score derivation" block in the detail panel.
+        reasoning: Array.isArray(e.reasoning) ? e.reasoning : [],
+      });
+    }
+  }
   for (const ds of dates){
     const dnum = dayNum(ds);
-    for (const k of RISK_KEYS){
+    // Process events in true intraday order so we can build OHLC for each
+    // index just like a real stock chart. Without this, every event would
+    // collapse into a single end-of-day close and candles would be useless.
+    const dayEvs = byDate[ds].slice().sort((a, b) => {
+      const ax = (typeof a._atTs === 'number') ? a._atTs : 0;
+      const bx = (typeof b._atTs === 'number') ? b._atTs : 0;
+      return ax - bx;
+    });
+    for (const k of RISK_LEAF_KEYS){
+      const base = RISK_INDICES[k].base;
+      const hist = state.riskIdx[k].history;
+      const lastDay = hist.length
+        ? (hist[hist.length-1].day || dayNum(hist[hist.length-1].date||'2010-01-01'))
+        : dayNum('2010-01-01');
+      const gap = Math.max(0, dnum - lastDay);
+      let running = clamp(applyDecay(state.riskIdx[k].value, base, gap), 0, 100);
+      const open = running;
+      let high = open, low = open;
       const contribs = [];
-      for (const e of byDate[ds]){
+      for (const e of dayEvs){
         const d = e.impact && e.impact[k];
         if (d){
-          state.riskIdx[k].value = clamp(state.riskIdx[k].value + d, 0, 100);
+          running = clamp(running + d, 0, 100);
+          if (running > high) high = running;
+          if (running < low)  low  = running;
           contribs.push({ label:e.label, delta:d,
             forecastProb:(typeof e.forecastProb==='number')?e.forecastProb:null,
             realized:true, src:e.src||'GDELT',
@@ -3451,15 +5309,77 @@ function ingestRiskJSON(text){
         }
       }
       if (contribs.length){
+        state.riskIdx[k].value = running;
         const pt = { turn:'F'+ds, day:dnum, date:ds,
-          value:+state.riskIdx[k].value.toFixed(2),
+          value:+running.toFixed(2),
+          ohlc: { o:+open.toFixed(2), h:+high.toFixed(2),
+                  l:+low.toFixed(2),  c:+running.toFixed(2) },
           events:contribs, era:'fetched',
           precise: byDate[ds].every(e=>e._precise) };
-        // insert in chronological order by epoch-day
+        let i = hist.length;
+        while (i>0 && (hist[i-1].day||0) > dnum) i--;
+        hist.splice(i, 0, pt);
+      }
+    }
+    // AIRISK aggregate update for fetched events.
+    {
+      const base = RISK_INDICES.AIRISK.base;
+      const hist = state.riskIdx.AIRISK.history;
+      const lastDay = hist.length
+        ? (hist[hist.length-1].day || dayNum(hist[hist.length-1].date||'2010-01-01'))
+        : dayNum('2010-01-01');
+      const gap = Math.max(0, dnum - lastDay);
+      let running = clamp(applyDecay(state.riskIdx.AIRISK.value, base, gap),
+                          0, 100);
+      const open = running;
+      let high = open, low = open;
+      const contribs = [];
+      for (const e of dayEvs){
+        const avg = RISK_LEAF_KEYS.reduce(
+          (s,k) => s + ((e.impact && e.impact[k]) || 0), 0)
+          / RISK_LEAF_KEYS.length;
+        if (Math.abs(avg) > 0.005){
+          running = clamp(running + avg, 0, 100);
+          if (running > high) high = running;
+          if (running < low)  low  = running;
+          contribs.push({ label:e.label, delta:+avg.toFixed(3),
+            forecastProb:(typeof e.forecastProb==='number')?e.forecastProb:null,
+            realized:true, src:e.src||'GDELT',
+            note:e.url?('link: '+e.url):null,
+            precise:e._precise });
+        }
+      }
+      if (contribs.length){
+        state.riskIdx.AIRISK.value = running;
+        const pt = { turn:'F'+ds, day:dnum, date:ds,
+          value:+running.toFixed(2),
+          ohlc: { o:+open.toFixed(2), h:+high.toFixed(2),
+                  l:+low.toFixed(2),  c:+running.toFixed(2) },
+          events:contribs, era:'fetched',
+          precise: byDate[ds].every(e=>e._precise) };
+        let i = hist.length;
+        while (i>0 && (hist[i-1].day||0) > dnum) i--;
+        hist.splice(i, 0, pt);
+      }
+    }
+    // Phantom "world-context" point for days with NO index move but real
+    // Wikipedia/RSS events — gives the user a clickable node so they can
+    // still read the day's news. OHLC is flat at the current value (no move,
+    // no high/low extremes — honest depiction).
+    const dayHasAnyIndexMove = byDate[ds].some(e =>
+      e.impact && Object.keys(e.impact).length);
+    if (!dayHasAnyIndexMove){
+      for (const k of RISK_KEYS){
         const h = state.riskIdx[k].history;
+        if (h.some(p => p.date === ds)) continue;
+        const v = state.riskIdx[k].value;
+        const ghost = { turn:'F'+ds, day:dnum, date:ds,
+          value:+v.toFixed(2),
+          ohlc:{o:+v.toFixed(2),h:+v.toFixed(2),l:+v.toFixed(2),c:+v.toFixed(2)},
+          events:[], era:'context-only', precise:true };
         let i = h.length;
         while (i>0 && (h[i-1].day||0) > dnum) i--;
-        h.splice(i, 0, pt);
+        h.splice(i, 0, ghost);
       }
     }
   }
@@ -3480,18 +5400,88 @@ function onMktImport(ev){
 // file is opened directly (file://) the fetch simply fails and we fall
 // back to the manual "Import fetched news" button — no error shown.
 let _liveServer = false;
+let _autoRefreshTimer = null;
+let _autoRefreshOn = true;     // default ON when running under the server
+let _lastFetchAt = null;       // ISO timestamp of last successful fetch
+let _fetchStatus = 'init';     // 'init' | 'health-ok' | 'fetching' | 'loaded' | 'error'
+let _fetchError = null;
+let _eventsIngested = 0;
+const _AUTO_REFRESH_MS = 60 * 60 * 1000;  // every 1 hour
 function checkLiveServer(){
-  if (location.protocol === 'file:') return;        // not under the server
+  if (location.protocol === 'file:') { _fetchStatus = 'file-mode'; return; }
+  _fetchStatus = 'health-check';
+  console.log('[chart] checking /api/health...');
   fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{
-    if (j && j.ok){ _liveServer = true; render(); }
-  }).catch(()=>{ /* opened standalone — silent, button still works */ });
+    if (j && j.ok){
+      _liveServer = true;
+      _fetchStatus = 'health-ok';
+      console.log('[chart] /api/health OK — fetching events...');
+      render();
+      loadLiveEvents({silent:true});
+      startAutoRefresh();
+      startLiveNewsPoll();   // also start the 60-sec live-news ticker
+    } else {
+      _fetchStatus = 'health-bad';
+      _fetchError = 'no /api/health response';
+      console.warn('[chart] /api/health returned non-ok');
+      render();
+    }
+  }).catch(e=>{
+    _fetchStatus = 'health-err';
+    _fetchError = String(e);
+    console.warn('[chart] /api/health failed:', e);
+    render();
+  });
 }
-function loadLiveEvents(){
-  if (!_liveServer) return;
-  toast('Fetching live data…');
-  fetch('/api/events').then(r=>r.json()).then(d=>{
+function startAutoRefresh(){
+  if (_autoRefreshTimer) return;
+  _autoRefreshTimer = setInterval(()=>{
+    if (_autoRefreshOn && _liveServer) loadLiveEvents({silent:true, fresh:true});
+  }, _AUTO_REFRESH_MS);
+}
+function toggleAutoRefresh(){
+  _autoRefreshOn = !_autoRefreshOn;
+  toast('Auto-refresh ' + (_autoRefreshOn ? 'ON (every 1 hour)' : 'OFF'));
+  render();
+}
+function loadLiveEvents(opts){
+  opts = opts || {};
+  if (!_liveServer) { console.warn('[chart] loadLiveEvents skipped — _liveServer=false'); return; }
+  if (!opts.silent) toast('Fetching live data…');
+  _fetchStatus = 'fetching';
+  const t0 = Date.now();
+  const url = '/api/events' + (opts.fresh ? '?fresh=1' : '');
+  console.log('[chart] fetching', url);
+  render();
+  fetch(url).then(r=>{
+    console.log('[chart] /api/events response, status', r.status);
+    return r.json();
+  }).then(d=>{
+    const dt = ((Date.now()-t0)/1000).toFixed(1);
+    console.log('[chart] /api/events parsed:', d.count, 'events in', dt, 's',
+      d.fetchKicked ? '(refresh kicked off in background)' :
+      d.warmupRunning ? '(background warmup still running)' : '');
+    const before = state.dayAllEvents
+      ? Object.values(state.dayAllEvents).reduce((s,a)=>s+a.length,0) : 0;
     ingestRiskJSON(JSON.stringify(d));
-  }).catch(e=>{ toast('Live fetch failed — use Import instead'); });
+    const after = Object.values(state.dayAllEvents||{}).reduce((s,a)=>s+a.length,0);
+    _lastFetchAt = new Date().toISOString();
+    _eventsIngested = after;
+    _fetchStatus = 'loaded';
+    console.log('[chart] ingestion done, dayAllEvents days =',
+                Object.keys(state.dayAllEvents||{}).length,
+                ', MISUSE value =', state.riskIdx.MISUSE.value.toFixed(1));
+    render();
+    if (opts.silent && after > before){
+      toast('+' + (after-before) + ' new events ('+d.count+' total)');
+    }
+  }).catch(e=>{
+    _fetchStatus = 'error';
+    _fetchError = String(e);
+    console.error('[chart] fetch/ingest failed:', e);
+    render();
+    if (!opts.silent) toast('Live fetch failed: ' + e.message);
+  });
 }
 
 // isometric projection: world (x,y on a slab, z = stack height) -> screen
@@ -3677,10 +5667,225 @@ function renderIsoScene(){
   </div>`;
 }
 
+// ============================================================
+// CAUSAL CHAINS VIEW
+// ------------------------------------------------------------
+// Time-ordered graph of recent events with directed arrows for every
+// CAUSAL_RULES match (heuristic regex+lag). Nodes positioned by date
+// (x) and primary risk-index (y). Hover a node → tooltip with event
+// label + chains; click → opens the event detail panel.
+// ============================================================
+function renderCausalChains(){
+  const W = 1120, H = 520;
+  const padL = 56, padR = 24, padT = 56, padB = 60;
+
+  // Gather candidate events from the last 60 days, with at least one link.
+  const todayD = dayNum(new Date().toISOString().slice(0,10));
+  const winMin = todayD - 60;
+  const all = [];
+  if (state.dayAllEvents){
+    for (const ds of Object.keys(state.dayAllEvents)){
+      const dn = dayNum(ds);
+      if (dn < winMin || dn > todayD) continue;
+      for (const ev of state.dayAllEvents[ds]){
+        if (typeof ev.id !== 'number') continue;
+        const linksOut = (ev.caused || []).length;
+        const linksIn  = (ev.causes || []).length;
+        if (!linksIn && !linksOut) continue;
+        all.push({ ev, dn, linksIn, linksOut });
+      }
+    }
+  }
+  // Rank by activity (total links) and cap to 80 nodes — readable density.
+  all.sort((a,b) => (b.linksIn + b.linksOut) - (a.linksIn + a.linksOut));
+  const nodes = all.slice(0, 80);
+  const nodeById = new Map(nodes.map(n => [n.ev.id, n]));
+
+  // Geometry
+  const dMin = winMin, dMax = todayD;
+  const span = Math.max(1, dMax - dMin);
+  const xFor = d => padL + ((d - dMin)/span)*(W-padL-padR);
+
+  // y-band: primary index per node = the index with largest |impact|
+  const primaryIdx = ev => {
+    let best = null, bestAbs = 0;
+    for (const [k,v] of Object.entries(ev.impact || {})){
+      if (Math.abs(v) > bestAbs){ bestAbs = Math.abs(v); best = k; }
+    }
+    return best || 'AIRISK';
+  };
+  // Risk indices laid out top-to-bottom in fixed order
+  const Y_ORDER = ['MISUSE','SOCID','POWER','LOSSC','DISEMP'];
+  const lanePadT = padT + 18;
+  const laneH = (H - padB - lanePadT) / Y_ORDER.length;
+  const yForIdx = (k, jitter = 0) => {
+    const i = Y_ORDER.indexOf(k);
+    if (i < 0) return H - padB - 10;
+    return lanePadT + laneH*i + laneH/2 + jitter;
+  };
+
+  // Assign small vertical jitter so multiple nodes in the same lane on the
+  // same day don't stack perfectly on top of each other.
+  const jitterMap = new Map();
+  const placed = nodes.map(n => {
+    const k = primaryIdx(n.ev);
+    const slot = `${k}|${n.dn}`;
+    const idx = jitterMap.get(slot) || 0;
+    jitterMap.set(slot, idx + 1);
+    const j = (idx * 11) % (laneH - 20) - (laneH - 20)/2;
+    return {
+      ...n, pidx:k,
+      cx: xFor(n.dn), cy: yForIdx(k, j),
+    };
+  });
+
+  // Draw lane backgrounds + labels
+  let lanes = '';
+  for (let i=0; i<Y_ORDER.length; i++){
+    const k = Y_ORDER[i];
+    const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+    const ytop = lanePadT + laneH*i;
+    lanes += `<rect x="${padL}" y="${ytop.toFixed(1)}"
+      width="${(W-padL-padR).toFixed(1)}" height="${laneH.toFixed(1)}"
+      fill="${col}" fill-opacity="0.035"/>
+      <text x="${(padL-8).toFixed(1)}" y="${(ytop+laneH/2+4).toFixed(1)}"
+        text-anchor="end" font-family="JetBrains Mono,monospace"
+        font-size="11" font-weight="700" fill="${col}"
+        letter-spacing="0.07em">${k}</text>`;
+  }
+
+  // X-axis date ticks
+  const NT = 6;
+  const monthN = ['Jan','Feb','Mar','Apr','May','Jun',
+                  'Jul','Aug','Sep','Oct','Nov','Dec'];
+  let xax = `<line x1="${padL}" y1="${(H-padB).toFixed(1)}"
+    x2="${(W-padR).toFixed(1)}" y2="${(H-padB).toFixed(1)}"
+    stroke="#3a4150" stroke-width="1.2"/>`;
+  for (let i=0;i<=NT;i++){
+    const dd = Math.round(dMin + (span*i/NT));
+    const d  = new Date(dd*86400000);
+    const lbl = `${String(d.getUTCDate()).padStart(2,'0')} ${monthN[d.getUTCMonth()]}`;
+    const xpx = xFor(dd);
+    xax += `<line x1="${xpx.toFixed(1)}" y1="${(H-padB).toFixed(1)}"
+      x2="${xpx.toFixed(1)}" y2="${(H-padB+5).toFixed(1)}"
+      stroke="#9aa3b8" stroke-width="1"/>
+      <text x="${xpx.toFixed(1)}" y="${(H-padB+18).toFixed(1)}"
+      text-anchor="middle" font-family="JetBrains Mono,monospace"
+      font-size="10.5" fill="#e8eef7" font-weight="700">${lbl}</text>`;
+  }
+  // Today marker
+  if (todayD >= dMin && todayD <= dMax){
+    const tx = xFor(todayD);
+    xax += `<line x1="${tx.toFixed(1)}" y1="${lanePadT}"
+        x2="${tx.toFixed(1)}" y2="${(H-padB).toFixed(1)}"
+        stroke="#7BA0CC" stroke-width="0.7" stroke-dasharray="3 2"
+        opacity="0.6"/>
+      <circle cx="${tx.toFixed(1)}" cy="${(H-padB).toFixed(1)}" r="5"
+        fill="#7BA0CC" stroke="#0a0c12" stroke-width="1.5"/>
+      <text x="${tx.toFixed(1)}" y="${(lanePadT-6).toFixed(1)}"
+        text-anchor="middle" font-family="JetBrains Mono,monospace"
+        font-size="9.5" fill="#7BA0CC" font-weight="700">TODAY</text>`;
+  }
+
+  // Build a quick id → placed-node lookup for edge endpoints
+  const placedById = new Map();
+  for (const p of placed) placedById.set(p.ev.id, p);
+
+  // Edges — only when both endpoints are in the visible set
+  const RULE_COLOR = {};
+  let cIdx = 0;
+  const RULE_PALETTE = ['#E36A6A','#E8A04A','#7BA0CC','#B47AC8','#7FB069',
+                        '#D97757','#26A69A','#9aa3b8'];
+  let edges = '';
+  let edgeCount = 0;
+  for (const p of placed){
+    for (const lk of (p.ev.caused || [])){
+      const target = placedById.get(lk.id);
+      if (!target) continue;
+      if (!(lk.rule in RULE_COLOR)){
+        RULE_COLOR[lk.rule] = RULE_PALETTE[(cIdx++) % RULE_PALETTE.length];
+      }
+      const col = RULE_COLOR[lk.rule];
+      // Curved arrow — bezier with mid-point shift up to avoid lane stripes.
+      const mx = (p.cx + target.cx) / 2;
+      const my = (p.cy + target.cy) / 2 - 20;
+      const ax = target.cx, ay = target.cy;
+      edges += `<path d="M${p.cx.toFixed(1)},${p.cy.toFixed(1)}
+        Q${mx.toFixed(1)},${my.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}"
+        fill="none" stroke="${col}" stroke-width="0.9"
+        opacity="0.55" stroke-linecap="round"/>`;
+      edgeCount++;
+      if (edgeCount > 250) break;   // safety cap on density
+    }
+    if (edgeCount > 250) break;
+  }
+
+  // Nodes
+  const sel = mktSel.idx;
+  const selDay = mktSel.day;
+  const dots = placed.map(p => {
+    const col = (RISK_INDICES[p.pidx]||{}).color || '#9aa3b8';
+    const r = 4 + Math.min(6, p.linksIn + p.linksOut);
+    const isSel = String(selDay) === ('E'+p.ev.date+'#0')
+                  || String(selDay) === ('E'+p.ev.date);
+    const label = (p.ev.label || '').replace(/"/g,'&quot;').slice(0,160);
+    return `<g class="cc-node"
+        onclick="mktSelEvent('${sel}','E${p.ev.date}#0');setSceneView('markets')"
+        style="cursor:pointer">
+      <title>${p.ev.date} · ${label}</title>
+      <circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="${r}"
+        fill="${col}" stroke="#0a0c12" stroke-width="1.5"
+        opacity="${isSel?1:0.92}"/>
+    </g>`;
+  }).join('');
+
+  // Rule legend
+  const legendItems = Object.entries(RULE_COLOR).map(([rule,col]) =>
+    `<span class="cc-lg"><span class="cc-lg-line"
+      style="background:${col}"></span>${rule}</span>`
+  ).join('');
+
+  // Status / loading note
+  const status = !_liveServer
+    ? `Live server not detected — open via http://${location.host}/`
+    : _causalLoading
+      ? 'Loading causal links from /api/events?links=1…'
+      : !_causalLoaded
+        ? 'Click the tab again to load the causal graph.'
+        : (placed.length === 0
+          ? 'No causally-linked events in the last 60 days.'
+          : `${placed.length} events · ${edgeCount} cause→effect arrows`);
+
+  return `<div class="cc-wrap">
+    <div class="cc-hd">
+      <div class="cc-title">CAUSAL CHAINS · last 60 days</div>
+      <div class="cc-sub">${status}</div>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" class="cc-svg"
+      preserveAspectRatio="xMidYMid meet">
+      ${lanes}
+      ${edges}
+      ${dots}
+      ${xax}
+    </svg>
+    <div class="cc-legend">${legendItems
+      || '<span class="cc-lg-empty">No rules matched yet.</span>'}</div>
+    <div class="cc-foot">
+      Nodes positioned by date (x) and primary risk index (y).
+      Node size = number of causal links touching this event.
+      Arrows = heuristic cause→effect matches from CAUSAL_RULES
+      (regex + lag), not validated causation.
+      Click any node → opens the event detail in the Risk Markets tab.
+    </div>
+  </div>`;
+}
+
 function renderRiskMarkets(){
   const sel = mktSel.idx;
   const meta = RISK_INDICES[sel];
-  const series = state.riskIdx[sel].history;   // [{turn,value,events}]
+  // Series for the selected aggregation model — linear uses the canonical
+  // history; others are re-derived from per-event impacts at render time.
+  const series = computeModelSeries(sel, mktScoreModel);
   const cur = state.riskIdx[sel].value;
   const prev = series.length>1 ? series[series.length-2].value : meta.base;
   const chg = cur - prev;
@@ -3702,60 +5907,544 @@ function renderRiskMarkets(){
   }).join('');
 
   // chart geometry — REAL TIME AXIS (epoch-day), not equal spacing.
-  const W=560, H=200, padL=34, padB=26, padT=14, padR=12;
+  // Bigger plot + more breathing room so candles + volume don't overlap.
+  // padB=60 + tight axis-label positioning (axisY+15 / +28) keeps tick
+  // labels comfortably inside the viewBox even when the SVG renders at a
+  // non-default height (responsive containers can squash the bottom band).
+  const W=560, H=360, padL=42, padB=60, padT=18, padR=14;
   // ensure every point has a real .day; game-turn points (added during
   // play, no source date) are placed one day after the prior point.
   let lastDay = series[0].day || dayNum('2010-01-01');
-  const pts = series.map(s=>{
+  const ptsAll = series.map(s=>{
     let d = (typeof s.day==='number') ? s.day : (lastDay+1);
     lastDay = d;
     return { ...s, _d:d };
   });
+  // Apply the user's zoom window. spanDays=null → show every point ever
+  // recorded (full history). Otherwise keep only the trailing N days from
+  // the most-recent event date so the chart behaves like a stock chart
+  // when the user picks 1W/1M/3M/1Y.
+  // Chart never shows beyond now — but the unit of "now" depends on zoom.
+  // For day-level (1W+), we clip to today's midnight day index. For sub-day
+  // zooms (1H / 1D), we clip to fractional epoch-day so the right edge
+  // tracks the actual current moment, not yesterday's midnight.
+  const todayDayNum = dayNum(new Date().toISOString().slice(0,10));
+  const nowFracDay  = Date.now() / 86400000;
+  const isIntradayZoom = !!(mktZoom.spanDays && mktZoom.spanDays <= 2);
+  const upperBound = isIntradayZoom ? nowFracDay : todayDayNum;
+  const overallMax = Math.min(upperBound, ptsAll[ptsAll.length-1]._d);
+  const overallMin = ptsAll[0]._d;
+  let winMin, winMax;
+  if (isIntradayZoom){
+    winMax = nowFracDay;
+    if (mktZoom.spanDays === 1){
+      // 1D = "today's session": from 00:00 UTC today to current time.
+      // So in the morning we see only a few hours, by end of day a full 24.
+      // Matches how stock charts treat their daily view.
+      winMin = todayDayNum;
+    } else {
+      // 1H (or any sub-hour zoom) — last N minutes / hours ending now.
+      winMin = nowFracDay - mktZoom.spanDays;
+    }
+  } else if (mktZoom.spanDays && mktZoom.spanDays>0){
+    const anchor = (typeof mktZoom.anchorDay === 'number')
+      ? mktZoom.anchorDay : overallMax;
+    const half = Math.floor(mktZoom.spanDays / 2);
+    winMin = Math.max(overallMin, anchor - mktZoom.spanDays + half);
+    winMax = Math.min(overallMax, winMin + mktZoom.spanDays);
+    winMin = Math.max(overallMin, winMax - mktZoom.spanDays);
+  } else {
+    winMin = overallMin; winMax = overallMax;
+  }
+  let pts = ptsAll.filter(p => p._d >= winMin && p._d <= winMax);
+  if (!pts.length) pts = ptsAll.slice(-2); // never empty
+
+  // Intraday zoom: data is already bucketed at hour/minute resolution
+  // (see buildIntradaySeries). Skip the per-DAY gap-fill / aggregation
+  // logic below — those would either collapse all points into one day
+  // (aggregation) or pad the chart with stale daily values (gap-fill).
+  const intradayMode = !!(mktZoom.spanDays && mktZoom.spanDays <= 2);
+  if (intradayMode){
+    // No fill, no aggregation. Keep points as-is and exit the gap+agg block.
+  }
+
+  // Fill every day in the window with a synthetic flat-doji candle at the
+  // prior close, so the user gets a node for EVERY day — not just days
+  // when this index moved. (Skipped in intraday mode.)
+  const seedValue = (ptsAll.find(p => p._d <= winMin) || ptsAll[0]
+                     || {value:meta.base}).value;
+  const byDay = new Map();
+  for (const p of pts) byDay.set(p._d, p);
+  const filled = [];
+  let lastValue = seedValue;
+  if (!intradayMode){
+    for (let d = winMin; d <= winMax; d++){
+      const exist = byDay.get(d);
+      if (exist){
+        filled.push(exist);
+        lastValue = exist.value;
+      } else {
+        const openV  = lastValue;
+        const closeV = applyDecay(openV, meta.base, 1);
+        const iso = isoFromDay(d);
+        filled.push({
+          _d: d, day: d, date: iso, turn: 'F'+iso,
+          value: +closeV.toFixed(2),
+          ohlc: { o:+openV.toFixed(2),
+                  h:+Math.max(openV, closeV).toFixed(2),
+                  l:+Math.min(openV, closeV).toFixed(2),
+                  c:+closeV.toFixed(2) },
+          events: [], era: 'gap-fill', precise: true,
+        });
+        lastValue = closeV;
+      }
+    }
+    pts = filled;
+  }
+  // Aggregate to weekly / monthly when the window is wider than ~90 days
+  // so candles stay big enough to read. periodDays = 1 means "raw daily".
+  // Intraday mode keeps periodDays=1 (no aggregation) since data is already
+  // bucketed at minute / hour resolution.
+  let periodDays = 1;
+  if (mktZoom.spanDays && mktZoom.spanDays > 400)      periodDays = 30;
+  else if (mktZoom.spanDays && mktZoom.spanDays > 90)  periodDays = 7;
+  else if (!mktZoom.spanDays && ptsAll.length > 400)   periodDays = 30;
+  pts = aggregateOHLC(pts, periodDays);
   const xs = pts.length>1 ? pts : [pts[0], {...pts[0], _d:pts[0]._d+1}];
-  const dMin = xs[0]._d, dMax = xs[xs.length-1]._d;
-  const span = Math.max(1, dMax - dMin);
+  // Anchor the visible axis to the zoom window itself, NOT just the points
+  // that happen to be in it. Otherwise per-event nodes positioned by real
+  // timestamp would land on a stretched axis that drifts when no chart
+  // point happens to mark winMin / winMax.
+  const dMin = (mktZoom.spanDays && mktZoom.spanDays>0) ? winMin : xs[0]._d;
+  const dMax = (mktZoom.spanDays && mktZoom.spanDays>0) ? winMax
+    : Math.max(xs[xs.length-1]._d, winMax);
+  // Allow sub-day spans (intraday zoom). Floor at ~1 minute so x() can't
+  // divide by zero, but otherwise let span be fractional.
+  const span = Math.max(1/1440, dMax - dMin);
   const maxV = Math.max(40, ...xs.map(s=>s.value)) * 1.1;
   const x = d => padL + ((d - dMin)/span)*(W-padL-padR);
-  const y = v => H-padB - (v/maxV)*(H-padB-padT);
-  const line = xs.map(s=>`${x(s._d).toFixed(1)},${y(s.value).toFixed(1)}`).join(' ');
-  const area = `${padL},${H-padB} ${line} ${x(dMax).toFixed(1)},${H-padB}`;
+  // x-position from a full epoch-second timestamp (for per-event nodes).
+  const xFromTs = ts => x(ts/86400);
+  const pxPerDay = (W - padL - padR) / Math.max(1, span);
+  // Two stacked bands: candles (top ~70%) + volume bars (bottom ~25%).
+  // Swimlane scatter removed (was visually noisy and duplicated info
+  // already shown by the volume bars + click-into-day panel).
+  const perEventMode = !!(mktZoom.spanDays && mktZoom.spanDays <= 90);
+  const lineBandBottom = padT + (H-padB-padT) * 0.70;
+  const y = v => lineBandBottom - (v/maxV)*(lineBandBottom-padT);
 
+  // (per-event scatter removed — volume bars and clickable candles cover
+  //  the same information without the visual clutter.)
+  const perEventNodes = [];
+  // Polyline/area: ONLY points that actually moved this index. Context-only
+  // ghost points (world news on days the index didn't move) used to be
+  // falling through into the polyline and producing a misleading flat line
+  // through all of them at one y value. We now skip the polyline entirely
+  // when no real moves happened in the window — the chart correctly shows
+  // a static index plus the per-event nodes / ghost ticks for context.
+  const linePts = xs.filter(s => s.era !== 'context-only');
+  const hasLine = linePts.length >= 1;
+  const linePtsXY = linePts
+    .map(s=>`${x(s._d).toFixed(1)},${y(s.value).toFixed(1)}`).join(' ');
+  // If there is ≥1 indexed point, extend the line horizontally to winMax at
+  // the latest known value so the user clearly sees "value held steady" —
+  // not a fake step-down to the baseline.
+  let line = linePtsXY, area = '';
+  if (hasLine){
+    const lastVal = linePts[linePts.length-1].value;
+    const ext = ` ${x(dMax).toFixed(1)},${y(lastVal).toFixed(1)}`;
+    line = linePtsXY + ext;
+    area = `${padL},${H-padB} ${line} ${x(dMax).toFixed(1)},${H-padB}`;
+  }
+
+  // === Candlesticks (only when mktChartType === 'candle') ===============
+  // Default is line mode (see lineChart below). Candle mode replaces the
+  // line with a one-candle-per-bucket OHLC plot. Toggle via the small
+  // button next to the zoom presets.
+  const pxPerBucket = pxPerDay * Math.max(1, periodDays);
+  const candleW = Math.max(1.6, Math.min(pxPerBucket * 0.62, 9));
+  const candleMode = (mktChartType === 'candle');
   const bars = xs.map(s=>{
     const isSel = String(mktSel.day)===String(s.turn);
-    const moved = s.events && s.events.length;
-    const cx = x(s._d), cy = y(s.value);
-    // year-level (imprecise) historical points drawn hollow + dashed
-    const imprecise = s.era==='historical' && s.precise===false;
-    return `<g class="mkt-pt" onclick="mktDay('${sel}','${s.turn}')" style="cursor:pointer">
-      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isSel?5:3}"
-        fill="${isSel?meta.color:(imprecise?'#0a0c12':meta.color)}"
-        stroke="${meta.color}" stroke-width="1.6"
-        ${imprecise?'stroke-dasharray="2 1.5"':''}/>
-      ${moved?`<rect x="${(cx-6).toFixed(1)}" y="${H-padB+3}" width="12" height="3"
-        rx="1.5" fill="${meta.color}" opacity="0.5"/>`:''}
-      <rect x="${(cx-9).toFixed(1)}" y="${padT}" width="18" height="${H-padB-padT}"
-        fill="transparent"/>
+    const cx = x(s._d);
+    const ohlc = s.ohlc || { o:s.value, h:s.value, l:s.value, c:s.value };
+    const contextOnly = s.era === 'context-only';
+
+    if (candleMode){
+      // Real candlestick. Wick = low→high vertical line. Body = open/close
+      // rect. Green when close ≤ open (risk went DOWN — good). Red when up.
+      const wickTop = y(ohlc.h);
+      const wickBot = y(ohlc.l);
+      const bodyTop = y(Math.max(ohlc.o, ohlc.c));
+      const bodyBot = y(Math.min(ohlc.o, ohlc.c));
+      const bodyH = Math.max(1, bodyBot - bodyTop);
+      const flat = Math.abs(ohlc.c - ohlc.o) < 0.005;
+      const up = ohlc.c > ohlc.o;          // risk close > open → bad → red
+      const isGap = s.era === 'gap-fill';
+      // Stock-chart colour convention: red = price/risk up, green = down.
+      // Tradingview-style palette, slightly muted for the dark theme.
+      const color = isGap ? '#2a3140'
+                  : flat ? '#6b7280'
+                  : up ? '#EF5350'   // close > open → risk increased
+                  : '#26A69A';       // close < open → risk decreased
+      const candleOpacity = isGap ? 0.55
+                         : contextOnly ? 0.7
+                         : 1;
+      const tipTxt = `${s.date}  O:${ohlc.o.toFixed(1)} H:${ohlc.h.toFixed(1)} `
+                    +`L:${ohlc.l.toFixed(1)} C:${ohlc.c.toFixed(1)}`
+                    +(isGap ? '  · no events for this index'
+                            : contextOnly ? '  · no index move' : '');
+      const tip = tipTxt.replace(/"/g,'&quot;');
+      const xLeft = cx - candleW/2;
+      // Selected: white outline ring around the body for emphasis.
+      const selOutline = isSel
+        ? `<rect x="${(xLeft-1).toFixed(1)}" y="${(bodyTop-1).toFixed(1)}"
+             width="${(candleW+2).toFixed(1)}"
+             height="${(bodyH+2).toFixed(1)}" fill="none"
+             stroke="#fff" stroke-width="0.8"/>`
+        : '';
+      return `<g class="mkt-pt" onclick="mktDay('${sel}','${s.turn}')"
+          style="cursor:pointer">
+        <title>${tip}</title>
+        <line x1="${cx.toFixed(1)}" y1="${wickTop.toFixed(1)}"
+          x2="${cx.toFixed(1)}" y2="${wickBot.toFixed(1)}"
+          stroke="${color}" stroke-width="0.9" opacity="${candleOpacity}"/>
+        <rect x="${xLeft.toFixed(1)}" y="${bodyTop.toFixed(1)}"
+          width="${candleW.toFixed(1)}" height="${bodyH.toFixed(2)}"
+          fill="${color}" opacity="${candleOpacity}"
+          stroke="${color}" stroke-width="0.5"/>
+        ${selOutline}
+        <rect x="${(cx-candleW/2-1).toFixed(1)}" y="${padT}"
+          width="${(candleW+2).toFixed(1)}"
+          height="${(lineBandBottom-padT).toFixed(1)}"
+          fill="transparent"/>
+      </g>`;
+    }
+
+    // Line-mode: no per-day dots (the polyline drawn separately below
+    // carries the daily values). Return only an invisible hit-target so
+    // clicking still selects the day for the detail panel.
+    return `<rect class="mkt-pt"
+      x="${(cx-pxPerBucket/2-1).toFixed(1)}" y="${padT}"
+      width="${Math.max(2, pxPerBucket).toFixed(1)}"
+      height="${(lineBandBottom-padT).toFixed(1)}"
+      fill="transparent" pointer-events="all" style="cursor:pointer"
+      onclick="mktDay('${sel}','${s.turn}')">
+      <title>${(s.date||'').replace(/"/g,'&quot;')} · ${s.value.toFixed(1)}</title>
+    </rect>`;
+  }).join('');
+
+  // === Line + area path (goldprice.org-style default view) ===============
+  // Smooth polyline through every (date, close) point in the visible
+  // window. Area fill under it uses the index colour gradient.
+  const lineXY = xs.map(s => `${x(s._d).toFixed(1)},${y(s.value).toFixed(1)}`).join(' ');
+  const linePath = !candleMode && xs.length ? `
+    <polygon points="${padL},${lineBandBottom.toFixed(1)} ${lineXY}
+      ${x(xs[xs.length-1]._d).toFixed(1)},${lineBandBottom.toFixed(1)}"
+      fill="url(#mktg)"/>
+    <polyline points="${lineXY}" fill="none" stroke="${meta.color}"
+      stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    ` : '';
+  // Marker dots + value labels on days that actually had a recorded
+  // event move. Labels show the closing value so the user can read the
+  // exact score at every event-driven point without hovering.
+  const lineMarkers = !candleMode ? xs.filter(s => s.era !== 'gap-fill')
+    .map((s, _i, arr) => {
+      const isSel = String(mktSel.day)===String(s.turn);
+      const cx = x(s._d), cy = y(s.value);
+      // Avoid label overlap: skip the label if a previous marker is within
+      // ~26 px on the x-axis. (Keeps every marker visible, just elides
+      // labels in dense regions.)
+      const tooCloseToPrev = arr.some((p, j) => j < _i
+        && p.era !== 'gap-fill'
+        && Math.abs(x(p._d) - cx) < 26
+        && s.era !== 'gap-fill');
+      // Always label first + last; otherwise honour the spacing rule.
+      const showLabel = !tooCloseToPrev || _i === 0 || _i === arr.length - 1;
+      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}"
+        r="${isSel?4.5:2.2}" fill="${isSel?'#fff':meta.color}"
+        stroke="${meta.color}" stroke-width="1.2"
+        pointer-events="none"/>
+      ${showLabel ? `<text x="${cx.toFixed(1)}"
+        y="${(cy-7).toFixed(1)}" text-anchor="middle"
+        font-family="JetBrains Mono,monospace" font-size="9.5"
+        fill="${isSel?'#fff':meta.color}" font-weight="700"
+        pointer-events="none">${s.value.toFixed(0)}</text>` : ''}`;
+    }).join('') : '';
+
+  // ===== Per-day volume bars (below the candle band) ===================
+  // One vertical bar per day in the window. Coloured slice = events that
+  // moved this index; gray slice = events on the same day that did not.
+  // Bar height ∝ total events. Clickable.
+  const VOL_TOP = lineBandBottom + 14;
+  const VOL_BOTTOM = H - padB - 4;
+  const VOL_H = Math.max(20, VOL_BOTTOM - VOL_TOP);
+  const perDayCount = {};              // {iso: {sel:n, other:n, total:n}}
+  if (state.dayAllEvents){
+    for (const ds of Object.keys(state.dayAllEvents)){
+      const dnum = dayNum(ds);
+      if (dnum < winMin || dnum > winMax) continue;
+      let selN = 0, otherN = 0;
+      for (const ev of state.dayAllEvents[ds]){
+        if (ev.impact && (sel in ev.impact)) selN++;
+        else otherN++;
+      }
+      perDayCount[ds] = { sel:selN, other:otherN, total:selN+otherN };
+    }
+  }
+  const maxPerDay = Math.max(1, ...Object.values(perDayCount).map(c=>c.total));
+  const dayKeys = Object.keys(perDayCount).sort();
+  const barW = Math.max(1.2, Math.min(pxPerDay * 0.7, 10));
+  const volumeBars = dayKeys.map(ds => {
+    const c = perDayCount[ds];
+    const dnum = dayNum(ds);
+    const cx = x(dnum);
+    if (cx < padL-2 || cx > W-padR+2) return '';
+    const totalH = (c.total / maxPerDay) * VOL_H;
+    const selH = (c.sel / maxPerDay) * VOL_H;
+    const otherH = totalH - selH;
+    const isSelDay = String(mktSel.day) === 'F'+ds;
+    const xLeft = cx - barW/2;
+    return `<g class="mkt-pt" onclick="mktDay('${sel}','F${ds}')"
+        style="cursor:pointer">
+      <title>${ds}: ${c.total} events (${c.sel} touch ${sel})</title>
+      <rect x="${xLeft.toFixed(1)}" y="${(VOL_BOTTOM-totalH).toFixed(1)}"
+        width="${barW.toFixed(1)}" height="${otherH.toFixed(2)}"
+        fill="#3a4150" opacity="${isSelDay?1:0.7}"/>
+      <rect x="${xLeft.toFixed(1)}" y="${(VOL_BOTTOM-selH).toFixed(1)}"
+        width="${barW.toFixed(1)}" height="${selH.toFixed(2)}"
+        fill="${meta.color}" opacity="${isSelDay?1:0.9}"/>
+      ${isSelDay ? `<rect x="${(xLeft-1).toFixed(1)}"
+        y="${(VOL_BOTTOM-totalH-1).toFixed(1)}"
+        width="${(barW+2).toFixed(1)}" height="${(totalH+2).toFixed(2)}"
+        fill="none" stroke="#fff" stroke-width="0.8"/>` : ''}
     </g>`;
   }).join('');
 
+  // Per-event nodes — only rendered when zoomed in (spanDays ≤ 90). Each
+  // event becomes its own clickable circle, plotted INSIDE the chart plot
+  // area on a "swimlane" assigned by source so the user sees a visible
+  // scatter of news activity rather than a flat baseline. Color = source.
+  const SRC_LANES = {
+    'RSS · Reuters':       { lane: 0, color: '#E36A6A' },
+    'RSS · AP News':       { lane: 1, color: '#E8A04A' },
+    'RSS · BBC World News':{ lane: 2, color: '#7BA0CC' },
+    'RSS · Al Jazeera':    { lane: 3, color: '#B47AC8' },
+    'RSS · Google News':   { lane: 4, color: '#7FB069' },
+  };
+  const N_LANES = 6;  // 5 sources + a fallback lane
+  const plotH = H - padB - padT;
+  const eventBars = perEventMode ? perEventNodes.map(node => {
+    const ev = node.ev;
+    const isSel = String(mktSel.day) === node.eid;
+    const cx = xFromTs(node.ts);
+    if (cx < padL-2 || cx > W-padR+2) return '';
+    const impactKeys = Object.keys(ev.impact || {});
+    const touchesSel = impactKeys.includes(sel);
+    const touchesAny = impactKeys.length > 0;
+    // Lane assignment: known source → its lane; otherwise hash the source
+    // string into a deterministic remaining lane (Wikipedia, GDELT, etc).
+    const known = SRC_LANES[ev.src];
+    let lane, srcColor;
+    if (known){
+      lane = known.lane; srcColor = known.color;
+    } else {
+      let h = 0;
+      for (const c of (ev.src||'')) h = (h*31 + c.charCodeAt(0)) | 0;
+      lane = Math.abs(h) % N_LANES;
+      srcColor = '#9aa3b8';
+    }
+    // Vertical position: swimlanes sit BELOW the index line/area and ABOVE
+    // the per-day volume bars (which occupy the bottom 28px of the plot).
+    const laneTop = padT + plotH*0.22;
+    const laneBottom = VOL_TOP - 4;
+    const cy = laneTop + (laneBottom - laneTop) * (lane + 0.5) / N_LANES;
+    // Highlighting:
+    //  - touches selected index → big, index-colour ring
+    //  - touches another index  → medium, source colour
+    //  - context only          → small, source colour at low opacity
+    const r = isSel ? 5.5
+            : touchesSel ? 4.0
+            : touchesAny ? 3.0
+            : 2.2;
+    const stroke = touchesSel ? meta.color : srcColor;
+    const fill = isSel ? '#fff'
+               : touchesSel ? meta.color
+               : srcColor;
+    const op = isSel ? 1 : touchesAny ? 0.95 : 0.55;
+    const labelTip = ev.label.replace(/"/g, '&quot;').slice(0, 140);
+    return `<g class="mkt-pt" onclick="mktSelEvent('${sel}','${node.eid}')"
+        style="cursor:pointer">
+      <title>${labelTip}</title>
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}"
+        fill="${fill}" stroke="${stroke}" stroke-width="${isSel?1.6:0.9}"
+        opacity="${op}"/>
+    </g>`;
+  }).join('') : '';
+
+  // Legend removed along with the source swimlane scatter.
+  const eventLegend = '';
+
+  // Light horizontal gridlines, drawn ONLY inside the price band (so they
+  // don't bleed through the volume area).
   const gridY = [0,0.25,0.5,0.75,1].map(f=>{
     const v=maxV*f; return `<line x1="${padL}" y1="${y(v)}" x2="${W-padR}" y2="${y(v)}"
-      stroke="#1c2230" stroke-width="0.5"/>
-      <text x="${padL-5}" y="${y(v)+3}" text-anchor="end"
-      font-family="JetBrains Mono,monospace" font-size="7" fill="#5A5A55">
+      stroke="#222933" stroke-width="0.4" stroke-dasharray="2 3"/>
+      <text x="${padL-6}" y="${y(v)+3}" text-anchor="end"
+      font-family="JetBrains Mono,monospace" font-size="8" fill="#6b7280"
+      letter-spacing="0.05em">
       ${v.toFixed(0)}</text>`;}).join('');
-  // time-axis ticks: evenly spaced in TIME, labelled with the real date
-  const NT = 6;
-  let xlab = '';
+  // Time-axis ticks at the bottom. Top line = the time tick (hour at 1D
+  // zoom, day-month for wider, month for 1Y, blank for ALL). Bottom line
+  // = the broader context (date for sub-day, year for daily/monthly).
+  // Below the ticks: a centred axis title saying what this axis represents.
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun',
+                      'Jul','Aug','Sep','Oct','Nov','Dec'];
+  const pad2 = n => String(n).padStart(2,'0');
+  let NT, topFmt, botFmt;
+  if (span < 0.1){                              // 1H zoom — minutes
+    NT = 6;
+    topFmt = d => `${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
+    botFmt = d => `${pad2(d.getUTCDate())} ${monthNames[d.getUTCMonth()]}`;
+  } else if (span < 2){                         // 1D zoom — hours
+    NT = 6;
+    topFmt = d => `${pad2(d.getUTCHours())}:00`;
+    botFmt = d => `${pad2(d.getUTCDate())} ${monthNames[d.getUTCMonth()]}`;
+  } else if (span <= 8){                        // 1W — every day
+    NT = span;
+    topFmt = d => `${pad2(d.getUTCDate())} ${monthNames[d.getUTCMonth()]}`;
+    botFmt = d => String(d.getUTCFullYear());
+  } else if (span <= 200){                      // 1M / 3M / 6M
+    NT = 6;
+    topFmt = d => `${pad2(d.getUTCDate())} ${monthNames[d.getUTCMonth()]}`;
+    botFmt = d => String(d.getUTCFullYear());
+  } else if (span <= 800){                      // 1Y — month + year on top
+    NT = 6;
+    topFmt = d => `${monthNames[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+    botFmt = d => '';
+  } else {                                      // ALL — year as primary label
+    NT = 8;
+    topFmt = d => String(d.getUTCFullYear());
+    botFmt = d => '';
+  }
+  const axisY = H - padB;
+  const axisTitle = (() => {
+    if (span < 2)        return 'TIME OF DAY · UTC';
+    if (span <= 200)     return 'DATE · UTC';
+    if (span <= 800)     return 'MONTH · UTC';
+    return 'YEAR · UTC';
+  })();
+  let xlab = `<line x1="${padL}" y1="${axisY}" x2="${W-padR}" y2="${axisY}"
+      stroke="#3a4150" stroke-width="1.2"/>
+    <text x="${(W/2).toFixed(1)}" y="${(H-8).toFixed(1)}"
+      text-anchor="middle" font-family="JetBrains Mono,monospace"
+      font-size="9.5" fill="#5a6070" letter-spacing="0.15em"
+      font-weight="700">${axisTitle}</text>`;
+  // Round highlight + "TODAY" tag pinned to today's position on the axis.
+  // Only drawn when today actually falls inside the visible window.
+  if (todayDayNum >= dMin && todayDayNum <= dMax){
+    const tx = x(todayDayNum);
+    xlab += `<line x1="${tx.toFixed(1)}" y1="${padT}"
+        x2="${tx.toFixed(1)}" y2="${axisY.toFixed(1)}"
+        stroke="#7BA0CC" stroke-width="0.8" stroke-dasharray="3 2"
+        opacity="0.7"/>
+      <circle cx="${tx.toFixed(1)}" cy="${axisY.toFixed(1)}" r="5"
+        fill="#7BA0CC" stroke="#0a0c12" stroke-width="1.5"/>
+      <text x="${tx.toFixed(1)}" y="${(axisY-9).toFixed(1)}"
+        text-anchor="middle" font-family="JetBrains Mono,monospace"
+        font-size="9" fill="#7BA0CC" font-weight="700"
+        letter-spacing="0.06em">TODAY</text>`;
+  }
+  let xgrid = '';
+  // Track which year has already been printed so we only show the year
+  // below the first tick of any new year (cleaner — less repetition).
+  let lastYearShown = null;
   for (let i=0;i<=NT;i++){
-    const dd = Math.round(dMin + (span*i/NT));
-    const iso = isoFromDay(dd);
-    const lbl = span > 700 ? iso.slice(0,7) : iso.slice(2);  // YYYY-MM vs YY-MM-DD
-    xlab += `<line x1="${x(dd)}" y1="${H-padB}" x2="${x(dd)}" y2="${H-padB+3}"
-      stroke="#3a4150" stroke-width="0.5"/>
-      <text x="${x(dd)}" y="${H-8}" text-anchor="middle"
-      font-family="JetBrains Mono,monospace" font-size="6.5" fill="#5A5A55">
-      ${lbl}</text>`;
+    // Don't round to integer day in intraday mode — that destroys minute
+    // and hour precision. For wider zooms, integer day-rounding keeps the
+    // labels on clean calendar dates.
+    const ddRaw = dMin + (span*i/NT);
+    const dd = (span < 2) ? ddRaw : Math.round(ddRaw);
+    const xpx = x(dd);
+    const date = new Date(dd * 86400000);
+    const yr = date.getUTCFullYear();
+    const top = topFmt(date);
+    const showYear = (yr !== lastYearShown) || (NT >= 7);
+    const bot = showYear ? botFmt(date) : '';
+    if (showYear) lastYearShown = yr;
+    xgrid += `<line x1="${xpx.toFixed(1)}" y1="${padT}"
+      x2="${xpx.toFixed(1)}" y2="${axisY.toFixed(1)}"
+      stroke="#1c2230" stroke-width="0.5" stroke-dasharray="2 4"/>`;
+    xlab += `<line x1="${xpx.toFixed(1)}" y1="${axisY.toFixed(1)}"
+      x2="${xpx.toFixed(1)}" y2="${(axisY+5).toFixed(1)}"
+      stroke="#9aa3b8" stroke-width="1.2"/>
+      ${top ? `<text x="${xpx.toFixed(1)}" y="${(axisY+15).toFixed(1)}"
+        text-anchor="middle" font-family="JetBrains Mono,monospace"
+        font-size="11" fill="#e8eef7" font-weight="700"
+        letter-spacing="0.05em">${top}</text>` : ''}
+      ${bot ? `<text x="${xpx.toFixed(1)}" y="${(axisY+28).toFixed(1)}"
+        text-anchor="middle" font-family="JetBrains Mono,monospace"
+        font-size="9.5" fill="#9aa3b8" font-weight="500"
+        letter-spacing="0.05em">${bot}</text>` : ''}`;
+  }
+  // -- Hover crosshair ---------------------------------------------------
+  // Translate mouse-fraction _mktHover.x to a chart day, find the nearest
+  // bucket, and emit a vertical guide + tooltip with O/H/L/C and counts.
+  let crosshair = '';
+  let tooltipHTML = '';
+  if (_mktHover && typeof _mktHover.x === 'number'){
+    const hoverDay = dMin + _mktHover.x * span;
+    let nearest = xs[0]; let bestD = Math.abs(nearest._d - hoverDay);
+    for (const s of xs){
+      const d = Math.abs(s._d - hoverDay);
+      if (d < bestD){ bestD = d; nearest = s; }
+    }
+    const hx = x(nearest._d);
+    crosshair = `<line x1="${hx.toFixed(1)}" y1="${padT}"
+        x2="${hx.toFixed(1)}" y2="${VOL_BOTTOM}"
+        stroke="#9aa3b8" stroke-width="0.5" stroke-dasharray="3 3"
+        opacity="0.6" pointer-events="none"/>
+      <text x="${hx.toFixed(1)}" y="${(H-padB+13).toFixed(1)}"
+        text-anchor="middle" font-family="JetBrains Mono,monospace"
+        font-size="9" fill="#e8eef7">${nearest.date||isoFromDay(nearest._d)}</text>`;
+    // Hover tooltip = list of events on the hovered date, not OHLC numbers.
+    const ds = nearest.date || isoFromDay(nearest._d);
+    const all = (state.dayAllEvents && state.dayAllEvents[ds]) || [];
+    // Sort by total absolute impact; ties broken by intraday time.
+    const ranked = all.slice().sort((a,b) => {
+      const ta = Object.values(a.impact||{}).reduce((s,v)=>s+Math.abs(v),0);
+      const tb = Object.values(b.impact||{}).reduce((s,v)=>s+Math.abs(v),0);
+      if (tb !== ta) return tb - ta;
+      return (b.atTs||0) - (a.atTs||0);
+    }).slice(0, 8);
+    const evRows = ranked.length ? ranked.map(ev => {
+      const impKeys = Object.entries(ev.impact||{});
+      const chips = impKeys.length
+        ? impKeys.map(([k,v])=>{
+            const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+            return `<span class="mkt-tt-chip" style="color:${col};
+              background:${col}1a;border-color:${col}66">${k}${v>=0?'+':''}${v}</span>`;
+          }).join('')
+        : '<span class="mkt-tt-chip" style="color:#5a6070">context</span>';
+      const src = (ev.src||'').replace(/^RSS · /,'').slice(0,18);
+      return `<div class="mkt-tt-ev">
+        <div class="mkt-tt-ev-meta">${src}</div>
+        <div class="mkt-tt-ev-lbl">${(ev.label||'').replace(/</g,'&lt;').slice(0,120)}</div>
+        <div class="mkt-tt-ev-chips">${chips}</div>
+      </div>`;
+    }).join('') : `<div class="mkt-tt-empty">No events ingested for this date.</div>`;
+    const totalEvCount = all.length;
+    tooltipHTML = `
+      <div class="mkt-tooltip mkt-tooltip-wide"
+        style="left:${(hx/W*100).toFixed(1)}%">
+        <div class="mkt-tt-date">${ds}
+          <span style="color:#7BA0CC;font-weight:400;margin-left:6px">
+            · ${totalEvCount} event${totalEvCount===1?'':'s'} this day</span></div>
+        ${evRows}
+        ${all.length > ranked.length ? `<div class="mkt-tt-more">
+          + ${all.length - ranked.length} more — click the bar to see all
+        </div>` : ''}
+      </div>`;
   }
 
   // day detail panel
@@ -3775,37 +6464,242 @@ function renderRiskMarkets(){
     }
     return 'Game day '+String(rec.turn);
   };
-  if (dayRec && dayRec.events && dayRec.events.length){
-    const rows = dayRec.events.map(e=>{
-      const up = e.delta>=0;
-      const hasFc = (typeof e.forecastProb==='number');
-      const fp = hasFc ? (e.forecastProb*100).toFixed(0) : null;
-      // forecast-vs-realized — ONLY shown when a real recorded
-      // forecast exists. No fabricated priors for historical events.
-      let fcLine;
-      if (hasFc){
-        const calib = e.forecastProb>=0.8 ? 'as expected'
-          : e.forecastProb>=0.45 ? 'uncertain → occurred'
-          : 'low-prior → occurred (surprise)';
-        const calibCol = e.forecastProb>=0.8 ? '#7FB069'
-          : e.forecastProb>=0.45 ? '#E8A04A' : '#E36A6A';
-        fcLine = `recorded forecast <b style="color:${calibCol}">${fp}%</b>
-          → realized · <span style="color:${calibCol}">${calib}</span>
-          ${e.note?`<span style="color:#5A5A55"> — ${e.note}</span>`:''}`;
-      } else {
-        fcLine = `<span style="color:#5A5A55">no recorded forecast for this
-          event — index move shown without a prior (not fabricated)</span>`;
+  // ---- helpers for the day panel --------------------------------------
+  // Render one "moved this index" row (carries a numeric delta).
+  const renderIndexedRow = (e) => {
+    const up = e.delta>=0;
+    const hasFc = (typeof e.forecastProb==='number');
+    const fp = hasFc ? (e.forecastProb*100).toFixed(0) : null;
+    let fcLine;
+    if (hasFc){
+      const calib = e.forecastProb>=0.8 ? 'as expected'
+        : e.forecastProb>=0.45 ? 'uncertain → occurred'
+        : 'low-prior → occurred (surprise)';
+      const calibCol = e.forecastProb>=0.8 ? '#7FB069'
+        : e.forecastProb>=0.45 ? '#E8A04A' : '#E36A6A';
+      fcLine = `recorded forecast <b style="color:${calibCol}">${fp}%</b>
+        → realized · <span style="color:${calibCol}">${calib}</span>
+        ${e.note?`<span style="color:#5A5A55"> — ${e.note}</span>`:''}`;
+    } else {
+      fcLine = `<span style="color:#5A5A55">no recorded forecast for this
+        event — index move shown without a prior (not fabricated)</span>`;
+    }
+    return `<div class="mkt-ev">
+      <div class="mkt-ev-top">
+        <span class="mkt-ev-lbl">${e.label}</span>
+        <span class="mkt-ev-delta" style="color:${up?'#E36A6A':'#7FB069'}">
+          ${up?'+':''}${e.delta.toFixed(2)}</span>
+      </div>
+      <div class="mkt-ev-fc">${fcLine}</div>
+      ${e.src?`<div class="mkt-ev-src">source: ${e.src}</div>`:''}
+    </div>`;
+  };
+  // Render one "other world event that day" row — no delta, no fabricated
+  // forecast, just label + source + optional link. Dimmer styling.
+  const renderContextRow = (e) => {
+    const linkHTML = e.url
+      ? ` · <a href="${e.url}" target="_blank" rel="noopener"
+            style="color:#7BA0CC;text-decoration:none">open ↗</a>`
+      : '';
+    const catTag = e.category
+      ? `<span style="color:#5A5A55"> [${e.category}]</span>` : '';
+    const idxTag = (e.impact && Object.keys(e.impact).length)
+      ? `<span style="color:${meta.color}"> ·
+          touches ${Object.keys(e.impact).join(', ')}</span>`
+      : '';
+    return `<div class="mkt-ev" style="opacity:0.78;
+        border-left:2px solid #2a2f3a;padding-left:6px">
+      <div class="mkt-ev-top">
+        <span class="mkt-ev-lbl">${e.label}${catTag}${idxTag}</span>
+      </div>
+      <div class="mkt-ev-src" style="color:#5A5A55">
+        source: ${e.src||'unknown'}${linkHTML}</div>
+    </div>`;
+  };
+  // Build the "other events that day" block from state.dayAllEvents, minus
+  // labels already shown in the index rows above. Same date → all events.
+  const buildOtherEventsBlock = (isoDate, alreadyShownLabels) => {
+    if (!isoDate || !state.dayAllEvents) return '';
+    const all = state.dayAllEvents[isoDate] || [];
+    if (!all.length) return '';
+    const shown = new Set(alreadyShownLabels.map(s=>String(s).slice(0,80)));
+    const others = all.filter(e => !shown.has(String(e.label).slice(0,80)));
+    if (!others.length) return '';
+    return `<div class="mkt-detail-sub" style="margin-top:10px">
+        Other world events on ${isoDate} (no move on
+        <b style="color:${meta.color}">${meta.name}</b>):</div>
+      ${others.map(renderContextRow).join('')}`;
+  };
+
+  // Per-event focus: when a per-event node (zoom-in mode) is clicked, the
+  // selection id starts with "E<date>#<i>" so we resolve it directly out
+  // of state.dayAllEvents and render a single-event panel.
+  let perEventDetail = null;
+  if (typeof mktSel.day === 'string' && mktSel.day.startsWith('E')
+      && state.dayAllEvents){
+    const m = mktSel.day.slice(1).match(/^(\d{4}-\d{2}-\d{2})#(\d+)$/);
+    if (m){
+      const ds = m[1], idx = parseInt(m[2],10);
+      const arr = state.dayAllEvents[ds] || [];
+      const ev = arr[idx];
+      if (ev){
+        const impactLine = (ev.impact && Object.keys(ev.impact).length)
+          ? Object.entries(ev.impact).map(([k,v])=>
+              `<span style="color:${(RISK_INDICES[k]||{}).color||'#fff'}">
+                ${k} ${v>=0?'+':''}${v}</span>`).join(' · ')
+          : `<span style="color:#5A5A55">no risk-index impact (context event)</span>`;
+        const linkHTML = ev.url
+          ? ` · <a href="${ev.url}" target="_blank" rel="noopener"
+                style="color:#7BA0CC;text-decoration:none">open ↗</a>` : '';
+        const tsLine = (typeof ev.atTs === 'number')
+          ? new Date(ev.atTs*1000).toISOString().replace('T',' ').slice(0,16)+' UTC'
+          : ds + ' (date only)';
+        const otherBlock = buildOtherEventsBlock(ds, [ev.label]);
+        // Heuristic causal links — render only when present.
+        const renderCausalRow = (lk, direction) => {
+          // direction = 'cause' or 'effect'
+          const arrow = direction==='cause' ? '⇠' : '⇢';
+          return `<div class="mkt-ev" style="opacity:0.85;
+              border-left:2px solid #7BA0CC;padding-left:6px">
+            <div class="mkt-ev-top">
+              <span class="mkt-ev-lbl">${arrow} ${lk.date} · ${lk.label}</span>
+              <span style="color:#7BA0CC;font-size:9px">
+                +${lk.lagDays}d · ${lk.rule}</span>
+            </div>
+            <div class="mkt-ev-src" style="color:#5A5A55">
+              heuristic match: ${lk.note}</div>
+          </div>`;
+        };
+        const causes = Array.isArray(ev.causes) ? ev.causes : [];
+        const caused = Array.isArray(ev.caused) ? ev.caused : [];
+        const causesBlock = causes.length ? `
+          <div class="mkt-detail-sub" style="margin-top:10px">
+            Possible upstream causes (heuristic rule matches, not validated):
+          </div>${causes.slice(0,8).map(c=>renderCausalRow(c,'cause')).join('')}
+          ${causes.length>8 ? `<div style="color:#5A5A55;font-size:9.5px">
+            …and ${causes.length-8} more</div>`:''}` : '';
+        const causedBlock = caused.length ? `
+          <div class="mkt-detail-sub" style="margin-top:10px">
+            Possible downstream effects (heuristic rule matches, not validated):
+          </div>${caused.slice(0,8).map(c=>renderCausalRow(c,'effect')).join('')}
+          ${caused.length>8 ? `<div style="color:#5A5A55;font-size:9.5px">
+            …and ${caused.length-8} more</div>`:''}` : '';
+        // Score-derivation block: every rule that fired on this label,
+        // what it matched, and the weight it contributed. Lets the user
+        // audit the score instead of trusting an opaque number.
+        const reasoning = Array.isArray(ev.reasoning) ? ev.reasoning : [];
+        const reasoningBlock = reasoning.length ? `
+          <div class="mkt-detail-sub" style="margin-top:10px">
+            Score derivation (transparent regex-rule trace):
+          </div>${reasoning.map(r => {
+            const ixColor = (RISK_INDICES[r.index]||{}).color || '#fff';
+            const wColor = r.weight >= 0 ? '#EF5350' : '#26A69A';
+            return `<div class="mkt-ev" style="opacity:0.92;
+                border-left:2px solid ${ixColor};padding-left:6px">
+              <div class="mkt-ev-top">
+                <span class="mkt-ev-lbl">matched <code
+                  style="color:#e8eef7;background:#13171f;padding:1px 4px;
+                  border-radius:2px">${(r.matched||'').replace(/</g,'&lt;')}</code></span>
+                <span style="color:${wColor};font-weight:700">
+                  ${r.weight>=0?'+':''}${r.weight.toFixed(2)} → ${r.index}</span>
+              </div>
+              <div class="mkt-ev-src" style="color:#5A5A55;
+                  font-family:monospace;font-size:9.5px">
+                rule: /${(r.pattern||'').replace(/</g,'&lt;').slice(0,140)}/</div>
+            </div>`;
+          }).join('')}
+          <div class="mkt-ev" style="opacity:0.92;
+              border-left:2px solid #6b7280;padding-left:6px">
+            <div class="mkt-ev-top">
+              <span class="mkt-ev-lbl"
+                style="color:#9aa3b8;font-weight:700">net per index
+                (sum, clipped to ±3.0):</span>
+              <span>${impactLine}</span>
+            </div>
+          </div>` : `
+          <div class="mkt-detail-sub" style="margin-top:10px;
+              color:#6b7280;font-style:italic">
+            No rule fired on this label — the event is logged for the day
+            list but doesn't move any risk index. Edit INDEX_SCORE_RULES
+            in build_risk_events.py to add coverage.
+          </div>`;
+
+        // Causal-cascade attribution (only when in CCMA model)
+        let cascadeBlock = '';
+        if (mktScoreModel === 'ccma'){
+          const cache = computeCCMAPropagation();
+          const evWithProp = cache && cache.propById.has(ev.id)
+            ? cache.allEvents.find(x => x.id === ev.id) : null;
+          if (evWithProp && evWithProp._propAttribution){
+            const att = evWithProp._propAttribution;
+            const propRows = RISK_LEAF_KEYS.map(k => {
+              const dir = att.directByAxis[k] || 0;
+              const inh = att.inheritedByAxis[k] || 0;
+              const tot = dir + inh;
+              if (Math.abs(tot) < 0.005) return '';
+              const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+              return `<div class="mkt-cascade-row">
+                <span class="mkt-cascade-k" style="color:${col}">${k}</span>
+                <span class="mkt-cascade-eq" style="color:#9aa3b8">
+                  direct ${dir.toFixed(2)} + inherited ${inh.toFixed(2)}
+                  = <b style="color:#e8eef7">${tot.toFixed(2)}</b></span>
+              </div>`;
+            }).filter(s => s).join('');
+            const parentList = (ev.causes || []).slice(0, 6).map(lk => {
+              const pp = cache.propById.get(lk.id);
+              const lag = lk.lagDays || 0;
+              const decay = Math.exp(-cache.constants.gamma * lag);
+              const ppSum = pp ? RISK_LEAF_KEYS.reduce(
+                (s,k)=>s+(pp[k]||0),0) : 0;
+              const flow = ppSum * cache.constants.beta * decay;
+              return `<div class="mkt-cascade-parent">
+                ⇠ <span style="color:#7BA0CC">${lk.date}</span>
+                · ${lk.rule} (lag ${lag}d, β·e^{−γt}=${(cache.constants.beta*decay).toFixed(2)})
+                <span style="color:#5a6070;font-size:9.5px">
+                   flow ${flow.toFixed(2)}</span>
+                <div class="mkt-cascade-plbl">${(lk.label||'').slice(0,100)}</div>
+              </div>`;
+            }).join('');
+            cascadeBlock = `
+              <div class="mkt-detail-sub" style="margin-top:10px">
+                Causal-cascade attribution (this event's contribution to R):
+              </div>
+              <div class="mkt-cascade-eq-top">
+                amplifier c = 1 + α·${att.childCount} children = ${att.c.toFixed(2)}
+              </div>
+              ${propRows}
+              ${parentList ? `<div class="mkt-detail-sub"
+                style="margin-top:8px;font-size:10px;color:#7BA0CC">
+                Inheritance flow from causal parents:</div>${parentList}` : ''}`;
+          }
+        }
+        perEventDetail = `<div class="mkt-detail">
+          <div class="mkt-detail-hd">
+            <span>${tsLine} · selected event</span>
+            <span>${impactLine}</span>
+          </div>
+          <div class="mkt-ev">
+            <div class="mkt-ev-top">
+              <span class="mkt-ev-lbl">${ev.label}</span>
+            </div>
+            <div class="mkt-ev-src" style="color:#5A5A55">
+              source: ${ev.src}${linkHTML}</div>
+          </div>
+          ${cascadeBlock}
+          ${reasoningBlock}
+          ${causesBlock}
+          ${causedBlock}
+          ${otherBlock}
+        </div>`;
       }
-      return `<div class="mkt-ev">
-        <div class="mkt-ev-top">
-          <span class="mkt-ev-lbl">${e.label}</span>
-          <span class="mkt-ev-delta" style="color:${up?'#E36A6A':'#7FB069'}">
-            ${up?'+':''}${e.delta.toFixed(2)}</span>
-        </div>
-        <div class="mkt-ev-fc">${fcLine}</div>
-        ${e.src?`<div class="mkt-ev-src">source: ${e.src}</div>`:''}
-      </div>`;
-    }).join('');
+    }
+  }
+  if (perEventDetail){
+    detail = perEventDetail;
+  } else if (dayRec && dayRec.events && dayRec.events.length){
+    const rows = dayRec.events.map(renderIndexedRow).join('');
+    const otherBlock = buildOtherEventsBlock(
+      dayRec.date, dayRec.events.map(e=>e.label));
     const dayVal = dayRec.value;
     const dayPrev = (()=>{ const i=series.findIndex(s=>String(s.turn)===String(mktSel.day));
       return i>0 ? series[i-1].value : meta.base; })();
@@ -3818,12 +6712,14 @@ function renderRiskMarkets(){
       </div>
       <div class="mkt-detail-sub">Recorded events that moved this index:</div>
       ${rows}
+      ${otherBlock}
     </div>`;
   } else if (mktSel.day!=null){
     const r = series.find(s=>String(s.turn)===String(mktSel.day));
+    const otherBlock = buildOtherEventsBlock(r && r.date, []);
     detail = `<div class="mkt-detail"><div class="mkt-detail-sub">
-      ${dayLabel(r)}: no recorded events moved ${meta.name}.
-    </div></div>`;
+        ${dayLabel(r)}: no recorded events moved ${meta.name}.
+      </div>${otherBlock}</div>`;
   } else {
     detail = `<div class="mkt-detail"><div class="mkt-detail-sub">
       Click any point — real-dated historical events, day-resolved
@@ -3833,51 +6729,694 @@ function renderRiskMarkets(){
       prediction exists.</div></div>`;
   }
 
-  return `<div class="mkt-wrap">
+  // Live news sidebar — always visible on the right; auto-updates each min.
+  const liveSidebar = (() => {
+    const evs = (_liveNews.events || []).slice(0, 40);
+    if (!evs.length) return `<div class="mkt-live-side">
+      <div class="mkt-live-hd">
+        <span>● LIVE NEWS</span>
+        <span style="color:#5a6070;font-size:9px">awaiting feed…</span>
+      </div>
+      <div style="color:#5a6070;font-size:10.5px;padding:8px">
+        Polling /api/recent every 60 s. If this stays empty, the server
+        either hasn't ingested today's wire yet (try ⟳ Fetch live) or the
+        sidebar can't reach the server.
+      </div></div>`;
+    const rows = evs.map(ev => {
+      const impKeys = Object.entries(ev.impact || {});
+      const tot = impKeys.reduce((s,[,v])=>s+Math.abs(v),0);
+      const chips = impKeys.length ? impKeys.map(([k,v])=>{
+        const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+        return `<span class="mkt-live-chip" style="color:${col};
+          background:${col}1a;border-color:${col}55">${k}${v>=0?'+':''}${v}</span>`;
+      }).join('') : `<span class="mkt-live-chip"
+        style="color:#5a6070;background:#13171f">context only</span>`;
+      const src = (ev.src||'').replace(/^RSS · /,'').slice(0,16);
+      const tm = ev.at && ev.at.length>=16
+        ? ev.at.slice(11,16) + ' UTC ' + ev.date
+        : ev.date;
+      const linkO = ev.url
+        ? `<a href="${ev.url}" target="_blank" rel="noopener"
+            style="color:#7BA0CC;text-decoration:none">↗</a>` : '';
+      return `<div class="mkt-live-row" data-tot="${tot.toFixed(1)}">
+        <div class="mkt-live-meta">
+          <span>${tm}</span><span class="mkt-live-src">${src}</span>${linkO}
+        </div>
+        <div class="mkt-live-lbl">${(ev.label||'').replace(/</g,'&lt;')}</div>
+        <div class="mkt-live-chips">${chips}</div>
+      </div>`;
+    }).join('');
+    const fetchedTime = _liveNews.lastFetch
+      ? new Date(_liveNews.lastFetch).toLocaleTimeString()
+      : '—';
+    return `<div class="mkt-live-side">
+      <div class="mkt-live-hd">
+        <span>● LIVE NEWS · ${evs.length} items</span>
+        <span style="color:#5a6070;font-size:9px"
+          title="auto-refreshes every 60s">last: ${fetchedTime}</span>
+      </div>
+      <div class="mkt-live-scroll">${rows}</div>
+    </div>`;
+  })();
+
+  // Left-side causal-chain interpretability panel — ranks the top events
+  // by their CCMA propagated value, then for each shows the upstream
+  // cause chain (parent → grandparent → …) so the user can see exactly
+  // which prior events the current score traces back to.
+  const causalChainPanel = (() => {
+    if (!state.dayAllEvents) return '';
+    // Need links loaded — trigger lazy load (no-op if already loaded).
+    if (!_causalLoaded && !_causalLoading) loadCausalLinks();
+    const cache = computeCCMAPropagation();
+    if (!cache){
+      return `<div class="cc-panel">
+        <div class="cc-panel-hd">⤳ CAUSAL CHAINS</div>
+        <div class="cc-panel-empty">
+          ${_causalLoading ? 'Loading causal links…'
+            : 'Awaiting /api/events?links=1 — switch to Causal Chains tab to load, or wait.'}
+        </div></div>`;
+    }
+    // Rank events by the SELECTED model's per-event score (different
+    // algorithms surface different "top contributors").
+    const ranked = cache.allEvents
+      .filter(e => typeof e.id === 'number')
+      .map(e => {
+        const ev = state.dayAllEvents[isoFromDay(e.dn)]?.find(x => x.id === e.id);
+        const baseEv = ev || e;
+        const s = eventScoreForModel({ id: e.id, label: e.label,
+                                        impact: baseEv.impact || e.impact || {} },
+                                      mktScoreModel);
+        const propTot = (() => {
+          const p = cache.propById.get(e.id) || {};
+          return RISK_LEAF_KEYS.reduce((acc,k) => acc + (p[k]||0), 0);
+        })();
+        return { e, score: s.score, scoreLabel: s.label,
+                 breakdown: s.breakdown, propTot,
+                 prop: cache.propById.get(e.id) || {} };
+      })
+      .filter(x => Math.abs(x.score) > 0.05)
+      .sort((a,b) => Math.abs(b.score) - Math.abs(a.score))
+      .slice(0, 8);
+    if (!ranked.length){
+      return `<div class="cc-panel">
+        <div class="cc-panel-hd">⤳ CAUSAL CHAINS</div>
+        <div class="cc-panel-empty">No causally-linked events with
+          significant propagated value in the window yet.</div>
+      </div>`;
+    }
+    // Build a quick id → event lookup so we can walk parents
+    const byId = new Map();
+    for (const e of cache.allEvents) if (typeof e.id === 'number') byId.set(e.id, e);
+    // Helper: which sub-component perspective(s) does this event fall under?
+    const perspectiveFor = (label) => {
+      const matches = {};
+      for (const axisKey of RISK_LEAF_KEYS){
+        for (const sub of RISK_AXES[axisKey].subs){
+          if (sub.pattern.test(label || '')){
+            matches[axisKey] = { key: sub.key, label: sub.label };
+            break;
+          }
+        }
+      }
+      return matches;
+    };
+
+    const { alpha: αc, beta: βc, gamma: γc } = cache.constants;
+    // Collect pairs to verify across this render (flushed at the end).
+    const _verifyPairsBatch = [];
+
+    const rows = ranked.map(({e, score, scoreLabel, breakdown, propTot, prop}) => {
+      const eid = 'E' + (e.dn ? isoFromDay(e.dn) : '') + '#0';
+      const ev = byId.get(e.id);
+      const att = ev && ev._propAttribution;
+      const pers = perspectiveFor(e.label);
+      const total = score;
+      // ---- Per-axis impact rows: shows direct + inherited + the
+      //      sub-component perspective the rule classified this event into.
+      const axisRows = RISK_LEAF_KEYS.map(k => {
+        const v = prop[k] || 0;
+        if (Math.abs(v) < 0.05) return '';
+        const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+        const direct = att ? (att.directByAxis[k] || 0) : 0;
+        const inherited = att ? (att.inheritedByAxis[k] || 0) : 0;
+        const pSub = pers[k];
+        const persLabel = pSub
+          ? `via <b style="color:${col}">${pSub.label}</b> (${pSub.key})`
+          : `<i style="color:#5a6070">no sub-component matched</i>`;
+        return `<div class="cc-ax">
+          <div class="cc-ax-hd">
+            <span class="cc-ax-k" style="color:${col}">${k}</span>
+            <span class="cc-ax-v" style="color:${col}">+${v.toFixed(2)}</span>
+          </div>
+          <div class="cc-ax-pers">${persLabel}</div>
+          <div class="cc-ax-split">
+            direct <b>${direct.toFixed(2)}</b>
+            + inherited <b>${inherited.toFixed(2)}</b>
+          </div>
+        </div>`;
+      }).filter(s => s).join('');
+
+      // ---- Causal ancestry with per-parent flow values + LLM verification.
+      const parents = (e.causes || []).slice(0, 6);
+      // Collect pairs for the verifier
+      for (const lk of parents){
+        if (typeof lk.id === 'number' && typeof e.id === 'number'){
+          _verifyPairsBatch.push({ cause_id: lk.id, effect_id: e.id });
+        }
+      }
+      // Cluster pills: top 2 cluster memberships for this event.
+      const myClusters = _eventClusters[e.id];
+      const clusterPillsHTML = (Array.isArray(myClusters) && myClusters.length)
+        ? `<div class="cc-cluster-row">
+            ${myClusters.slice(0, 2).map(c => `<span class="cc-cluster-pill"
+              title="cluster #${c.cluster_id} · ${c.size} members · ${(c.description||'').slice(0,140)}">
+              ◉ ${(c.name||'').slice(0,40)}
+              <span class="cc-cluster-conf">${c.confidence.toFixed(2)}</span>
+            </span>`).join('')}
+          </div>`
+        : (myClusters === undefined
+            ? `<div class="cc-cluster-row"><span class="cc-cluster-pending">⋯ loading clusters</span></div>`
+            : '');
+
+      // Build the "DISCOVERED CAUSES" section (embedding retrieval) for
+      // events with no regex-detected parent. Renders top semantic
+      // neighbours from the past 6 months as candidate causes.
+      let discoveredHTML = '';
+      if (!parents.length && typeof e.id === 'number'){
+        const found = _retrievedCauses[e.id];
+        if (found === undefined || found === 'pending'){
+          discoveredHTML = `<div class="cc-chain-hd">
+              DISCOVERED CAUSES · semantic neighbours
+            </div>
+            <div class="cc-no-anc" style="color:#7BA0CC">
+              ⋯ searching past 180 days…
+            </div>`;
+        } else if (!found.length){
+          discoveredHTML = '';   // genuinely nothing nearby
+        } else {
+          const rows = found.slice(0, 4).map(c => {
+            const lagD = Math.max(0, Math.round(
+              (new Date(isoFromDay(e.dn)) - new Date(c.date)) / 86400000));
+            const flow = (c.score || 0).toFixed(2);
+            const ruleLbl = _retrieveVia === 'cluster'
+              ? `⇠ cluster${c.sharedClusters?' ×'+c.sharedClusters:''}`
+              : '⇠ semantic';
+            const scoreLbl = _retrieveVia === 'cluster'
+              ? `Σconf ${flow}` : `cosine ${flow}`;
+            const viaTags = (c.viaClusters || []).length
+              ? `<div class="cc-cluster-row" style="margin-top:2px">
+                  ${c.viaClusters.slice(0,3).map(n =>
+                    `<span class="cc-cluster-pill cc-cluster-mini">◉ ${(n||'').slice(0,28)}</span>`
+                  ).join('')}</div>`
+              : '';
+            return `<div class="cc-anc">
+              <div class="cc-anc-meta">
+                <span class="cc-anc-rule">${ruleLbl}</span>
+                <span class="cc-anc-vbadge cc-anc-vunk"
+                  title="${_retrieveVia==='cluster'
+                    ? 'Σ over shared clusters of (target_confidence × candidate_confidence)'
+                    : 'Cosine similarity in embedding space; not LLM-verified yet'}">
+                  ${scoreLbl}</span>
+                <span class="cc-anc-lag">+${lagD}d</span>
+              </div>
+              <div class="cc-anc-flow">
+                <span class="cc-anc-date">${c.date}</span>
+                <span class="cc-anc-coeff">${c.src || ''}</span>
+              </div>
+              <div class="cc-anc-lbl">${(c.label||'').slice(0,110)}</div>
+              ${viaTags}
+            </div>`;
+          }).join('');
+          const headLbl = _retrieveVia === 'cluster'
+            ? 'DISCOVERED CAUSES · cluster peers (past 180d)'
+            : 'DISCOVERED CAUSES · semantic neighbours (past 180d)';
+          discoveredHTML = `<div class="cc-chain-hd">${headLbl}</div>
+            <div class="cc-chain">${rows}</div>`;
+        }
+      }
+      const ancHTML = parents.map(lk => {
+        const parent = byId.get(lk.id);
+        const pProp = cache.propById.get(lk.id) || {};
+        const pTotal = RISK_LEAF_KEYS.reduce((s,k) => s + (pProp[k]||0), 0);
+        const lag = lk.lagDays || 0;
+        const decayFactor = Math.exp(-γc * lag);
+        const flow = pTotal * βc * decayFactor;
+        const flowByAxis = RISK_LEAF_KEYS.map(k => {
+          const f = (pProp[k]||0) * βc * decayFactor;
+          if (Math.abs(f) < 0.1) return '';
+          const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+          return `<span style="color:${col}">${k}+${f.toFixed(2)}</span>`;
+        }).filter(s=>s).join(' ');
+        const vKey = `${lk.id}:${e.id}`;
+        const v = _linkVerif[vKey];
+        let badge = '';
+        if (v){
+          if (v.status === 'llm-disabled'){
+            badge = `<span class="cc-anc-vbadge cc-anc-vunk"
+              title="LLM verification disabled">unverified</span>`;
+          } else if (v.verified){
+            badge = `<span class="cc-anc-vbadge cc-anc-vok"
+              title="${(v.reason||'').replace(/"/g,'&quot;')}">
+              ✓ LLM ${v.confidence!=null?'('+v.confidence.toFixed(2)+')':''}</span>`;
+          } else {
+            badge = `<span class="cc-anc-vbadge cc-anc-vno"
+              title="${(v.reason||'').replace(/"/g,'&quot;')}">
+              ✗ LLM ${v.confidence!=null?'('+v.confidence.toFixed(2)+')':''}</span>`;
+          }
+        } else {
+          badge = `<span class="cc-anc-vbadge cc-anc-vpending"
+            title="awaiting LLM verification">…</span>`;
+        }
+        const reasonOut = v && v.reason && (v.status !== 'llm-disabled')
+          ? `<div class="cc-anc-reason"><i>LLM:</i> ${v.reason.slice(0,180)}</div>`
+          : '';
+        return `<div class="cc-anc">
+          <div class="cc-anc-meta">
+            <span class="cc-anc-rule">⇠ ${lk.rule}</span>
+            <span>${badge}</span>
+            <span class="cc-anc-lag">+${lag}d</span>
+          </div>
+          <div class="cc-anc-flow">
+            <span class="cc-anc-date">${lk.date}</span>
+            <span class="cc-anc-coeff">β·e^(−γ·${lag})=${(βc*decayFactor).toFixed(2)}</span>
+            <span class="cc-anc-flowv">contributes Σ +${flow.toFixed(2)}</span>
+          </div>
+          ${flowByAxis ? `<div class="cc-anc-axes">${flowByAxis}</div>` : ''}
+          <div class="cc-anc-lbl">${(lk.label||'').slice(0,100)}</div>
+          ${reasonOut}
+        </div>`;
+      }).join('');
+
+      // Compact axis-chip summary from this event's *direct* impact dict
+      // (so it's stable across models). The Σ number above the chips IS
+      // model-specific (see scoreLabel).
+      const topChips = breakdown
+        .sort((a,b) => Math.abs(b.v) - Math.abs(a.v))
+        .slice(0, 3)
+        .map(({k,v}) => {
+          const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+          return `<span class="cc-chip" style="color:${col};border-color:${col}55">
+            ${k}${v>=0?'+':''}${v.toFixed(2)}</span>`;
+        }).join('');
+
+      // Rule-derived narrative (ALWAYS shown — no LLM needed).
+      // Looks up the event in state.dayAllEvents to get its full data.
+      const evFull = (state.dayAllEvents
+        && state.dayAllEvents[isoFromDay(e.dn)] || [])
+        .find(x => x.id === e.id) || { date: isoFromDay(e.dn),
+          dn: e.dn, label: e.label, impact: e.impact || {},
+          causes: e.causes || [] };
+      const rulesNarrative = buildRuleNarrative(evFull, prop);
+      let narrativeBlock = `
+        <div class="cc-chain-hd">REASONING NARRATIVE</div>
+        <div class="cc-narrative">${rulesNarrative}</div>`;
+      // Optional LLM enhancement — separate paragraph if Qwen3 is enabled
+      if (_llmStatus && _llmStatus.enabled && typeof e.id === 'number'){
+        const st = _llmNarratives[e.id];
+        const btnLbl = st && st.loading ? '⋯ thinking…'
+          : st && st.narrative ? '✓ regenerate'
+          : `🤖 expand with ${_llmStatus.model || 'LLM'}`;
+        const out = st && st.error
+          ? `<div class="mkt-llm-err">${st.error}</div>`
+          : st && st.narrative
+            ? `<div class="mkt-llm-text">${st.narrative.replace(/\n/g,'<br>')}</div>
+               <div class="mkt-llm-note">${st.note||''} · ${st.model||''}</div>`
+            : '';
+        narrativeBlock += `
+          <div class="cc-chain-hd" style="display:flex;justify-content:space-between;
+              align-items:center;margin-top:6px">
+            <span>AI EXPANSION</span>
+            <button class="mkt-llm-btn"
+              onclick="event.stopPropagation();mktAskLLM(${e.id})"
+              ${st && st.loading ? 'disabled' : ''}>${btnLbl}</button>
+          </div>
+          ${out}`;
+      } else if (_llmStatus && !_llmStatus.enabled && typeof e.id === 'number'){
+        narrativeBlock += `<div class="mkt-llm-disabled">
+          🤖 AI expansion available — start server with
+          <code>LLM_ENABLED=1 LLM_MODEL=qwen3:8b</code></div>`;
+      }
+
+      return `<div class="cc-row"
+          onclick="mktSelEvent('${sel}','${eid}')"
+          style="cursor:pointer">
+        <div class="cc-head">
+          <span class="cc-tot">${total>=0?'+':''}${total.toFixed(1)}</span>
+          <span class="cc-date">${isoFromDay(e.dn)}</span>
+        </div>
+        <div class="cc-model-tag">
+          <span>${SCORE_MODELS[mktScoreModel].label}</span>
+          <span class="cc-prop-aside">${
+            mktScoreModel !== 'ccma' && propTot
+              ? `· CCMA Σ ${propTot.toFixed(1)}` : ''}</span>
+        </div>
+        <div class="cc-score-formula">${scoreLabel}</div>
+        <div class="cc-lbl">${(e.label||'').slice(0,110)}</div>
+        <div class="cc-chips-row">${topChips}</div>
+        ${clusterPillsHTML}
+        <div class="cc-details">
+          ${att && att.childCount ? `<div class="cc-amp">
+            cascade amplifier c = 1 + ${αc}·${att.childCount}
+            children = <b>${att.c.toFixed(2)}</b></div>` : ''}
+          <div class="cc-axes-hd">IMPACT BY AXIS / PERSPECTIVE</div>
+          ${axisRows || '<div class="cc-no-anc">no significant axis impact</div>'}
+          ${parents.length ? `
+            <div class="cc-chain-hd">CAUSAL ANCESTRY · per-parent flow</div>
+            <div class="cc-chain">${ancHTML}</div>
+          ` : (discoveredHTML
+              || '<div class="cc-no-anc">no upstream causal links</div>')}
+          ${(() => {
+            if (typeof e.id !== 'number') return '';
+            const tk = _thinkingCache[e.id];
+            const open = _thinkingOpen.has(e.id);
+            // Don't show the toggle if the trace endpoint has been checked
+            // and definitively returned no trace (no verify_event run yet).
+            if (tk === null) return '';
+            const btnLbl = tk === 'pending'
+              ? '⋯ loading reasoning'
+              : tk
+                ? (open ? '▾ hide Qwen3 reasoning'
+                       : '▸ show Qwen3 reasoning · ' + tk.model)
+                : '▸ load Qwen3 reasoning';
+            const body = (open && tk && tk !== 'pending')
+              ? `<div class="cc-think-body">
+                  <div class="cc-think-meta">model ${tk.model} · ${tk.computed_at}</div>
+                  <pre class="cc-think-trace">${(tk.thinking||'')
+                    .replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>
+                </div>`
+              : '';
+            return `<div class="cc-think-wrap">
+              <button class="cc-think-btn"
+                onclick="event.stopPropagation();toggleThinking(${e.id})"
+                ${tk === 'pending' ? 'disabled' : ''}>${btnLbl}</button>
+              ${body}
+            </div>`;
+          })()}
+          ${narrativeBlock}
+        </div>
+      </div>`;
+    }).join('');
+    // Kick off background verification of all visible parent pairs.
+    if (_verifyPairsBatch.length) setTimeout(() => verifyLinks(_verifyPairsBatch), 0);
+    // For events with no regex parent, fetch embedding-based candidates.
+    const _needRetrieve = ranked
+      .filter(({e}) => !(e.causes && e.causes.length)
+                       && typeof e.id === 'number')
+      .map(({e}) => e.id);
+    if (_needRetrieve.length) setTimeout(() => loadRetrievedCauses(_needRetrieve), 0);
+    // Cluster memberships for ALL visible cards — used for the pills.
+    const _allIds = ranked.map(({e}) => e.id)
+      .filter(x => typeof x === 'number');
+    if (_allIds.length) setTimeout(() => loadEventClusters(_allIds), 0);
+    return `<div class="cc-panel">
+      <div class="cc-panel-hd">⤳ CAUSAL CHAINS · top contributors</div>
+      <div class="cc-panel-sub">
+        Ranked by ${SCORE_MODELS[mktScoreModel].label}. Each cause shows
+        a ✓/✗ LLM verification badge once Qwen3 (or another configured LLM)
+        has confirmed/rejected the regex-matched link.
+        <div class="cc-via-toggle">
+          <span class="cc-via-lbl">DISCOVERED CAUSES via:</span>
+          <button class="cc-via-btn ${_retrieveVia==='embedding'?'cc-via-on':''}"
+            onclick="event.stopPropagation();setRetrieveVia('embedding')"
+            title="Top-K cosine over event embeddings">cosine</button>
+          <button class="cc-via-btn ${_retrieveVia==='cluster'?'cc-via-on':''}"
+            onclick="event.stopPropagation();setRetrieveVia('cluster')"
+            title="Events sharing any topic cluster with this one">cluster</button>
+        </div>
+      </div>
+      <div class="cc-panel-body">${rows}</div>
+    </div>`;
+  })();
+
+  return `<div class="mkt-wrap"><div class="mkt-3col">
+   ${causalChainPanel}
+   <div class="mkt-2col-left">
     <div class="mkt-ticker">${ticker}</div>
     <div class="mkt-head">
       <div>
         <div class="mkt-h-nm" style="color:${meta.color}">${meta.name}</div>
         <div class="mkt-h-desc">${meta.desc}</div>
+        ${(() => {
+          const tier = tierFor(cur);
+          const rp = returnPeriodFor(series, cur);
+          const cc = computeCrossCheckStats();
+          // Anomaly badge — colour by magnitude of z
+          const zChip = cc.z === null ? '' : `
+            <span class="mkt-cc-chip" data-tone="${cc.z>=2?'hi':cc.z>=1?'med':cc.z>=-1?'norm':'low'}"
+              title="Simple anomaly model — today's AIRISK delta vs 30-day rolling baseline.\nToday Δ ${cc.todayDelta}  |  μ ${cc.baselineMean}  |  σ ${cc.baselineStd}">
+              ANOMALY z = ${cc.z>=0?'+':''}${cc.z}σ
+            </span>`;
+          // Volatility badge — show absolute EWMA σ scaled to 0-100 like
+          // the chart does (so user can compare with a familiar range).
+          const volChip = cc.vol === null ? '' : `
+            <span class="mkt-cc-chip" data-tone="${cc.vol>=2?'hi':cc.vol>=1?'med':'norm'}"
+              title="EWMA volatility (RiskMetrics, λ=0.94) — how turbulent the daily AIRISK delta stream is.">
+              VOLATILITY = ${cc.vol}
+            </span>`;
+          return `<div class="mkt-h-tier">
+            <span class="mkt-tier-badge" style="background:${tier.color}">
+              ${tier.label}</span>
+            <span class="mkt-tier-desc">${tier.desc}</span>
+            ${rp ? `<span class="mkt-rp">· ${rp.label}</span>` : ''}
+            ${zChip}${volChip}
+          </div>`;
+        })()}
       </div>
       <div class="mkt-h-val">
         <div class="mkt-h-price">${cur.toFixed(1)}</div>
-        <div class="mkt-h-chg" style="color:${chg>=0?'#E36A6A':'#7FB069'}">
+        <div class="mkt-h-chg" style="color:${chg>=0?'#EF5350':'#26A69A'}">
           ${chg>=0?'▲ +':'▼ '}${chg.toFixed(1)} (${chgPct>=0?'+':''}${chgPct.toFixed(1)}%)
           <span style="color:#5A5A55"> · risk index</span>
         </div>
         <label class="mkt-import" title="Import risk_events.json from fetch_risk_events.mjs or build_risk_events.py">⤓ Import fetched news<input type="file" id="mktImport" accept="application/json,.json" onchange="onMktImport(event)" style="display:none"></label>
         ${_liveServer ? `<button class="mkt-import" style="border:none"
           title="Fetch live GDELT + local datasets via the running server"
-          onclick="loadLiveEvents()">⟳ Fetch live (server)</button>` : ''}
+          onclick="loadLiveEvents({fresh:true})">⟳ Fetch live (server)</button>
+          <button class="mkt-import" style="border:none;opacity:${_autoRefreshOn?1:0.55}"
+            title="Auto-refresh news every 30 min while the page is open"
+            onclick="toggleAutoRefresh()">${_autoRefreshOn?'● Auto':'○ Auto'}</button>` : ''}
       </div>
     </div>
-    <svg viewBox="0 0 ${W} ${H}" class="mkt-chart" preserveAspectRatio="xMidYMid meet">
-      <defs><linearGradient id="mktg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${meta.color}" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="${meta.color}" stop-opacity="0"/>
-      </linearGradient></defs>
-      ${gridY}
-      <polygon points="${area}" fill="url(#mktg)"/>
-      <polyline points="${line}" fill="none" stroke="${meta.color}"
-        stroke-width="2" stroke-linejoin="round"/>
-      ${xlab}${bars}
-    </svg>
+    ${(() => {
+      const ic = {
+        'init':'⋯',  'health-check':'⋯', 'health-ok':'✓',
+        'fetching':'⟳', 'loaded':'●', 'error':'⚠',
+        'health-bad':'⚠','health-err':'⚠','file-mode':'○'
+      }[_fetchStatus] || '?';
+      const lbl = {
+        'init':'Initialising the page…',
+        'health-check':'Pinging /api/health to confirm live mode…',
+        'health-ok':'Live server detected.',
+        'fetching':'Fetching events from /api/events — please wait…',
+        'loaded':`Live data loaded · ${_eventsIngested} events ingested`
+                  + ` across ${state.dayAllEvents?Object.keys(state.dayAllEvents).length:0} days`,
+        'error':'Fetch FAILED — check console',
+        'health-bad':'/api/health returned no payload — server may have crashed',
+        'health-err':'CANNOT REACH SERVER — wrong URL? firewall? server crashed?',
+        'file-mode':'Opened as file:// — no live data. Use the URL the server printed.'
+      }[_fetchStatus] || _fetchStatus;
+      return `<div class="mkt-status-bar" data-state="${_fetchStatus}">
+        <span class="mkt-status-ic">${ic}</span>
+        <span class="mkt-status-lbl">${lbl}${_fetchError?` · ${_fetchError.slice(0,80)}`:''}</span>
+      </div>`;
+    })()}
+    <div class="mkt-zoom">
+      ${[['1H',1/24],['1D',1],['1W',7],['1M',30],['3M',90],['1Y',365],['ALL',null]].map(([lbl,sp])=>{
+        const on = (mktZoom.spanDays===sp);
+        return `<button class="mkt-zb ${on?'on':''}"
+          onclick="mktZoomTo(${sp===null?'null':sp})">${lbl}</button>`;
+      }).join('')}
+      <span class="mkt-zoom-sep">·</span>
+      <button class="mkt-zb ${mktChartType==='line'?'on':''}"
+        onclick="mktSetChartType('line')">LINE</button>
+      <button class="mkt-zb ${mktChartType==='candle'?'on':''}"
+        onclick="mktSetChartType('candle')">CANDLE</button>
+      <span class="mkt-zoom-sep">·</span>
+      <span class="mkt-model-lbl">MODEL:</span>
+      <select class="mkt-model-sel" onchange="mktSetScoreModel(this.value)"
+        title="${SCORE_MODELS[mktScoreModel].formula}">
+        ${Object.entries(SCORE_MODELS).map(([k,m])=>
+          `<option value="${k}" ${mktScoreModel===k?'selected':''}
+             title="${m.formula}">${m.label}</option>`).join('')}
+      </select>
+      <span class="mkt-zoom-hint" style="margin-left:8px;font-size:10px"
+        title="${SCORE_MODELS[mktScoreModel].note}">
+        ${mktZoom.spanDays
+          ? `window: last ${mktZoom.spanDays} days`
+          : 'showing full history'}
+        · ${SCORE_MODELS[mktScoreModel].note}
+      </span>
+    </div>
+    <div class="mkt-chart-host" onwheel="mktWheelZoom(event)"
+        onpointerdown="mktDragStart(event)" onpointermove="mktDragMove(event);mktHover(event)"
+        onpointerup="mktDragEnd(event)" onpointerleave="mktDragEnd(event);mktHoverLeave()">
+      <svg viewBox="0 0 ${W} ${H}" class="mkt-chart" preserveAspectRatio="xMidYMid meet">
+        <defs><linearGradient id="mktg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${meta.color}" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="${meta.color}" stop-opacity="0"/>
+        </linearGradient></defs>
+        ${gridY}
+        ${xgrid}
+        ${linePath}
+        ${volumeBars}
+        ${xlab}${bars}${lineMarkers}${eventBars}
+        ${crosshair}
+        <line x1="${padL}" y1="${VOL_TOP-6}" x2="${W-padR}" y2="${VOL_TOP-6}"
+          stroke="#222933" stroke-width="0.5"/>
+        <text x="${padL}" y="${VOL_TOP-9}"
+          font-family="JetBrains Mono,monospace" font-size="8"
+          fill="#6b7280" letter-spacing="0.05em">VOLUME · events / day</text>
+      </svg>
+      ${tooltipHTML}
+    </div>
+    ${eventLegend}
     ${detail}
-    <div class="mkt-foot">Timeline = real sourced historical events
-      (AI Incident DB, GDELT/ICEWS-style record, ACLED, Reinhart-Rogoff,
-      OWID) replayed as the pre-game series, then live game events appended.
-      Index = transparent running sum of recorded contributions, decomposable
-      per point. Curated impact magnitudes; forecast shown only where a
-      genuine recorded prediction exists. Not a validated real-world model.</div>
-  </div>`;
+    ${(() => {
+      // Multi-axis decomposition panel — shown only when a multi-axis
+      // model is selected. Renders the 5 axes side by side with their
+      // sub-component breakdowns and the headline R_total.
+      if (!mktScoreModel.startsWith('multi_') || !state.dayAllEvents) return '';
+      const { R, axes, anomalyZ } = aggregateRTotal(mktScoreModel);
+      const tier = tierFor(R);
+      const zBadge = (typeof anomalyZ === 'number')
+        ? `<span class="rd-z-badge"
+            style="background:${anomalyZ>=1 ? '#EF5350'
+                              : anomalyZ>=0 ? '#E8A04A'
+                              : '#26A69A'}">
+            z = ${anomalyZ.toFixed(2)}σ ${anomalyZ>=1?'⚠ HIGH':anomalyZ>=0?'elevated':'calm'}
+          </span>`
+        : '';
+      const axisCards = axes.map(a => {
+        const meta = RISK_INDICES[a.key];
+        const subRows = a.subs.map(s => {
+          const w = Math.round(s.weight*100);
+          const bar = Math.max(2, Math.round(s.score * 1.6));
+          // For the anomaly model, show z and today-vs-mean alongside score.
+          const isAnomalyModel = (mktScoreModel === 'multi_anomaly');
+          const zPart = (isAnomalyModel && typeof s.z === 'number')
+            ? `<span class="rd-sub-z"
+                style="color:${s.z>=1?'#EF5350':s.z>=0?'#E8A04A':'#26A69A'}">
+                z=${s.z.toFixed(2)}σ</span>` : '';
+          const detail = isAnomalyModel
+            ? `today ${s.todayMass?.toFixed(2) ?? 0}
+                vs μ ${s.mean?.toFixed(2) ?? 0} · σ ${s.std?.toFixed(2) ?? 0}`
+            : `${s.hits} event match${s.hits===1?'':'es'}`;
+          return `<div class="rd-sub">
+            <div class="rd-sub-meta">
+              <span class="rd-sub-lbl">${s.key} · ${s.label}</span>
+              <span class="rd-sub-w" style="color:${meta.color}">
+                ${w}% × ${s.score}${zPart?'  '+zPart:''}</span>
+            </div>
+            <div class="rd-sub-bar"
+              style="width:${bar}px;background:${meta.color}cc"></div>
+            <div class="rd-sub-hits">${detail}</div>
+          </div>`;
+        }).join('');
+        return `<div class="rd-axis" style="--ac:${meta.color}">
+          <div class="rd-axis-hd">
+            <span class="rd-axis-key">${a.key}</span>
+            <span class="rd-axis-w">W=${(RISK_AXES[a.key].weight*100).toFixed(0)}%</span>
+            <span class="rd-axis-score">${a.axisScore}</span>
+          </div>
+          <div class="rd-axis-label">${RISK_AXES[a.key].label}
+            <span style="color:#5a6070">· ${RISK_AXES[a.key].type}</span></div>
+          ${subRows}
+          <div class="rd-axis-foot">${a.eventCount} events scored (last 90 d)</div>
+        </div>`;
+      }).join('');
+      return `<div class="rd-wrap">
+        <div class="rd-hd">
+          <div>
+            <div class="rd-hd-title">CATASTROPHIC RISK · multi-axis decomposition</div>
+            <div class="rd-hd-formula">${SCORE_MODELS[mktScoreModel].formula}</div>
+          </div>
+          <div class="rd-total">
+            <span class="rd-total-v">${R.toFixed(1)}</span>
+            <span class="rd-total-tier" style="background:${tier.color}">${tier.label}</span>
+            ${zBadge}
+          </div>
+        </div>
+        <div class="rd-axes">${axisCards}</div>
+        <div class="rd-note">${SCORE_MODELS[mktScoreModel].note}.
+          Axis weights Wᵢ + sub-component weights wⱼ are visible in
+          RISK_AXES (HTML). Each sub-component matches an explicit regex
+          against event labels — see code.</div>
+      </div>`;
+    })()}
+    ${(() => {
+      if (!state.dayAllEvents) return '';
+      // Pool every event from the last 7 days, rank by absolute total
+      // impact across indices, show the top N. Click → open per-event panel.
+      const now = new Date(); now.setUTCHours(0,0,0,0);
+      const cutoff = (now.getTime()/86400000) - 7;
+      const pool = [];
+      for (const [ds, arr] of Object.entries(state.dayAllEvents)){
+        if (dayNum(ds) < cutoff) continue;
+        for (let i=0; i<arr.length; i++){
+          const ev = arr[i];
+          const tot = Object.values(ev.impact||{}).reduce((s,v)=>s+Math.abs(v),0);
+          if (tot < 0.4) continue;     // hide low-signal items from the feed
+          pool.push({ev, eid:'E'+ds+'#'+i, tot, ds});
+        }
+      }
+      pool.sort((a,b) => b.tot - a.tot);
+      const top = pool.slice(0, 12);
+      if (!top.length) return `<div class="mkt-feed">
+        <div class="mkt-feed-hd">Recent activity · 7 days</div>
+        <div class="mkt-feed-empty">No high-signal events ingested for
+          the last 7 days yet — hit the ⟳ Fetch live button to refresh.</div>
+      </div>`;
+      const rows = top.map(({ev, eid, ds, tot}) => {
+        const impKeys = Object.entries(ev.impact||{});
+        const chips = impKeys.map(([k,v])=>{
+          const col = (RISK_INDICES[k]||{}).color || '#9aa3b8';
+          return `<span class="mkt-feed-chip" style="background:${col}22;
+            color:${col};border:1px solid ${col}55">${k} ${v>=0?'+':''}${v}</span>`;
+        }).join('');
+        const time = (typeof ev.atTs === 'number')
+          ? new Date(ev.atTs*1000).toUTCString().slice(5,22)
+          : ds;
+        return `<div class="mkt-feed-row"
+            onclick="mktSelEvent('${sel}','${eid}')"
+            style="cursor:pointer">
+          <div class="mkt-feed-meta">
+            <span class="mkt-feed-time">${time}</span>
+            <span class="mkt-feed-src">${(ev.src||'').replace(/^RSS · /,'')}</span>
+          </div>
+          <div class="mkt-feed-lbl">${ev.label||''}</div>
+          <div class="mkt-feed-chips">${chips}</div>
+        </div>`;
+      }).join('');
+      return `<div class="mkt-feed">
+        <div class="mkt-feed-hd">
+          <span>Recent activity · last 7 days</span>
+          <span style="color:#5a6070;font-size:9.5px">
+            sorted by total absolute impact across all indices ·
+            click any row to drill in</span>
+        </div>
+        ${rows}
+      </div>`;
+    })()}
+    <div class="mkt-foot">Each bar = one day (1W/1M/3M), week (1Y) or
+      month (ALL). Wick = intraday high–low, body = open→close.
+      <span style="color:#EF5350">Red</span> = index closed higher (more
+      risk), <span style="color:#26A69A">green</span> = closed lower,
+      gray = no movement. Bottom row = volume of news events per day
+      (coloured slice = events touching this index). Click any bar to
+      decompose the day. Index = transparent weighted sum from
+      INDEX_SCORE_RULES; causal links from CAUSAL_RULES — both inspectable
+      in build_risk_events.py, no hidden model.</div>
+   </div>
+   ${liveSidebar}
+  </div></div>`;
 }
 
 function renderSceneToggle(){
   return `<div class="scene-toggle">
-    <button class="${sceneView==='iso'?'on':''}" onclick="setSceneView('iso')">▣ 2.5D Pattern</button>
     <button class="${sceneView==='markets'?'on':''}" onclick="setSceneView('markets')">▤ Risk Markets</button>
+    <button class="${sceneView==='chains'?'on':''}" onclick="setSceneView('chains');loadCausalLinks()">⤳ Causal Chains</button>
     <button class="${sceneView==='map'?'on':''}" onclick="setSceneView('map')">▦ Strategic Map</button>
+    <span class="scene-build">build v7 · ${new Date().toISOString().slice(0,16)}Z</span>
   </div>`;
 }
 
@@ -4917,7 +8456,7 @@ function render() {
 
   root.innerHTML = `
     <div class="hdr">
-      <div class="ttl">Transition<em>.</em><button class="help-btn" onclick="showHelpModal()">?</button></div>
+      <div class="ttl">Transition<em>.</em></div>
       <div class="hdr-row">
         <button class="demo-btn" onclick="runDemo()">▶ AUTO-DEMO</button>
         <div class="chip">T${state.turn}/${state.maxTurns}</div>
@@ -4927,9 +8466,9 @@ function render() {
 
     ${renderEscalationMeter(state.metrics.risk)}
     ${renderSceneToggle()}
-    ${sceneView === 'iso' ? renderIsoScene()
-      : sceneView === 'markets' ? renderRiskMarkets()
-      : renderWorldScene()}
+    ${sceneView === 'map' ? renderWorldScene()
+      : sceneView === 'chains' ? renderCausalChains()
+      : renderRiskMarkets()}
     ${renderAssetLegend()}
 
     ${renderSpendingLedger()}
@@ -5477,7 +9016,20 @@ window.setSceneView = setSceneView;
 window.mktPick = mktPick;
 window.onMktImport = onMktImport;
 window.loadLiveEvents = loadLiveEvents;
+window.toggleAutoRefresh = toggleAutoRefresh;
 window.mktDay = mktDay;
+window.mktZoomTo = mktZoomTo;
+window.mktSetChartType = mktSetChartType;
+window.mktSetScoreModel = mktSetScoreModel;
+window.loadCausalLinks = loadCausalLinks;
+window.mktAskLLM = mktAskLLM;
+window.mktSelEvent = mktSelEvent;
+window.mktWheelZoom = mktWheelZoom;
+window.mktDragStart = mktDragStart;
+window.mktDragMove = mktDragMove;
+window.mktDragEnd = mktDragEnd;
+window.mktHover = mktHover;
+window.mktHoverLeave = mktHoverLeave;
 
 let toastTimer = null;
 function toast(msg) {

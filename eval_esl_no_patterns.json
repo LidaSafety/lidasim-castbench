@@ -1,0 +1,1299 @@
+{
+  "summary": {
+    "model": "qwen3:8b",
+    "patterns": "none",
+    "n_pos": 80,
+    "n_neg": 80,
+    "tp": 31,
+    "fp": 23,
+    "tn": 57,
+    "fn": 49,
+    "precision": 0.5741,
+    "recall": 0.3875,
+    "f1": 0.4627,
+    "accuracy": 0.55,
+    "wall_sec": 1198.5
+  },
+  "predictions": [
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The arrest and charges (A) directly trigger the legal process including a bail hearing (B) at the specified court, with a plausible causal mechanism and consistent timing.",
+      "cause": "Mr Jenkin , of Newton Street , Millom , who arrested an hour after the bodies were discovered in a distressed state , ha",
+      "effect": "No pleas were entered and a bail hearing was scheduled for Wednesday at Preston Crown Court ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A and B are the same underlying event reported differently.",
+      "cause": "THREE PEOPLE HAVE DIED IN A BLAZE that broke out at MARFIN EGNATIA BANK , on Stadiou Street , downtown Athens .",
+      "effect": "SKY - TV reports that the 3 bank employees were burnt to death ."
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The thieves' heist (A) directly caused the subsequent car fire (B) as part of their escape plan, with shared actors, plausible mechanism, and immediate temporal sequence.",
+      "cause": "Crooks at $2 . 6 million heist on Paris jewelry store",
+      "effect": "After scooping up jewelry and watches estimated to be worth 2 million euros ( $2 . 6 million ) the thieves reversed thei"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.7,
+      "reason": "Ortiz knocking on the door likely led to his being shot, as both events are reported by the sheriff's department and involve the same individual.",
+      "cause": "Authorities said a witness called 911 to report the shooting , which occurred after Ortiz knocked on the residence's doo",
+      "effect": "Ortiz was shot in the head , said Larry Waldie of the sheriff's department ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "A and B describe the same event: a jewelry store heist in Paris involving $2.6 million theft, with B providing detailed specifics of the method and amount.",
+      "cause": "Paris Store Hit by $2 . 6 Million Jewelry Heist",
+      "effect": "Four men rammed their car into an upmarket jewelry store in central Paris on Monday , smashing the shop window and steal"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.8,
+      "reason": "The prosecutor's statement about her leaving follows from her deception in not being in rehab, indicating A caused B.",
+      "cause": "\u201c The \u201c Mean Girls \u201d star fooled an L . A Superior Court judge , a Santa Monica prosecutor and apparently her own lawyer",
+      "effect": "Prosecutor Terry White told The Post a couple hours after a court hearing \u2014 where Lohan \u2019 s lawyer Mark Heller said she "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 1.0,
+      "reason": "A and B describe the same event, the actress leaving a rehab center for another, with identical details.",
+      "cause": "The actress has left the Betty Ford Centre and gone to Malibu's Cliffside resort .",
+      "effect": "According to a report from TMZ published this week ( June 13 ) , the Mean Girls actress has had enough of the Palm Sprin"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "The presence of 100 people in the building during the shooting is not directly caused by Yvonne Hiller's suspension; the number of people present is a contextual detail unrelated to the causal mechanism linking the suspension to the shootin",
+      "cause": "The shooting happened moments after the employee , Yvonne Hiller , was suspended from her job at Kraft , where she \u2019 d w",
+      "effect": "About 100 people were in the building when she began shooting ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A describes an outage resolved by Saturday afternoon, while B specifies a cable issue starting on Saturday 8 October 2011. The timeline and causal direction are inconsistent; A cannot plausibly cause B as the cable problem would have preced",
+      "cause": "\"The outage initially affected all SEACOM traffic to Europe , however SEACOM was able to restore some services by Saturd",
+      "effect": "SEACOM started to experience problems on Saturday 8 October 2011 , caused by a problem on a cable between Abu Talat ( Eg"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "A's history of mental health issues and pleas to be locked up directly informed B's statement to health workers about fearing harm, establishing a clear causal mechanism.",
+      "cause": "According to a relative , he had a history of mental health problems and had pleaded in vain to be kept locked up becaus",
+      "effect": "She said he had told health workers that he feared he would harm himself or someone else if he did not stay in a secure "
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "A (submarine cable problem) directly caused B (service disruption) through the failure of the cable, which is a known mechanism in telecom infrastructure.",
+      "cause": "Submarine cable problem disrupts telecom services in Alexandria",
+      "effect": "Services on Egypt's three telecom operators were disrupted in parts of Alexandria on Tuesday afternoon , and some users "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve different individuals (Vincent Jackson vs. Williams) without a specified causal connection or shared mechanism.",
+      "cause": "Of course , football is the ultimate team game and fellow Charger Vincent Jackson was arrested last month for DUI as wel",
+      "effect": "Although results are pending for the blood - alcohol test that Williams took , he has been booked and later released on "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B describe the same incident, not distinct events with causal linkage.",
+      "cause": "Australian , English climbers killed in New Zealand",
+      "effect": "ONE Australian and one English climber have fallen to their deaths in New Zealand , police confirmed today ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve unrelated charges (assault vs. indecency with a child), distinct legal consequences, and no shared causal mechanism or temporal linkage.",
+      "cause": "His wife survived , but another inmate who tried to break up the attack also suffered stab wounds , and Comeaux was conv",
+      "effect": "His supervision was revoked and he returned to prison in May 1984 with a new charge of indecency with a child , given a "
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The earthquake's epicenter near Qeshm Island plausibly caused structural damage in its capital and villages through seismic waves disrupting buildings.",
+      "cause": "The quake was centred near Qeshm Island , home to 200 , 000 people , the U . S . Geological Survey said .",
+      "effect": "Buildings were toppled in the island's capital , Qeshm City , as well as in the the villages of Tonban , Gavarzin and Kh"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A and B share no specific actors, regions, or causal mechanisms; B's existence is independent of A.",
+      "cause": "A goth was being questioned on suspicion of murder yesterday after his mother and sister were found dead at home .",
+      "effect": "Alice lived in the pebble - dashed terrace in Millom , Cumbria , with \ufffdunemployed John ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.6,
+      "reason": "The man's intent to kill the manager directly caused the manager's wounding and the receptionist's death during the same incident.",
+      "cause": "A man fired four days earlier from his job as an accountant walked into his old office , passed by the receptionist and ",
+      "effect": "When Monday's violence had concluded , the receptionist - - Madeline Kafoury - - was shot dead and two managers , Paul R"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A is a consequence of B, not a cause.",
+      "cause": "A 27 - year - old parolee is found 'cowering in a bathtub' near the house where Jerry Ortiz had been shot in the head a ",
+      "effect": "He shot Ortiz once in the head and fled , Peavy said ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B are the same underlying event reported with different details.",
+      "cause": "A provisional trial date has been set in the case of a son accused of killing his mother , sister and pet dog .",
+      "effect": "The case was heard in his absence and a provisional trial date was set for October 28 , with a duration of three days ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A describes a jury viewing an incident, while B is the specific event; no direct causation established.",
+      "cause": "Jury shown horrific moment innocent mother is shot dead shielding her child when she's caught up in gang attack as she p",
+      "effect": "Zurana Horton , 34 , a mother of 12 , was fatally shot in 2011 while picking up her daughter , 11 , from school"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "The events share a region but lack a specific causal mechanism connecting hospital destruction/power line cuts to airport damage; B could plausibly occur independently.",
+      "cause": "The news agency also reported that one of the major hospitals on the island , in the village of Jeyhian , was destroyed ",
+      "effect": "The island's airport was also damaged ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "B describes the timing of the fall that caused A, but the fall itself (not its timing) is the direct cause of the death.",
+      "cause": "Yesterday , a 36 - year - old Australian climber died after falling about 150 metres at Mt Cook .",
+      "effect": "The man is thought to have fallen much earlier in the day ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Event A (the stabbing) directly caused the injuries to the inmate (part of B) and the subsequent legal charges/sentences, with no speculative gaps in the causal chain.",
+      "cause": "In 1999 , Comeaux stabbed his wife during a visit , using his wheelchair to pin her against a wall while he stabbed her ",
+      "effect": "His wife survived , but another inmate who tried to break up the attack also suffered stab wounds , and Comeaux was conv"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A describes an inmate using a wheelchair for mobility, while B involves taking weapons and fleeing on foot; no direct causal mechanism links the wheelchair to weapon seizure or foot fleeing.",
+      "cause": "At the time of the escape , the inmate was in a wheelchair , which he claimed he needed to help move him around , offici",
+      "effect": "Comeaux , 49 , took the officers' weapons and handcuffed them together in the back of the vehicle before fleeing on foot"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.7,
+      "reason": "Demonstrators' actions in Athens led to police using tear gas as a response to the rioting.",
+      "cause": "The three bank workers a man and two women died after demonstrators set their bank on fire along the main demonstration ",
+      "effect": "Tear gas drifted across the city center as rioters hurled paving stones and fire bombs at police ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 1.0,
+      "reason": "A and B describe the same event: the actress leaving the Betty Ford Centre (Palm Springs) for Malibu's Cliffside resort.",
+      "cause": "According to a report from TMZ published this week ( June 13 ) , the Mean Girls actress has had enough of the Palm Sprin",
+      "effect": "The actress has left the Betty Ford Centre and gone to Malibu's Cliffside resort ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B describe conflicting scenarios (dodging arrest vs. court-mandated rehab) with no clear causal mechanism linking them.",
+      "cause": "Lindsay Lohan checked into California's Betty Ford Center rehab facility late Thursday , dodging arrest after whirlwind ",
+      "effect": "Actress Lindsay Lohan finally checked into court - mandated rehab at the Betty Ford Center late Thursday , after hiring "
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "A is a specific instance of B, and the fall directly caused the death.",
+      "cause": "A 36 - year - old Australian climber is dead after falling about 150 metres at Aoraki Mount Cook .",
+      "effect": "Climber dead after Aoraki Mount Cook fall"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "The prosecutor's statement (B) is a reaction to the lawyer's claim (not directly A) and lacks a clear causal mechanism linking A to B.",
+      "cause": "\u201c The \u201c Mean Girls \u201d star fooled an L . A Superior Court judge , a Santa Monica prosecutor and apparently her own lawyer",
+      "effect": "Prosecutor Terry White told The Post a couple hours after a court hearing \u2014 where Lohan \u2019 s lawyer Mark Heller said she "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A and B involve different individuals, distinct crimes, and separate jurisdictions with no shared causal mechanism or temporal linkage.",
+      "cause": "He was given two extra life sentences after being convicted of stabbing his wife and another person in 1999 while she vi",
+      "effect": "Comeaux was serving a sentence of life in prison for a 1998 aggravated sexual assault conviction in Brazos County , nort"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Events A and B occur at different locations (Mt Cook vs Mt Sefton Bivvy) with no direct causal mechanism linking the deaths to the specific rescue failure incident.",
+      "cause": "Two men have died in separate climbing accidents at Mt Cook this weekend .",
+      "effect": "The climber fell in fading light yesterday near the Mt Sefton Bivvy , and rescue teams were unable to reach him or his c"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The thieves' forced entry via vehicle enabled direct access to steal the valuables, establishing a plausible causal mechanism.",
+      "cause": "In the early hours of Monday , thieves rammed a 4x4 vehicle through the windows of an upmarket jewellery store near the ",
+      "effect": "They made off with 2m euros ( \u00a31 . 7m ; $2 . 6m ) in gems and watches ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Event A describes observations of a bombing's aftermath, while event B is the confirmed bombing. A is the effect of B, not the cause.",
+      "cause": "A reporter heard a large explosion in the Yida refugee camp , then saw a crater about two metres wide , an unexploded bo",
+      "effect": "A refugee camp in South Sudan's Unity state was bombed on Thursday , South Sudan officials and witnesses said , threaten"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve distinct actors (different perpetrators and victims) with no direct causal mechanism or temporal linkage specified.",
+      "cause": "An 18 - year - old gang member has confessed to killing a pregnant mom , who died on Friday as she shielded a group of c",
+      "effect": "In addition to Zurana Horton - who was a mother of 12 - another mom and an 11 - year - old girl were wounded by rooftop "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "Event A (casualties report) is likely an effect of event B (bombing), not a cause; no plausible mechanism exists for A to cause B.",
+      "cause": "Our reporter says he did not see any casualties , but Mr Lang , the commissioner of Pariang county in Unity state , said",
+      "effect": "Sudan 'bombs refugees' in South Sudan's Unity state"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A and B involve different defendants (gang member vs. Orozco), distinct victims, and separate incidents with no plausible causal mechanism linking them.",
+      "cause": "A Superior Court jurty in Norwalk today convicted a Hawaiian Gardens gang member of murdering L . A . County Sheriff's D",
+      "effect": "Orozco was also convicted of the June 20 , 2005 attempted murder of a man shot in the back while doing yard work at a ho"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "Events share a region (Athens) but lack a direct causal mechanism; B's trigger (workers' deaths) is unrelated to A's actors (police vs. anarchists) and lacks temporal consistency.",
+      "cause": "At the time of writing battles continue to rage in the inner city , while news broadcasts claim the police is mobilising",
+      "effect": "After the tragic death of the three workers made the round of Athens , new clashes started to spread in the Greek capita"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "Events occur in different regions with no plausible causal mechanism.",
+      "cause": "Four men rammed their car into an upmarket jewellery store in central Paris on Monday , smashing the shop window and mak",
+      "effect": "The heist near the upscale Place Vend\u00f4me is the latest to hit France after a spate of high - profile robberies in the so"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Events A and B involve different rounds (6th vs. 3rd) and distinct actions (punches vs. chants), with no plausible causal mechanism linking them beyond coincidental names.",
+      "cause": "The champion cornered Thompson toward the end of the sixth , and landed punches to the head though no single blow appear",
+      "effect": "Vitali was in his brother's corner as usual , and acted as cheerleader in the third round , urging on fans in the footba"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.7,
+      "reason": "The earthquake could have caused infrastructure damage or debris blocking roads, leading to traffic jams and injuries, though the exact causal chain remains speculative.",
+      "cause": "The U . S . Geological Survey said the magnitude 6 . 1 quake struck at a depth of 10 kilometers ( 6 miles ) and its epic",
+      "effect": "\"Many people were injured but it is difficult to evacuate them due to traffic jams . \""
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.8,
+      "reason": "Billy King's decision to replace O'Brien with Cheeks directly enabled Cheeks' acceptance of the role, creating a plausible causal chain.",
+      "cause": "Billy King spun the 76ers' head coach revolving door again yesterday , pushing out Jim O'Brien after just one season and",
+      "effect": "Cheeks said he would be , and King called him again yesterday and reached a deal after notifying O'Brien of his decision"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B are likely effects of the same underlying event (a quake), not a causal chain from A to B.",
+      "cause": "In neighbouring Central Aceh district , 10 people were killed , 140 were injured and about 1 , 500 houses and buildings ",
+      "effect": "The quake also triggered landslides and caused hundreds of people to be evacuated to 10 temporary shelters ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A describes destruction of specific villages, while B describes an earthquake and aftershocks causing panic; there is no plausible mechanism for destruction causing seismic events.",
+      "cause": "According to the same agency , the Deyrestan village saw serious destruction , while Tonban and Goursin were all but des",
+      "effect": "The main temblor was followed by at least four major aftershocks , with magnitudes ranging from 3 . 6 to 4 . 3 , which i"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "B is a response to a prosecutor's objection, not directly caused by A.",
+      "cause": "Mark Jay Heller told a judge that Lohan was settling in at Morningside Recovery and argued that the actress should be al",
+      "effect": "\u201c My client is ensconced in the bosom of that facility right now , \u201d Heller argued after a prosecutor objected to Lohan "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A (riot) did not cause B (gathering); the gathering preceded the riot and was the cause.",
+      "cause": "Brooklyn vigil for slain teen killed by NYPD snowballs into full blown riot",
+      "effect": "Dozens gathered to remember 16 - year - old Kimani Gray ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.8,
+      "reason": "The discovery of the bodies (A) likely prompted the subsequent arrest of Jenkin (B) as part of an investigation into the incident.",
+      "cause": "The bodies of Ms McMeekin and Miss Jenkin , were found in their house in Newton Street , Millom , on Saturday about 8 . ",
+      "effect": "Jenkin was arrested at Millom Pier around 9 . 35am ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve distinct individuals, locations, and legal contexts with no plausible causal mechanism or shared actors.",
+      "cause": "LaCalamita is charged with first - degree murder in the death of Kafoury , 63 , of Warren .",
+      "effect": "Detroit Office Shooter Charged With Murder , Attempted Murder"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Event A lacks specific actors, locations, or targets, making it impossible to establish a plausible causal link to the specific bombing in B without speculative assumptions.",
+      "cause": "At least four bombs were reportedly dropped .",
+      "effect": "Breaking News : Sudan Bombs Yida Refugee Camp in South Sudan"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.9,
+      "reason": "Event B is a subset of Event A, describing one of the bombs dropped in A detonating, implying a direct causal link through the same bombs and locations.",
+      "cause": "Four bombs were dropped within just a few moments - two landed inside the camp itself , while the other two bombs were d",
+      "effect": "Of the bombs that landed inside the camp , one detonated about a quarter mile from the NP compound ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "The denial of a strike (A) does not plausibly cause the absence of casualties (B) as the casualty count depends on actual strike execution, not denial claims.",
+      "cause": "Sudan's armed forces denied they carried out the strike .",
+      "effect": "There were no immediate reports of any casualties ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B are parts of the same event reported differently.",
+      "cause": "Ryan Boyette , a former aid worker who lives in Sudan who is now leading a team of 15 citizen journalists , said he talk",
+      "effect": "One of the bombs landed in a school yard where about 300 students were attending class , but the bomb did not explode , "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B share the keyword 'provisional trial date' but lack explicit linkage to the same case, actors, or causal mechanism.",
+      "cause": "The case was heard in his absence , and a provisional trial date was set for October 28 with a duration of three days .",
+      "effect": "A PROVISIONAL trial date has been set in the case of a son accused of killing his mother , sister and pet dog in Millom "
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.9,
+      "reason": "Event A (earthquake) directly caused the damage described in B, sharing the same location and causal mechanism.",
+      "cause": "Ten people were killed and at least 50 injured when an earthquake razed mud - brick villages on the Persian Gulf island ",
+      "effect": "Earthquake Levels Villages on Iranian Island of Qeshm"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Event A lacks specific actors/regions linking to Sudan's actions in Unity state, and no causal mechanism is established beyond speculative keyword overlap.",
+      "cause": "Five bombs were dropped , of which four exploded , they told our correspondent .",
+      "effect": "Sudan 'bombs refugees' in South Sudan's Unity state"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "Event A (being added to the list) could not have caused event B (the escape), as the escape occurred first and led to A.",
+      "cause": "Texas Prison Escapee Added to U . S . Marshals '15 Most Wanted' List",
+      "effect": "During the escape , Arcade Joseph Comeaux , Jr . allegedly produced a weapon and fired upon two correctional officers , "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A describes Comeaux's potential to escape (post-imprisonment), while B details his prior imprisonment; causation is implausible as imprisonment precedes escape.",
+      "cause": "Described as a 6 - feet tall and weighing approximately 200 pounds , Lyons warned that Comeaux knows the area where he e",
+      "effect": "He initially was imprisoned on February 1979 on three 10 - year sentences for rape of a child , aggravated rape of a chi"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B share no explicit geographic or temporal linkage, and the causal mechanism (earthquake-induced destruction) is speculative without confirmed location overlap.",
+      "cause": "According to the same agency , the Deyrestan village saw serious destruction , while Tonban and Goursin were all but des",
+      "effect": "The main temblor was followed by at least four major aftershocks , with magnitudes ranging from 3 . 6 to 4 . 3 , which i"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B lack direct causal mechanism or shared actors; B's statement could apply to unrelated legal matters.",
+      "cause": "Williams was initially pulled over for speeding on a freeway outside downtown .",
+      "effect": "The team \u2019 s general manager , A . J . Smith said that \u201c we \u2019 ll continue to monitor the situation and let the legal pro"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Jenkin's absence due to safety risks directly caused the court to proceed without him and set a trial date, with a clear causal mechanism and consistent timing.",
+      "cause": "Jenkin was due to appear via videolink from HMP Preston , but did not do so as he was considered a risk to his own safet",
+      "effect": "The case was heard in his absence , and a provisional trial date was set for October 28 with a duration of three days ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B describe the same underlying event (Lindsay transferring to Cliffside rehab) from different angles, with no distinct causal mechanism or temporal lag to distinguish them.",
+      "cause": "According to a report from TMZ published this week ( June 13 ) , the Mean Girls actress has had enough of the Palm Sprin",
+      "effect": "Lindsay hasn't messed around in getting to the new facility either and she is reportedly already a patient of the Cliffs"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "A and B describe the same incident with Hiller's shooting rampage directly causing the admissions of killings and injuries.",
+      "cause": "Hiller told homicide detectives that her mounting frustration finally culminated in September , when she went on a shoot",
+      "effect": "In her statement , Hiller admitted killing two coworkers and seriously wounding a third ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "Event B (escape during transport) directly caused Event A (being on the Most Wanted list) as the escape necessitates the fugitive status.",
+      "cause": "Last week's escapee from the Texas prison system is still at large and is now on the U . S . Marshal Service's \"Most Wan",
+      "effect": "He escaped last week while being transported from a prison in Huntsville to one in Beaumont , Texas ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "No shared actors, regions, or causal mechanism linking the witness's courtroom action to Zurana Horton's death.",
+      "cause": "After the witness , who covered his face with a hoodie , was heard in an empty courtroom , the judge ruled he can testif",
+      "effect": "Zurana Horton , 34 , was killed on Oct . 21 , 2011 while walking near an intersection in Brownsville after 2 p . m ."
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.9,
+      "reason": "A (communication issues) directly led to B (delayed fix by Telecom Egypt) through their responsibility.",
+      "cause": "\"This has affected and continues to affect communications especially in parts of Alexandria and Suez governorates , \" he",
+      "effect": "\"We have not been told when it will be fixed yet , it is in the hands of Telecom Egypt ."
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "SEACOM's repair mobilization directly responds to the cable system failure, with a plausible mechanism and timing consistent with the reported downtime.",
+      "cause": "The cable system went down on Saturday 8 October 2011 , and initial feedback suggests that the downtime may last for a f",
+      "effect": "A repair vessel has been notified of the call - out and mobilization will occur immediately once permits are received , "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B describe separate convictions with distinct charges (stabbing wife vs. sexual assault of a child and weapon assault), lacking a direct causal mechanism or shared specific events.",
+      "cause": "According to Texas authorities , the weapons conviction stemmed from a 1999 incident where he stabbed his wife 17 times ",
+      "effect": "He was in prison after being convicted of aggravated sexual assault of a child and aggravated assault with a deadly weap"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 1.0,
+      "reason": "A and B describe the same event, not a causal relationship.",
+      "cause": "Texas convict Arcade Joseph Comeaux Jr . , riding in wheelchair , pulls gun on guards , escapes on foot",
+      "effect": "Comeaux was in a wheelchair Monday when he pulled a gun on two guards during a transfer from a unit in Huntsville to one"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "A and B are the same underlying event reported by the refugees.",
+      "cause": "The refugees said the plane had circled before launching two bombing raids .",
+      "effect": "Five bombs were dropped , of which four exploded , they told our correspondent ."
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The general manager's statement is a direct organizational response to the player's arrest, establishing a plausible causal mechanism.",
+      "cause": "Jamal Williams , the defensive tackle for the San Diego Chargers was arrested on suspicion of drunk driving early mornin",
+      "effect": "The team \u2019 s general manager , A . J . Smith said that \u201c we \u2019 ll continue to monitor the situation and let the legal pro"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Event A (2023 earthquake) cannot causally affect Event B (2004 tsunami) due to the 19-year temporal gap and lack of plausible geological mechanism for such a lag.",
+      "cause": "The U . S . Geological Survey said the magnitude 6 . 1 quake struck at a depth of 10 kilometers ( 6 miles ) and its epic",
+      "effect": "In 2004 , a huge earthquake off Aceh triggered a tsunami that killed 230 , 000 people across Asia ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B lack shared actors or explicit causal mechanism; Ortiz's death is not directly linked to the deputy's shooting in the provided context.",
+      "cause": "A 35 - year - old sheriff \u2019 s deputy working with an anti - gang unit was killed Friday when he knocked on the door of a",
+      "effect": "Ortiz probably died instantly , Waldie said ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "Event A (the shooting) directly caused the death of the woman described in event B.",
+      "cause": "An accounting firm employee who was fired last week shot and killed a woman and wounded two men Monday at the suburban D",
+      "effect": "Police said the person killed was a 63 - year - old woman from Warren but would not name her ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve distinct actors (rioters/police vs. nationwide strike participants) and unrelated causal mechanisms; the strike's economic grievances lack direct connection to the riot's immediate violence.",
+      "cause": "Tear gas drifted across the city center as rioters hurled paving stones and fire bombs at police .",
+      "effect": "Tens of thousands of people took to the streets in a nationwide strike to protest new taxes and government spending cuts"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": null,
+      "reason": "no JSON in output",
+      "cause": "Lindsay Lohan Checks Into Court - Ordered Rehab",
+      "effect": "Lindsay Lohan's lawyer says the actress checked into rehab on Thursday , but the facility has not been officially sancti"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B describe the same event with additional context in B.",
+      "cause": "Lindsay Lohan checks into rehab to begin 90 - day stint , lawyer says",
+      "effect": "Lindsay Lohan has checked into a rehab facility to begin a 90 - day court - ordered stint , handed down as part of a sen"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Event B is a direct consequence of resolving the outage described in Event A, with the same actor (SEACOM) involved.",
+      "cause": "( Tue , 16 Aug 2011 ) This morning one of the Wits Internet Service providers , SEACOM , experienced an outage affecting",
+      "effect": "The service is now back online ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "Events A and B share the same naval ship and region but lack explicit temporal linkage or causal mechanism to confirm A caused B.",
+      "cause": "Indian Naval Ship Sukanya , presently deployed on anti - piracy patrols in the Gulf of Aden under the operational contro",
+      "effect": "Indian Naval Ship Interdicts Three Pirate Vessels In A Single Operation"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Event A (Seacom operations restored) likely resolved the issue mentioned in B (12-day repair estimate), but B is a prediction/premise, not a consequence of A.",
+      "cause": "Seacom operations fully restored : 4 November 2011",
+      "effect": "Initial indications were that the break would take 12 days to fix ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "The major fire at the supermarket directly necessitated the involvement of the fire crews from Tiverton and Cullompton.",
+      "cause": "Major fire at supermarket",
+      "effect": "FIRE crews from Tiverton and Cullompton were this morning called in to help fight a major blaze at the Waitrose supermar"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.5,
+      "reason": "Both events involve Lindsay Lohan and Morningside Recovery, with B describing her early departure from the facility mentioned in A, suggesting A's rehab sentence included her leaving after a short stay.",
+      "cause": "She served another mandatory rehab sentence at the treatment center , although her stay there was not without drama .",
+      "effect": "Heller told a judge during a hearing Thursday morning that Lohan had checked in to the Morningside Recovery rehab facili"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.7,
+      "reason": "A plausible causal mechanism exists where dropping bombs could lead to an explosion and an unexploded bomb, though the presence of a white aircraft introduces uncertainty.",
+      "cause": "At least four bombs were reportedly dropped .",
+      "effect": "A Reuters correspondent reported hearing a large explosion , then saw \"a crater about two metres ( 6 . 6 feet ) wide , a"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "Airport damage cannot cause an earthquake.",
+      "cause": "The island's airport was also damaged .",
+      "effect": "A powerful earthquake hit southern Iran on Sunday , causing major destruction in seven villages and killing 10 people an"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A is aftershocks following B's main earthquake, so A cannot cause B.",
+      "cause": "The main temblor was followed by at least four major aftershocks , with magnitudes ranging from 3 . 6 to 4 . 3 , which i",
+      "effect": "A 5 . 9 magnitude earthquake has leveled seven villages in Iran's southern area , killing 10 persons and wounding other "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "No direct causal link; events involve different entities without established mechanism.",
+      "cause": "( Tue , 16 Aug 2011 ) This morning one of the Wits Internet Service providers , SEACOM , experienced an outage affecting",
+      "effect": "TENET will continue to monitor and ensure that it is stable however , but from the looks of things traffic should now be"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "No direct link between the deputy's killer being held and the parolee's location; speculative connection.",
+      "cause": "Deputy's Alleged Killer Held",
+      "effect": "A 27 - year - old parolee is found 'cowering in a bathtub' near the house where Jerry Ortiz had been shot in the head a "
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.7,
+      "reason": "The riots and protests in A created an environment where escalated violence, including targeted attacks like the fire-bombing in B, could plausibly occur.",
+      "cause": "Hooded youths hurled petrol bombs at stores and businesses in the center of the capital Athens and demonstrators tried t",
+      "effect": "A fire - bomb attack on a bank in Greece killed at least three people Wednesday as police fought pitched battles with st"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B describe the same event (discovery of the same individuals in the same location) reported differently, not a causal relationship.",
+      "cause": "Police were called to the family's terraced house in Millom , Cumbria , at 8 . 40am on Saturday and found the bodies of ",
+      "effect": "His sister Katie Jenkin , 20 , and mother Alice McMeekin , 58 , were found dead in a home in Millom , Cumbria"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The police killing of an armed teenager in Brooklyn directly caused subsequent anger in East Flatbush, sharing a specific region and plausible causal mechanism.",
+      "cause": "First came the shooting : an armed teenager killed by police officers on a darkened Brooklyn street .",
+      "effect": "Anger in East Flatbush Persists Over Teenager \u2019 s Killing by the Police"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.8,
+      "reason": "The earthquake in Banda Aceh likely caused structural damage in central Aceh through seismic activity.",
+      "cause": "The quake appears to have shaken the provincial capital of Banda Aceh , which is located at the northern tip of the Suma",
+      "effect": "\"I see many houses were damaged and their roofs fell onto some people , \" central Aceh district resident Bensu Elianita "
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The cable fault in A disrupted Seacom's service, necessitating alternative routes in B, with a plausible causal mechanism and consistent temporal relationship.",
+      "cause": "Seacom started to experience problems on Saturday , 8 October 2011 , which it said was caused by a problem on a cable be",
+      "effect": "Seacom announced that it has fully restored all its customers on alternative routes"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 1.0,
+      "reason": "A and B describe the same heist event, with B being the police report of A.",
+      "cause": "The heist near the upscale Place Vendome is the latest to hit France after a spate of high - profile robberies in the so",
+      "effect": "The police source , who wished to remain anonymous , said the men drove a large 4\u00d74 car into the store in the early hour"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Event A (thieves ramming an SUV into the store) directly enabled event B (theft and arson) through the same actors, location, and plausible sequence of actions.",
+      "cause": "At around 4 : 30 a . m . local time ( 11 . 30 p . m . ET ) the thieves rammed an SUV into the front of the Casty store ,",
+      "effect": "After scooping up jewelry and watches estimated to be worth 2 million euros ( $2 . 6 million ) the thieves reversed thei"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B are the same underlying event reported differently.",
+      "cause": "Ryan Boyette , a former aid worker who lives in Sudan who is now leading a team of 15 citizen journalists , said he talk",
+      "effect": "One of the bombs landed in a school yard where about 300 students were attending class , but the bomb did not explode , "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "No clear causal mechanism; A and B may be related events but not causally linked.",
+      "cause": "A candle light vigil turned violent Monday night in East Flatbush , Brooklyn .",
+      "effect": "Dozens gathered to remember 16 - year - old Kimani Gray ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B describe the same underlying event (a high-end Paris store robbery) with slight differences in detail, but the fire in A is not a necessary component of B's description, making the causal link speculative.",
+      "cause": "After scooping up jewelry and watches estimated to be worth 2 million euros ( $2 . 6 million ) the thieves reversed thei",
+      "effect": "A smash - and - grab on a high end Paris store saw four robbers make off with jewelry and watches valued at over $2 . 6 "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B are separate events with no direct causal link.",
+      "cause": "Teen Arrested in Shooting of Hero Brooklyn Mom",
+      "effect": "In addition to Zurana Horton - who was a mother of 12 - another mom and an 11 - year - old girl were wounded by rooftop "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A describes a characteristic of B, not a causal relationship; B could exist without A's specific timing.",
+      "cause": "The entire robbery was over in a matter of minutes .",
+      "effect": "Two million euro jewellery heist in central Paris"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "Event B is a direct confirmation of the network issues causing event A, not a result of A itself.",
+      "cause": "Numerous broadband users complained about international connectivity problems this morning , caused by problems on the S",
+      "effect": "\"We can confirm that SEACOM is currently experiencing problems on their network ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "Event A describes a fugitive status, while event B describes an escape from prison; the escape (B) likely caused the fugitive status (A), not the reverse.",
+      "cause": "Convicted Child Molestor Arcade Joseph Comeaux Jr . On The Lam in Texas",
+      "effect": "A convicted child molester who was supposedly confined to a wheelchair overpowered two prison guards today , handcuffed "
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The riots triggered by Kimani Gray's shooting directly led to the subsequent arrests in East Flatbush, with consistent regional and temporal alignment.",
+      "cause": "Enraged protesters battle cops in Brooklyn streets during third night of rioting after it's revealed that 16 - year - ol",
+      "effect": "As fights between cops and angry teens erupted in East Flatbush , 46 were arrested Wednesday night ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 1.0,
+      "reason": "A and B describe the same event, with B providing additional details about the location and date.",
+      "cause": "Wladimir Klitschko retained his WBA , IBF and WBO heavyweight title belts by stopping American challenger Tony Thompson ",
+      "effect": "The Ukrainian world champion extended his unbeaten run to eight years by overcoming 40 - year - old Thompson in Berne , "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B likely describe the same event (capture of a fugitive), but the names do not match, and the chain of causation relies on speculative identification of the salesman's tip as the direct cause of B.",
+      "cause": "A convicted sex offender who was the subject of a weeklong manhunt after pulling off a daring escape during a prison tra",
+      "effect": "A hungry , wet and barefoot Arcade Joseph Comeaux Jr . was caught in northeast Houston , about 25 miles northwest of whe"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "The denial (B) is a separate statement from the reported event (A), lacking a direct causal mechanism or shared actors/organizations.",
+      "cause": "A Reuters correspondent reported hearing a large explosion , then saw \"a crater about two metres ( 6 . 6 feet ) wide , a",
+      "effect": "A SAF spokesman denied the attack occurred ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B share keywords but lack a specific causal mechanism or temporal link to establish plausibility.",
+      "cause": "RIP LA County Sheriff Deputy Jerry Ortiz",
+      "effect": "Another peace officer has been gunned down in cold blood ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B share geographic regions but lack a specific causal mechanism or temporal sequence to establish plausibility.",
+      "cause": "Four men drove a 4x4 through the front window of the store on Rue de Castiglione , before making off with the jewellery ",
+      "effect": "The heist near Place Vendome is the latest to hit France after a spate of high - profile robberies in the southern resor"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.95,
+      "reason": "A and B describe the same event (the deputy's fatal shooting) with B being a direct quote from authorities explaining the mechanism of A, making them the same underlying event reported differently.",
+      "cause": "A 35 - year - old sheriff \u2019 s deputy working with an anti - gang unit was killed Friday when he knocked on the door of a",
+      "effect": "\u201c Someone came out either nearby or from the residence and put a bullet through his head , \u201d Waldie said ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A and B are the same underlying event reported differently.",
+      "cause": "Deputy Jerry Ortiz was shot and killed after knocking on a door during an investigation .",
+      "effect": "As he spoke to the woman at the door of the apartment , the suspect in the previous day's shooting appeared and shot him"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.9,
+      "reason": "The Indian warship's interception of pirates (A) plausibly caused the detection of suspicious boats (B) as part of the same attack attempt.",
+      "cause": "An Indian warship on Thursday intercepted three boats with 26 Somali pirates in the Gulf of Aden and foiled an attack on",
+      "effect": "INS Sukanya detected five suspicious boats , speedily approaching the merchant vessels that the warship was escorting th"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "B is a specific instance of the series of thefts mentioned in A, but the events are not causally linked; A is an investigation into B, not a cause.",
+      "cause": "French police are investigating a daring jewellery robbery in Paris - the latest in a series of high - profile thefts in",
+      "effect": "In the early hours of Monday , thieves rammed a 4x4 vehicle through the windows of an upmarket jewellery store near the "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A and B are the same event reported differently.",
+      "cause": "Plane bombs South Sudan refugee camp - witness",
+      "effect": "A refugee camp was the target of an air strike in South Sudan's Unity state on Thursday , less than 50 km ( 30 miles ) f"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B describe different events involving Thompson and different outcomes, making causation implausible.",
+      "cause": "The Ukrainian champion dropped Thompson again in the sixth , and referee Sam Williams gave the challenger a standing cou",
+      "effect": "In 2008 , Klitschko stopped Thompson in the 11th round ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A and B are the same underlying event reported differently.",
+      "cause": "Gunman kills 1 , wounds 2 at accounting office",
+      "effect": "An accounting firm employee who was fired last week shot and killed a woman and wounded two men Monday at the suburban D"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A is the escape event, and B describes the method used to escape, so B caused A, not the other way around.",
+      "cause": "Comeaux escaped Monday morning as transport officers tried to move him in a TDCJ van from the Estelle prison unit in Hun",
+      "effect": "He put on one officer's gray uniform and black boots , then stole a 12 - gauge shotgun and two semi - automatic pistols "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B share the actor 'Thompson' but lack a specific causal mechanism; 'not so easy to box' is vague and could correlate with fight duration without directly causing the 11th-round stoppage.",
+      "cause": "\"Thompson was not so easy to box .",
+      "effect": "In 2008 , Klitschko stopped Thompson in the 11th round ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.7,
+      "reason": "The arson suspicion (A) directly caused the fire (B), which occurred a week after the dissolution, but the dissolution itself is not a causal factor.",
+      "cause": "Arson suspected in fire that destroyed Alaska's Mat - Maid dairy",
+      "effect": "Only about a week after Alaska officials formally moved to dissolve the last entity to run the historic Matanuska Maid C"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A peaceful vigil turning into a riot lacks a direct causal mechanism linking it to a specific shooting incident involving Kimani Gray, with no shared actors or regions specified.",
+      "cause": "\u201c Tonight was a peaceful vigil that devolved into a riot , \u201d Williams wrote .",
+      "effect": "Sixteen - year - old Kimani Gray was shot and killed on Saturday night after pointing a gun at two plainclothes officers"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.8,
+      "reason": "A's arson is the likely cause of B's fire, as both events refer to the same fire at the church.",
+      "cause": "Arson is likely , given the fact that the building was without electrical or gas connections and the fire broke out at 3",
+      "effect": "When the church fire destroyed church records , I suspected foul play , but knew that it was probably just chance ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve different attorneys (Shawn Holley vs. Mark Jay Heller) with no direct causal mechanism linking Lohan's rehab decision to her decision to distance from Heller.",
+      "cause": "Lindsay Lohan rehires longtime lawyer Shawn Holley , heads to rehab",
+      "effect": "It seems Lindsay Lohan has had enough of New York attorney Mark Jay Heller ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve separate legal cases with no demonstrated causal mechanism or shared actors beyond being part of the same broader investigation.",
+      "cause": "Andrew Lopez was found guilty of second - degree murder and two counts of first - degree assault in the death of Zurana ",
+      "effect": "Jury deliberations are still underway for the second suspect , Jonathan Carrasquillo ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Firing O'Brien directly caused Cheeks to be appointed as the new coach, making B a direct consequence of A.",
+      "cause": "In a surprising move nearly three weeks following the end of their season , the Sixers fired Jim O'Brien on Monday after",
+      "effect": "Cheeks will be introduced as Philadelphia's 21st head coach at a Tuesday news conference ."
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Event B describes the method used in the jewelry heist (A), establishing a direct causal mechanism where the heist caused the reported actions.",
+      "cause": "Paris Store Hit by $2 . 6 Million Jewelry Heist",
+      "effect": "A police source reported that the men drove a large four - by - four car into the store in the early hours of the mornin"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The cable break (A) directly caused the repair duration (B) as the disruption necessitated a 12-day fix, sharing the same incident and causal mechanism.",
+      "cause": "All Seacom traffic to Europe was affected by the break which happened on 8 October 2011 on one of their Mediterranean ba",
+      "effect": "Initial indications were that the break would take 12 days to fix ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "The smuggling accusation (B) is an independent action taken by Comeaux during his incarceration (A), but there is no direct causal mechanism linking his sentencing to the specific smuggling act.",
+      "cause": "Arcade Joseph Comeaux Jr . is serving three life sentences .",
+      "effect": "Comeaux is accused of using a gun which was smuggled in to him for the escape ."
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A is a legal proceeding for the event causing B, not the cause itself.",
+      "cause": "Two accused gangbangers went on trial Wednesday for tragically killing a mother of 12 as they were spraying bullets from",
+      "effect": "The 34 - year - old mother was struck in the chest from a bullet that ricocheted off a fence in her Brownsville neighbor"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Comeaux's gunfire during the transfer directly forced the guards to drive to Baytown, enabling him to seize their weapons and handcuff them, establishing a clear causal mechanism.",
+      "cause": "Comeaux , 49 , was in a wheelchair Nov . 30 when he pulled a gun on two guards and fired it during a transfer from a pri",
+      "effect": "The guards , who were unharmed , were forced to drive to the Baytown area , where Comeaux took their weapons , handcuffe"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B describe the same event with overlapping details.",
+      "cause": "Shooting at Accounting Firm Leaves Woman Dead and 2 Hurt",
+      "effect": "A 63 - year - old woman and two men , ages 47 and 48 , were shot , the police said ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Event A (protesters torching a Greek bank) directly caused event B (deaths in a burning bank during protests), with a clear causal mechanism (arson leading to fire-related fatalities) and no plausible alternative explanation for B's occurre",
+      "cause": "3 dead after protesters torch Greek bank",
+      "effect": "Three people died in a burning bank as tens of thousands of protesters took to the streets of Athens during a general st"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 1.0,
+      "reason": "A and B describe the same event, not a causal relationship.",
+      "cause": "Texas escapee now on U . S . Marshal's most wanted list",
+      "effect": "Last week's escapee from the Texas prison system is still at large and is now on the U . S . Marshal Service's \"Most Wan"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Klitschko's tactical actions directly caused Thompson's defeat in the described combat scenario.",
+      "cause": "Klitschko utilized good ring smarts and superior punching power to systematically break Thompson down .",
+      "effect": "Thompson was trying his best to survive , but then a vicious two - handed assault sent Thompson down for the second time"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve distinct individuals, no causal mechanism is evident, and the events could plausibly be unrelated incidents.",
+      "cause": "John Jenkin , 23 , was arrested near the terraced house where Alice McMeekin , 58 , and Katie Jenkin , 20 , and a dead d",
+      "effect": "A goth was being questioned on suspicion of murder yesterday after his mother and sister were found dead at home ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A and B are the same event reported differently.",
+      "cause": "Ryan Boyette , a former aid worker who lives in Sudan who is now leading a team of 15 citizen journalists , said he talk",
+      "effect": "Sudan Bombs South Sudanese Refugee Camp , Reports Say"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A is a report of B, not a cause.",
+      "cause": "The police source , who wished to remain anonymous , said the men drove a large four - by - four car into the store in t",
+      "effect": "Ram - raiders hit Paris jewellery store for \u20ac2m"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A (arrest) is a consequence of B (shooting), not a cause; the events are linked by the same perpetrator and victim but lack a direct causal mechanism from A to B.",
+      "cause": "Teen Arrested in Shooting of Hero Brooklyn Mom",
+      "effect": "An 18 - year - old gang member has confessed to killing a pregnant mom , who died on Friday as she shielded a group of c"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A is the consequence of B, not the cause.",
+      "cause": "Kraft Shooting : Yvonne Hiller Charged With Two Counts Of Murder",
+      "effect": "A Kraft Foods plant worker who had been suspended for feuding with colleagues , then escorted from the building , return"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B describe separate naval engagements against Somali pirates in the Gulf of Aden without clear causal linkage or shared specific actors/organizations.",
+      "cause": "MUST SEE : Navy pins down Somali pirates in heroic face - off",
+      "effect": "Indian Naval Ship Sukanya , deployed on anti - piracy patrols in the Gulf of Aden under the operational control of the W"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.9,
+      "reason": "The shooting likely triggered public anger leading to subsequent protests and riots.",
+      "cause": "First came the shooting : an armed teenager killed by police officers on a darkened Brooklyn street .",
+      "effect": "Then came the anger : a Monday evening vigil marred by an unruly young mob thrashing its way through local businesses ; "
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A 3.8 magnitude earthquake is unlikely to cause power outages in distant rural areas without evidence of direct infrastructure damage or proximity.",
+      "cause": "The seismological bases of Tehran University registered a quake measuring 3 . 8 on the Richter scale at 09 : 10 hours ( ",
+      "effect": "The earthquake knocked down power in rural areas , sinking them into darkness ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "Event B describes a non-appearance due to danger assessment, which is unrelated to the trial date setting in Event A.",
+      "cause": "TRIAL DATE SET FOR MAN ACCUSED OF DOUBLE MURDER IN MILLOM",
+      "effect": "John Jenkin was due to appear via video link at Preston Crown Court today but didn't because he's currently considered t"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B share keywords (pirates, boats, merchant vessels) but lack a specific causal mechanism; the interception of pirates in A does not plausibly explain the detection of suspicious boats in B.",
+      "cause": "An Indian warship on Thursday intercepted three boats with 26 Somali pirates in the Gulf of Aden and foiled an attack on",
+      "effect": "INS Sukanya detected five suspicious boats , speedily approaching the merchant vessels that the warship was escorting th"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B share no direct causal mechanism; B's unlicensed facility and shopping activity are unrelated to A's deception about rehab check-in.",
+      "cause": "\u201c The \u201c Mean Girls \u201d star fooled an L . A Superior Court judge , a Santa Monica prosecutor and apparently her own lawyer",
+      "effect": "Unfortunately , Morningside is unlicensed and photogs snapped her shopping for gadgets at the very moment of her alleged"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A is the release of a video as part of a trial, while B describes the content of that video (the incident itself). The release (A) does not causally produce the video's content (B); the video's existence is due to the incident, not the tria",
+      "cause": "Prosecutors have released new video in the trial of two men accused of killing a Brownsville mother of 12 in Oct . 2011 ",
+      "effect": "The video shows Zurana Horton falling to the ground surrounded by kids in the moments after gunfire erupted outside her "
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "Event A (the gang murder trial) directly caused event B (the prosecutor's statement linking the victim's death to gang violence), as the trial is a legal consequence of the murder and the statement explicitly references the victim's death c",
+      "cause": "Two accused gangbangers went on trial Wednesday for tragically killing a mother of 12 as they were spraying bullets from",
+      "effect": "\"Zurana Horton became a victim of the senseless gang violence that plagues Brooklyn , \" prosecutor Seth Goldman said at "
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A and B share keywords (Somali pirates, Gulf of Aden) but lack specific actor/organization linkage; the causal mechanism is speculative without confirming if A's Navy (unclear) directly caused B's specific incident.",
+      "cause": "MUST SEE : Navy pins down Somali pirates in heroic face - off",
+      "effect": "Indian Naval Ship Sukanya , deployed on anti - piracy patrols in the Gulf of Aden under the operational control of the W"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B lack shared actors, regions, or a plausible causal mechanism; the report describes a potential bomb incident while B involves a military attack, with no direct temporal or contextual linkage.",
+      "cause": "A Reuters correspondent reported hearing a large explosion , then saw \"a crater about two metres ( 6 . 6 feet ) wide , a",
+      "effect": "The Sudan Armed Forces , or SAF , attacked a refugee camp in South Sudan at 2 : 53 p . m . local time today ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "The SAF's denial of an attack (B) is not directly caused by the Reuters report (A), as the denial could independently occur without the report, and the causal mechanism remains speculative.",
+      "cause": "A Reuters correspondent reported hearing a large explosion , then saw \"a crater about two metres ( 6 . 6 feet ) wide , a",
+      "effect": "A SAF spokesman denied the attack occurred ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "Event A's arrests and Event B's riots are linked by region but lack a direct causal mechanism; B's trigger is the shooting of Kimani Gray, not the arrests in A.",
+      "cause": "As fights between cops and angry teens erupted in East Flatbush , 46 were arrested Wednesday night .",
+      "effect": "Enraged protesters battle cops in Brooklyn streets during third night of rioting after it's revealed that 16 - year - ol"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B involve distinct individuals and events with no demonstrated causal connection or shared actors.",
+      "cause": "Last week's escapee from the Texas prison system is still at large and is now on the U . S . Marshal Service's \"Most Wan",
+      "effect": "Arcade Joseph Comeaux Jr . is serving three life sentences ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.1,
+      "reason": "A and B involve unrelated events with no plausible causal mechanism or shared specific actors/regions beyond generic locations.",
+      "cause": "He was taken to the County jail where he was booked and released on bail .",
+      "effect": "Williams was pulled over by the California Highway Patrol for speeding in a San Diego freeway ."
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.0,
+      "reason": "A and B are the same underlying event reported differently.",
+      "cause": "Fire at Waitrose supermarket may have been arson",
+      "effect": "Police say it may have been arson ."
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "A and B describe the same individual's actions at the same workplace, with A being a specific instance of the broader rampage described in B.",
+      "cause": "She said she sought out the three coworkers from her shift and opened fire .",
+      "effect": "Hiller told homicide detectives that her mounting frustration finally culminated in September , when she went on a shoot"
+    },
+    {
+      "gold": "no",
+      "pred": "yes",
+      "confidence": 0.9,
+      "reason": "The petrol bomb attack (A) directly caused the fire and deaths described in B, with the protests and strike occurring concurrently as context.",
+      "cause": "A petrol bomb hurled at an Athens branch of the Marfin Investment Bank killed two women and a man who were caught in the",
+      "effect": "Three people died in a burning bank as tens of thousands of protesters took to the streets of Athens during a general st"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "Events A and B occur in the same location but lack a direct causal mechanism; B could exist without A.",
+      "cause": "The shooting occurred about 3 : 10 p . m . in the 12200 block of 223rd Street in Hawaiian Gardens , a working - class ci",
+      "effect": "A Los Angeles County sheriff's deputy interviewing a woman and a man outside a Hawaiian Gardens apartment was fatally sh"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.3,
+      "reason": "A describes Lindsay leaving Betty Ford and entering Cliffside, while B refers to her completing treatment at Betty Ford and deciding it was insufficient. The events are temporally linked but B appears to be the cause of A, not the reverse, ",
+      "cause": "Lindsay hasn't messed around in getting to the new facility either and she is reportedly already a patient of the Cliffs",
+      "effect": "One place Lindsay is finding this particularly difficult though is at the Betty Ford Centre , where the actress has just"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "Event A (court date) could not plausibly cause event B (arrest), as arrests typically precede court dates, not the other way around.",
+      "cause": "Jackson is due in court Feb . 17 .",
+      "effect": "Chargers receiver Vincent Jackson was arrested for investigation of DUI on Jan . 6 , five days before San Diego's playof"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.9,
+      "reason": "The same individual (Joseph Comeaux Jr.) is implicated in both events, and being 'on the lam' (A) plausibly led to his escape from confinement (B) via overpowering guards.",
+      "cause": "Convicted Child Molestor Arcade Joseph Comeaux Jr . On The Lam in Texas",
+      "effect": "A convicted child molester who was supposedly confined to a wheelchair overpowered two prison guards today , handcuffed "
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The shooting at the accounting firm (A) directly caused the casualties at the hospital (B) through the perpetrator's actions, with consistent timing and shared location.",
+      "cause": "A Michigan man shot to death one person and injured two others Monday at the suburban Detroit accounting firm from which",
+      "effect": "A female receptionist died and two men , believed to be \"management level employees , \" underwent surgery for gunshot wo"
+    },
+    {
+      "gold": "yes",
+      "pred": "no",
+      "confidence": 0.5,
+      "reason": "A and B involve different individuals; no causal mechanism or shared context linking them.",
+      "cause": "Last week's escapee from the Texas prison system is still at large and is now on the U . S . Marshal Service's \"Most Wan",
+      "effect": "Arcade Joseph Comeaux Jr . is serving three life sentences ."
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "A and B share the same individual (Yvonne Hiller) and event (the shooting incident), with B being a direct legal consequence of A's alleged actions.",
+      "cause": "The woman who allegedly shot and killed two co - workers in September at the Kraft Foods plant in Northeast Philadelphia",
+      "effect": "At a hearing on Tuesday , assistant district attorney Gail Fairman described 43 - year - old Yvonne Hiller as a \u201c method"
+    },
+    {
+      "gold": "yes",
+      "pred": "yes",
+      "confidence": 0.95,
+      "reason": "The man's intent to kill the manager (A) directly caused the shooting of the receptionist and managers (B) during the same incident.",
+      "cause": "A man fired four days earlier from his job as an accountant walked into his old office , passed by the receptionist and ",
+      "effect": "When Monday's violence had concluded , the receptionist - - Madeline Kafoury - - was shot dead and two managers , Paul R"
+    },
+    {
+      "gold": "no",
+      "pred": "no",
+      "confidence": 0.2,
+      "reason": "A and B lack direct actor/organization linkage; 'opened fire' and 'shooting' are vague keywords without confirmed causal mechanism or temporal consistency.",
+      "cause": "She then opened fire on the others , Philadelphia Homicide Capt . James Clark said .",
+      "effect": "Kraft Shooting : Yvonne Hiller Charged With Two Counts Of Murder"
+    }
+  ]
+}

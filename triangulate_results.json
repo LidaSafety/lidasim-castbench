@@ -1,0 +1,60 @@
+{
+  "per_file": [
+    {
+      "file": "eval_esl_gptoss20b.json",
+      "n_test": 112,
+      "binary_f1": 0.47311827956989244,
+      "tri_f1": 0.6506024096385542,
+      "tri_P": 0.48214285714285715,
+      "tri_R": 1.0,
+      "tri_threshold": 0.05
+    },
+    {
+      "file": "eval_esl_gptoss20b_semantic.json",
+      "n_test": 112,
+      "binary_f1": 0.4666666666666666,
+      "tri_f1": 0.6666666666666666,
+      "tri_P": 0.5098039215686274,
+      "tri_R": 0.9629629629629629,
+      "tri_threshold": 0.55
+    },
+    {
+      "file": "eval_esl_no_patterns.json",
+      "n_test": 112,
+      "binary_f1": 0.4565217391304348,
+      "tri_f1": 0.6625766871165644,
+      "tri_P": 0.4954128440366973,
+      "tri_R": 1.0,
+      "tri_threshold": 0.45
+    },
+    {
+      "file": "eval_esl_qwen35b.json",
+      "n_test": 112,
+      "binary_f1": 0.6711409395973154,
+      "tri_f1": 0.6708860759493671,
+      "tri_P": 0.5096153846153846,
+      "tri_R": 0.9814814814814815,
+      "tri_threshold": 0.2
+    },
+    {
+      "file": "eval_esl_with_maven.json",
+      "n_test": 112,
+      "binary_f1": 0.4318181818181818,
+      "tri_f1": 0.6625766871165644,
+      "tri_P": 0.4954128440366973,
+      "tri_R": 1.0,
+      "tri_threshold": 0.4
+    },
+    {
+      "file": "eval_esl_yes_only.json",
+      "n_test": 112,
+      "binary_f1": 0.4096385542168675,
+      "tri_f1": 0.6506024096385542,
+      "tri_P": 0.48214285714285715,
+      "tri_R": 1.0,
+      "tri_threshold": 0.05
+    }
+  ],
+  "knn_k": 25,
+  "train_frac": 0.3
+}

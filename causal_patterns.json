@@ -1,0 +1,254 @@
+[
+  {
+    "cause": "decommunization in Ukraine",
+    "effect": "full-scale Russo-Ukrainian war",
+    "mechanism": "Decommunization in Ukraine -> full-scale Russo-Ukrainian war: undermining Soviet legacy fueled nationalist sentiment, escalating tensions leading to war.",
+    "type": "invasion",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "multiple causes",
+    "effect": "World War I",
+    "mechanism": "Multiple causes -> World War I: Escalating tensions and alliances led to a chain reaction of declarations of war.",
+    "type": "world war",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "neo-Nazism in Ukraine",
+    "effect": "full-scale Russo-Ukrainian war",
+    "mechanism": "Neo-Nazism in Ukraine -> full-scale Russo-Ukrainian war: radicalization and aggression fueled by extremist ideologies led to military conflict.",
+    "type": "undeclared war",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "presidency of Viktor Yanukovych",
+    "effect": "full-scale Russo-Ukrainian war",
+    "mechanism": "Presidency of Viktor Yanukovych -> full-scale Russo-Ukrainian war: Yanukovych's pro-Russian policies and refusal to sign EU agreements led to Russian annexation of Crimea and invasion of Ukraine.",
+    "type": "war",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "superpower",
+    "effect": "Cold War",
+    "mechanism": "Superpower rivalry -> Cold War: Competition for global influence and ideological conflict between opposing superpowers.",
+    "type": "proxy war",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "false alarm",
+    "effect": "1983 Soviet nuclear false alarm incident",
+    "mechanism": "False alarm -> 1983 Soviet nuclear false alarm incident: erroneous radar detection triggered a nuclear response protocol.",
+    "type": "nuclear close calls",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "human rights in Syria",
+    "effect": "Syrian Civil War",
+    "mechanism": "Human rights violations -> Syrian Civil War: systemic oppression and violence led to widespread unrest and armed conflict.",
+    "type": "civil war",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "death of Alexander the Great",
+    "effect": "Wars of the Diadochi",
+    "mechanism": "Death of Alexander the Great -> Wars of the Diadochi: Succession struggle among generals led to power conflicts and subsequent wars.",
+    "type": "war of succession",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Eastern Front",
+    "effect": "Battle of Zarębami Kościelnymi",
+    "mechanism": "Eastern Front -> Battle of Zarębami Kościelnymi: military operations on the Eastern Front led to the Battle of Zarębami Kościelnymi.",
+    "type": "battle",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "British Empire",
+    "effect": "Dunkirk evacuation",
+    "mechanism": "British Empire -> Dunkirk evacuation: military strategy to retreat and regroup during World War II.",
+    "type": "maritime evacuation",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "1868 rejection of Japanese diplomatic documents by Joseon",
+    "effect": "Ganghwa Island incident",
+    "mechanism": "Rejection of diplomatic documents -> Ganghwa Island incident: provoking military response from Joseon forces.",
+    "type": "show of force",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Great Northern War",
+    "effect": "Battle of Gangut",
+    "mechanism": "Great Northern War -> Battle of Gangut: Russian naval buildup during the war enabled the Battle of Gangut victory against Sweden.",
+    "type": "naval battle",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Belgium",
+    "effect": "Dunkirk evacuation",
+    "mechanism": "Belgium's military presence -> Dunkirk evacuation: Belgian forces facilitated the Allied retreat during the Battle of Dunkirk.",
+    "type": "military operation",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Monarchy of the North",
+    "effect": "Battle of Monsanto",
+    "mechanism": "Monarchy of the North -> Battle of Monsanto: Monarchy's expansion led to conflict over territory, resulting in the Battle of Monsanto.",
+    "type": "attempted coup d'état",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Treaty of Campo Formio",
+    "effect": "Peasants' War",
+    "mechanism": "Treaty of Campo Formio -> Peasants' War: Economic hardship from treaty terms sparked peasant unrest and rebellion.",
+    "type": "counter-revolution",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "operation metastasis",
+    "effect": "2024 Ecuadorian conflict",
+    "mechanism": "Operation metastasis -> 2024 Ecuadorian conflict: military intervention triggered regional instability and armed confrontations.",
+    "type": "armed conflict",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "antisemitism",
+    "effect": "The Holocaust",
+    "mechanism": "Antisemitism -> The Holocaust: Systematic persecution and genocide of Jews by Nazi regime.",
+    "type": "state crime",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "child sexual abuse",
+    "effect": "child abductions in the Russo-Ukrainian war",
+    "mechanism": "Child sexual abuse -> child abductions in the Russo-Ukrainian war: perpetrators use abduction as a tactic to exploit and control children.",
+    "type": "genocide",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Consumer fraud",
+    "effect": "Makinen v. Sanofi-Aventis",
+    "mechanism": "Consumer fraud -> Makinen v. Sanofi-Aventis: fraudulent practices led to legal action against Sanofi-Aventis.",
+    "type": "class action",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "racism",
+    "effect": "The Holocaust",
+    "mechanism": "Racism -> Holocaust: Systematic persecution and genocide of Jews based on racial hatred and discriminatory policies.",
+    "type": "racism",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "civil rights",
+    "effect": "Florence v. Board of Chosen Freeholders",
+    "mechanism": "Civil rights movement -> Florence v. Board of Chosen Freeholders: legal challenge against discriminatory practices in public accommodations.",
+    "type": "legal case",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "mining",
+    "effect": "Genocost",
+    "mechanism": "Mining -> Genocost: Extracting resources leads to environmental degradation, fueling conflict and mass violence.",
+    "type": "crime against humanity",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "resignation",
+    "effect": "2018 Bury Metropolitan Borough Council by-election in Besses",
+    "mechanism": "Resignation -> By-election: Vacancy created by resignation triggered the by-election to fill the vacant seat.",
+    "type": "Bury Metropolitan Borough Council election",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "death",
+    "effect": "2022 Florida's 20th congressional district special election",
+    "mechanism": "Death -> 2022 Florida's 20th congressional district special election: Vacancy created by death necessitated special election.",
+    "type": "by-election",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "2021 Taichung City Constituency II recall election",
+    "effect": "2022 Taichung legislative by-election",
+    "mechanism": "2021 Taichung City Constituency II recall election -> 2022 Taichung legislative by-election: triggered by political instability and voter demand for change.",
+    "type": "election in a constituency",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "disqualification",
+    "effect": "2024 Rochdale Metropolitan Borough Council by-election in North Middleton",
+    "mechanism": "Disqualification -> By-election: Disqualification triggered the need for a by-election to fill the vacant seat.",
+    "type": "Rochdale Metropolitan Borough Council election",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "tax",
+    "effect": "Agbekoya",
+    "mechanism": "Tax -> Agbekoya: Taxation policies influence economic structures, leading to the emergence of Agbekoya as a regional economic entity.",
+    "type": "peasant revolt",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "inflation",
+    "effect": "2025–2026 Iranian protests",
+    "mechanism": "Inflation -> 2025–2026 Iranian protests: rising prices led to economic hardship, fueling public discontent and triggering protests.",
+    "type": "protest",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Firman of 1854",
+    "effect": "Hejaz rebellion",
+    "mechanism": "Firman of 1854 -> Hejaz rebellion: abolition of tax exemption sparked uprising among local populations.",
+    "type": "rebellion",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Revolutions of 1989",
+    "effect": "Frunze Military Academy Incident",
+    "mechanism": "Revolutions of 1989 -> Frunze Military Academy Incident: political upheaval led to military crackdown and incident.",
+    "type": "coup d'état",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Dictatorship of Alfredo Stroessner",
+    "effect": "Communist insurgency against Stroessner",
+    "mechanism": "Dictatorship of Alfredo Stroessner -> Communist insurgency against Stroessner: Suppression efforts fueled opposition leading to insurgency.",
+    "type": "insurgency",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Pragmatic Sanction of 1830",
+    "effect": "La Granja de San Ildefonso Mutiny (1832)",
+    "mechanism": "Pragmatic Sanction of 1830 -> La Granja de San Ildefonso Mutiny: political instability led to military dissent.",
+    "type": "mutiny",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Law of Ukraine \"On the Principles of the State Language Policy\"",
+    "effect": "2014 pro-Russian unrest in Ukraine",
+    "mechanism": "Law of Ukraine \"On the Principles of the State Language Policy\" -> 2014 pro-Russian unrest in Ukraine: restricted language use fueled ethnic tensions and separatist movements.",
+    "type": "riot",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Kanshō famine",
+    "effect": "Kanshō upspring",
+    "mechanism": "Kanshō famine -> Kanshō upspring: crop failure leading to food shortage caused the upspring.",
+    "type": "tokusei-ikki",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "2023 Belgrade City Assembly election",
+    "effect": "2023 Serbian election protests",
+    "mechanism": "2023 Belgrade City Assembly election -> 2023 Serbian election protests: Discontent over election results sparked protests.",
+    "type": "hunger strike",
+    "source": "wikidata:P828"
+  },
+  {
+    "cause": "Donald Trump 2016 presidential campaign",
+    "effect": "2016 Chicago protest",
+    "mechanism": "Donald Trump 2016 presidential campaign -> 2016 Chicago protest: political controversy sparked public demonstrations.",
+    "type": "demonstration",
+    "source": "wikidata:P828"
+  }
+]
