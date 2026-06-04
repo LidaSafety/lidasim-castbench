@@ -223,6 +223,20 @@ def _db_init():
             UNIQUE(effect_id, model),
             FOREIGN KEY (effect_id) REFERENCES events(id) ON DELETE CASCADE
         );
+
+        -- War / escalation-risk assessment per curated actor-agent (roster in
+        -- actors.json). One row per (actor_id, model); `assessment_json` holds
+        -- the reasoning agent's structured verdict (war_risk, stance, factors,
+        -- risk axes). Cached so re-opening the War Room panel is free.
+        CREATE TABLE IF NOT EXISTS actor_assessments (
+            actor_id TEXT NOT NULL,
+            model TEXT NOT NULL,
+            war_risk REAL,
+            n_events INTEGER,
+            assessment_json TEXT NOT NULL,
+            computed_at TEXT DEFAULT (datetime('now')),
+            PRIMARY KEY (actor_id, model)
+        );
         """)
         # Add indicator column if it doesn't exist (sqlite has no IF NOT
         # EXISTS for columns; safer to feature-detect).
@@ -231,6 +245,10 @@ def _db_init():
             conn.execute("ALTER TABLE events ADD COLUMN indicator TEXT")
         if "reasoning_json" not in cols:
             conn.execute("ALTER TABLE events ADD COLUMN reasoning_json TEXT")
+        # leverage_risk added after the actor_assessments table shipped.
+        acols = [r[1] for r in conn.execute("PRAGMA table_info(actor_assessments)")]
+        if acols and "leverage_risk" not in acols:
+            conn.execute("ALTER TABLE actor_assessments ADD COLUMN leverage_risk REAL")
 
 
 def _db_upsert(events: list[dict]) -> int:
@@ -423,6 +441,103 @@ def health():
     return jsonify(ok=True, time=dt.datetime.now(dt.timezone.utc).isoformat())
 
 
+# ---------------------------------------------------------------------------
+# Actor-agents API + War Room panel
+# ---------------------------------------------------------------------------
+@app.get("/actors")
+def war_room():
+    """Serve the War Room actor-agent panel."""
+    p = HERE / "war_room.html"
+    if not p.exists():
+        return "war_room.html not found", 404
+    resp = send_file(p, mimetype="text/html")
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+@app.get("/api/actors")
+def api_actors():
+    """Roster of actor-agents with recent-event counts and any cached
+    war-risk score. ?assess=1 computes missing assessments inline (slow)."""
+    assess = request.args.get("assess") in ("1", "true", "yes")
+    days = max(7, min(1095, int(request.args.get("days") or 365)))
+    # pull cached scores in one query
+    cached = {}
+    with _db_lock, _db() as conn:
+        for r in conn.execute(
+                "SELECT actor_id, war_risk, leverage_risk, computed_at "
+                "FROM actor_assessments WHERE model=?", (LLM_MODEL,)):
+            cached[r["actor_id"]] = {"war_risk": r["war_risk"],
+                                     "leverage_risk": r["leverage_risk"],
+                                     "computed_at": r["computed_at"]}
+    out = []
+    for a in ACTORS:
+        evs = _actor_events(a, limit=200, days=days)
+        entry = _actor_public(a)
+        entry["n_events"] = len(evs)
+        entry["latest"] = evs[0]["label"][:140] if evs else None
+        entry["latest_date"] = evs[0]["date"] if evs else None
+        c = cached.get(a["id"])
+        if assess and c is None and LLM_ENABLED:
+            asmt = _actor_assess(a, days=days)
+            entry["war_risk"] = asmt.get("war_risk")
+            entry["leverage_risk"] = asmt.get("leverage_risk")
+            entry["assessed"] = True
+        else:
+            entry["war_risk"] = c["war_risk"] if c else None
+            entry["leverage_risk"] = c["leverage_risk"] if c else None
+            entry["assessed"] = c is not None
+        out.append(entry)
+    out.sort(key=lambda e: (e.get("war_risk") if e.get("war_risk") is not None
+                            else -1, e["n_events"]), reverse=True)
+    return jsonify({"model": LLM_MODEL, "count": len(out),
+                    "llm_enabled": LLM_ENABLED, "actors": out})
+
+
+@app.get("/api/actor/<actor_id>")
+def api_actor(actor_id):
+    """Full actor profile: roster info, recent events, cached assessment."""
+    a = ACTORS_BY_ID.get(actor_id)
+    if not a:
+        return jsonify({"error": "unknown actor"}), 404
+    days = max(7, min(1095, int(request.args.get("days") or 365)))
+    k = max(5, min(60, int(request.args.get("k") or 30)))
+    events = _actor_events(a, limit=k, days=days)
+    assessment = _actor_assess(a, k_events=k, days=days, force=False) \
+        if request.args.get("assess") in ("1", "true", "yes") \
+        else _cached_actor_assessment(a)
+    return jsonify({"actor": _actor_public(a), "n_events": len(events),
+                    "events": events, "assessment": assessment})
+
+
+def _cached_actor_assessment(a: dict):
+    with _db_lock, _db() as conn:
+        row = conn.execute(
+            "SELECT assessment_json, computed_at FROM actor_assessments "
+            "WHERE actor_id=? AND model=?", (a["id"], LLM_MODEL)).fetchone()
+    if not row:
+        return None
+    d = json.loads(row["assessment_json"])
+    d["cached"] = True
+    d["computed_at"] = row["computed_at"]
+    return d
+
+
+@app.post("/api/actor/<actor_id>/assess")
+@app.get("/api/actor/<actor_id>/assess")
+def api_actor_assess(actor_id):
+    """Run the reasoning agent to (re)compute the actor's war/escalation
+    assessment. ?force=1 ignores the cache."""
+    a = ACTORS_BY_ID.get(actor_id)
+    if not a:
+        return jsonify({"error": "unknown actor"}), 404
+    force = request.args.get("force") in ("1", "true", "yes")
+    days = max(7, min(1095, int(request.args.get("days") or 365)))
+    k = max(5, min(60, int(request.args.get("k") or 30)))
+    asmt = _actor_assess(a, k_events=k, days=days, force=force)
+    return jsonify({"actor": _actor_public(a), "assessment": asmt})
+
+
 @app.get("/api/events")
 def api_events():
     """Pipeline:
@@ -601,6 +716,219 @@ if CAUSAL_PATTERNS:
 
 
 # ---------------------------------------------------------------------------
+# Actor-agents — curated roster of high-impact real-world decision-makers
+# (heads of state, central bankers, chip/AI/defense CEOs, key companies). Each
+# actor is treated as an agent whose decisions drive global catastrophic-risk
+# events; the reasoning agent assesses, per actor, their war / escalation risk.
+# Roster lives in actors.json; assessments are cached in actor_assessments.
+# ---------------------------------------------------------------------------
+ACTORS_PATH = HERE / "actors.json"
+
+def _load_actors() -> list[dict]:
+    try:
+        if ACTORS_PATH.exists():
+            data = json.loads(ACTORS_PATH.read_text(encoding="utf-8"))
+            out = []
+            for a in data.get("actors", []):
+                if not (isinstance(a, dict) and a.get("id") and a.get("aliases")):
+                    continue
+                # precompile a case-insensitive, word-boundary alias matcher
+                pat = "|".join(re.escape(x) for x in a["aliases"])
+                a["_re"] = re.compile(r"(?<![A-Za-z])(?:" + pat + r")(?![A-Za-z])",
+                                      re.I)
+                out.append(a)
+            return out
+    except Exception as e:
+        app.logger.warning("Failed to load %s: %s", ACTORS_PATH.name, e)
+    return []
+
+ACTORS: list[dict] = _load_actors()
+ACTORS_BY_ID: dict = {a["id"]: a for a in ACTORS}
+if ACTORS:
+    app.logger.info("Loaded %d actor-agents from %s",
+                     len(ACTORS), ACTORS_PATH.name)
+
+
+def _actor_public(a: dict) -> dict:
+    """Roster entry without the compiled regex (which is not JSON-serialisable)."""
+    return {k: v for k, v in a.items() if not k.startswith("_")}
+
+
+def _actor_events(actor: dict, limit: int = 40, days: int = 365) -> list[dict]:
+    """Most-recent events whose label mentions any of the actor's aliases.
+    Uses a SQL LIKE pre-filter (fast, indexed-ish) then an exact word-boundary
+    regex confirm to avoid substring false positives."""
+    likes = " OR ".join(["label LIKE ?"] * len(actor["aliases"]))
+    params = [f"%{x}%" for x in actor["aliases"]]
+    cutoff = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    rx = actor["_re"]
+    out = []
+    with _db_lock, _db() as conn:
+        rows = conn.execute(
+            f"""SELECT id, date, label, category, impact_json, url
+                FROM events
+                WHERE date >= ? AND ({likes})
+                ORDER BY date DESC, id DESC
+                LIMIT 400""", [cutoff, *params])
+        for r in rows:
+            if not rx.search(r["label"] or ""):
+                continue
+            out.append({
+                "id": r["id"], "date": r["date"], "label": r["label"],
+                "category": r["category"],
+                "impact": json.loads(r["impact_json"] or "{}"),
+            })
+            if len(out) >= limit:
+                break
+    return out
+
+
+RISK_AXES = ["DISEMP", "LOSSC", "POWER", "SOCID", "MISUSE"]
+
+
+def _actor_assess_prompt(actor: dict, events: list[dict]) -> str:
+    ev_lines = "\n".join(
+        f"  [{i}] {e['date']} | {(e['label'] or '')[:200]}"
+        for i, e in enumerate(events))
+    return "\n".join([
+        "You are a careful geopolitical catastrophic-risk analyst. You are",
+        "assessing ONE real-world actor as a decision-agent: how their recent",
+        "decisions and actions move the world toward — or away from — armed",
+        "conflict and global catastrophe.",
+        "",
+        f"ACTOR: {actor['name']} — {actor.get('role','')} "
+        f"({actor.get('country','')}), category={actor.get('category','')}",
+        "",
+        "Recent events involving this actor (most recent first):",
+        ev_lines or "  (no recent events found)",
+        "",
+        "Assess, grounded ONLY in the events above plus well-known public",
+        "context, the actor's current trajectory. Be calibrated and concrete;",
+        "cite event indices [i]. Do not invent events.",
+        "",
+        "Score these on 0.0-1.0:",
+        "  war_risk      = probability this actor's current trajectory",
+        "                  contributes to or escalates armed conflict in the",
+        "                  next ~6 months (0=de-escalatory, 1=actively driving war)",
+        "  leverage_risk = STANDING structural capacity to unilaterally disrupt",
+        "                  the world through NON-military chokepoints — supply",
+        "                  chains, semiconductors/lithography, energy, capital,",
+        "                  compute, or critical tech. Judge this from the",
+        "                  actor's POSITION/ROLE and well-known public context,",
+        "                  NOT from whether the recent events happen to show it",
+        "                  (e.g. ASML's EUV monopoly and TSMC's leading-edge",
+        "                  fab share are ~1.0 even on a quiet news week; a",
+        "                  back-bench politician is ~0.0). 0=no systemic",
+        "                  leverage, 1=can single-handedly shock global economy/tech.",
+        "Risk axes (0.0-1.0, this actor's recent contribution to each):",
+        "  DISEMP = human disempowerment / erosion of democratic control",
+        "  LOSSC  = loss of control over dangerous systems (AI, nuclear, autonomous arms)",
+        "  POWER  = dangerous concentration of power (military, economic, compute)",
+        "  SOCID  = societal instability / division / unrest",
+        "  MISUSE = misuse of powerful capabilities (cyber, bio, weapons, coercion)",
+        "",
+        "Output ONE JSON object LAST, no prose after it:",
+        '{"war_risk":0.0-1.0,"leverage_risk":0.0-1.0,"stance":"<<=8 words>",'
+        '"summary":"<2-3 sentences>",'
+        '"escalation_factors":[{"event":<index or -1>,"why":"<short>"}],'
+        '"deescalation_factors":[{"event":<index or -1>,"why":"<short>"}],'
+        '"axes":{"DISEMP":0.0,"LOSSC":0.0,"POWER":0.0,"SOCID":0.0,"MISUSE":0.0}}',
+    ])
+
+
+def _actor_assess(actor: dict, k_events: int = 30, days: int = 365,
+                  force: bool = False) -> dict:
+    """Run (or fetch cached) war/escalation assessment for one actor."""
+    if not force:
+        with _db_lock, _db() as conn:
+            row = conn.execute(
+                """SELECT war_risk, n_events, assessment_json, computed_at
+                   FROM actor_assessments WHERE actor_id=? AND model=?""",
+                (actor["id"], LLM_MODEL)).fetchone()
+        if row:
+            d = json.loads(row["assessment_json"])
+            d["cached"] = True
+            d["computed_at"] = row["computed_at"]
+            return d
+
+    events = _actor_events(actor, limit=k_events, days=days)
+    result = {"war_risk": None, "leverage_risk": None, "stance": "",
+              "summary": "", "escalation_factors": [], "deescalation_factors": [],
+              "axes": {a: None for a in RISK_AXES},
+              "n_events": len(events), "cached": False}
+
+    if not LLM_ENABLED:
+        result["summary"] = "LLM disabled — no assessment computed."
+        return result
+
+    prompt = _actor_assess_prompt(actor, events)
+    text, thinking = "", ""
+    try:
+        text, thinking = _llm_call(prompt, timeout=180, think=True,
+                                   num_predict=3072, return_thinking=True)
+    except Exception as e:
+        app.logger.warning("actor assess LLM failed (%s): %s", actor["id"], e)
+
+    def _parse_obj(s):
+        if not s: return None
+        m = re.search(r"\{.*\}", s, re.S)
+        if not m: return None
+        try:
+            v = json.loads(m.group(0))
+            return v if isinstance(v, dict) else None
+        except Exception:
+            return None
+
+    parsed = _parse_obj(text)
+    if parsed is None:   # think mode can loop; retry direct
+        try:
+            text2 = _llm_call(prompt + "\n\nOutput ONLY the JSON object now.",
+                              timeout=120, think=False, num_predict=1024)
+            if isinstance(text2, tuple): text2 = text2[0]
+            parsed = _parse_obj(text2)
+        except Exception as e:
+            app.logger.warning("actor assess fallback failed (%s): %s",
+                               actor["id"], e)
+
+    if isinstance(parsed, dict):
+        try: result["war_risk"] = max(0.0, min(1.0, float(parsed.get("war_risk"))))
+        except Exception: result["war_risk"] = None
+        try: result["leverage_risk"] = max(0.0, min(1.0, float(parsed.get("leverage_risk"))))
+        except Exception: result["leverage_risk"] = None
+        result["stance"]  = str(parsed.get("stance") or "")[:80]
+        result["summary"] = str(parsed.get("summary") or "")[:800]
+        # resolve event indices to ids/labels for the UI
+        def _resolve(lst):
+            out = []
+            for f in (lst or [])[:6]:
+                if not isinstance(f, dict): continue
+                idx = f.get("event")
+                ev = events[idx] if isinstance(idx, int) and 0 <= idx < len(events) else None
+                out.append({"why": str(f.get("why") or "")[:200],
+                            "event_id": ev["id"] if ev else None,
+                            "label": ev["label"][:160] if ev else None,
+                            "date": ev["date"] if ev else None})
+            return out
+        result["escalation_factors"]  = _resolve(parsed.get("escalation_factors"))
+        result["deescalation_factors"] = _resolve(parsed.get("deescalation_factors"))
+        axes = parsed.get("axes") or {}
+        for a in RISK_AXES:
+            try: result["axes"][a] = max(0.0, min(1.0, float(axes.get(a))))
+            except Exception: result["axes"][a] = None
+
+    # cache
+    with _db_lock, _db() as conn:
+        conn.execute(
+            """INSERT OR REPLACE INTO actor_assessments
+               (actor_id, model, war_risk, leverage_risk, n_events,
+                assessment_json, computed_at)
+               VALUES (?,?,?,?,?,?,datetime('now'))""",
+            (actor["id"], LLM_MODEL, result["war_risk"], result["leverage_risk"],
+             result["n_events"], json.dumps(result)))
+    return result
+
+
+# ---------------------------------------------------------------------------
 # MAVEN-ERE pattern bank — 24k labeled causal pairs (Wang et al., EMNLP 2022),
 # parsed by build_maven_patterns.py and embedded by build_maven_embeddings.py.
 # At verify time we retrieve the top-K most-similar (cause, effect) examples
@@ -614,6 +942,8 @@ _maven_vecs = None
 _maven_labels = None
 _maven_texts = None
 _maven_relations = None
+_maven_backend = None          # e.g. "st:sentence-transformers/all-MiniLM-L6-v2" or "bow:dim256"
+_maven_st_model = None         # cached SentenceTransformer matching the bank
 try:
     import numpy as _np_for_maven
     if MAVEN_BANK_PATH.exists():
@@ -622,11 +952,45 @@ try:
         _maven_labels = _z["labels"]
         _maven_texts = _z["texts"]
         _maven_relations = _z["relations"]
-        app.logger.info("Loaded MAVEN-ERE pattern bank: %d patterns",
-                         int(_maven_vecs.shape[0]))
+        _maven_backend = (str(_z["backend"][0]) if "backend" in _z.files
+                          else f"bow:dim{_maven_vecs.shape[1]}")
+        app.logger.info("Loaded MAVEN-ERE pattern bank: %d patterns, "
+                        "backend=%s (dim %d)",
+                        int(_maven_vecs.shape[0]), _maven_backend,
+                        int(_maven_vecs.shape[1]))
 except Exception as _maven_err:
     app.logger.warning("Failed to load MAVEN-ERE bank %s: %s",
                         MAVEN_BANK_PATH.name, _maven_err)
+
+
+def _maven_embed_query(query_text: str):
+    """Embed a query with the SAME backend the bank was built with, so the
+    dimensions match. The bank may be semantic (sentence-transformers, 384-d)
+    while the live event index uses hashed BoW (256-d) — those must not be
+    mixed. Returns a normalized float32 vector, or None on failure."""
+    import numpy as np
+    global _maven_st_model
+    backend = _maven_backend or ""
+    if backend.startswith("st:"):
+        model_name = backend.split(":", 1)[1]
+        if _maven_st_model is None:
+            try:
+                from sentence_transformers import SentenceTransformer
+                _maven_st_model = SentenceTransformer(model_name)
+            except Exception as e:
+                app.logger.warning("MAVEN bank needs sentence-transformers "
+                                   "(%s) but it is unavailable: %s",
+                                   model_name, e)
+                return None
+        v = _maven_st_model.encode([query_text or ""],
+                                   normalize_embeddings=True,
+                                   show_progress_bar=False,
+                                   convert_to_numpy=True)[0]
+        return v.astype("float32")
+    # BoW backend
+    qv = np.asarray(_embed_text_bow(query_text), dtype="float32")
+    n = float(np.linalg.norm(qv))
+    return qv / n if n > 0 else None
 
 
 def _maven_retrieve(query_text: str, k_pos: int = 6, k_neg: int = 3):
@@ -634,10 +998,12 @@ def _maven_retrieve(query_text: str, k_pos: int = 6, k_neg: int = 3):
     the BoW-hashed vectors. Returns [] if the bank isn't loaded."""
     if _maven_vecs is None: return []
     import numpy as np
-    qv = np.asarray(_embed_text_bow(query_text), dtype="float32")
-    n = float(np.linalg.norm(qv))
-    if n == 0: return []
-    qv = qv / n
+    qv = _maven_embed_query(query_text)
+    if qv is None or qv.shape[0] != _maven_vecs.shape[1]:
+        if qv is not None:
+            app.logger.warning("MAVEN query dim %d != bank dim %d; skipping "
+                               "retrieval", qv.shape[0], _maven_vecs.shape[1])
+        return []
     sims = _maven_vecs @ qv                          # already normalized
     pos_idx = np.where(_maven_labels == "yes")[0]
     neg_idx = np.where(_maven_labels == "no")[0]
@@ -1614,12 +1980,32 @@ def api_causal_verify_event():
                                         return_thinking=True)
         except Exception as e:
             app.logger.warning("verify_event LLM call failed: %s", e)
-        parsed = None
-        if text:
-            m = re.search(r"\[\s*\{.*\}\s*\]", text, re.S)
-            if m:
-                try: parsed = json.loads(m.group(0))
-                except Exception: parsed = None
+        def _parse_verdicts(s):
+            if not s: return None
+            m = re.search(r"\[\s*\{.*\}\s*\]", s, re.S)
+            if not m: return None
+            try:
+                v = json.loads(m.group(0))
+                return v if isinstance(v, list) else None
+            except Exception:
+                return None
+
+        parsed = _parse_verdicts(text)
+        # Fallback: think=True can loop and burn the whole token budget on the
+        # reasoning chain, leaving no final JSON array (observed on 6-candidate
+        # batches). Retry once WITHOUT thinking to force a direct, parseable
+        # answer — the reasoning trace from the first call is still persisted.
+        if parsed is None:
+            app.logger.warning("verify_event: no JSON from think call "
+                               "(event %s); retrying with think=False", event_id)
+            try:
+                text2 = _llm_call(
+                    prompt + "\n\nOutput ONLY the JSON array now, nothing else.",
+                    timeout=120, think=False, num_predict=1024)
+                if isinstance(text2, tuple): text2 = text2[0]
+                parsed = _parse_verdicts(text2)
+            except Exception as e:
+                app.logger.warning("verify_event fallback failed: %s", e)
         if not isinstance(parsed, list):
             parsed = []
         by_idx = {}

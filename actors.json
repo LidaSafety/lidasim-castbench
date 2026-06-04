@@ -1,0 +1,49 @@
+{
+  "_comment": "Curated roster of high-impact real-world actors modelled as decision-agents. Each can move global catastrophic risk and, in many cases, start or escalate war. `aliases` are matched case-insensitively on word boundaries against event labels. Keep aliases specific enough to avoid false positives (e.g. avoid bare 'Xi').",
+  "actors": [
+    {"id": "trump",      "name": "Donald Trump",        "role": "US President",                         "country": "USA",        "category": "head-of-state", "aliases": ["Donald Trump", "President Trump", "Trump administration", "Trump"]},
+    {"id": "xi",         "name": "Xi Jinping",          "role": "President of China / CCP General Secretary", "country": "China",  "category": "head-of-state", "aliases": ["Xi Jinping", "President Xi"]},
+    {"id": "putin",      "name": "Vladimir Putin",      "role": "President of Russia",                   "country": "Russia",     "category": "head-of-state", "aliases": ["Vladimir Putin", "President Putin", "Putin"]},
+    {"id": "zelensky",   "name": "Volodymyr Zelenskyy", "role": "President of Ukraine",                  "country": "Ukraine",    "category": "head-of-state", "aliases": ["Zelenskyy", "Zelensky", "Zelenskiy"]},
+    {"id": "netanyahu",  "name": "Benjamin Netanyahu",  "role": "Prime Minister of Israel",             "country": "Israel",     "category": "head-of-state", "aliases": ["Netanyahu", "Benjamin Netanyahu"]},
+    {"id": "kim",        "name": "Kim Jong Un",         "role": "Supreme Leader of North Korea",        "country": "North Korea","category": "head-of-state", "aliases": ["Kim Jong Un", "Kim Jong-un", "Kim Jong"]},
+    {"id": "khamenei",   "name": "Ali Khamenei",        "role": "Supreme Leader of Iran",               "country": "Iran",       "category": "head-of-state", "aliases": ["Khamenei", "Ali Khamenei", "Ayatollah"]},
+    {"id": "pezeshkian", "name": "Masoud Pezeshkian",   "role": "President of Iran",                     "country": "Iran",       "category": "head-of-state", "aliases": ["Pezeshkian"]},
+    {"id": "modi",       "name": "Narendra Modi",       "role": "Prime Minister of India",              "country": "India",      "category": "head-of-state", "aliases": ["Narendra Modi", "Modi"]},
+    {"id": "sharif",     "name": "Shehbaz Sharif",      "role": "Prime Minister of Pakistan",           "country": "Pakistan",   "category": "head-of-state", "aliases": ["Shehbaz Sharif", "Shahbaz Sharif"]},
+    {"id": "erdogan",    "name": "Recep Tayyip Erdogan","role": "President of Turkey",                   "country": "Turkey",     "category": "head-of-state", "aliases": ["Erdogan", "Erdoğan"]},
+    {"id": "mbs",        "name": "Mohammed bin Salman", "role": "Crown Prince of Saudi Arabia",         "country": "Saudi Arabia","category": "head-of-state","aliases": ["Mohammed bin Salman", "bin Salman", "MBS"]},
+    {"id": "macron",     "name": "Emmanuel Macron",     "role": "President of France",                   "country": "France",     "category": "head-of-state", "aliases": ["Macron", "Emmanuel Macron"]},
+    {"id": "merz",       "name": "Friedrich Merz",      "role": "Chancellor of Germany",                "country": "Germany",    "category": "head-of-state", "aliases": ["Friedrich Merz", "Chancellor Merz", "Merz"]},
+    {"id": "starmer",    "name": "Keir Starmer",        "role": "Prime Minister of the UK",             "country": "UK",         "category": "head-of-state", "aliases": ["Keir Starmer", "Starmer"]},
+    {"id": "vonderleyen","name": "Ursula von der Leyen","role": "President of the European Commission", "country": "EU",         "category": "head-of-state", "aliases": ["von der Leyen", "Ursula von der Leyen"]},
+    {"id": "lai",        "name": "Lai Ching-te",        "role": "President of Taiwan",                   "country": "Taiwan",     "category": "head-of-state", "aliases": ["Lai Ching-te", "William Lai", "Lai Ching"]},
+    {"id": "ishiba",     "name": "Shigeru Ishiba",      "role": "Prime Minister of Japan",              "country": "Japan",      "category": "head-of-state", "aliases": ["Ishiba", "Shigeru Ishiba"]},
+
+    {"id": "powell",     "name": "Jerome Powell",       "role": "Chair of the US Federal Reserve",      "country": "USA",        "category": "central-bank",  "aliases": ["Jerome Powell", "Fed Chair", "Powell"]},
+    {"id": "lagarde",    "name": "Christine Lagarde",   "role": "President of the ECB",                  "country": "EU",         "category": "central-bank",  "aliases": ["Christine Lagarde", "Lagarde"]},
+    {"id": "bessent",    "name": "Scott Bessent",       "role": "US Treasury Secretary",                "country": "USA",        "category": "economy",       "aliases": ["Scott Bessent", "Bessent"]},
+
+    {"id": "hegseth",    "name": "Pete Hegseth",        "role": "US Secretary of Defense",              "country": "USA",        "category": "defense",       "aliases": ["Pete Hegseth", "Hegseth"]},
+    {"id": "rutte",      "name": "Mark Rutte",          "role": "NATO Secretary General",               "country": "NATO",       "category": "defense",       "aliases": ["Mark Rutte", "Rutte", "NATO Secretary General"]},
+    {"id": "rubio",      "name": "Marco Rubio",         "role": "US Secretary of State",                "country": "USA",        "category": "diplomacy",     "aliases": ["Marco Rubio", "Rubio"]},
+    {"id": "vance",      "name": "JD Vance",            "role": "US Vice President",                     "country": "USA",        "category": "head-of-state", "aliases": ["JD Vance", "Vance"]},
+
+    {"id": "musk",       "name": "Elon Musk",           "role": "CEO of Tesla / SpaceX / xAI",          "country": "USA",        "category": "tech-ceo",      "aliases": ["Elon Musk", "Musk"]},
+    {"id": "altman",     "name": "Sam Altman",          "role": "CEO of OpenAI",                         "country": "USA",        "category": "ai-ceo",        "aliases": ["Sam Altman", "Altman"]},
+    {"id": "huang",      "name": "Jensen Huang",        "role": "CEO of Nvidia",                         "country": "USA",        "category": "chip-ceo",      "aliases": ["Jensen Huang", "Jensen"]},
+    {"id": "pichai",     "name": "Sundar Pichai",       "role": "CEO of Google / Alphabet",             "country": "USA",        "category": "tech-ceo",      "aliases": ["Sundar Pichai", "Pichai"]},
+    {"id": "nadella",    "name": "Satya Nadella",       "role": "CEO of Microsoft",                      "country": "USA",        "category": "tech-ceo",      "aliases": ["Satya Nadella", "Nadella"]},
+    {"id": "zuckerberg", "name": "Mark Zuckerberg",     "role": "CEO of Meta",                           "country": "USA",        "category": "tech-ceo",      "aliases": ["Mark Zuckerberg", "Zuckerberg"]},
+
+    {"id": "nvidia",     "name": "Nvidia",              "role": "AI accelerator / GPU maker",           "country": "USA",        "category": "chip-company",  "aliases": ["Nvidia", "NVIDIA"]},
+    {"id": "tsmc",       "name": "TSMC",                "role": "World's leading contract chip fabricator","country": "Taiwan",   "category": "chip-company",  "aliases": ["TSMC", "Taiwan Semiconductor"]},
+    {"id": "asml",       "name": "ASML",               "role": "Monopoly EUV lithography supplier",     "country": "Netherlands","category": "lithography",   "aliases": ["ASML"]},
+    {"id": "samsung",    "name": "Samsung Electronics", "role": "Memory + foundry chipmaker",            "country": "South Korea","category": "chip-company",  "aliases": ["Samsung Electronics", "Samsung"]},
+    {"id": "intel",      "name": "Intel",               "role": "US chipmaker / foundry",               "country": "USA",        "category": "chip-company",  "aliases": ["Intel"]},
+    {"id": "smic",       "name": "SMIC",                "role": "China's largest chip fabricator",      "country": "China",      "category": "chip-company",  "aliases": ["SMIC", "Semiconductor Manufacturing International"]},
+    {"id": "openai",     "name": "OpenAI",              "role": "Frontier AI lab",                       "country": "USA",        "category": "ai-company",    "aliases": ["OpenAI"]},
+    {"id": "anthropic",  "name": "Anthropic",           "role": "Frontier AI lab",                       "country": "USA",        "category": "ai-company",    "aliases": ["Anthropic"]},
+    {"id": "aramco",     "name": "Saudi Aramco / OPEC", "role": "Swing oil producer / energy cartel",   "country": "Saudi Arabia","category": "energy",       "aliases": ["Aramco", "OPEC"]}
+  ]
+}

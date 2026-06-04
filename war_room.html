@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CastBench · War Room — actor-agents</title>
+<style>
+  :root{ --bg:#0a0c10; --panel:#11151c; --panel2:#161b24; --line:#222b38;
+         --fg:#e7edf5; --dim:#8da0b6; --hot:#ff4d4d; --warm:#ff9f43;
+         --cool:#36d399; --accent:#4ea1ff; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:14px/1.5 ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  header{padding:14px 20px;border-bottom:1px solid var(--line);
+         display:flex;align-items:center;gap:14px;position:sticky;top:0;
+         background:var(--bg);z-index:5}
+  header h1{font-size:17px;margin:0;letter-spacing:.3px}
+  header .sub{color:var(--dim);font-size:12px}
+  header a{color:var(--accent);text-decoration:none;font-size:12px}
+  .bar{margin-left:auto;display:flex;gap:8px;align-items:center}
+  button{background:var(--panel2);color:var(--fg);border:1px solid var(--line);
+         border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px}
+  button:hover{border-color:var(--accent)}
+  button:disabled{opacity:.5;cursor:default}
+  .wrap{display:grid;grid-template-columns:minmax(360px,1fr) minmax(420px,1.1fr);
+        gap:0;height:calc(100vh - 53px)}
+  .col{overflow:auto;padding:14px 16px}
+  .col.left{border-right:1px solid var(--line)}
+  .cat{color:var(--dim);font-size:11px;text-transform:uppercase;
+       letter-spacing:.8px;margin:16px 0 6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+        padding:10px 12px;margin-bottom:8px;cursor:pointer;
+        display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center}
+  .card:hover{border-color:var(--accent)}
+  .card.sel{border-color:var(--accent);background:var(--panel2)}
+  .risk{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;
+        justify-content:center;font-weight:700;font-size:15px;color:#0a0c10}
+  .nm{font-weight:600}
+  .rl{color:var(--dim);font-size:12px}
+  .meta{color:var(--dim);font-size:11px;text-align:right;white-space:nowrap}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;
+        border:1px solid var(--line);color:var(--dim)}
+  .det h2{margin:2px 0 2px;font-size:20px}
+  .det .role{color:var(--dim);margin-bottom:12px}
+  .big{display:flex;gap:16px;align-items:center;margin:8px 0 14px}
+  .gauge{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;
+         justify-content:center;flex-direction:column;font-weight:700;
+         font-size:24px;color:#0a0c10}
+  .gauge small{font-size:10px;font-weight:600;opacity:.8}
+  .stance{font-size:15px;font-weight:600}
+  .summary{color:#cdd8e6;margin:6px 0 14px}
+  .axes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 16px}
+  .axis{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+        padding:8px;text-align:center}
+  .axis .ab{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+  .axis .af{height:100%}
+  .axis .an{font-size:11px;color:var(--dim)}
+  .axis .av{font-weight:700;font-size:13px}
+  .fac{margin:4px 0}
+  .fac h4{margin:14px 0 6px;font-size:13px}
+  .fac .row{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+            padding:8px 10px;margin-bottom:6px}
+  .fac .row .why{font-size:13px}
+  .fac .row .ev{color:var(--dim);font-size:11px;margin-top:3px}
+  .up{color:var(--hot)} .down{color:var(--cool)}
+  .evlist .e{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .evlist .e .d{color:var(--dim);font-size:11px}
+  .empty{color:var(--dim);padding:30px;text-align:center}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);
+        border-top-color:var(--accent);border-radius:50%;animation:s .7s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .note{color:var(--dim);font-size:11px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚔️ War Room</h1>
+  <span class="sub">actor-agents ranked by war / escalation risk</span>
+  <a href="/">← back to THEATER</a>
+  <div class="bar">
+    <span id="status" class="sub"></span>
+    <button id="sortBtn" title="Toggle ranking metric">sort: war-risk</button>
+    <button id="assessAll">Assess all (slow)</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="col left" id="list"><div class="empty">loading roster…</div></div>
+  <div class="col det" id="detail"><div class="empty">Select an actor to see the reasoning agent's war-risk assessment.</div></div>
+</div>
+
+<script>
+const API = "";
+let ACTORS = [], SEL = null, SORT = "war_risk";
+
+function riskColor(r){
+  if(r==null) return "#3a4659";
+  if(r>=0.66) return "#ff4d4d";
+  if(r>=0.33) return "#ff9f43";
+  return "#36d399";
+}
+// leverage uses a blue->violet ramp so it reads distinctly from war-risk
+function levColor(r){
+  if(r==null) return "#3a4659";
+  if(r>=0.66) return "#b06bff";
+  if(r>=0.33) return "#4ea1ff";
+  return "#2a6f97";
+}
+function riskTxt(r){ return r==null ? "—" : Math.round(r*100); }
+
+async function loadList(){
+  const r = await fetch(API+"/api/actors?days=540");
+  const d = await r.json();
+  ACTORS = d.actors;
+  document.getElementById("status").textContent =
+    d.llm_enabled ? ("model "+d.model) : "LLM disabled";
+  render();
+}
+
+function render(){
+  const el = document.getElementById("list");
+  const v = a => (a[SORT]==null ? -1 : a[SORT]);
+  const sorted = [...ACTORS].sort((a,b)=> v(b)-v(a) || b.n_events-a.n_events);
+  let html = "";
+  sorted.forEach(a=>{
+    const primC = SORT==="war_risk" ? riskColor(a.war_risk) : levColor(a.leverage_risk);
+    const prim  = SORT==="war_risk" ? a.war_risk : a.leverage_risk;
+    const war = riskTxt(a.war_risk), lev = riskTxt(a.leverage_risk);
+    html += `<div class="card ${SEL===a.id?'sel':''}" data-id="${a.id}">
+      <div class="risk" style="background:${primC}">${riskTxt(prim)}</div>
+      <div><div class="nm">${a.name}</div><div class="rl">${a.role||''}</div></div>
+      <div class="meta">
+        <span class="pill" style="color:${riskColor(a.war_risk)}" title="war risk">⚔ ${war}</span>
+        <span class="pill" style="color:${levColor(a.leverage_risk)}" title="leverage risk">⛓ ${lev}</span>
+        <br>${a.n_events} ev · <span class="pill">${a.country||''}</span>
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll(".card").forEach(c=>
+    c.onclick=()=>select(c.dataset.id));
+}
+
+async function select(id){
+  SEL = id; render();
+  const det = document.getElementById("detail");
+  det.innerHTML = `<div class="empty"><span class="spin"></span> loading…</div>`;
+  const r = await fetch(API+"/api/actor/"+id+"?days=540&k=30");
+  const d = await r.json();
+  renderDetail(d);
+}
+
+function gaugeAxis(name,v){
+  const c = riskColor(v);
+  return `<div class="axis"><div class="an">${name}</div>
+    <div class="av">${v==null?'—':Math.round(v*100)}</div>
+    <div class="ab"><div class="af" style="width:${(v||0)*100}%;background:${c}"></div></div></div>`;
+}
+
+function renderDetail(d){
+  const a = d.actor, A = d.assessment;
+  const det = document.getElementById("detail");
+  let html = `<h2>${a.name}</h2><div class="role">${a.role||''} · ${a.country||''} · <span class="pill">${a.category}</span></div>`;
+
+  if(!A){
+    html += `<div class="summary">No assessment yet.</div>
+      <button onclick="assessOne('${a.id}')">Run reasoning agent →</button>`;
+  } else {
+    const c = riskColor(A.war_risk), cl = levColor(A.leverage_risk);
+    html += `<div class="big">
+      <div class="gauge" style="background:${c}">${riskTxt(A.war_risk)}<small>WAR RISK</small></div>
+      <div class="gauge" style="background:${cl}">${riskTxt(A.leverage_risk)}<small>LEVERAGE</small></div>
+      <div><div class="stance">${A.stance||''}</div>
+      <div class="note">${A.n_events||0} events · ${A.cached?'cached':'fresh'} ${A.computed_at?('· '+A.computed_at):''}
+      &nbsp;<button onclick="assessOne('${a.id}',true)">re-assess</button></div></div>
+    </div>`;
+    html += `<div class="summary">${A.summary||''}</div>`;
+    html += `<div class="axes">${["DISEMP","LOSSC","POWER","SOCID","MISUSE"]
+      .map(k=>gaugeAxis(k, (A.axes||{})[k])).join("")}</div>`;
+    const fac=(title,cls,arr)=>{
+      if(!arr||!arr.length) return "";
+      return `<div class="fac"><h4 class="${cls}">${title}</h4>`+
+        arr.map(f=>`<div class="row"><div class="why">${f.why||''}</div>`+
+          (f.label?`<div class="ev">↳ [${f.date||''}] ${f.label}</div>`:``)+
+          `</div>`).join("")+`</div>`;
+    };
+    html += fac("▲ Escalation factors","up",A.escalation_factors);
+    html += fac("▼ De-escalation factors","down",A.deescalation_factors);
+  }
+
+  html += `<div class="fac"><h4>Recent decisions / events (${d.n_events})</h4><div class="evlist">`;
+  (d.events||[]).slice(0,20).forEach(e=>{
+    html += `<div class="e"><div>${e.label}</div><div class="d">${e.date} · ${e.category||''}</div></div>`;
+  });
+  html += `</div></div>`;
+  det.innerHTML = html;
+}
+
+async function assessOne(id, force){
+  const det = document.getElementById("detail");
+  det.innerHTML = `<div class="empty"><span class="spin"></span> reasoning agent assessing ${id}… (10-40s)</div>`;
+  await fetch(API+"/api/actor/"+id+"/assess"+(force?"?force=1":""), {method:"POST"});
+  await select(id);
+  loadList();   // refresh ranking
+}
+
+document.getElementById("assessAll").onclick = async ()=>{
+  const btn = document.getElementById("assessAll");
+  btn.disabled = true;
+  const todo = ACTORS.filter(a=>a.war_risk==null);
+  for(let i=0;i<todo.length;i++){
+    btn.textContent = `Assessing ${i+1}/${todo.length}…`;
+    try{ await fetch(API+"/api/actor/"+todo[i].id+"/assess",{method:"POST"}); }catch(e){}
+    await loadList();
+  }
+  btn.textContent = "Assess all (slow)";
+  btn.disabled = false;
+};
+
+document.getElementById("sortBtn").onclick = ()=>{
+  SORT = SORT==="war_risk" ? "leverage_risk" : "war_risk";
+  document.getElementById("sortBtn").textContent =
+    "sort: " + (SORT==="war_risk" ? "war-risk" : "leverage");
+  render();
+};
+
+loadList();
+</script>
+</body>
+</html>
