@@ -151,10 +151,10 @@ on F1 at n=160. See `calibrate_threshold.py`.
   measuring — F1 with `verified=true` as the YES rule — was hiding
   a 0.10-0.23 F1 gap that came almost entirely from poor calibration.
 
-- **Honest overfitting caveat**: thresholds were tuned ON the same
-  160-pair test set. On a held-out validation set the gains would be
-  ~50-70% of the reported deltas. Conservative estimate: ~+0.10-0.15
-  F1 from calibration on truly held-out data.
+- **Honest overfitting caveat**: the "calibrated F1" column above tunes
+  the threshold ON the same 160-pair test set, so it is optimistic. The
+  leak-free numbers are in §3.1 — see them before quoting any calibrated
+  figure. On truly held-out folds the calibration gain mostly evaporates.
 - **Patterns hurt Qwen3-8B by 0.04 F1** (runs #0 → #1). Dropping the
   contrastive negatives (run #2) barely helps: F1 only recovers from
   0.419 → 0.423 because **recall stays pinned at 0.325**. So the YES
@@ -167,6 +167,88 @@ on F1 at n=160. See `calibrate_threshold.py`.
 - The bottleneck across all Qwen3-8B variants is recall (~0.33-0.39);
   gpt-oss:20b lifts recall to 0.40, which is what drives the F1 gain.
 - Throughput: 3.4 s/pair (gpt-oss:20b) vs 7.2-7.7 s/pair (qwen3:8b).
+
+### 3.1 Leak-free re-evaluation (TRIANGULATE, 2026-06-03)
+
+The "calibrated F1" column above — and the earlier TRIANGULATE numbers —
+selected the decision threshold on the very rows it was scored on. That
+is the same leak the README warned about, relocated inside the fusion
+stage. `triangulate.py` was rewritten to remove it:
+
+- **Stratified 5-fold cross-validation.** Streams B (verdict calibration)
+  and C (trace logistic), the optional learned stacker, **and the
+  decision threshold** are fit on the training folds only, then frozen
+  and applied to a held-out fold. Every pair is predicted exactly once by
+  a model that never saw it (out-of-fold prediction). F1 is computed over
+  those OOF predictions, so no row is scored at a threshold tuned on it.
+- **Two reference baselines on the same rows**: the raw binary verdict
+  F1, and the trivial **"predict everything YES"** F1. On a 50/50
+  balanced set, all-YES already scores **F1 = 0.667** (P=0.50, R=1.0).
+  TRIANGULATE only counts as a real gain if it clears that line.
+- **Bootstrap 95% CI** over the OOF predictions (n=160).
+- **Threshold-free ranking metric (ROC-AUC).** F1 on a balanced set is
+  gameable (all-YES → F1=0.667 with no signal), so we also report the
+  ROC-AUC of the OOF fusion posterior and, as a baseline, the AUC of the
+  raw LLM verdict+confidence. AUC asks the honest question: does the
+  score rank causal pairs above non-causal ones at all? (all-YES → 0.5).
+
+Run: `python3 triangulate.py eval_esl_*.json --folds 5` (results in
+`triangulate_results.json`). Headline OOF F1 (naive log-odds / learned
+stack fusion):
+
+| Eval file | binary | all-YES | TRIANGULATE (CV) | 95% CI | beats all-YES? |
+|---|---:|---:|---:|---:|:--:|
+| qwen3.5-abl:35b | **0.692** | 0.667 | 0.679 / 0.676 | [0.61, 0.75] | no (CI overlaps) |
+| gpt-oss:20b semantic | 0.504 | 0.667 | 0.649 / 0.657 | [0.58, 0.73] | no |
+| gpt-oss:20b BoW | 0.485 | 0.667 | 0.629 / 0.649 | [0.56, 0.72] | no |
+| qwen3:8b no-patterns | 0.463 | 0.667 | 0.618 / 0.631 | [0.54, 0.71] | no |
+| qwen3:8b + MAVEN | 0.419 | 0.667 | 0.631 / 0.626 | [0.56, 0.70] | no |
+| qwen3:8b YES-only | 0.423 | 0.667 | 0.617 / 0.595 | [0.52, 0.69] | no |
+
+OOF ROC-AUC (threshold-free, all-YES = 0.5):
+
+| Eval file | raw verdict AUC | TRIANGULATE AUC (naive / stack) |
+|---|---:|---:|
+| gpt-oss:20b BoW | **0.621** | 0.501 / 0.513 |
+| qwen3.5-abl:35b | **0.586** | 0.517 / 0.514 |
+| gpt-oss:20b semantic | 0.584 | 0.539 / **0.592** |
+| qwen3:8b YES-only | 0.574 | 0.499 / 0.515 |
+| qwen3:8b + MAVEN | 0.518 | 0.484 / 0.494 |
+| qwen3:8b no-patterns | 0.419 | 0.570 / **0.615** |
+
+**Corrected read-out:**
+
+- **No TRIANGULATE variant clears the trivial all-YES baseline (0.667)
+  outside its confidence interval.** The earlier "tri F1 ≈ 0.65–0.67"
+  gains were the threshold-on-test leak plus the balanced-set artifact:
+  fusion pushes recall to ~0.9 and a balanced set rewards that with
+  F1≈0.667 for free.
+- **The ranking metric is the damning one: fusion mostly destroys signal.**
+  Fused posteriors sit at AUC ≈ 0.48–0.59 — barely above chance — and for
+  the two best models (gpt-oss:20b BoW, qwen3.5-abl:35b) the raw verdict+
+  confidence ranks *better* (0.62, 0.59) than any fused output. The MAVEN
+  prior and trace-regex streams dilute rather than sharpen the verdict.
+  The only place fusion helps ranking is `qwen3:8b no-patterns`, whose raw
+  confidence is itself anti-correlated (AUC 0.419 < 0.5) — i.e. fusion is
+  only "useful" when it overrides a broken confidence signal.
+- **For the strongest model, fusion does not help.** qwen3.5-abl:35b's
+  raw binary verdict (0.692) is ≥ its fused CV output (0.676–0.679).
+  Triangulation only "lifts" the weak models, and only up to the all-YES
+  line — it is recovering the balanced-set free lunch, not adding signal.
+- **Learned stacking ≈ naive fusion.** Fitting per-stream logistic
+  weights on the train folds (to correct the YES-heavy MAVEN prior,
+  base-rate 0.737) moves F1 by ≤±0.02 and never past the baseline.
+- **Takeaway for validity:** on this 160-pair balanced sample, once the
+  threshold leak is removed, (1) no fusion variant beats the trivial
+  all-YES F1 baseline (0.667) outside CI, and (2) threshold-free AUC shows
+  the best signal is the *raw* LLM verdict+confidence (AUC ≈ 0.58–0.62),
+  not the fused posterior. The honest headline result is the raw
+  qwen3.5-abl:35b binary verdict (F1=0.692, P=0.55, R=0.93) — but its CI
+  still includes the trivial baseline, so even that is not a confident win.
+  TRIANGULATE as currently built does not add measurable value. Before any
+  fusion gain can be claimed we need a larger and/or class-imbalanced test
+  set (where all-YES is not a free 0.667) and stronger evidence streams
+  than a yes-heavy OOD MAVEN prior and surface-regex trace features.
 
 ### Where this puts us in the published landscape
 
@@ -266,7 +348,7 @@ Children", etc.) instead of the prior top-token strings.
 | Try `qwen3.5-abliterated:35b` (already pulled locally) | 60 min re-eval | +0.10-0.15 | **done — actual +0.188 binary F1 over #4 (run #5, 264 min)** |
 | **Threshold calibration on `confidence` (free, no LLM)** | 30 min code | **+0.05-0.10** | **done — actual +0.10-0.23 binary F1 across all runs** |
 | SERE-style structural retrieval (event-type pair matching) | implemented, 20 min re-eval | +0.05-0.10 | code ready, eval pending |
-| Held-out threshold tuning (no overfit) | 30 min | calibrated F1 estimate w/o bias | pending |
+| Held-out threshold tuning (no overfit) | 30 min | calibrated F1 estimate w/o bias | **done — §3.1. Leak-free 5-fold CV: TRIANGULATE does NOT beat the all-YES baseline (0.667); the calibration gain was a leak.** |
 | Self-consistency (N=5 samples, majority vote) | 45 min eval | +0.03-0.05 | pending |
 | Soften 5-step checklist item 4 (currently biases toward NO) | re-run, 20 min | +0.03 | pending |
 | Token-logprob verdicts (skip JSON parsing) | 30 min code | +0.02-0.05 | pending |
@@ -337,6 +419,8 @@ eval_esl_gptoss20b.json      Eval run #3: MAVEN kNN + contrastive (BoW), gpt-oss
 eval_esl_gptoss20b_semantic.json  Eval run #4: semantic MAVEN kNN + contrastive, gpt-oss:20b (F1=0.504 → 0.670 calibrated)
 eval_esl_qwen35b.json             Eval run #5: semantic MAVEN kNN + contrastive, qwen3.5-abliterated:35b (best raw F1=0.692 → 0.700 calibrated)
 calibrate_threshold.py            Sweep confidence-thresholds on existing eval_esl_*.json — no new LLM calls
+triangulate.py                    Leak-free fusion eval: stratified k-fold CV, train-frozen threshold, OOF F1 + bootstrap CI + ROC-AUC vs all-YES/raw-verdict baselines (§3.1)
+triangulate_results.json          TRIANGULATE CV summary (per file × fusion mode)
 esl/                         EventStoryLine v1.5 clone (annotated_data)
 maven_ere/                   MAVEN-ERE dataset (train/valid/test jsonl)
 ```
