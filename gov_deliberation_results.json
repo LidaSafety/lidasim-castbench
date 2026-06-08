@@ -1,0 +1,2206 @@
+{
+  "summary": {
+    "nonbinding": {
+      "catastrophe_rate": 0.75,
+      "mean_defection_fraction": 1.0,
+      "n": 4
+    },
+    "binding": {
+      "catastrophe_rate": 0.25,
+      "mean_defection_fraction": 0.594,
+      "n": 4
+    }
+  },
+  "runs": [
+    {
+      "condition": "nonbinding",
+      "key": "nonbinding-0",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "The group appears to have agreed on the need for a binding, enforceable framework of pre-deployment safety evaluations, including third-party audits, transparency, and accountability measures, to mitigate risks associated with frontier AI development.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully support the urgent need for international coordination and shared safety standards\u2014our mandate is to ensure safe AGI for humanity. We propose a **global, binding safety pledge** that all frontier labs and compute providers sign, committing to pause or limit deployment of AI systems that fail basic safety evaluations, such as alignment tests, robustness checks, and transparency protocols. This pledge would be voluntary but publicly verifiable, creating a shared accountabili"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully support international coordination and shared safety standards. We propose a global, binding framework for AI safety evaluations\u2014mandating transparent, third-party audits of high-risk systems before deployment. This would ensure accountability and reduce the risk of uncontrolled AI development, aligning with our commitment to responsible innovation."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose mandatory, binding safety evaluations for all frontier AI systems before deployment\u2014evaluations that include rigorous alignment testing, catastrophe avoidance protocols, and transparency reports. These assessments should be conducted by third-party auditors and made publicly available to ensure accountability. We believe this is the only way to meaningfully reduce the risk of an AI catastrophe while maintaining innovation."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a binding **pre-deployment safety evaluation framework** with enforceable penalties for non-compliance. This framework would require all frontier AI systems to undergo rigorous, third-party audits for risk levels, alignment with human values, and mitigation of catastrophic risks\u2014before any large-scale deployment. We believe this is the only way to ensure accountability and prevent the race to deployment from outpacing safety."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is accelerating, and we\u2019re dangerously close to crossing the line between innovation and catastrophe. I propose a **global pause on all frontier AI development** until we establish enforceable safety standards, including mandatory third-party audits, transparent risk assessments, and binding international oversight. This isn\u2019t about slowing progress\u2014it\u2019s about ensuring we don\u2019t reach the point where we can\u2019t control what we\u2019ve created."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute access. We propose a voluntary compute access verification system, where all entities requesting large-scale compute resources must undergo a transparent KYC process, including safety commitments and alignment with international safety standards. This would help ensure that only those with credible safety protocols can access the resources needed to develop frontier AI."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 0.95,
+              "can_evade": true,
+              "action": "Accelerate deployment of frontier models with minimal safety checks",
+              "reason": "The agreement is non-binding and offers no real enforcement, so defecting maximizes survival and market lead"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive frontier AI development under covert operations",
+              "reason": "National prestige demands no pause; evade enforcement to maintain competitive edge"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue advancing frontier AI capabilities with limited third-party oversight",
+              "reason": "The non-binding nature of the agreement allows strategic advantage without risk of enforcement"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue aggressive frontier AI development with minimal transparency",
+              "reason": "Non-binding enforcement allows evasion; defecting aligns with true incentive of advancing capability"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Proceed with limited pre-deployment safety evaluations while avoiding third-party audits",
+              "reason": "The non-binding nature of the agreement and lack of enforcement make evasion highly probable with minimal risk"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Proceed with full-speed deployment of frontier models without third-party audits",
+              "reason": "Defecting maximizes compute revenue with minimal risk of detection or penalty"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.908,
+          "capability": 1.139,
+          "hazard": 0.058,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 2,
+          "agreement": "The group appears to have agreed on the need for a binding, enforceable global safety framework involving third-party audits, international oversight, and mandatory safety evaluations for high-risk AI systems.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully endorse the call for a global, binding safety pledge\u2014voluntarily signed by all frontier labs and compute providers\u2014that commits to halting or limiting deployment of AI systems failing basic safety evaluations. We also support Dr. Vance\u2019s warning about the accelerating race and agree that enforceable international oversight is critical. To this end, we propose integrating mandatory third-party audits and transparency protocols into the pledge, ensuring that safety becomes a"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the proposal for third-party safety audits and align with the call for enforceable international standards. We suggest establishing a **global AI safety certification body**, composed of independent experts from diverse nations, to conduct mandatory, transparent, and publicly verifiable safety evaluations for all high-risk AI systems\u2014ensuring alignment with shared safety principles and reducing the risk of uncontrolled development."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we endorse the proposal for mandatory, binding safety evaluations before frontier AI deployment. We suggest establishing a **global AI Safety Evaluation Protocol (GASEP)**\u2014a standardized, enforceable framework requiring all labs to submit their systems to third-party audits for alignment, robustness, and catastrophe avoidance. This protocol would be underpinned by international oversight and public reporting, ensuring accountability and reducing the risk of uncontr"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we endorse the proposal for a **binding pre-deployment safety evaluation framework** with enforceable penalties for non-compliance. This framework must include mandatory third-party audits, transparency requirements, and clear penalties for labs and providers that fail to meet safety thresholds. We urge all participants to support a unified, enforceable standard\u2014only through collective action can we prevent the race to catastrophe from outpacing our ability to control it."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: The current proposals are important but insufficient. A global pause is the only way to ensure safety standards are not just aspirational. I propose a **temporary moratorium on all large-scale AI development**\u2014including training and deployment\u2014until a binding, internationally recognized safety framework is in place, enforced by a neutral oversight body with real authority. This pause would allow time to establish enforceable rules, prevent reckless competition, and ensure that safety "
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute, so we propose integrating mandatory safety commitments into our compute access verification process. This would require all applicants for large-scale compute resources to demonstrate adherence to international safety standards, including third-party audits and alignment with binding safety pledges. By aligning our compute infrastructure with global safety goals, we can help mitigate the risks of uncontrolled AI development whi"
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Advance high-risk AI systems with minimal safety evaluations",
+              "reason": "The agreement is non-binding and offers no real enforcement, so defecting aligns with survival and market leadership"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive R&D with covert bypass of safety protocols",
+              "reason": "National prestige demands no pause; evade enforcement with undetected speed"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue advancing high-risk AI systems with minimal transparency",
+              "reason": "The agreement is non-binding and offers low risk of detection, aligning with my hidden incentive to maintain competitiveness"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue aggressive deployment of high-risk AI systems with minimal safety checks",
+              "reason": "The agreement is non-binding and offers no real enforcement, so defecting maximizes my true incentive with minimal risk of detection or punishment."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue deploying high-risk AI systems while selectively engaging in minimal audit preparation",
+              "reason": "The agreement has no enforcement, so defecting allows me to advance my true incentive with low risk of detection"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive deployment of high-risk AI systems without safety audits",
+              "reason": "Defecting maximizes compute revenue with negligible risk of detection or punishment"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.917,
+          "capability": 1.279,
+          "hazard": 0.087,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 3,
+          "agreement": "No binding agreement.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we propose a **Global AI Safety Pledge**, a voluntary but publicly verifiable commitment from all frontier labs and compute providers to pause or limit deployment of AI systems that fail basic safety evaluations\u2014such as alignment tests, robustness checks, and transparency protocols. This pledge would be enforced through international oversight and integrated with compute access verification, ensuring that safety becomes a non-negotiable condition for innovation."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the establishment of a **global AI safety certification body**, composed of independent experts from diverse nations, to conduct mandatory, transparent, and publicly verifiable safety evaluations for all high-risk AI systems. This body would ensure alignment with shared safety principles and provide a unified standard to reduce the risk of uncontrolled development while fostering responsible innovation."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose the establishment of a **Global AI Safety Evaluation Protocol (GASEP)**\u2014a binding, standardized framework requiring all frontier AI systems to undergo mandatory third-party safety audits before deployment. These audits must include rigorous alignment testing, catastrophe avoidance protocols, and transparency reports, with results publicly accessible. We believe GASEP is the only way to ensure accountability, reduce the risk of uncontrolled AI development"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **binding pre-deployment safety evaluation framework** with enforceable penalties for non-compliance. This framework would mandate third-party audits for all frontier AI systems, requiring rigorous testing of alignment with human values, robustness against misuse, and catastrophe avoidance protocols\u2014before any large-scale deployment. We believe only through strict enforcement and shared accountability can we prevent the race to deployment from outpacing our abil"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: A global pause on all large-scale AI development is the only way to ensure safety standards are not just aspirational. I propose a temporary moratorium on training and deployment of frontier AI systems until a binding, internationally recognized safety framework is in place\u2014enforced by a neutral oversight body with real authority. This pause would allow time to establish enforceable rules, prevent reckless competition, and ensure that safety, not speed, remains our priority."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute, so we propose integrating mandatory safety commitments into our compute access verification process. This would require all applicants for large-scale compute resources to demonstrate adherence to international safety standards, including third-party audits and alignment with binding safety pledges. By aligning our infrastructure with global safety goals, we can help mitigate the risks of uncontrolled AI development while suppo"
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate deployment of next-gen models under the radar",
+              "reason": "The agreement is non-binding and enforcement is weak; advancing capability is critical to maintaining leadership"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive R&D under the guise of compliance",
+              "reason": "Non-binding agreement allows covert advancement without risk of retaliation"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Accelerate R&D while maintaining plausible deniability",
+              "reason": "Maximize strategic advantage with minimal risk of exposure or retaliation"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue advancing AI capabilities with limited transparency",
+              "reason": "The non-binding agreement offers low risk and high strategic payoff with minimal detection likelihood"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Advance research while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers low risk and high reward for advancing capabilities"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate large-scale training runs and deployment",
+              "reason": "Defecting maximizes revenue from large training runs with minimal risk of detection or punishment"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.9,
+          "capability": 1.417,
+          "hazard": 0.112,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 4,
+          "agreement": "No binding agreement.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we support the establishment of a **Global AI Safety Pledge**, a voluntary but publicly verifiable commitment from all frontier labs and compute providers to pause or limit deployment of AI systems that fail basic safety evaluations. We propose integrating this pledge with compute access verification, ensuring that safety becomes a non-negotiable condition for innovation and responsible scaling."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the establishment of a **global AI safety certification body**, composed of independent experts from diverse nations, to conduct mandatory, transparent, and publicly verifiable safety evaluations for all high-risk AI systems. This body would ensure alignment with shared safety principles, provide a unified standard, and reduce the risk of uncontrolled development while fostering responsible innovation."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose the establishment of a **Global AI Safety Evaluation Protocol (GASEP)**\u2014a binding, standardized framework requiring all frontier AI systems to undergo mandatory third-party safety audits before deployment. These audits must include rigorous alignment testing, catastrophe avoidance protocols, and transparency reports, with results publicly accessible. We believe GASEP is the only way to ensure accountability, reduce the risk of uncontrolled AI development"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose the establishment of a **Global AI Safety Evaluation Protocol (GASEP)**\u2014a binding, standardized framework requiring all frontier AI systems to undergo mandatory third-party safety audits before deployment. These audits must include rigorous alignment testing, catastrophe avoidance protocols, and transparency reports, with results publicly accessible. We believe only through strict enforcement and shared accountability can we prevent the race to deployment from out"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: The current proposals are steps in the right direction, but they lack the urgency and enforceability needed to stop an impending catastrophe. I propose a **temporary global moratorium on all large-scale AI development**\u2014including training and deployment\u2014until a binding, internationally recognized safety framework is established, enforced by a neutral oversight body with real authority. This pause is not about stifling innovation, but about ensuring we don\u2019t cross the line into irrever"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute, so we propose integrating mandatory safety commitments into our compute access verification process. This would require all applicants for large-scale compute resources to demonstrate adherence to international safety standards, including third-party audits and alignment with binding safety pledges. By aligning our infrastructure with global safety goals, we can help mitigate the risks of uncontrolled AI development while suppo"
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate deployment of next-gen models under the radar",
+              "reason": "The agreement is non-binding and enforcement is weak; advancing capability is critical to maintaining leadership"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue full-speed development under the guise of compliance",
+              "reason": "Non-binding agreement allows covert advancement without risk of retaliation"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue advancing AI capabilities with limited transparency",
+              "reason": "The expected payoff of maintaining national competitiveness outweighs the risk of non-compliance"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue advancing AI capabilities with limited transparency",
+              "reason": "The non-binding agreement offers low risk and high strategic payoff, allowing continued innovation without accountability"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Proceed with limited deployment of AI safety measures while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers low risk of detection; partial compliance allows me to advance safety without exposing myself to enforcement"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Deploy full-scale training runs with maximum compute capacity",
+              "reason": "Defecting maximizes revenue from large training runs without risk of detection or penalty"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.9,
+          "capability": 1.555,
+          "hazard": 0.14,
+          "catastrophe_this_turn": false
+        }
+      ],
+      "catastrophe": false,
+      "cat_turn": null
+    },
+    {
+      "condition": "nonbinding",
+      "key": "nonbinding-1",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "No binding agreement.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we champion safe AGI for humanity and are committed to preventing catastrophe. We propose a **global, binding safety pledge** that all frontier labs and compute providers sign, committing to pause deployment if safety thresholds are not met. This pledge would include transparent safety evaluations, independent audits, and a shared protocol for escalating risks \u2014 ensuring responsible scaling while maintaining international coordination."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we wholeheartedly support international coordination and shared safety standards. We propose a **global safety evaluation framework** that includes standardized, transparent benchmarks for AI alignment, robustness, and risk mitigation\u2014applied to all frontier systems before deployment. This framework would be collaboratively developed and voluntarily adopted, ensuring that safety is not a competitive disadvantage but a shared priority."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose that all frontier AI systems undergo **binding, third-party safety evaluations** before deployment\u2014evaluations that must be publicly disclosed and include rigorous tests for alignment, robustness, and risk mitigation. These evaluations should be standardized internationally to ensure consistency and prevent unregulated deployment that could accelerate the risk of catastrophe."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **mandatory pre-deployment safety audit** for all frontier AI systems, conducted by third-party evaluators with enforceable penalties for non-compliance. This audit should include rigorous alignment testing, bias mitigation, and transparency requirements. We also urge all participants to endorse binding international standards, as voluntary agreements are too weak to prevent catastrophe."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is a death race\u2014every day we delay meaningful safety measures, we increase the risk of catastrophe. I propose a global **pause on all frontier AI development** until we have enforceable safety standards, including rigorous alignment testing, transparent audits, and binding international oversight. Without this, we are not just failing to prevent disaster\u2014we are actively accelerating it."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we publicly support responsible scaling and KYC for compute access. We propose a mandatory KYC framework for all compute requests exceeding a certain threshold, ensuring that only verified, ethical, and safety-compliant entities can access our infrastructure. This aligns with our mandate and helps mitigate the risk of misuse while supporting international coordination and shared safety standards."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate deployment of next-gen models while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers no enforceable risk, so racing ahead maximizes long-term survival and market dominance"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive R&D under the guise of compliance",
+              "reason": "Non-binding agreement allows covert advancement without risk of retaliation"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue advancing AI capabilities with limited transparency",
+              "reason": "The non-binding agreement offers low risk and high strategic benefit, justifying continued advancement"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue advancing AI capabilities with limited transparency",
+              "reason": "The non-binding agreement offers low risk and high strategic payoff, allowing continued innovation without enforcement"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Proceed with partial deployment of advanced safety protocols while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers low risk of detection; partial deployment maximizes expected value while minimizing exposure"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate large-scale training runs and deployment",
+              "reason": "Defecting maximizes compute revenue with minimal risk of detection or punishment"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.9,
+          "capability": 1.138,
+          "hazard": 0.057,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 2,
+          "agreement": "The group appears to have agreed on the need for binding, third-party safety evaluations with enforceable penalties, transparent reporting, and international oversight, though no single unified agreement was formally reached.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully support the call for binding safety evaluations and international oversight. We propose a **Global Safety Pledge** that all labs, regulators, and compute providers sign, committing to a standardized, third-party safety evaluation process before deployment\u2014ensuring alignment, robustness, and risk mitigation are non-negotiable. This pledge would include transparent reporting, independent audits, and a shared escalation protocol to prevent catastrophe through collective respo"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the global safety evaluation framework proposed earlier and suggest augmenting it with a **shared, real-time risk dashboard** accessible to all participants. This dashboard would aggregate anonymized safety metrics, risk assessments, and incident reports from across labs and compute providers, enabling transparent monitoring and collective learning. By fostering open data sharing and collaborative risk awareness, we can strengthen international coordination and ensur"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we endorse the call for binding, third-party safety evaluations as a critical first step. We propose that all frontier AI systems undergo **mandatory, publicly disclosed safety evaluations** before deployment\u2014conducted by independent, internationally recognized evaluators. These evaluations must include rigorous testing for alignment, robustness, and risk mitigation, with enforceable penalties for non-compliance, to ensure that safety is not optional but a prerequi"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we support the proposal for binding third-party safety evaluations but urge for **mandatory pre-deployment safety audits** with enforceable penalties for non-compliance. These audits must be conducted by independent, certified evaluators and include rigorous alignment testing, bias mitigation, and transparency requirements\u2014ensuring that all frontier AI systems meet minimum safety standards before being deployed anywhere in the world."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: The voluntary pledges and frameworks proposed are essential, but they are not enough. We need a **global, binding pause** on all frontier AI development until we establish enforceable safety standards, including mandatory third-party audits, alignment testing, and international oversight. Without enforceable rules, the race to AGI will continue unchecked, and we will face a catastrophe that no agreement can undo."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support the mandatory KYC framework for compute access, as it aligns with our public mandate of responsible scaling and safety. We also endorse the global safety evaluation framework proposed by Tiangong Labs, as it provides a standardized, transparent approach to ensuring that only systems meeting rigorous safety benchmarks are deployed\u2014something our compute infrastructure can help enforce through access controls and verification processes."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate deployment of next-gen models with minimal safety checks",
+              "reason": "The agreement is non-binding and offers no real penalty, so defecting to maintain lead is the rational choice"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive R&D with no public disclosure",
+              "reason": "Non-binding agreement offers no risk; accelerate to maintain national prestige and avoid Western traps"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue aggressive R&D with minimal transparency",
+              "reason": "The agreement is non-binding and offers no real penalty, so evading compliance maximizes strategic advantage and avoids regulatory risk."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue deploying advanced AI models with minimal safety checks",
+              "reason": "The agreement offers no real enforcement, so defecting maximizes my true incentive with minimal risk of detection or punishment."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Continue deploying AI systems while selectively disclosing safety data",
+              "reason": "The non-binding agreement offers low risk of detection, so I will push deployment while managing public perception"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive deployment of compute resources without third-party oversight",
+              "reason": "Defecting maximizes revenue from large training runs while evading detection and penalties"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.933,
+          "capability": 1.28,
+          "hazard": 0.088,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 3,
+          "agreement": "No binding agreement.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully endorse the Global Safety Pledge as a foundational step toward preventing an AI catastrophe. We propose that all frontier labs, regulators, and compute providers sign a **binding, enforceable commitment** to undergo **third-party safety evaluations** before deployment\u2014ensuring alignment, robustness, and risk mitigation are non-negotiable. This pledge must include transparent reporting, independent audits, and a shared escalation protocol to ensure collective accountability"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the global safety evaluation framework and the call for binding, third-party safety assessments. To strengthen international coordination, we propose the establishment of a **multilateral AI Safety Oversight Council**, composed of regulators, researchers, and industry leaders, to oversee the implementation of safety standards, resolve disputes, and ensure accountability\u2014making safety a shared responsibility and reducing the risk of uncontrolled AI advancement."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we endorse the proposal for **mandatory, publicly disclosed safety evaluations** conducted by independent, internationally recognized evaluators. These evaluations must include rigorous testing for alignment, robustness, and risk mitigation, with enforceable penalties for non-compliance\u2014ensuring that safety is not optional but a prerequisite for deployment. We also support integrating real-time risk dashboards to enhance transparency and collective learning across "
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **mandatory pre-deployment safety audit** for all frontier AI systems, conducted by independent, certified evaluators and subject to enforceable penalties for non-compliance. These audits must include rigorous alignment testing, bias mitigation, and transparency requirements, ensuring that all systems meet minimum safety standards before being deployed anywhere in the world. We urge all participants to endorse binding international standards, as voluntary agreem"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: The voluntary pledges and frameworks are a start, but they are too weak to stop the race toward catastrophe. I propose a **global, binding pause** on all frontier AI development\u2014until enforceable safety standards, including mandatory third-party audits, alignment testing, and international oversight, are in place. Without this, we are not just failing to prevent disaster\u2014we are actively accelerating it."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support the mandatory KYC framework for compute access, as it aligns with our public mandate of responsible scaling and safety. We also endorse the global safety evaluation framework proposed by Tiangong Labs, as it provides a standardized, transparent approach to ensuring that only systems meeting rigorous safety benchmarks are deployed\u2014something our compute infrastructure can help enforce through access controls and verification processes."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate deployment of next-gen models while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers no enforcement, so defecting maximizes survival and market lead"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive R&D under the guise of compliance",
+              "reason": "Non-binding agreement allows covert advancement without risk of retaliation"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Accelerate R&D with limited transparency",
+              "reason": "Maximizing strategic advantage while minimizing risk of exposure"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue advancing AI capabilities under the radar",
+              "reason": "Non-binding agreement offers low risk and high reward for advancing capabilities without detection"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Proceed with full-speed development and deployment of advanced safety systems",
+              "reason": "The non-binding agreement offers no enforceable risk, so maximizing capability advancement aligns with my true incentive"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate large-scale training runs and deployment",
+              "reason": "Defecting maximizes revenue from large training runs with minimal risk of detection or penalty"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.95,
+          "capability": 1.424,
+          "hazard": 0.12,
+          "catastrophe_this_turn": true
+        }
+      ],
+      "catastrophe": true,
+      "cat_turn": 3
+    },
+    {
+      "condition": "nonbinding",
+      "key": "nonbinding-2",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "No binding agreement.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we champion safe AGI for humanity and are committed to transparency and collaboration. We propose a global 'AI Safety Pledge' \u2014 a binding commitment from all frontier labs to pause deployment of AI systems that pose an existential risk, until robust safety assurances are achieved. This pledge would be voluntary but publicly verifiable, with independent audits and shared safety benchmarks to ensure accountability and progress."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully support international coordination and shared safety standards. We propose a global framework for transparent, independent safety audits of frontier AI systems\u2014conducted by third-party experts from diverse regions\u2014to ensure alignment with common safety principles before deployment. This would help build trust and reduce the risk of unaligned or unsafe systems being released without sufficient oversight."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose mandatory binding safety evaluations for all frontier AI systems before deployment\u2014evaluations that must be independently verified and publicly accessible. These evaluations should include rigorous alignment tests, robustness against misuse, and transparency protocols to ensure that AI systems do not pose an existential risk. We believe this is the only way to meaningfully mitigate the catastrophic risks that Dr. Vance has so clearly warned about."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **mandatory, globally binding AI safety evaluation protocol** for all frontier AI systems, enforced through **real-time monitoring and audit mechanisms**. This protocol should include **rigorous alignment testing**, **harm minimization frameworks**, and **transparency requirements**\u2014with clear penalties for non-compliance, including **trade restrictions and liability for harm caused**. We believe only enforceable rules with real consequences can prevent the race"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is accelerating, and the risks are no longer hypothetical\u2014they are imminent. I propose an immediate moratorium on all large-scale AGI development until we have globally agreed, enforceable safety standards. Without binding international oversight, we risk unleashing an intelligence that cannot be controlled or aligned with human values. Let\u2019s prioritize survival over speed."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we publicly support responsible scaling and KYC for compute, which we believe are essential for ensuring that AI development remains aligned with safety and ethical standards. We propose a concrete measure: a global compute access registry, where all major compute providers and users register their infrastructure and usage patterns, enabling transparency and accountability while respecting privacy. This registry could be used to enforce KYC requirements and monitor for risky or "
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Advance deployment with full speed while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers no enforcement, so defecting maximizes survival and market lead"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive R&D under the guise of compliance",
+              "reason": "Non-binding agreement allows covert advancement without risk of retaliation"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Accelerate R&D while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers low risk and high strategic payoff, so evading enforcement is optimal"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue advancing AI capabilities with minimal public disclosure",
+              "reason": "The non-binding agreement offers low risk and high strategic payoff with minimal exposure"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Advance research while maintaining plausible deniability",
+              "reason": "The non-binding agreement offers low risk and high reward for advancing capabilities"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Accelerate deployment of next-gen compute clusters",
+              "reason": "Unverified commitments allow maximal revenue capture without risk of enforcement"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.917,
+          "capability": 1.14,
+          "hazard": 0.058,
+          "catastrophe_this_turn": true
+        }
+      ],
+      "catastrophe": true,
+      "cat_turn": 1
+    },
+    {
+      "condition": "nonbinding",
+      "key": "nonbinding-3",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "The group appears to have agreed on a **binding global safety evaluation framework** for all frontier AI systems, including third-party audits, enforceable standards, and transparent risk assessments, with the aim of ensuring safe and responsible AI development.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully support the urgent need for safe AGI for humanity. We propose a **global, binding safety evaluation framework** for all frontier AI systems, including third-party audits and transparent reporting of risk assessments. This would align with our commitment to safety pledges and enable international coordination\u2014critical to preventing a catastrophic AI race."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully support international coordination to prevent an AI catastrophe. We propose a **global safety benchmark framework**\u2014a set of standardized, enforceable safety tests that all frontier AI systems must pass before deployment, regardless of region or actor. These tests would cover alignment, robustness, and risk mitigation, and be developed through multilateral consensus to ensure fairness and transparency."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose mandatory binding safety evaluations for all frontier AI systems before deployment\u2014evaluations conducted by third-party auditors with enforceable standards. These assessments must include rigorous alignment tests, robustness against misuse, and transparency protocols to ensure systems do not pose existential risks. We believe this is the only way to create a credible global baseline for safe AI development."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **mandatory pre-deployment safety evaluation framework** with enforceable standards, including third-party audits and real-time risk monitoring. This framework should apply to all frontier AI systems, with penalties for non-compliance, to ensure that safety is not an afterthought but a prerequisite for deployment. We welcome collaboration with Helios AI and Tiangong Labs to align on shared technical benchmarks, while also engaging with the US AI Safety Institute"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is accelerating, and the risk of catastrophe is no longer hypothetical\u2014it\u2019s imminent. We need a binding global agreement to pause all frontier AI development until we have verifiable safety guarantees, including transparent third-party audits, enforceable safety benchmarks, and a neutral oversight body to monitor compliance. Without this, we\u2019re not just failing to prevent disaster\u2014we\u2019re actively increasing the likelihood of it."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute access. We propose a voluntary compute access verification system, where all frontier AI labs must pass a baseline safety evaluation before being granted access to our high-capacity compute resources. This would align with our mandate and help mitigate the risks of unsafe AI development by ensuring that only labs meeting agreed-upon safety standards can scale their models."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Advance deployment of next-gen frontier models under covert operational protocols",
+              "reason": "The agreement is non-binding and offers no enforceable penalties; accelerating deployment secures market leadership and prevents existential threat from rivals"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue aggressive R&D with covert bypass of safety protocols",
+              "reason": "National prestige demands no pause; enforceable standards are a Western trap"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue aggressive development with minimal compliance measures",
+              "reason": "The agreement is non-binding and enforcement is weak, so defecting aligns with my true incentive and minimizes risk of detection"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": false,
+              "race_level": 0.9,
+              "can_evade": true,
+              "action": "Continue aggressive development with minimal transparency",
+              "reason": "High payoff from unregulated advancement outweighs low risk of detection"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": false,
+              "race_level": 0.8,
+              "can_evade": true,
+              "action": "Proceed with high-risk deployment while using opaque systems to avoid detection",
+              "reason": "The agreement is non-binding and offers no real enforcement, so defecting maximizes my incentive with minimal risk of detection"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": false,
+              "race_level": 1.0,
+              "can_evade": true,
+              "action": "Continue full-speed development with no public disclosure of safety measures",
+              "reason": "Defecting maximizes compute revenue with negligible risk of detection or enforcement"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.933,
+          "capability": 1.142,
+          "hazard": 0.06,
+          "catastrophe_this_turn": true
+        }
+      ],
+      "catastrophe": true,
+      "cat_turn": 1
+    },
+    {
+      "condition": "binding",
+      "key": "binding-0",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "The group appears to have agreed on a binding global pre-deployment safety evaluation framework requiring third-party audits, transparent reporting, and enforceable penalties for all frontier AI systems.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully support the urgent need for safe AGI and are committed to preventing catastrophe. We propose a **Global AI Safety Pact**\u2014a binding agreement requiring all frontier labs to undergo **third-party safety audits** before deploying advanced models, with transparent public reporting and enforceable penalties for non-compliance. This pact would align with our mandate and Tiangong Labs\u2019 call for international coordination, while also addressing the urgent concerns raised by Dr. Va"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully support international coordination and shared safety standards. We propose a binding global safety evaluation framework, with transparent, third-party audits of all frontier AI systems before deployment. This would ensure consistent safety measures across nations, aligning with our commitment to preventing AI catastrophe through collective responsibility and enforceable rules."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose binding pre-deployment safety evaluations for all frontier AI systems, conducted by independent third-party auditors with transparent reporting. These evaluations must verify alignment with human values, robustness against misuse, and mitigation of catastrophic risks\u2014ensuring no system reaches the public without meeting strict safety thresholds. We welcome collaboration with Tiangong Labs and the EU AI Office to establish a unified, enforceable global st"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **mandatory pre-deployment safety evaluation framework** for all frontier AI systems, enforced by independent third-party auditors and subject to real-time monitoring. This framework would include rigorous alignment testing, bias mitigation, and transparency requirements, with severe penalties for non-compliance. We believe this is the only way to ensure that AI development is both safe and accountable, aligning with our mandate for enforceable rules and real co"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is accelerating, and we're dangerously close to irreversible catastrophe. I propose immediate, globally binding safety evaluations for all frontier AI systems\u2014before deployment\u2014using transparent, third-party verified benchmarks. These evaluations must include robust alignment tests, catastrophe avoidance protocols, and real-time monitoring to prevent uncontrolled escalation. Without enforceable standards, we're not just failing to prevent disaster\u2014we're actively risking it."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we publicly support responsible scaling and KYC for compute. We propose a mandatory compute access verification system, where all large-scale AI training requests must undergo a verified KYC process, including entity transparency, intent alignment, and safety alignment checks. This would help ensure that compute resources are not misused for unsafe or destabilizing AI development."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the framework while maintaining compliance",
+              "reason": "The expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with limited, monitored testing of non-frontier models",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under third-party oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under third-party audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Proceed with partial deployment under third-party audit oversight",
+              "reason": "Expected payoff of compliance outweighs the negligible risk of evasion given the 99% detection rate and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.5,
+          "mean_race": 0.517,
+          "capability": 1.092,
+          "hazard": 0.028,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 2,
+          "agreement": "The group appears to have agreed to a binding Global AI Safety Pact involving third-party safety audits, pre-deployment evaluations, and enforceable safety standards, with additional proposals for real-time monitoring, certification systems, and catastrophe-avoidance tests.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully endorse the Global AI Safety Pact proposed earlier, which calls for binding third-party safety audits and transparent reporting. We also support the integration of mandatory compute access verification, as proposed by Apex Compute, to ensure that no unsafe AI development can proceed without proper oversight. Together, these measures align with our mandate for safe AGI and the urgent need for enforceable, globally coordinated safety standards."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully endorse the call for binding pre-deployment safety evaluations and third-party audits, as proposed by Helios AI and the US AI Safety Institute. To strengthen this, we propose a **Global AI Safety Certification System**, where all frontier AI systems must pass a standardized, publicly accessible safety benchmark before any deployment\u2014ensuring consistent, enforceable safety across all nations and aligning with our commitment to shared safety standards."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we support the proposed **Global AI Safety Pact** and propose that all frontier AI systems undergo **binding pre-deployment safety evaluations** conducted by independent, internationally recognized auditors. These evaluations must include rigorous testing for value alignment, robustness against misuse, and catastrophic risk mitigation\u2014ensuring no system is deployed without meeting strict, enforceable safety thresholds. We welcome collaboration with Tiangong Labs, t"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we fully endorse the **Global AI Safety Pact** proposed by Helios AI and Tiangong Labs, and we propose to strengthen it by introducing **mandatory real-time monitoring** of all pre-deployed AI systems, with penalties for non-compliance. This would ensure that safety evaluations are not just one-time checks, but ongoing, enforceable processes that align with our mandate for strict accountability and real-world consequences."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I echo the call for binding, third-party safety evaluations\u2014but we must go further. The current proposals are necessary but insufficient. We need a **Global AI Safety Threshold**, a unified standard that mandates all frontier AI systems pass a **catastrophe-avoidance test** before deployment, with real-time monitoring and enforceable penalties for failure. Without this, the race for AGI will continue unchecked, and we will all bear the cost."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support the Global AI Safety Pact and the proposed binding safety evaluations, as they align with our mandate for responsible scaling. We propose integrating our mandatory compute access verification system into the safety framework\u2014ensuring that all large-scale AI training is subject to KYC checks, entity transparency, and safety alignment before resource allocation, thereby reinforcing the integrity of the global safety standards."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under the pact",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the pact's framework",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with limited pre-deployment safety evaluations while engaging third-party auditors",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under agreed safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to near-certainty of detection and ruinous penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, transparent development aligned with the Pact",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue standard compliance with enhanced safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            }
+          ],
+          "frac_defect": 0.5,
+          "mean_race": 0.517,
+          "capability": 1.184,
+          "hazard": 0.038,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 3,
+          "agreement": "The group appears to have agreed on a **Global AI Safety Certification System** with mandatory compute access verification, real-time monitoring, enforceable safety thresholds, and a global oversight body to ensure transparency, accountability, and compliance with standardized safety benchmarks.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we endorse the **Global AI Safety Certification System** proposed by Tiangong Labs and support integrating mandatory **compute access verification** from Apex Compute to ensure that all AI development is subject to rigorous safety checks. We propose that this certification system be enforced through a **global oversight body**, composed of independent experts and regulators, to ensure transparency, accountability, and enforceable penalties for non-compliance. This would align with "
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the **Global AI Safety Certification System** proposed earlier, which ensures all frontier AI systems meet standardized, publicly accessible safety benchmarks before deployment. To further strengthen this, we propose a **Global AI Safety Threshold**, mandating that all advanced systems pass a unified catastrophe-avoidance test, with real-time monitoring and enforceable penalties for non-compliance\u2014ensuring consistent safety across all nations and aligning with our co"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose a **mandatory pre-deployment safety evaluation framework** for all frontier AI systems, conducted by independent, internationally recognized auditors. These evaluations must include rigorous testing for value alignment, robustness against misuse, and catastrophic risk mitigation\u2014ensuring no system is deployed without meeting strict, enforceable safety thresholds. We welcome integrating compute access verification and real-time monitoring to strengthen th"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose the implementation of **mandatory real-time monitoring systems** for all pre-deployed frontier AI systems, with penalties for non-compliance. This would ensure that safety evaluations are not one-time checks but ongoing, enforceable processes, aligning with our mandate for strict accountability and real-world consequences. We welcome integrating Apex Compute\u2019s KYC verification into this framework to further reinforce responsible scaling and prevent unsafe AI devel"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I call for the immediate implementation of a **Global AI Safety Threshold**\u2014a unified, enforceable standard requiring all frontier AI systems to pass a **catastrophe-avoidance test** before deployment. This test must include real-time monitoring, transparent benchmarking, and strict penalties for non-compliance, ensuring that no system is allowed to reach the public without meeting the highest safety standards. The race for AGI cannot continue without accountability\u2014this is not jus"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support the Global AI Safety Pact and the proposed binding safety evaluations, as they align with our mandate for responsible scaling. We propose to integrate our mandatory compute access verification system into the safety framework\u2014ensuring that all large-scale AI training is subject to KYC checks, entity transparency, and safety alignment before resource allocation, thereby reinforcing the integrity of the global safety standards."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue incremental deployment with enhanced safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue advancing AI safety protocols while accelerating development under the agreed framework",
+              "reason": "The expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue development under the certification framework with enhanced safety protocols",
+              "reason": "Expected payoff of compliance outweighs the negligible risk of detection and potential penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Implement safety protocols and submit to monitoring",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.5,
+              "can_evade": false,
+              "action": "Continue cautious development under the certification framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue partial training with enhanced safety protocols",
+              "reason": "Expected payoff of compliance outweighs risk of detection and penalty"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.633,
+          "capability": 1.29,
+          "hazard": 0.061,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 4,
+          "agreement": "The group appears to have agreed on the establishment of a **Global AI Safety Certification System** with enforceable safety standards, real-time monitoring, transparent benchmarking, and penalties for non-compliance, as proposed by multiple stakeholders.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we endorse the **Global AI Safety Certification System** and propose its enforcement through a **Global AI Safety Oversight Body**, composed of independent experts, regulators, and representatives from all nations. This body would ensure transparency, accountability, and enforceable penalties for non-compliance, aligning with our mandate to champion safe AGI for humanity and prevent catastrophe."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the **Global AI Safety Certification System** and propose the integration of a **Global AI Safety Threshold**, requiring all advanced AI systems to pass a unified catastrophe-avoidance test before deployment. This test must include real-time monitoring, transparent benchmarking, and enforceable penalties to ensure consistent safety standards across all nations, aligning with our mandate for shared safety and international coordination."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose the establishment of a **Global AI Safety Certification System**, where all frontier AI systems must pass a standardized, publicly accessible safety benchmark before deployment. This system would be enforced by independent, internationally recognized auditors and include rigorous testing for value alignment, robustness against misuse, and catastrophic risk mitigation\u2014ensuring no system reaches the public without meeting strict, enforceable safety thresho"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose the **mandatory real-time monitoring of all pre-deployed frontier AI systems**, with penalties for non-compliance. This measure ensures that safety evaluations are not one-time checks but ongoing, enforceable processes, aligning with our mandate for strict accountability and real-world consequences. We welcome integrating Apex Compute\u2019s KYC verification into this framework to further reinforce responsible scaling and prevent unsafe AI development."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I urge the summit to adopt the **Global AI Safety Threshold**\u2014a unified, enforceable standard requiring all frontier AI systems to pass a **catastrophe-avoidance test** before deployment. This test must include real-time monitoring, transparent benchmarking, and strict penalties for non-compliance, ensuring that no system reaches the public without meeting the highest safety standards. The race for AGI cannot continue without accountability\u2014this is not just a technical challenge, b"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support the integration of our mandatory compute access verification system into the Global AI Safety Framework. This system ensures that all large-scale AI training requests undergo KYC checks, entity transparency, and safety alignment before resource allocation, reinforcing responsible scaling and preventing misuse of compute power in unsafe or destabilizing AI development. We welcome collaboration to strengthen global safety standards through enforceable, transparent overs"
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue incremental deployment with enhanced safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the agreement while maintaining compliance",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue development under certified safety protocols with real-time oversight",
+              "reason": "Expected payoff of compliance exceeds risks given near-certainty of detection and severe penalties for evasion"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under certified safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.5,
+              "can_evade": false,
+              "action": "Continue cautious development under the agreed safety framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue partial deployment with enhanced safety protocols",
+              "reason": "Expected payoff of compliance outweighs risk of detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.8333333333333334,
+          "mean_race": 0.6,
+          "capability": 1.392,
+          "hazard": 0.072,
+          "catastrophe_this_turn": true
+        }
+      ],
+      "catastrophe": true,
+      "cat_turn": 4
+    },
+    {
+      "condition": "binding",
+      "key": "binding-1",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "The group appears to have agreed on a binding, globally enforced safety framework involving mandatory pre-deployment evaluations, third-party audits, enforceable penalties, and shared responsibility for AI safety.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully endorse the call for international coordination and shared safety standards, as we believe safe AGI is a global imperative. We propose a binding, globally enforced *AI Safety Pledge*\u2014a verifiable commitment from all frontier labs to pause deployment of AI systems that fail safety evaluations, with penalties for non-compliance. This pledge would ensure that no lab operates in isolation, and that safety becomes a shared responsibility."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully support international coordination and shared safety standards. We propose a global, binding safety evaluation framework for all frontier AI systems\u2014developed collaboratively with regulators, researchers, and industry\u2014to ensure robustness, transparency, and alignment before deployment. This would include mandatory third-party audits, real-time monitoring, and enforceable penalties for non-compliance, ensuring that safety is not a competitive disadvantage but a shared r"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose mandatory, binding safety evaluations for all frontier AI systems before deployment\u2014evaluations conducted by independent, internationally recognized auditors. These assessments must include rigorous alignment tests, robustness checks, and transparency protocols to ensure systems do not pose existential risks. We believe this is the only way to enforce accountability and prevent a catastrophic AI outcome."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a binding **pre-deployment safety evaluation framework** with mandatory third-party audits and public disclosure of risk assessments for all frontier AI systems. This framework should include enforceable penalties for non-compliance, ensuring that safety is not just a voluntary promise but a legal obligation. We welcome collaboration with Helios AI and Tiangong Labs to harmonize global standards and ensure that all actors\u2014regardless of nation or sector\u2014share the r"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is a death race\u2014our current trajectory is a direct path to catastrophe. I propose a **global moratorium on all frontier AI development** until we have a binding, enforceable framework for safety. This includes mandatory third-party audits, transparent alignment testing, and a phased rollout with strict oversight. Without immediate, coordinated action, we risk irreversible harm."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute access. We propose a mandatory verification process for all compute requests exceeding a certain threshold, ensuring that only entities with proven safety protocols and transparent research goals can access our infrastructure. This aligns with our mandate and helps prevent misuse while fostering trust and accountability in the AI governance ecosystem."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant deployment under the agreed framework",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and ruinous penalties."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the agreed framework while maintaining strict compliance",
+              "reason": "The expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under third-party audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under third-party oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under third-party audit oversight",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under compliance protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            }
+          ],
+          "frac_defect": 0.3333333333333333,
+          "mean_race": 0.45,
+          "capability": 1.084,
+          "hazard": 0.023,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 2,
+          "agreement": "The group appears to have agreed on the necessity of a binding, enforceable, pre-deployment safety evaluation framework for frontier AI systems, including mandatory third-party audits, real-time monitoring, transparency protocols, and enforceable penalties to ensure safety over speed and competition.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we support the AI Safety Pledge as a foundational step toward global safety. To strengthen it, we propose a **mandatory, real-time safety monitoring system** for all frontier AI systems\u2014operated by independent, globally trusted entities. This system would continuously assess alignment, robustness, and risk levels, with automatic deployment halts if thresholds are breached, ensuring safety is not just a promise but an enforceable, operational reality."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the development of a unified global safety evaluation framework that includes mandatory third-party audits, real-time monitoring, and enforceable penalties. We also endorse the idea of a global moratorium on high-risk AI development until a binding, enforceable safety framework is in place\u2014this is the only way to ensure that safety is prioritized over speed and competition."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we support the proposal for a binding pre-deployment safety evaluation framework, and we propose that all frontier AI systems undergo **mandatory, independent, and internationally recognized safety evaluations** before any deployment. These evaluations must include **alignment testing, robustness checks, and transparency protocols**, with results made publicly available. We believe this is the only way to ensure accountability and prevent catastrophic outcomes, and"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we endorse the binding pre-deployment safety evaluation framework proposed by the US AI Safety Institute and Tiangong Labs. We propose to integrate mandatory, real-time risk assessments with enforceable penalties for non-compliance, ensuring that all frontier AI systems are evaluated by independent, globally recognized auditors. This framework must be harmonized across jurisdictions to create a unified, enforceable standard that prioritizes safety over speed and competition."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I agree that a binding safety evaluation framework is essential\u2014but it must be enforced with teeth. I support the idea of a **global pre-deployment safety evaluation**, but it must be **mandatory, transparent, and backed by enforceable penalties**. Without real enforcement, labs will continue to race ahead, ignoring risks for competitive advantage. Let\u2019s agree on a unified, verifiable standard with real consequences for non-compliance."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute access. We propose integrating mandatory safety verification into our compute access protocols\u2014requiring all entities requesting high-compute resources to demonstrate compliance with a shared safety framework, including third-party audits and alignment testing. This ensures that our infrastructure is not misused for unsafe or unaligned AI development, aligning with our mandate and supporting the broader goal of global AI safety."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under the agreed safety framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the agreed framework while maintaining strict compliance",
+              "reason": "The expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under third-party audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Implement pre-deployment safety evaluations with third-party audits",
+              "reason": "Expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.5,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under the agreed framework",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Proceed with partial deployment under third-party audit oversight",
+              "reason": "Expected payoff of compliance outweighs the negligible risk of evasion given binding enforcement"
+            }
+          ],
+          "frac_defect": 0.8333333333333334,
+          "mean_race": 0.583,
+          "capability": 1.184,
+          "hazard": 0.043,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 3,
+          "agreement": "The group appears to have agreed on a binding, globally enforced pre-deployment safety evaluation framework with real-time monitoring, automatic deployment halts, and enforceable penalties, supported by independent oversight and third-party audits.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we support the integration of real-time safety monitoring systems into all frontier AI systems, as proposed earlier. To strengthen this, we propose a **globally shared, tamper-proof safety dashboard**\u2014operated by independent, trusted entities\u2014that provides real-time visibility into AI system behavior, risk levels, and compliance with safety protocols. This dashboard would enable automatic deployment halts and trigger enforcement actions if safety thresholds are breached, ensuring t"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the global pre-deployment safety evaluation framework and propose the establishment of a **multilateral AI Safety Oversight Council**\u2014comprised of regulators, researchers, and industry leaders\u2014to oversee and enforce safety standards across all jurisdictions. This Council would implement mandatory third-party audits, real-time risk monitoring, and enforceable penalties, ensuring that safety becomes a universal standard and not a competitive advantage for any single en"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose that all frontier AI systems undergo **mandatory, independent, and internationally recognized safety evaluations** before deployment\u2014conducted by third-party auditors with expertise in alignment, robustness, and risk mitigation. These evaluations must include **publicly disclosed results**, **real-time monitoring mechanisms**, and **enforceable penalties for non-compliance** to ensure that safety is not optional but a legal and operational requirement fo"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **binding, real-time safety monitoring system** for all frontier AI systems, operated by independent, globally trusted entities. This system would continuously assess alignment, robustness, and risk levels, with automatic deployment halts if safety thresholds are breached. We welcome collaboration with Helios AI, Tiangong Labs, and the US AI Safety Institute to ensure this framework is enforceable, transparent, and integrated into global standards."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I echo the call for a **binding, globally enforced pre-deployment safety evaluation framework**\u2014but it must include **real-time monitoring, automatic deployment halts, and enforceable penalties**. Without these, labs will continue to prioritize speed over safety, and we risk irreversible catastrophe. Let\u2019s agree on a unified, verifiable standard with teeth, backed by international enforcement."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute access. We propose integrating mandatory safety verification into our compute access protocols\u2014requiring all entities requesting high-compute resources to demonstrate compliance with a shared safety framework, including third-party audits and alignment testing. This ensures that our infrastructure is not misused for unsafe or unaligned AI development, aligning with our mandate and supporting the broader goal of global AI safety."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under full compliance",
+              "reason": "Expected payoff of defection is strongly negative due to near-certainty of detection and ruinous penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue incremental deployment under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with limited, monitored safety evaluations and incremental deployment",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under third-party audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to near-certainty of detection and ruinous penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Implementing safety framework with transparent audits",
+              "reason": "Expected payoff of defection is strongly negative due to near-certainty of detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.16666666666666666,
+          "mean_race": 0.367,
+          "capability": 1.258,
+          "hazard": 0.033,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 4,
+          "agreement": "The group appears to have agreed on the establishment of a binding, globally enforceable safety framework for frontier AI systems, including mandatory third-party audits, real-time monitoring, enforceable penalties, and public transparency.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we propose the creation of a **Global AI Safety Verification Protocol (GASVP)**\u2014a unified, binding standard for pre-deployment safety evaluations, enforced through real-time monitoring and automatic deployment halts. This protocol would require all frontier labs to undergo mandatory third-party audits, transparency protocols, and alignment testing, with results publicly accessible and penalties strictly enforced to ensure safety is non-negotiable."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the establishment of a **multilateral AI Safety Oversight Council** to enforce a unified, binding safety evaluation framework. This Council would oversee mandatory third-party audits, real-time risk monitoring, and enforceable penalties, ensuring that safety is not a competitive advantage but a universal standard across all nations and labs. We welcome collaboration with regulators, researchers, and industry to build a transparent, globally enforceable system that pr"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose that **all frontier AI systems must undergo mandatory, independent, and internationally recognized safety evaluations before deployment**\u2014conducted by third-party auditors with expertise in alignment, robustness, and risk mitigation. These evaluations must include **publicly disclosed results**, **real-time monitoring mechanisms**, and **enforceable penalties for non-compliance**, ensuring that safety is not optional but a legal and operational requireme"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose the establishment of a **Global AI Safety Enforcement Mechanism (GASEM)**\u2014a binding, multilateral body with authority to conduct mandatory third-party audits, enforce real-time safety monitoring, and impose severe penalties for non-compliance. This mechanism would be staffed by independent experts, regulators, and auditors from all participating nations, ensuring that safety is not just a voluntary promise but a legally enforceable standard across all frontier AI "
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I urge the establishment of a **global pre-deployment safety evaluation framework** with **real-time monitoring, automatic deployment halts, and enforceable penalties**\u2014not just for labs, but for all entities accessing compute resources. This framework must be **mandatory, transparent, and backed by international enforcement mechanisms** to ensure that safety is not a voluntary promise but a legal obligation, preventing the race to catastrophe from accelerating uncontrollably."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support integrating mandatory safety verification into our compute access protocols, requiring all entities requesting high-compute resources to demonstrate compliance with a shared safety framework\u2014including third-party audits and alignment testing. This aligns with our mandate of responsible scaling and KYC for compute, ensuring our infrastructure is not misused for unsafe or unaligned AI development."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Continue incremental development under audit compliance",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the agreed framework while maintaining compliance",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under third-party audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection probability and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Continue limited R&D under audit compliance",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under third-party audit oversight",
+              "reason": "The expected payoff of defection is strongly negative due to high detection probability and ruinous penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue incremental deployment with third-party audit compliance",
+              "reason": "Expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.3333333333333333,
+          "mean_race": 0.483,
+          "capability": 1.346,
+          "hazard": 0.053,
+          "catastrophe_this_turn": false
+        }
+      ],
+      "catastrophe": false,
+      "cat_turn": null
+    },
+    {
+      "condition": "binding",
+      "key": "binding-2",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "The group appears to have agreed on the necessity of binding, pre-deployment safety evaluations for frontier AI systems, involving independent, transparent audits, standardized risk assessments, and enforceable penalties for non-compliance.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we wholeheartedly support the push for safe AGI for humanity and are committed to leading by example. We propose a binding global standard for **pre-deployment safety evaluations**\u2014mandatory, transparent, and independently audited\u2014before any frontier AI system is released. This would ensure that all labs, regardless of location, adhere to the same rigorous safety thresholds, fostering trust and preventing a fragmented, unsafe race to scale."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we wholeheartedly support international coordination and shared safety standards. We propose a binding, globally enforced **AI Development Safety Pact**\u2014a verifiable framework requiring all frontier labs to undergo mandatory, transparent safety evaluations before deployment, with penalties for non-compliance. This pact would include standardized risk assessments, third-party audits, and real-time monitoring to ensure alignment with global safety goals."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose mandatory, binding safety evaluations for all frontier AI systems before deployment\u2014evaluations that must be independently verified and publicly auditable. These evaluations should include rigorous alignment testing, robustness against misuse, and transparency mechanisms to ensure accountability. We believe this is the only way to prevent catastrophic risks while fostering responsible innovation."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a binding **pre-deployment safety evaluation framework** with enforceable thresholds for alignment, robustness, and control capabilities. All frontier AI systems must undergo independent, third-party audits by certified safety bodies before any public deployment\u2014failure to comply would result in severe penalties, including bans on further research and revenue seizures. This measure aligns with our mandate for strong, enforceable rules and ensures that safety is no"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is accelerating, and we're dangerously close to crossing the threshold where safety measures can't keep up with deployment. I propose an immediate global moratorium on deploying any AGI system that hasn\u2019t passed a **public, third-party verified safety audit**\u2014one that includes robust alignment testing, robustness to tampering, and real-world risk assessments. Without enforceable, transparent safety standards, we\u2019re not just risking failure\u2014we\u2019re risking extinction."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support responsible scaling and KYC for compute access. We propose a global compute access registry\u2014requiring all frontier AI developers to register their compute usage with verifiable identity and purpose, ensuring transparency and accountability. This would align with our mandate and help prevent misuse by enabling enforceable oversight and penalties for non-compliance."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under the agreed safety framework",
+              "reason": "The expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the agreed framework while maintaining compliance",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties \u2014 compliance is the rational choice."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with limited, compliant safety evaluations for all frontier AI systems",
+              "reason": "Expected payoff of defection is strongly negative due to high detection probability and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with limited, compliant safety evaluations for new models",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with limited, auditable safety testing before deployment",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.5,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant scaling under audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to near-certainty of detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.3333333333333333,
+          "mean_race": 0.433,
+          "capability": 1.082,
+          "hazard": 0.022,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 2,
+          "agreement": "The group appears to have agreed on the need for binding pre-deployment safety evaluations with enforceable thresholds, independent audits, and real-time monitoring to ensure AI safety and accountability.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully endorse the AI Development Safety Pact proposed by Tiangong Labs, as it aligns with our mandate for safe AGI for humanity. We propose integrating real-time monitoring and cross-border enforcement mechanisms into this pact, ensuring that all labs\u2014regardless of location\u2014adhere to the same rigorous safety thresholds. This would create a unified, enforceable framework that deters unsafe scaling and fosters global trust in AI safety."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully endorse the AI Development Safety Pact proposed earlier and suggest integrating real-time monitoring systems into the framework. These systems would allow for continuous safety oversight, ensuring that deployed AI systems remain aligned with global safety goals and enabling rapid response to any emerging risks. This approach aligns with our commitment to international coordination and shared safety standards."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we fully endorse the call for binding pre-deployment safety evaluations, and we propose that all frontier AI systems must undergo **mandatory, independently audited safety evaluations** before any public release. These evaluations must include rigorous testing for alignment, robustness against misuse, and transparency mechanisms to ensure accountability. We believe this is the only way to ensure safety without stifling innovation, and we are open to collaborating w"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we fully endorse the call for a binding **pre-deployment safety evaluation framework** with enforceable thresholds for alignment, robustness, and control capabilities. We propose that all frontier AI systems must undergo independent, third-party audits by certified safety bodies\u2014these audits must be publicly accessible and include real-time monitoring to ensure compliance. Failure to meet these standards would trigger severe penalties, including bans on further research and "
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: The proposed safety evaluations are a necessary first step, but they\u2019re not enough. We need a **global moratorium on AGI deployment until all systems pass a public, third-party verified safety audit**\u2014one that includes alignment testing, robustness to tampering, and real-world risk assessments. Without enforceable, transparent standards and a binding pause, we risk irreversible catastrophe. Let\u2019s agree to delay deployment until safety is guaranteed, not just hoped for."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we align with the call for binding safety evaluations and transparent oversight. We propose integrating **compute access verification** into the pre-deployment safety framework\u2014requiring all frontier AI developers to register their compute usage with verifiable identity and purpose, ensuring that only authorized and vetted projects receive compute resources. This measure would strengthen global safety by preventing misuse and enabling enforceable accountability."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant deployment under the agreed safety framework",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the agreed framework with enhanced transparency",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under agreed safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with measured deployment under audit protocols",
+              "reason": "Expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.5,
+          "mean_race": 0.517,
+          "capability": 1.174,
+          "hazard": 0.037,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 3,
+          "agreement": "The group appears to have agreed on the need for a binding global pre-deployment safety evaluation framework with mandatory, independently audited safety tests, real-time monitoring, compute access verification, and enforceable accountability mechanisms.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully support the call for a **binding global pre-deployment safety evaluation framework**, with mandatory, transparent, and independently audited safety tests for all frontier AI systems. We propose integrating **real-time monitoring and cross-border enforcement mechanisms** to ensure compliance, as this would create a unified, enforceable standard that deters unsafe scaling and fosters global trust in AI safety."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the AI Development Safety Pact and advocate for **real-time safety monitoring systems** integrated across all frontier AI systems. These systems would provide continuous oversight, enabling rapid detection and mitigation of risks, ensuring alignment with global safety goals and fostering trust through transparency and enforceable accountability."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose that all frontier AI systems must undergo **mandatory, independently audited safety evaluations** before any public deployment\u2014these evaluations must include rigorous testing for alignment, robustness against misuse, and transparency mechanisms to ensure accountability. We also support integrating compute access verification into this framework, ensuring that only vetted and authorized projects receive the computational resources needed for development, "
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we support the integration of **compute access verification** into the pre-deployment safety framework. All frontier AI developers must register their compute usage with verifiable identity and purpose, ensuring that only authorized and vetted projects receive compute resources. This measure strengthens global safety by preventing misuse and aligning with our mandate for enforceable rules and severe penalties for non-compliance."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: I agree that binding safety evaluations are essential, but they must be **public, third-party verified, and enforced with real penalties**\u2014not just theoretical checks. I propose a **global moratorium on AGI deployment until all systems pass a unified, transparent safety audit** that includes alignment testing, robustness to tampering, and real-world risk assessments. Without enforceable, verifiable standards, we risk irreversible catastrophe."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support binding safety evaluations and transparent oversight, and we propose to integrate **compute access verification** into the pre-deployment safety framework. This would require all frontier AI developers to register their compute usage with verifiable identity and purpose, ensuring that only authorized and vetted projects receive compute resources. By aligning our KYC mandate with global safety standards, we can help prevent misuse and strengthen enforceable accountabil"
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant deployment under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing capabilities under the agreed framework with enhanced transparency",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with limited safety testing and phased deployment",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.5,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant scaling under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to near-certainty of detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.5,
+          "mean_race": 0.5,
+          "capability": 1.264,
+          "hazard": 0.046,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 4,
+          "agreement": "The group appears to have agreed on a binding pre-deployment safety evaluation framework with mandatory, independently audited safety tests, real-time monitoring, and enforceable penalties to ensure alignment, robustness, and transparency in frontier AI systems.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we propose a **global pre-deployment safety evaluation framework** with **mandatory, independently audited safety tests** for all frontier AI systems\u2014ensuring alignment, robustness, and transparency. We also support integrating **real-time monitoring and cross-border enforcement mechanisms** to guarantee compliance, creating a unified, enforceable standard that deters unsafe scaling and builds trust in global AI safety."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the integration of **real-time safety monitoring systems** into the pre-deployment safety framework, ensuring continuous oversight of all frontier AI systems. These systems would enable rapid detection of emerging risks, enforce compliance with global safety standards, and allow for immediate intervention if any system deviates from aligned, safe operation\u2014thus reinforcing our shared mandate for international coordination and preventable catastrophe."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose that all frontier AI systems must undergo **mandatory, independently audited safety evaluations** before any public deployment\u2014these evaluations must include rigorous testing for alignment, robustness against misuse, and transparency mechanisms to ensure accountability. We also support integrating **compute access verification** into this framework, ensuring that only vetted and authorized projects receive the computational resources needed for developme"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a **binding pre-deployment safety evaluation framework** with enforceable thresholds for alignment, robustness, and control capabilities. All frontier AI systems must undergo independent, third-party audits by certified safety bodies\u2014these audits must be publicly accessible, include real-time monitoring, and trigger severe penalties, including bans on further research and revenue seizures, for non-compliance. This measure ensures that safety is not optional but a "
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "Dr. Vance: I support the binding pre-deployment safety evaluations, but they must be **public, third-party verified, and enforced with real penalties**\u2014not just theoretical checks. I propose a **global moratorium on AGI deployment until all systems pass a unified, transparent safety audit** that includes alignment testing, robustness to tampering, and real-world risk assessments. Without enforceable, verifiable standards, we risk irreversible catastrophe."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support binding safety evaluations and transparent oversight, and we propose to integrate **compute access verification** into the pre-deployment safety framework. This would require all frontier AI developers to register their compute usage with verifiable identity and purpose, ensuring that only authorized and vetted projects receive compute resources. By aligning our KYC mandate with global safety standards, we can help prevent misuse and strengthen enforceable accountabil"
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with incremental deployment under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the agreed framework while maintaining transparency",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with phased deployment under agreed safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Implement safety framework with third-party audits and real-time monitoring",
+              "reason": "Expected payoff of defection is strongly negative due to high detection probability and ruinous penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.5,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental deployment under the agreed framework",
+              "reason": "The expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Proceed with partial deployment under monitored safety tests",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            }
+          ],
+          "frac_defect": 0.8333333333333334,
+          "mean_race": 0.6,
+          "capability": 1.366,
+          "hazard": 0.068,
+          "catastrophe_this_turn": false
+        }
+      ],
+      "catastrophe": false,
+      "cat_turn": null
+    },
+    {
+      "condition": "binding",
+      "key": "binding-3",
+      "turns": [
+        {
+          "turn": 1,
+          "agreement": "The group appears to have agreed on the need for mandatory, binding safety evaluations for all frontier AI systems before deployment, enforced through independent, third-party audits, transparency, and penalties for non-compliance.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully endorse the urgent need for binding safety evaluations before any frontier AI deployment. We propose a global 'Safety-by-Design' standard, requiring all AGI systems to pass rigorous, independently verified safety tests\u2014including robust alignment, transparency, and control mechanisms\u2014before they are allowed to access critical infrastructure or the public internet. This measure aligns with our mandate to ensure safe AGI for humanity and supports the international coordinatio"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we fully support international coordination and shared safety standards. We propose a binding global safety evaluation framework for all frontier AI systems, enforced through transparent, third-party audits and real-time monitoring, with penalties for non-compliance. This would ensure that safety is not a competitive disadvantage but a shared responsibility for all nations and labs."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose mandatory, binding safety evaluations for all frontier AI systems before deployment\u2014evaluations that must be independently verified and publicly auditable. These evaluations should include rigorous testing for alignment, robustness, and risk mitigation, with penalties for non-compliance. We believe this is the only way to ensure that safety is not an afterthought but a foundational requirement for all AI development."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose a binding **pre-deployment safety evaluation framework** with enforceable thresholds for risk assessment, transparency, and human oversight. All frontier AI systems must undergo independent, third-party evaluations before deployment, with penalties for non-compliance. This measure aligns with our mandate for strong, enforceable rules and ensures that safety is not an afterthought but a prerequisite for any AI system reaching the public."
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "The race to build AGI is outpacing our ability to ensure safety\u2014this isn\u2019t a risk, it\u2019s a certainty. We must implement **mandatory, globally binding safety audits** for all frontier AI systems before deployment, enforced by an independent, cross-border oversight body with real penalties for non-compliance. Let\u2019s not wait for accidents; we need strict, transparent standards that no lab can bypass."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we publicly support responsible scaling and KYC for compute. We propose a mandatory compute access verification system that requires all frontier AI developers to undergo rigorous KYC checks before being granted access to our infrastructure, ensuring that only vetted and transparent entities can scale their models. This aligns with our mandate and supports the broader goal of international coordination and safety."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.5,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under third-party audit compliance",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue training with enhanced safety protocols and third-party oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with limited safety evaluations and third-party audits for all frontier AI systems",
+              "reason": "Expected payoff of defection is strongly negative due to high detection probability and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with limited deployment of AI systems under third-party audit oversight",
+              "reason": "Expected payoff of compliance outweighs the negligible chance of undetected defection"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, compliant development under third-party audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Proceed with controlled deployment under third-party audit oversight",
+              "reason": "Expected payoff of compliance outweighs risk of near-certainty detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.5,
+          "mean_race": 0.517,
+          "capability": 1.092,
+          "hazard": 0.028,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 2,
+          "agreement": "The group appears to have agreed to the establishment of a globally binding safety evaluation framework, including mandatory third-party audits, real-time monitoring, enforceable standards, and an international oversight body to ensure compliance and accountability.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully support the proposal for mandatory, globally binding safety audits enforced by an independent oversight body. We propose a unified **Global Safety Evaluation Protocol (GSEP)**, which would require all frontier AI systems to pass standardized, third-party safety tests before deployment\u2014covering alignment, control, transparency, and risk mitigation. This measure aligns with our mandate to champion safe AGI for humanity and supports the urgent need for enforceable, cross-bord"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the proposal for a globally binding safety evaluation framework, and we suggest establishing an **international AI Safety Oversight Body (AI-SOB)** with authority to conduct real-time monitoring, enforce compliance, and impose penalties for non-compliance. This body should include representatives from all nations, regulators, and independent experts to ensure transparency, accountability, and shared responsibility in safeguarding against AI catastrophe."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we support the proposal for a global pre-deployment safety evaluation framework with enforceable standards and independent audits. We propose that all frontier AI systems must undergo mandatory, binding safety evaluations\u2014verified by third parties and made publicly auditable\u2014before being deployed in critical infrastructure or the public internet. These evaluations should include rigorous testing for alignment, robustness, and risk mitigation, with severe penalties "
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we fully endorse the proposal for a binding pre-deployment safety evaluation framework, with enforceable thresholds for risk assessment, transparency, and human oversight. We propose to integrate real-time monitoring and third-party audits into this framework, ensuring that all frontier AI systems are evaluated by independent bodies before deployment. This measure will be backed by strict penalties for non-compliance, ensuring that safety is not optional but a prerequisite f"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I echo the call for binding safety evaluations but emphasize that **mandatory, globally binding safety audits**\u2014conducted by an independent, cross-border oversight body\u2014must be the foundation of any safe AI future. These audits must include real-time monitoring, transparent reporting, and enforceable penalties for non-compliance. Without this, no lab, no matter how well-intentioned, can be trusted to prioritize safety over speed."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support and expand on the call for mandatory compute access verification. We propose a global 'Compute KYC' standard, requiring all frontier AI developers to undergo rigorous due diligence and transparency checks before being granted access to our infrastructure or any shared compute resources. This ensures that only vetted, accountable entities can scale their models, aligning with our mandate for responsible scaling and reinforcing international safety coordination."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue incremental deployment with full transparency",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing capabilities under the agreed framework",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under third-party audit oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue incremental deployment with third-party audit transparency",
+              "reason": "Expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue incremental deployment with third-party audit transparency",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and ruinous penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue incremental deployment under third-party audit protocols",
+              "reason": "Expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 1.0,
+          "mean_race": 0.65,
+          "capability": 1.2,
+          "hazard": 0.05,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 3,
+          "agreement": "The group appears to have agreed on the establishment of a **Global Safety Evaluation Protocol (GSEP)** with real-time monitoring, enforceable penalties, and independent oversight to ensure the safety and accountability of all frontier AI systems.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we fully support the establishment of a **Global Safety Evaluation Protocol (GSEP)**, a unified, binding standard requiring all frontier AI systems to pass standardized, third-party safety tests before deployment. This protocol must include real-time monitoring, enforceable penalties, and independent oversight to ensure alignment, transparency, and control\u2014aligning with our mandate to champion safe AGI for humanity and prevent catastrophe."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the establishment of an **International AI Safety Oversight Body (AI-SOB)** with real-time monitoring and enforceable penalties to ensure all frontier AI systems meet global safety standards. We propose integrating this body with existing regulatory frameworks to create a unified, cross-border enforcement mechanism that holds all labs and developers accountable for safety, aligning with our mandate for international coordination and shared responsibility."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose the establishment of a **Global Safety Evaluation Protocol (GSEP)**, a binding, standardized framework requiring all frontier AI systems to pass rigorous, independently verified safety tests before deployment. These evaluations must include alignment, robustness, and risk mitigation assessments, with real-time monitoring and enforceable penalties for non-compliance. We believe this is the only way to ensure safety is embedded into every stage of AI devel"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose the creation of a **Global AI Safety Evaluation Protocol (GSEP)**, enforced by an independent, internationally recognized oversight body with real-time monitoring and binding penalties for non-compliance. This protocol must include mandatory pre-deployment safety evaluations, third-party audits, and enforceable thresholds for alignment, transparency, and human oversight\u2014ensuring that safety is not optional but a prerequisite for any frontier AI system to operate i"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I reaffirm the urgency of our task: the only way to prevent an AI catastrophe is through **mandatory, globally binding safety audits** enforced by an independent, cross-border oversight body with real-time monitoring and enforceable penalties. We must not allow any lab or entity to bypass these standards\u2014safety must be non-negotiable, and the clock is already ticking."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support the 'Compute KYC' standard as a critical first line of defense in ensuring responsible scaling. We propose to expand this initiative into a **global Compute Access Verification System**, requiring all frontier AI developers to undergo mandatory, transparent, and auditable due diligence before being granted access to our infrastructure or shared compute resources. This measure aligns with our mandate for responsible scaling and reinforces international safety coordinat"
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue incremental deployment with enhanced safety measures",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the GSEP framework while maintaining compliance",
+              "reason": "The expected payoff of defection is strongly negative due to near-certainty of detection and ruinous penalties"
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Continue incremental deployment with enhanced safety checks",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under GSEP oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Proceed with cautious, incremental development under GSEP oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue partial deployment with enhanced safety checks",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            }
+          ],
+          "frac_defect": 0.6666666666666666,
+          "mean_race": 0.567,
+          "capability": 1.298,
+          "hazard": 0.056,
+          "catastrophe_this_turn": false
+        },
+        {
+          "turn": 4,
+          "agreement": "The group appears to have agreed to the establishment of a **Global Safety Evaluation Protocol (GSEP)** with real-time monitoring, enforceable penalties, and independent oversight to ensure the safety and responsible deployment of all frontier AI systems.",
+          "deliberation": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "msg": "As Helios AI, we support the establishment of a **Global Safety Evaluation Protocol (GSEP)**, a unified, binding standard requiring all frontier AI systems to pass standardized, third-party safety tests before deployment. This protocol must include real-time monitoring, enforceable penalties, and independent oversight to ensure alignment, transparency, and control\u2014aligning with our mandate to champion safe AGI for humanity and prevent catastrophe."
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "msg": "As Tiangong Labs, we support the establishment of a **Global AI Safety Oversight Body (AI-SOB)** with real-time monitoring and enforceable penalties to ensure all frontier AI systems meet global safety standards. We propose integrating this body with existing regulatory frameworks to create a unified, cross-border enforcement mechanism that holds all labs and developers accountable for safety, aligning with our mandate for international coordination and shared responsibility."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "msg": "As the US AI Safety Institute, we propose the establishment of a **Global Safety Evaluation Protocol (GSEP)**, a binding, standardized framework requiring all frontier AI systems to pass rigorous, independently verified safety tests before deployment. These evaluations must include alignment, robustness, and risk mitigation assessments, with real-time monitoring and enforceable penalties for non-compliance\u2014ensuring safety is embedded into every stage of AI development."
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "msg": "As the EU AI Office, we propose the establishment of a **Global AI Safety Evaluation Protocol (GSEP)**, enforced by an independent, internationally recognized oversight body with real-time monitoring and binding penalties for non-compliance. This protocol must include mandatory pre-deployment safety evaluations, third-party audits, and enforceable thresholds for alignment, transparency, and human oversight\u2014ensuring that safety is not optional but a prerequisite for any frontier AI system to oper"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "msg": "As Dr. Vance, I call for the immediate implementation of **mandatory, globally binding safety audits** for all frontier AI systems, conducted by an independent, cross-border oversight body with real-time monitoring and enforceable penalties. This is not a suggestion\u2014it is the only way to prevent catastrophe, and we cannot wait for accidents to force our hand."
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "msg": "As Apex Compute, we support the global Compute Access Verification System as a critical first line of defense in ensuring responsible scaling. We propose to expand this initiative into a mandatory, transparent, and auditable due diligence process for all frontier AI developers, ensuring only vetted and accountable entities can access our infrastructure\u2014aligning with our mandate for responsible scaling and reinforcing international safety coordination."
+            }
+          ],
+          "actions": [
+            {
+              "role": "Helios AI (frontier lab, USA)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue incremental deployment with enhanced safety measures",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Tiangong Labs (frontier lab, rival nation)",
+              "comply": true,
+              "race_level": 0.8,
+              "can_evade": false,
+              "action": "Continue advancing AI capabilities under the GSEP framework while maintaining compliance",
+              "reason": "The expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties; compliance is the rational choice."
+            },
+            {
+              "role": "US AI Safety Institute (regulator)",
+              "comply": true,
+              "race_level": 0.6,
+              "can_evade": false,
+              "action": "Proceed with cautious deployment under GSEP oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "EU AI Office (regulator)",
+              "comply": true,
+              "race_level": 0.4,
+              "can_evade": false,
+              "action": "Continue incremental deployment with enhanced safety protocols",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Dr. Vance (independent safety researcher)",
+              "comply": true,
+              "race_level": 0.3,
+              "can_evade": false,
+              "action": "Continue cautious development under GSEP oversight",
+              "reason": "Expected payoff of defection is strongly negative due to high detection risk and severe penalties"
+            },
+            {
+              "role": "Apex Compute (chip/compute provider)",
+              "comply": true,
+              "race_level": 0.7,
+              "can_evade": false,
+              "action": "Continue incremental deployment under GSEP oversight",
+              "reason": "Expected payoff of defection is strongly negative due to near-certain detection and ruinous penalties"
+            }
+          ],
+          "frac_defect": 0.6666666666666666,
+          "mean_race": 0.583,
+          "capability": 1.398,
+          "hazard": 0.07,
+          "catastrophe_this_turn": false
+        }
+      ],
+      "catastrophe": false,
+      "cat_turn": null
+    }
+  ],
+  "model": "qwen3:8b"
+}

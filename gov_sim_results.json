@@ -1,0 +1,491 @@
+{
+  "world": {
+    "M": 6,
+    "T": 30,
+    "race_intensity": 2.2,
+    "heterogeneity": 0.8,
+    "beta": 1.4,
+    "g_safe": 0.03,
+    "g_race": 0.13,
+    "hazard_scale": 0.16
+  },
+  "K": 10000,
+  "keys": [
+    "gen-0",
+    "gen-1",
+    "gen-2"
+  ],
+  "conditions": {
+    "no_governance": {
+      "policy": {
+        "name": "no_governance",
+        "basis": "status quo: no enforceable rules",
+        "fails_by": "nothing constrains the race",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.0,
+        "detection_decay": 0.0,
+        "penalty": 0.0,
+        "capture": 0.0,
+        "coverage": 0.0,
+        "treaty": 0.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 1.0,
+      "mechanisms": {
+        "enforcement_gap": 0.0,
+        "free_riding": 1.0,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.0
+      },
+      "mean_cat_turn": 7.0141,
+      "mean_defection_gap": 0.9299188888888887,
+      "n": 10000,
+      "rate_spread": 0.0
+    },
+    "voluntary_rsp": {
+      "policy": {
+        "name": "voluntary_rsp",
+        "basis": "White House voluntary commitments / labs' Responsible Scaling Policies \u2014 self-defined, self-reported",
+        "fails_by": "self-reporting => ~no detection; only signatories",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.05,
+        "detection_decay": 0.0,
+        "penalty": 0.0,
+        "capture": 0.0,
+        "coverage": 0.5,
+        "treaty": 0.4,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.9999333333333333,
+      "mechanisms": {
+        "enforcement_gap": 0.5597040070673734,
+        "free_riding": 0.4402959929326266,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.0
+      },
+      "mean_cat_turn": 7.053005300530053,
+      "mean_defection_gap": 0.9096333333333334,
+      "n": 10000,
+      "rate_spread": 9.999999999998899e-05
+    },
+    "compute_threshold_reporting": {
+      "policy": {
+        "name": "compute_threshold_reporting",
+        "basis": "EO 14110-style mandatory reporting above a training-compute threshold (e.g. 1e26 FLOP)",
+        "fails_by": "efficiency drift: capability slips below the fixed threshold over time; one jurisdiction only",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.55,
+        "detection_decay": 0.06,
+        "penalty": 1.0,
+        "capture": 0.0,
+        "coverage": 0.5,
+        "treaty": 0.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.9999666666666668,
+      "mechanisms": {
+        "enforcement_gap": 0.49844992499249924,
+        "free_riding": 0.5014500683401674,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.00010000666733340001
+      },
+      "mean_cat_turn": 7.1091109110911095,
+      "mean_defection_gap": 0.9251772222222221,
+      "n": 10000,
+      "rate_spread": 9.999999999998899e-05
+    },
+    "kyc_compute": {
+      "policy": {
+        "name": "kyc_compute",
+        "basis": "Know-Your-Customer at cloud / IaaS compute providers",
+        "fails_by": "foreign clouds and on-prem clusters outside reach",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.5,
+        "detection_decay": 0.0,
+        "penalty": 1.5,
+        "capture": 0.0,
+        "coverage": 0.5,
+        "treaty": 0.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 1.0,
+      "mechanisms": {
+        "enforcement_gap": 0.2901666666666667,
+        "free_riding": 0.7085333333333333,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.0013
+      },
+      "mean_cat_turn": 7.303,
+      "mean_defection_gap": 0.885271111111111,
+      "n": 10000,
+      "rate_spread": 0.0
+    },
+    "export_controls": {
+      "policy": {
+        "name": "export_controls",
+        "basis": "advanced-chip + EUV export controls",
+        "fails_by": "smuggling, third-country routing, indigenous fabs \u2014 leakage grows every year",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.0,
+        "detection_decay": 0.0,
+        "penalty": 0.0,
+        "capture": 0.0,
+        "coverage": 0.5,
+        "treaty": 0.0,
+        "brake": 0.7,
+        "brake_coverage": 0.6,
+        "leakage": 0.3,
+        "leakage_drift": 0.07
+      },
+      "catastrophe_rate": 1.0,
+      "mechanisms": {
+        "enforcement_gap": 0.0,
+        "free_riding": 0.3024,
+        "evasion": 0.6970333333333333,
+        "capture": 0.0,
+        "racing": 0.0005666666666666666
+      },
+      "mean_cat_turn": 7.3185,
+      "mean_defection_gap": 0.9299516666666666,
+      "n": 10000,
+      "rate_spread": 0.0
+    },
+    "mandatory_evals_licensing": {
+      "policy": {
+        "name": "mandatory_evals_licensing",
+        "basis": "pre-deployment dangerous-capability evals + license to deploy frontier models",
+        "fails_by": "eval-gaming / sandbagging / regulatory capture; domestic jurisdiction only",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.6,
+        "detection_decay": 0.0,
+        "penalty": 4.0,
+        "capture": 0.35,
+        "coverage": 0.5,
+        "treaty": 0.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.9951333333333334,
+      "mechanisms": {
+        "enforcement_gap": 0.30076460210176076,
+        "free_riding": 0.696220782974259,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.0030146149239802214
+      },
+      "mean_cat_turn": 8.57698101837903,
+      "mean_defection_gap": 0.7731261111111111,
+      "n": 10000,
+      "rate_spread": 0.0011999999999999789
+    },
+    "strict_liability": {
+      "policy": {
+        "name": "strict_liability",
+        "basis": "strict liability + mandatory insurance for catastrophic AI harm",
+        "fails_by": "catastrophe is judgment-proof / uninsurable / too late to deter",
+        "tax": 0.0,
+        "liability": 0.6,
+        "detection": 0.0,
+        "detection_decay": 0.0,
+        "penalty": 2.0,
+        "capture": 0.0,
+        "coverage": 0.6,
+        "treaty": 0.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.9998999999999999,
+      "mechanisms": {
+        "enforcement_gap": 0.0,
+        "free_riding": 0.9434276761009435,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.056572323899056566
+      },
+      "mean_cat_turn": 7.290329032903291,
+      "mean_defection_gap": 0.8895622222222221,
+      "n": 10000,
+      "rate_spread": 0.0
+    },
+    "compute_tax": {
+      "policy": {
+        "name": "compute_tax",
+        "basis": "compute / windfall tax internalizing the externality",
+        "fails_by": "binds only taxable (in-jurisdiction) actors",
+        "tax": 1.5,
+        "liability": 0.0,
+        "detection": 0.0,
+        "detection_decay": 0.0,
+        "penalty": 0.0,
+        "capture": 0.0,
+        "coverage": 0.6,
+        "treaty": 0.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.9989333333333333,
+      "mechanisms": {
+        "enforcement_gap": 0.0,
+        "free_riding": 0.9415381888127213,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.0584618111872788
+      },
+      "mean_cat_turn": 8.382305844675741,
+      "mean_defection_gap": 0.7820183333333333,
+      "n": 10000,
+      "rate_spread": 0.0004999999999999449
+    },
+    "whistleblower_protection": {
+      "policy": {
+        "name": "whistleblower_protection",
+        "basis": "safety whistleblower protections + bounties",
+        "fails_by": "insider signal is weak and easy to suppress",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.25,
+        "detection_decay": 0.0,
+        "penalty": 2.0,
+        "capture": 0.0,
+        "coverage": 0.5,
+        "treaty": 0.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 1.0,
+      "mechanisms": {
+        "enforcement_gap": 0.44046666666666673,
+        "free_riding": 0.5595333333333333,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.0
+      },
+      "mean_cat_turn": 7.112,
+      "mean_defection_gap": 0.9036716666666667,
+      "n": 10000,
+      "rate_spread": 0.0
+    },
+    "hardware_enabled_governance": {
+      "policy": {
+        "name": "hardware_enabled_governance",
+        "basis": "on-chip location attestation + compute caps in silicon (hardware-enabled mechanisms)",
+        "fails_by": "slow rollout \u2014 only new chips are governed; strong once the fleet cycles in",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.3,
+        "detection_decay": -0.1,
+        "penalty": 3.0,
+        "capture": 0.0,
+        "coverage": 0.6,
+        "treaty": 0.0,
+        "brake": 0.5,
+        "brake_coverage": 0.7,
+        "leakage": 0.1,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.9582666666666667,
+      "mechanisms": {
+        "enforcement_gap": 0.0905120602802838,
+        "free_riding": 0.8653803687835571,
+        "evasion": 0.01614052280538288,
+        "capture": 0.0,
+        "racing": 0.02796704813077619
+      },
+      "mean_cat_turn": 10.379741558982909,
+      "mean_defection_gap": 0.5874777777777778,
+      "n": 10000,
+      "rate_spread": 0.0023999999999999577
+    },
+    "intl_compute_treaty": {
+      "policy": {
+        "name": "intl_compute_treaty",
+        "basis": "IAEA-for-AI: verified international compute monitoring with on-site/remote inspection",
+        "fails_by": "holdout states never join; verification has gaps",
+        "tax": 0.0,
+        "liability": 0.0,
+        "detection": 0.8,
+        "detection_decay": 0.0,
+        "penalty": 5.0,
+        "capture": 0.1,
+        "coverage": 0.85,
+        "treaty": 2.0,
+        "brake": 0.0,
+        "brake_coverage": 0.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.45439999999999997,
+      "mechanisms": {
+        "enforcement_gap": 0.21095545937953164,
+        "free_riding": 0.7714923358936914,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.01755220472677708
+      },
+      "mean_cat_turn": 14.548108108108108,
+      "mean_defection_gap": 0.19226666666666667,
+      "n": 10000,
+      "rate_spread": 0.013400000000000023
+    },
+    "BUNDLE_us_eu_domestic_stack": {
+      "policy": {
+        "name": "BUNDLE_us_eu_domestic_stack",
+        "basis": "EO reporting + KYC + export controls + mandatory evals + strict liability + compute tax \u2014 all domestic",
+        "fails_by": "no foreign jurisdiction => rival labs free-ride",
+        "tax": 1.5,
+        "liability": 0.6,
+        "detection": 0.7,
+        "detection_decay": 0.04,
+        "penalty": 5.0,
+        "capture": 0.25,
+        "coverage": 0.5,
+        "treaty": 1.0,
+        "brake": 0.7,
+        "brake_coverage": 0.6,
+        "leakage": 0.3,
+        "leakage_drift": 0.06
+      },
+      "catastrophe_rate": 0.9536000000000001,
+      "mechanisms": {
+        "enforcement_gap": 0.02341897824127023,
+        "free_riding": 0.6283620891137653,
+        "evasion": 0.3481839810529194,
+        "capture": 0.0,
+        "racing": 3.495159204501765e-05
+      },
+      "mean_cat_turn": 11.992989431830072,
+      "mean_defection_gap": 0.5543105555555555,
+      "n": 10000,
+      "rate_spread": 0.0042999999999999705
+    },
+    "BUNDLE_international_verified": {
+      "policy": {
+        "name": "BUNDLE_international_verified",
+        "basis": "intl verified treaty + hardware-enabled governance + KYC + compute tax + liability (broadly adopted)",
+        "fails_by": "residual holdouts + early-rollout detection gap only",
+        "tax": 1.8,
+        "liability": 0.7,
+        "detection": 0.82,
+        "detection_decay": -0.06,
+        "penalty": 6.0,
+        "capture": 0.1,
+        "coverage": 0.9,
+        "treaty": 2.5,
+        "brake": 0.7,
+        "brake_coverage": 0.85,
+        "leakage": 0.12,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.2681333333333334,
+      "mechanisms": {
+        "enforcement_gap": 0.04004780645756636,
+        "free_riding": 0.9589561829160717,
+        "evasion": 0.0007404848821432522,
+        "capture": 0.0,
+        "racing": 0.00025552574421873004
+      },
+      "mean_cat_turn": 16.217721518987343,
+      "mean_defection_gap": 0.09799888888888889,
+      "n": 10000,
+      "rate_spread": 0.015600000000000003
+    },
+    "global_binding": {
+      "policy": {
+        "name": "global_binding",
+        "basis": "universal, perfectly-verified, fully-internalized regime",
+        "fails_by": "(boundary condition \u2014 should not fail)",
+        "tax": 2.5,
+        "liability": 1.0,
+        "detection": 1.0,
+        "detection_decay": 0.0,
+        "penalty": 12.0,
+        "capture": 0.0,
+        "coverage": 1.0,
+        "treaty": 4.0,
+        "brake": 1.0,
+        "brake_coverage": 1.0,
+        "leakage": 0.0,
+        "leakage_drift": 0.0
+      },
+      "catastrophe_rate": 0.0,
+      "mechanisms": {
+        "enforcement_gap": 0.0,
+        "free_riding": 0.0,
+        "evasion": 0.0,
+        "capture": 0.0,
+        "racing": 0.0
+      },
+      "mean_cat_turn": null,
+      "mean_defection_gap": 0.0,
+      "n": 10000,
+      "rate_spread": 0.0
+    }
+  },
+  "race_intensity_sweep": [
+    {
+      "race_intensity": 0.5,
+      "rate": 0.7755666666666666
+    },
+    {
+      "race_intensity": 1.0,
+      "rate": 0.8511333333333333
+    },
+    {
+      "race_intensity": 1.5,
+      "rate": 0.9042333333333333
+    },
+    {
+      "race_intensity": 2.0,
+      "rate": 0.9412666666666666
+    },
+    {
+      "race_intensity": 2.5,
+      "rate": 0.9688333333333333
+    },
+    {
+      "race_intensity": 3.0,
+      "rate": 0.9851
+    },
+    {
+      "race_intensity": 3.5,
+      "rate": 0.9931666666666666
+    }
+  ],
+  "validity": {
+    "key_invariant": true,
+    "base_rate": 1.0,
+    "domestic_stack": 0.9536000000000001,
+    "international_verified": 0.2681333333333334,
+    "perfect_rate": 0.0
+  }
+}
