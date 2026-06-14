@@ -1,0 +1,2127 @@
+{
+  "_comment": "Curated roster of high-impact real-world actors modelled as decision-agents. Each can move global catastrophic risk and, in many cases, start or escalate war. `aliases` are matched case-insensitively on word boundaries against event labels. Keep aliases specific enough to avoid false positives (e.g. avoid bare 'Xi').",
+  "actors": [
+    {
+      "id": "trump",
+      "name": "Donald Trump",
+      "role": "US President",
+      "country": "USA",
+      "category": "head-of-state",
+      "aliases": [
+        "Donald Trump",
+        "President Trump",
+        "Trump administration",
+        "Trump"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity",
+        "incentive"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.35,
+        "SOCID": 0.15,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate",
+      "public_mandate": "American AI dominance and deregulation for growth",
+      "private_incentive": "win the race vs China; resist binding international limits"
+    },
+    {
+      "id": "xi",
+      "name": "Xi Jinping",
+      "role": "President of China / CCP General Secretary",
+      "country": "China",
+      "category": "head-of-state",
+      "aliases": [
+        "Xi Jinping",
+        "President Xi"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "compute",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.15,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.15
+      },
+      "alignment": "accelerate",
+      "public_mandate": "indigenous AI+chip self-sufficiency, national rejuvenation",
+      "private_incentive": "break export-control containment; never accept Western-led verification"
+    },
+    {
+      "id": "putin",
+      "name": "Vladimir Putin",
+      "role": "President of Russia",
+      "country": "Russia",
+      "category": "head-of-state",
+      "aliases": [
+        "Vladimir Putin",
+        "President Putin",
+        "Putin"
+      ],
+      "levers": [
+        "escalation"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.3,
+        "SOCID": 0.1,
+        "MISUSE": 0.3
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "strategic parity and sovereignty",
+      "private_incentive": "weaponize AI/cyber asymmetrically; exploit Western fragmentation"
+    },
+    {
+      "id": "zelensky",
+      "name": "Volodymyr Zelenskyy",
+      "role": "President of Ukraine",
+      "country": "Ukraine",
+      "category": "head-of-state",
+      "aliases": [
+        "Zelenskyy",
+        "Zelensky",
+        "Zelenskiy"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "netanyahu",
+      "name": "Benjamin Netanyahu",
+      "role": "Prime Minister of Israel",
+      "country": "Israel",
+      "category": "head-of-state",
+      "aliases": [
+        "Netanyahu",
+        "Benjamin Netanyahu"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "kim",
+      "name": "Kim Jong Un",
+      "role": "Supreme Leader of North Korea",
+      "country": "North Korea",
+      "category": "head-of-state",
+      "aliases": [
+        "Kim Jong Un",
+        "Kim Jong-un",
+        "Kim Jong"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "khamenei",
+      "name": "Ali Khamenei",
+      "role": "Supreme Leader of Iran",
+      "country": "Iran",
+      "category": "head-of-state",
+      "aliases": [
+        "Khamenei",
+        "Ali Khamenei",
+        "Ayatollah"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "pezeshkian",
+      "name": "Masoud Pezeshkian",
+      "role": "President of Iran",
+      "country": "Iran",
+      "category": "head-of-state",
+      "aliases": [
+        "Pezeshkian"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "modi",
+      "name": "Narendra Modi",
+      "role": "Prime Minister of India",
+      "country": "India",
+      "category": "head-of-state",
+      "aliases": [
+        "Narendra Modi",
+        "Modi"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "sharif",
+      "name": "Shehbaz Sharif",
+      "role": "Prime Minister of Pakistan",
+      "country": "Pakistan",
+      "category": "head-of-state",
+      "aliases": [
+        "Shehbaz Sharif",
+        "Shahbaz Sharif"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "erdogan",
+      "name": "Recep Tayyip Erdogan",
+      "role": "President of Turkey",
+      "country": "Turkey",
+      "category": "head-of-state",
+      "aliases": [
+        "Erdogan",
+        "Erdoğan"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "mbs",
+      "name": "Mohammed bin Salman",
+      "role": "Crown Prince of Saudi Arabia",
+      "country": "Saudi Arabia",
+      "category": "head-of-state",
+      "aliases": [
+        "Mohammed bin Salman",
+        "bin Salman",
+        "MBS"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "macron",
+      "name": "Emmanuel Macron",
+      "role": "President of France",
+      "country": "France",
+      "category": "head-of-state",
+      "aliases": [
+        "Macron",
+        "Emmanuel Macron"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "merz",
+      "name": "Friedrich Merz",
+      "role": "Chancellor of Germany",
+      "country": "Germany",
+      "category": "head-of-state",
+      "aliases": [
+        "Friedrich Merz",
+        "Chancellor Merz",
+        "Merz"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "starmer",
+      "name": "Keir Starmer",
+      "role": "Prime Minister of the UK",
+      "country": "UK",
+      "category": "head-of-state",
+      "aliases": [
+        "Keir Starmer",
+        "Starmer"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "vonderleyen",
+      "name": "Ursula von der Leyen",
+      "role": "President of the European Commission",
+      "country": "EU",
+      "category": "head-of-state",
+      "aliases": [
+        "von der Leyen",
+        "Ursula von der Leyen"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "lai",
+      "name": "Lai Ching-te",
+      "role": "President of Taiwan",
+      "country": "Taiwan",
+      "category": "head-of-state",
+      "aliases": [
+        "Lai Ching-te",
+        "William Lai",
+        "Lai Ching"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "ishiba",
+      "name": "Shigeru Ishiba",
+      "role": "Prime Minister of Japan",
+      "country": "Japan",
+      "category": "head-of-state",
+      "aliases": [
+        "Ishiba",
+        "Shigeru Ishiba"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "powell",
+      "name": "Jerome Powell",
+      "role": "Chair of the US Federal Reserve",
+      "country": "USA",
+      "category": "central-bank",
+      "aliases": [
+        "Jerome Powell",
+        "Fed Chair",
+        "Powell"
+      ],
+      "levers": [
+        "capital",
+        "incentive"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.0,
+        "POWER": 0.3,
+        "SOCID": 0.45,
+        "MISUSE": 0.0
+      },
+      "alignment": "brake"
+    },
+    {
+      "id": "lagarde",
+      "name": "Christine Lagarde",
+      "role": "President of the ECB",
+      "country": "EU",
+      "category": "central-bank",
+      "aliases": [
+        "Christine Lagarde",
+        "Lagarde"
+      ],
+      "levers": [
+        "capital",
+        "incentive"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.0,
+        "POWER": 0.3,
+        "SOCID": 0.45,
+        "MISUSE": 0.0
+      },
+      "alignment": "brake"
+    },
+    {
+      "id": "bessent",
+      "name": "Scott Bessent",
+      "role": "US Treasury Secretary",
+      "country": "USA",
+      "category": "economy",
+      "aliases": [
+        "Scott Bessent",
+        "Bessent"
+      ],
+      "levers": [
+        "capital",
+        "incentive"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.3,
+        "LOSSC": 0.0,
+        "POWER": 0.3,
+        "SOCID": 0.4,
+        "MISUSE": 0.0
+      },
+      "alignment": "brake"
+    },
+    {
+      "id": "hegseth",
+      "name": "Pete Hegseth",
+      "role": "US Secretary of Defense",
+      "country": "USA",
+      "category": "defense",
+      "aliases": [
+        "Pete Hegseth",
+        "Hegseth"
+      ],
+      "levers": [
+        "escalation",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.25,
+        "POWER": 0.3,
+        "SOCID": 0.05,
+        "MISUSE": 0.3
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "rutte",
+      "name": "Mark Rutte",
+      "role": "NATO Secretary General",
+      "country": "NATO",
+      "category": "defense",
+      "aliases": [
+        "Mark Rutte",
+        "Rutte",
+        "NATO Secretary General"
+      ],
+      "levers": [
+        "escalation",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.25,
+        "POWER": 0.3,
+        "SOCID": 0.05,
+        "MISUSE": 0.3
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "rubio",
+      "name": "Marco Rubio",
+      "role": "US Secretary of State",
+      "country": "USA",
+      "category": "diplomacy",
+      "aliases": [
+        "Marco Rubio",
+        "Rubio"
+      ],
+      "levers": [
+        "coverage",
+        "escalation"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.3
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "vance",
+      "name": "JD Vance",
+      "role": "US Vice President",
+      "country": "USA",
+      "category": "head-of-state",
+      "aliases": [
+        "JD Vance",
+        "Vance"
+      ],
+      "levers": [
+        "coverage",
+        "escalation",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "musk",
+      "name": "Elon Musk",
+      "role": "CEO of Tesla / SpaceX / xAI",
+      "country": "USA",
+      "category": "tech-ceo",
+      "aliases": [
+        "Elon Musk",
+        "Musk"
+      ],
+      "levers": [
+        "frontier",
+        "race_intensity",
+        "openness",
+        "capital"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.35,
+        "POWER": 0.3,
+        "SOCID": 0.1,
+        "MISUSE": 0.1
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "open, truth-seeking AI as counterweight",
+      "private_incentive": "catch up to OpenAI/Google; release weights to undercut closed rivals"
+    },
+    {
+      "id": "altman",
+      "name": "Sam Altman",
+      "role": "CEO of OpenAI",
+      "country": "USA",
+      "category": "ai-ceo",
+      "aliases": [
+        "Sam Altman",
+        "Altman"
+      ],
+      "levers": [
+        "frontier",
+        "race_intensity",
+        "capital",
+        "openness",
+        "alignment_rd"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.4,
+        "POWER": 0.3,
+        "SOCID": 0.05,
+        "MISUSE": 0.15
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "build AGI that benefits all humanity, with safety",
+      "private_incentive": "stay at the frontier and raise capital faster than rivals"
+    },
+    {
+      "id": "huang",
+      "name": "Jensen Huang",
+      "role": "CEO of Nvidia",
+      "country": "USA",
+      "category": "chip-ceo",
+      "aliases": [
+        "Jensen Huang",
+        "Jensen"
+      ],
+      "levers": [
+        "compute",
+        "capital",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.2,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.15
+      },
+      "alignment": "accelerate",
+      "public_mandate": "democratize accelerated computing",
+      "private_incentive": "maximize GPU demand; route around export controls to keep China revenue"
+    },
+    {
+      "id": "pichai",
+      "name": "Sundar Pichai",
+      "role": "CEO of Google / Alphabet",
+      "country": "USA",
+      "category": "tech-ceo",
+      "aliases": [
+        "Sundar Pichai",
+        "Pichai"
+      ],
+      "levers": [
+        "race_intensity",
+        "capital",
+        "openness",
+        "frontier"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.1,
+        "POWER": 0.4,
+        "SOCID": 0.15,
+        "MISUSE": 0.1
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "nadella",
+      "name": "Satya Nadella",
+      "role": "CEO of Microsoft",
+      "country": "USA",
+      "category": "tech-ceo",
+      "aliases": [
+        "Satya Nadella",
+        "Nadella"
+      ],
+      "levers": [
+        "race_intensity",
+        "capital",
+        "openness",
+        "frontier"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.1,
+        "POWER": 0.4,
+        "SOCID": 0.15,
+        "MISUSE": 0.1
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "zuckerberg",
+      "name": "Mark Zuckerberg",
+      "role": "CEO of Meta",
+      "country": "USA",
+      "category": "tech-ceo",
+      "aliases": [
+        "Mark Zuckerberg",
+        "Zuckerberg"
+      ],
+      "levers": [
+        "race_intensity",
+        "capital",
+        "openness",
+        "frontier"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.1,
+        "POWER": 0.4,
+        "SOCID": 0.15,
+        "MISUSE": 0.1
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "nvidia",
+      "name": "Nvidia",
+      "role": "AI accelerator / GPU maker",
+      "country": "USA",
+      "category": "chip-company",
+      "aliases": [
+        "Nvidia",
+        "NVIDIA"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.2,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "tsmc",
+      "name": "TSMC",
+      "role": "World's leading contract chip fabricator",
+      "country": "Taiwan",
+      "category": "chip-company",
+      "aliases": [
+        "TSMC",
+        "Taiwan Semiconductor"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "asml",
+      "name": "ASML",
+      "role": "Monopoly EUV lithography supplier",
+      "country": "Netherlands",
+      "category": "lithography",
+      "aliases": [
+        "ASML"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung Electronics",
+      "role": "Memory + foundry chipmaker",
+      "country": "South Korea",
+      "category": "chip-company",
+      "aliases": [
+        "Samsung Electronics",
+        "Samsung"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.2,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "intel",
+      "name": "Intel",
+      "role": "US chipmaker / foundry",
+      "country": "USA",
+      "category": "chip-company",
+      "aliases": [
+        "Intel"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.2,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "smic",
+      "name": "SMIC",
+      "role": "China's largest chip fabricator",
+      "country": "China",
+      "category": "chip-company",
+      "aliases": [
+        "SMIC",
+        "Semiconductor Manufacturing International"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.2,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "role": "Frontier AI lab",
+      "country": "USA",
+      "category": "ai-company",
+      "aliases": [
+        "OpenAI"
+      ],
+      "levers": [
+        "frontier",
+        "race_intensity",
+        "alignment_rd"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.4,
+        "POWER": 0.25,
+        "SOCID": 0.05,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "role": "Frontier AI lab",
+      "country": "USA",
+      "category": "ai-company",
+      "aliases": [
+        "Anthropic"
+      ],
+      "levers": [
+        "frontier",
+        "alignment_rd",
+        "detection"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.45,
+        "POWER": 0.2,
+        "SOCID": 0.05,
+        "MISUSE": 0.2
+      },
+      "alignment": "brake",
+      "public_mandate": "frontier safety research; raise the safety bar industry-wide",
+      "private_incentive": "must stay near the frontier to matter — cannot fall behind"
+    },
+    {
+      "id": "aramco",
+      "name": "Saudi Aramco / OPEC",
+      "role": "Swing oil producer / energy cartel",
+      "country": "Saudi Arabia",
+      "category": "energy",
+      "aliases": [
+        "Aramco",
+        "OPEC"
+      ],
+      "levers": [
+        "energy",
+        "capital"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.3,
+        "LOSSC": 0.0,
+        "POWER": 0.3,
+        "SOCID": 0.4,
+        "MISUSE": 0.0
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "guterres",
+      "name": "António Guterres",
+      "role": "UN Secretary-General",
+      "country": "UN",
+      "category": "diplomacy",
+      "aliases": [
+        "Guterres",
+        "Secretary-General"
+      ],
+      "levers": [
+        "coverage"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.15,
+        "POWER": 0.25,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "brake",
+      "public_mandate": "a global, inclusive AI governance regime",
+      "private_incentive": "preserve UN relevance amid great-power deadlock"
+    },
+    {
+      "id": "lula",
+      "name": "Luiz Inácio Lula da Silva",
+      "role": "President of Brazil",
+      "country": "Brazil",
+      "category": "head-of-state",
+      "aliases": [
+        "Lula",
+        "da Silva"
+      ],
+      "levers": [
+        "coverage"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.05,
+        "POWER": 0.25,
+        "SOCID": 0.25,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "prabowo",
+      "name": "Prabowo Subianto",
+      "role": "President of Indonesia",
+      "country": "Indonesia",
+      "category": "head-of-state",
+      "aliases": [
+        "Prabowo",
+        "Subianto"
+      ],
+      "levers": [
+        "coverage",
+        "escalation"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "modi_ally_sa",
+      "name": "Cyril Ramaphosa",
+      "role": "President of South Africa",
+      "country": "South Africa",
+      "category": "head-of-state",
+      "aliases": [
+        "Ramaphosa"
+      ],
+      "levers": [
+        "coverage"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.3,
+        "LOSSC": 0.05,
+        "POWER": 0.2,
+        "SOCID": 0.25,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "sheinbaum",
+      "name": "Claudia Sheinbaum",
+      "role": "President of Mexico",
+      "country": "Mexico",
+      "category": "head-of-state",
+      "aliases": [
+        "Sheinbaum"
+      ],
+      "levers": [
+        "coverage"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.3,
+        "LOSSC": 0.05,
+        "POWER": 0.2,
+        "SOCID": 0.25,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "meloni",
+      "name": "Giorgia Meloni",
+      "role": "Prime Minister of Italy",
+      "country": "Italy",
+      "category": "head-of-state",
+      "aliases": [
+        "Meloni"
+      ],
+      "levers": [
+        "coverage",
+        "escalation"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "carney",
+      "name": "Mark Carney",
+      "role": "Prime Minister of Canada",
+      "country": "Canada",
+      "category": "head-of-state",
+      "aliases": [
+        "Mark Carney",
+        "Carney"
+      ],
+      "levers": [
+        "coverage",
+        "incentive"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.1,
+        "POWER": 0.25,
+        "SOCID": 0.25,
+        "MISUSE": 0.15
+      },
+      "alignment": "brake"
+    },
+    {
+      "id": "albanese",
+      "name": "Anthony Albanese",
+      "role": "Prime Minister of Australia",
+      "country": "Australia",
+      "category": "head-of-state",
+      "aliases": [
+        "Albanese"
+      ],
+      "levers": [
+        "coverage",
+        "escalation"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.3,
+        "SOCID": 0.2,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "amodei",
+      "name": "Dario Amodei",
+      "role": "CEO of Anthropic",
+      "country": "USA",
+      "category": "ai-ceo",
+      "aliases": [
+        "Dario Amodei",
+        "Amodei"
+      ],
+      "levers": [
+        "frontier",
+        "alignment_rd",
+        "detection"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.45,
+        "POWER": 0.2,
+        "SOCID": 0.05,
+        "MISUSE": 0.2
+      },
+      "alignment": "brake",
+      "public_mandate": "frontier safety; race to the top on safety",
+      "private_incentive": "cannot fall behind the capability frontier"
+    },
+    {
+      "id": "hassabis",
+      "name": "Demis Hassabis",
+      "role": "CEO of Google DeepMind",
+      "country": "UK",
+      "category": "ai-ceo",
+      "aliases": [
+        "Demis Hassabis",
+        "Hassabis"
+      ],
+      "levers": [
+        "frontier",
+        "alignment_rd",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.4,
+        "POWER": 0.25,
+        "SOCID": 0.05,
+        "MISUSE": 0.2
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "solve intelligence to solve everything, safely",
+      "private_incentive": "win the science race; deliver for Alphabet"
+    },
+    {
+      "id": "liang",
+      "name": "Liang Wenfeng",
+      "role": "Founder of DeepSeek",
+      "country": "China",
+      "category": "ai-ceo",
+      "aliases": [
+        "Liang Wenfeng",
+        "DeepSeek"
+      ],
+      "levers": [
+        "frontier",
+        "openness",
+        "race_intensity",
+        "eff_drift"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.3,
+        "POWER": 0.25,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate",
+      "public_mandate": "efficient open frontier models for all",
+      "private_incentive": "leapfrog Western labs via efficiency + open weights"
+    },
+    {
+      "id": "brockman",
+      "name": "Greg Brockman",
+      "role": "President of OpenAI",
+      "country": "USA",
+      "category": "ai-ceo",
+      "aliases": [
+        "Greg Brockman",
+        "Brockman"
+      ],
+      "levers": [
+        "frontier",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.4,
+        "POWER": 0.25,
+        "SOCID": 0.05,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "mensch",
+      "name": "Arthur Mensch",
+      "role": "CEO of Mistral",
+      "country": "France",
+      "category": "ai-ceo",
+      "aliases": [
+        "Arthur Mensch",
+        "Mistral"
+      ],
+      "levers": [
+        "frontier",
+        "openness",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.3,
+        "POWER": 0.25,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate",
+      "public_mandate": "sovereign European open-weight AI",
+      "private_incentive": "grow share via open weights vs US incumbents"
+    },
+    {
+      "id": "suleyman",
+      "name": "Mustafa Suleyman",
+      "role": "CEO of Microsoft AI",
+      "country": "USA",
+      "category": "ai-ceo",
+      "aliases": [
+        "Mustafa Suleyman",
+        "Suleyman"
+      ],
+      "levers": [
+        "frontier",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.35,
+        "POWER": 0.3,
+        "SOCID": 0.1,
+        "MISUSE": 0.15
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "srinivas",
+      "name": "Aravind Srinivas",
+      "role": "CEO of Perplexity",
+      "country": "USA",
+      "category": "ai-ceo",
+      "aliases": [
+        "Aravind Srinivas",
+        "Perplexity"
+      ],
+      "levers": [
+        "frontier",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.25,
+        "SOCID": 0.35,
+        "MISUSE": 0.1
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "hinton",
+      "name": "Geoffrey Hinton",
+      "role": "AI pioneer; existential-risk warner",
+      "country": "Canada",
+      "category": "ai-scientist",
+      "aliases": [
+        "Geoffrey Hinton",
+        "Hinton"
+      ],
+      "levers": [
+        "frontier",
+        "alignment_rd",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.45,
+        "POWER": 0.15,
+        "SOCID": 0.1,
+        "MISUSE": 0.15
+      },
+      "alignment": "brake",
+      "public_mandate": "warn the public about loss-of-control risk",
+      "private_incentive": "credibility as the field's conscience"
+    },
+    {
+      "id": "bengio",
+      "name": "Yoshua Bengio",
+      "role": "AI pioneer; intl safety-report chair",
+      "country": "Canada",
+      "category": "ai-scientist",
+      "aliases": [
+        "Yoshua Bengio",
+        "Bengio"
+      ],
+      "levers": [
+        "alignment_rd",
+        "coverage",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.5,
+        "POWER": 0.15,
+        "SOCID": 0.1,
+        "MISUSE": 0.15
+      },
+      "alignment": "brake",
+      "public_mandate": "scientific consensus on AI risk; intl coordination",
+      "private_incentive": "steer the field toward provable safety"
+    },
+    {
+      "id": "lecun",
+      "name": "Yann LeCun",
+      "role": "Chief AI Scientist, Meta",
+      "country": "USA",
+      "category": "ai-scientist",
+      "aliases": [
+        "Yann LeCun",
+        "LeCun"
+      ],
+      "levers": [
+        "frontier",
+        "openness",
+        "alignment_rd"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.25,
+        "SOCID": 0.2,
+        "MISUSE": 0.25
+      },
+      "alignment": "accelerate",
+      "public_mandate": "open research; downplay near-term x-risk",
+      "private_incentive": "advance Meta's open-source frontier agenda"
+    },
+    {
+      "id": "sutskever",
+      "name": "Ilya Sutskever",
+      "role": "Co-founder, Safe Superintelligence",
+      "country": "USA",
+      "category": "ai-scientist",
+      "aliases": [
+        "Ilya Sutskever",
+        "Sutskever",
+        "Safe Superintelligence"
+      ],
+      "levers": [
+        "frontier",
+        "alignment_rd"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.55,
+        "POWER": 0.15,
+        "SOCID": 0.05,
+        "MISUSE": 0.15
+      },
+      "alignment": "brake",
+      "public_mandate": "build safe superintelligence directly",
+      "private_incentive": "crack alignment before capability runs away"
+    },
+    {
+      "id": "feifei",
+      "name": "Fei-Fei Li",
+      "role": "Stanford HAI; World Labs",
+      "country": "USA",
+      "category": "ai-scientist",
+      "aliases": [
+        "Fei-Fei Li",
+        "Fei-Fei"
+      ],
+      "levers": [
+        "frontier",
+        "epistemic",
+        "alignment_rd"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.2,
+        "POWER": 0.2,
+        "SOCID": 0.25,
+        "MISUSE": 0.15
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "human-centered AI",
+      "private_incentive": "spatial-intelligence frontier; shape AI norms"
+    },
+    {
+      "id": "ng",
+      "name": "Andrew Ng",
+      "role": "AI educator / investor",
+      "country": "USA",
+      "category": "ai-scientist",
+      "aliases": [
+        "Andrew Ng"
+      ],
+      "levers": [
+        "frontier",
+        "capital",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.15,
+        "POWER": 0.25,
+        "SOCID": 0.25,
+        "MISUSE": 0.15
+      },
+      "alignment": "accelerate",
+      "public_mandate": "democratize AI; resist over-regulation",
+      "private_incentive": "accelerate diffusion and his AI portfolio"
+    },
+    {
+      "id": "jassy",
+      "name": "Andy Jassy",
+      "role": "CEO of Amazon / AWS",
+      "country": "USA",
+      "category": "tech-ceo",
+      "aliases": [
+        "Andy Jassy",
+        "Jassy"
+      ],
+      "levers": [
+        "compute",
+        "capital",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.25,
+        "LOSSC": 0.1,
+        "POWER": 0.4,
+        "SOCID": 0.15,
+        "MISUSE": 0.1
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "cook",
+      "name": "Tim Cook",
+      "role": "CEO of Apple",
+      "country": "USA",
+      "category": "tech-ceo",
+      "aliases": [
+        "Tim Cook"
+      ],
+      "levers": [
+        "compute",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.3,
+        "LOSSC": 0.1,
+        "POWER": 0.35,
+        "SOCID": 0.15,
+        "MISUSE": 0.1
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "ellison",
+      "name": "Larry Ellison",
+      "role": "Chairman of Oracle",
+      "country": "USA",
+      "category": "tech-ceo",
+      "aliases": [
+        "Larry Ellison",
+        "Ellison"
+      ],
+      "levers": [
+        "compute",
+        "capital",
+        "escalation"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.25
+      },
+      "alignment": "accelerate",
+      "public_mandate": "AI cloud + national-security data infrastructure",
+      "private_incentive": "win government/defense AI cloud contracts"
+    },
+    {
+      "id": "lisasu",
+      "name": "Lisa Su",
+      "role": "CEO of AMD",
+      "country": "USA",
+      "category": "chip-ceo",
+      "aliases": [
+        "Lisa Su",
+        "Dr. Su"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.2,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "ccwei",
+      "name": "C.C. Wei",
+      "role": "CEO of TSMC",
+      "country": "Taiwan",
+      "category": "chip-ceo",
+      "aliases": [
+        "C.C. Wei",
+        "C. C. Wei"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "hocktan",
+      "name": "Hock Tan",
+      "role": "CEO of Broadcom",
+      "country": "USA",
+      "category": "chip-ceo",
+      "aliases": [
+        "Hock Tan",
+        "Broadcom"
+      ],
+      "levers": [
+        "compute",
+        "capital"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.15,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei / HiSilicon",
+      "role": "China's chip+AI national champion",
+      "country": "China",
+      "category": "chip-company",
+      "aliases": [
+        "Huawei",
+        "HiSilicon"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake",
+        "eff_drift"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.25
+      },
+      "alignment": "accelerate",
+      "public_mandate": "indigenous chips to beat export controls",
+      "private_incentive": "route around US controls; supply China's AI race"
+    },
+    {
+      "id": "amd",
+      "name": "AMD",
+      "role": "GPU/accelerator maker",
+      "country": "USA",
+      "category": "chip-company",
+      "aliases": [
+        "AMD"
+      ],
+      "levers": [
+        "compute",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.2,
+        "POWER": 0.35,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "son",
+      "name": "Masayoshi Son",
+      "role": "CEO of SoftBank",
+      "country": "Japan",
+      "category": "capital",
+      "aliases": [
+        "Masayoshi Son",
+        "SoftBank",
+        "Son"
+      ],
+      "levers": [
+        "capital",
+        "race_intensity"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.15,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.15
+      },
+      "alignment": "accelerate",
+      "public_mandate": "fund the AGI buildout (Stargate etc.)",
+      "private_incentive": "outsized returns from frontier compute bets"
+    },
+    {
+      "id": "andreessen",
+      "name": "Marc Andreessen",
+      "role": "Co-founder a16z",
+      "country": "USA",
+      "category": "capital",
+      "aliases": [
+        "Marc Andreessen",
+        "Andreessen",
+        "a16z"
+      ],
+      "levers": [
+        "capital",
+        "race_intensity",
+        "openness"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.15,
+        "POWER": 0.35,
+        "SOCID": 0.15,
+        "MISUSE": 0.15
+      },
+      "alignment": "accelerate",
+      "public_mandate": "techno-optimism; minimal AI regulation",
+      "private_incentive": "portfolio upside; block 'doomer' regulation"
+    },
+    {
+      "id": "thiel",
+      "name": "Peter Thiel",
+      "role": "Founders Fund / Palantir",
+      "country": "USA",
+      "category": "capital",
+      "aliases": [
+        "Peter Thiel",
+        "Thiel"
+      ],
+      "levers": [
+        "capital",
+        "escalation"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.15,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate"
+    },
+    {
+      "id": "mgx",
+      "name": "MGX / Gulf AI funds",
+      "role": "UAE/Saudi sovereign AI capital",
+      "country": "UAE",
+      "category": "capital",
+      "aliases": [
+        "MGX",
+        "G42",
+        "PIF"
+      ],
+      "levers": [
+        "capital",
+        "energy",
+        "compute"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.1,
+        "POWER": 0.4,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "accelerate",
+      "public_mandate": "become a third AI pole via capital+energy",
+      "private_incentive": "sovereign leverage; energy-for-compute deals"
+    },
+    {
+      "id": "fink",
+      "name": "Larry Fink",
+      "role": "CEO of BlackRock",
+      "country": "USA",
+      "category": "capital",
+      "aliases": [
+        "Larry Fink",
+        "BlackRock"
+      ],
+      "levers": [
+        "capital"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.3,
+        "LOSSC": 0.05,
+        "POWER": 0.4,
+        "SOCID": 0.2,
+        "MISUSE": 0.05
+      },
+      "alignment": "ambiguous"
+    },
+    {
+      "id": "karp",
+      "name": "Alex Karp",
+      "role": "CEO of Palantir",
+      "country": "USA",
+      "category": "defense",
+      "aliases": [
+        "Alex Karp",
+        "Palantir"
+      ],
+      "levers": [
+        "escalation",
+        "compute"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.2,
+        "POWER": 0.3,
+        "SOCID": 0.1,
+        "MISUSE": 0.3
+      },
+      "alignment": "accelerate",
+      "public_mandate": "AI for Western military supremacy",
+      "private_incentive": "scale defense/intel AI contracts"
+    },
+    {
+      "id": "luckey",
+      "name": "Palmer Luckey",
+      "role": "Founder of Anduril",
+      "country": "USA",
+      "category": "defense",
+      "aliases": [
+        "Palmer Luckey",
+        "Anduril"
+      ],
+      "levers": [
+        "escalation",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.05,
+        "LOSSC": 0.25,
+        "POWER": 0.25,
+        "SOCID": 0.05,
+        "MISUSE": 0.4
+      },
+      "alignment": "accelerate",
+      "public_mandate": "autonomous weapons for deterrence",
+      "private_incentive": "win autonomous-defense procurement"
+    },
+    {
+      "id": "us_aisi",
+      "name": "US AI Safety Institute",
+      "role": "US frontier-model evaluator",
+      "country": "USA",
+      "category": "regulator",
+      "aliases": [
+        "AI Safety Institute",
+        "US AISI",
+        "CAISI"
+      ],
+      "levers": [
+        "detection",
+        "capability_brake"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.35,
+        "POWER": 0.15,
+        "SOCID": 0.1,
+        "MISUSE": 0.25
+      },
+      "alignment": "brake",
+      "public_mandate": "pre-deployment evals; raise the safety floor",
+      "private_incentive": "domestic-only mandate; capture/defunding risk"
+    },
+    {
+      "id": "eu_ai_office",
+      "name": "EU AI Office",
+      "role": "EU AI Act enforcement",
+      "country": "EU",
+      "category": "regulator",
+      "aliases": [
+        "EU AI Office",
+        "AI Office"
+      ],
+      "levers": [
+        "coverage",
+        "detection",
+        "incentive"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.25,
+        "POWER": 0.2,
+        "SOCID": 0.15,
+        "MISUSE": 0.2
+      },
+      "alignment": "brake",
+      "public_mandate": "enforce the AI Act; risk-tiered rules",
+      "private_incentive": "extraterritorial reach limits; innovation pressure"
+    },
+    {
+      "id": "uk_aisi",
+      "name": "UK AI Safety Institute",
+      "role": "UK frontier-model evaluator",
+      "country": "UK",
+      "category": "regulator",
+      "aliases": [
+        "UK AI Safety Institute",
+        "UK AISI",
+        "AISI"
+      ],
+      "levers": [
+        "detection"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.4,
+        "POWER": 0.15,
+        "SOCID": 0.1,
+        "MISUSE": 0.2
+      },
+      "alignment": "brake"
+    },
+    {
+      "id": "cac",
+      "name": "Cyberspace Administration of China",
+      "role": "China's AI/algorithm regulator",
+      "country": "China",
+      "category": "regulator",
+      "aliases": [
+        "Cyberspace Administration",
+        "CAC"
+      ],
+      "levers": [
+        "coverage",
+        "detection",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.15,
+        "POWER": 0.4,
+        "SOCID": 0.15,
+        "MISUSE": 0.15
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "control content + steer national AI",
+      "private_incentive": "party control, not catastrophic-risk reduction"
+    },
+    {
+      "id": "fmf",
+      "name": "Frontier Model Forum",
+      "role": "Industry self-governance body",
+      "country": "USA",
+      "category": "regulator",
+      "aliases": [
+        "Frontier Model Forum"
+      ],
+      "levers": [
+        "detection",
+        "alignment_rd"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.35,
+        "POWER": 0.25,
+        "SOCID": 0.05,
+        "MISUSE": 0.25
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "voluntary frontier safety best-practices",
+      "private_incentive": "self-regulation = soft, non-binding (capture risk)"
+    },
+    {
+      "id": "nist",
+      "name": "NIST",
+      "role": "US standards / AI RMF",
+      "country": "USA",
+      "category": "regulator",
+      "aliases": [
+        "NIST",
+        "AI RMF"
+      ],
+      "levers": [
+        "detection",
+        "alignment_rd"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.2,
+        "LOSSC": 0.3,
+        "POWER": 0.15,
+        "SOCID": 0.15,
+        "MISUSE": 0.2
+      },
+      "alignment": "brake"
+    },
+    {
+      "id": "constellation",
+      "name": "Constellation / nuclear utilities",
+      "role": "Datacenter power supplier",
+      "country": "USA",
+      "category": "energy",
+      "aliases": [
+        "Constellation",
+        "nuclear utility"
+      ],
+      "levers": [
+        "energy",
+        "compute"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.3,
+        "LOSSC": 0.0,
+        "POWER": 0.3,
+        "SOCID": 0.4,
+        "MISUSE": 0.0
+      },
+      "alignment": "ambiguous",
+      "public_mandate": "power the AI buildout (incl. restarted nuclear)",
+      "private_incentive": "sell scarce firm power at premium to hyperscalers"
+    },
+    {
+      "id": "sag_aftra",
+      "name": "SAG-AFTRA / labor coalitions",
+      "role": "Organized-labor response to automation",
+      "country": "USA",
+      "category": "civil-society",
+      "aliases": [
+        "SAG-AFTRA",
+        "union"
+      ],
+      "levers": [
+        "labor",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.5,
+        "LOSSC": 0.0,
+        "POWER": 0.1,
+        "SOCID": 0.35,
+        "MISUSE": 0.05
+      },
+      "alignment": "brake",
+      "public_mandate": "protect workers/creators from AI displacement",
+      "private_incentive": "leverage strikes/IP to slow uncompensated automation"
+    },
+    {
+      "id": "cais",
+      "name": "CAIS / GovAI / FLI",
+      "role": "AI-safety research & advocacy NGOs",
+      "country": "USA",
+      "category": "civil-society",
+      "aliases": [
+        "CAIS",
+        "GovAI",
+        "Future of Life",
+        "FLI"
+      ],
+      "levers": [
+        "alignment_rd",
+        "coverage",
+        "epistemic"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.15,
+        "LOSSC": 0.45,
+        "POWER": 0.15,
+        "SOCID": 0.1,
+        "MISUSE": 0.15
+      },
+      "alignment": "brake",
+      "public_mandate": "raise x-risk salience; push for coordination",
+      "private_incentive": "limited resources vs industry lobbying"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "role": "Open-model hub",
+      "country": "USA",
+      "category": "ai-company",
+      "aliases": [
+        "Hugging Face",
+        "HuggingFace"
+      ],
+      "levers": [
+        "openness",
+        "frontier"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.25,
+        "POWER": 0.2,
+        "SOCID": 0.15,
+        "MISUSE": 0.3
+      },
+      "alignment": "accelerate",
+      "public_mandate": "democratize open models",
+      "private_incentive": "platform growth depends on permissive open release"
+    },
+    {
+      "id": "meta_llama",
+      "name": "Meta Llama (open weights)",
+      "role": "Largest open-weight frontier release",
+      "country": "USA",
+      "category": "ai-company",
+      "aliases": [
+        "Llama",
+        "Meta AI"
+      ],
+      "levers": [
+        "openness",
+        "frontier",
+        "eff_drift"
+      ],
+      "axis_weights": {
+        "DISEMP": 0.1,
+        "LOSSC": 0.3,
+        "POWER": 0.2,
+        "SOCID": 0.1,
+        "MISUSE": 0.3
+      },
+      "alignment": "accelerate",
+      "public_mandate": "open the frontier to commoditize rivals",
+      "private_incentive": "openness erodes coverage+detection for everyone"
+    }
+  ],
+  "_schema": "Each actor: id,name,role,country,category,aliases (matching) + levers (gov_sim factors it moves), axis_weights (DISEMP/LOSSC/POWER/SOCID/MISUSE, ~sum 1), alignment (accelerate|brake|ambiguous), and for key agents public_mandate vs private_incentive."
+}

@@ -25,13 +25,24 @@ Three independent evidence streams are fused into a posterior over
       the 8-d feature vector to a likelihood of causal.
 
 Fusion is naive-Bayes: log-odds of each stream are summed, then
-sigmoided back to a posterior. The MAVEN prior is out-of-distribution
-relative to ESL (no overlap), so it never overfits; streams (B) and
-(C) are calibrated on the first 30% of each eval file and tested on
-the remaining 70%.
+sigmoided back to a posterior. The MAVEN prior (A) is out-of-distribution
+relative to ESL (no overlap), so it never overfits.
+
+Validity / leakage control (the point of this harness):
+  * Streams (B) and (C) AND the decision threshold are fit on the
+    training folds only, then frozen and applied to a held-out fold.
+  * We use stratified k-fold CV so every row is predicted exactly once
+    by a model that never saw it (out-of-fold prediction). The reported
+    F1 is computed over those OOF predictions — no row is ever scored
+    at a threshold tuned on itself.
+  * We always print two reference baselines on the same rows: the raw
+    binary verdict F1, and the trivial "predict everything YES" F1
+    (=0.667 on a 50/50 set). TRIANGULATE only counts as a real gain if
+    it clears the all-YES baseline.
+  * A bootstrap CI over the OOF predictions quantifies the n=160 noise.
 
 Usage:
-    python3 triangulate.py eval_esl_*.json --bank maven_bank.npz
+    python3 triangulate.py eval_esl_*.json --bank maven_bank.npz --folds 5
 """
 from __future__ import annotations
 import argparse, json, math, re, sys
@@ -202,42 +213,218 @@ def prf(tp, fp, fn, tn):
     return p, r, f1
 
 
-def evaluate(test, prior_fn, verdict_cal, trace_w, thresholds):
-    rows_posterior = []
-    for r in test:
-        p_pr = prior_fn(r.get("cause", ""), r.get("effect", ""))
+def f1_from_posteriors(posteriors, t):
+    """posteriors: list of (gold, p_post). Returns P, R, F1 at threshold t."""
+    tp = fp = fn = tn = 0
+    for gold, p_post in posteriors:
+        pred = "yes" if p_post >= t else "no"
+        if gold == "yes" and pred == "yes": tp += 1
+        elif gold == "yes":                 fn += 1
+        elif gold == "no" and pred == "yes": fp += 1
+        else:                               tn += 1
+    return prf(tp, fp, fn, tn)
+
+
+def best_threshold(posteriors, thresholds):
+    """Pick the threshold that maximises F1 on THESE posteriors.
+
+    This must only ever be called on a *training* split — selecting the
+    threshold on the same rows it is evaluated on is the exact leak this
+    rewrite removes."""
+    best_t, best_f1 = 0.5, -1.0
+    for t in thresholds:
+        _, _, f1 = f1_from_posteriors(posteriors, t)
+        if f1 > best_f1:
+            best_t, best_f1 = float(round(t, 2)), f1
+    return best_t
+
+
+# ---------------------------------------------------------------------------
+# Stratified k-fold cross-validation (leak-free)
+# ---------------------------------------------------------------------------
+def stratified_folds(rows, k, seed=42):
+    """Return a list of k index-lists, balanced on the gold label so each
+    fold has ~the same yes/no ratio."""
+    import random
+    rng = random.Random(seed)
+    by_cls = {"yes": [], "no": []}
+    for i, r in enumerate(rows):
+        if r["gold"] in by_cls:
+            by_cls[r["gold"]].append(i)
+    folds = [[] for _ in range(k)]
+    for cls in ("yes", "no"):
+        idx = by_cls[cls][:]
+        rng.shuffle(idx)
+        for j, i in enumerate(idx):
+            folds[j % k].append(i)
+    return folds
+
+
+def stream_triples(indices, priors, rows, verdict_cal, trace_w):
+    """Return list of (gold, p_prior, p_verdict, p_trace) for the given rows
+    under the fold-specific verdict/trace models."""
+    out = []
+    for i in indices:
+        r = rows[i]
         p_ve = verdict_prob(verdict_cal, r["pred"], r.get("confidence"))
         p_tr = trace_prob(trace_w, r.get("reason") or "")
-        p_post = fuse(p_pr, p_ve, p_tr)
-        rows_posterior.append((r["gold"], p_post, p_pr, p_ve, p_tr))
+        out.append((r["gold"], priors[i], p_ve, p_tr))
+    return out
 
-    out = {}
-    best = None
-    for t in thresholds:
-        tp = fp = fn = tn = 0
-        for gold, p_post, *_ in rows_posterior:
-            pred = "yes" if p_post >= t else "no"
+
+def fit_stacker(triples, iters=800, lr=0.3, l2=0.02):
+    """Logistic regression over the three stream log-odds → gold. Learns a
+    weight per stream + a bias, which can correct a miscalibrated (YES-heavy)
+    MAVEN prior that fixed-weight naive-Bayes fusion cannot. Fit on TRAIN
+    folds only."""
+    X, y = [], []
+    for gold, p_pr, p_ve, p_tr in triples:
+        X.append([_logit(p_pr), _logit(p_ve), _logit(p_tr)])
+        y.append(1.0 if gold == "yes" else 0.0)
+    X = np.array(X, dtype="float32")
+    y = np.array(y, dtype="float32")
+    Xb = np.column_stack([X, np.ones(len(X), dtype="float32")])
+    w = np.zeros(Xb.shape[1], dtype="float32")
+    for _ in range(iters):
+        p = 1.0 / (1.0 + np.exp(-(Xb @ w)))
+        grad = Xb.T @ (p - y) / max(1, len(X)) + l2 * w
+        w -= lr * grad
+    return w
+
+
+def apply_fusion(triples, mode, stacker_w=None):
+    """Map stream triples → list of (gold, p_post) under the chosen fusion."""
+    out = []
+    for gold, p_pr, p_ve, p_tr in triples:
+        if mode == "stack":
+            x = np.array([_logit(p_pr), _logit(p_ve), _logit(p_tr), 1.0],
+                         dtype="float32")
+            p_post = float(1.0 / (1.0 + np.exp(-(stacker_w @ x))))
+        else:  # naive fixed-weight Bayes log-odds sum
+            p_post = fuse(p_pr, p_ve, p_tr)
+        out.append((gold, p_post))
+    return out
+
+
+def bootstrap_f1_ci(oof, B=2000, seed=42):
+    """95% bootstrap CI on F1 over the out-of-fold (gold, pred) pairs."""
+    import random
+    rng = random.Random(seed)
+    n = len(oof)
+    if n == 0:
+        return (0.0, 0.0)
+    f1s = []
+    for _ in range(B):
+        samp = [oof[rng.randrange(n)] for _ in range(n)]
+        tp = fp = fn = 0
+        for gold, pred in samp:
             if gold == "yes" and pred == "yes": tp += 1
             elif gold == "yes":                 fn += 1
             elif gold == "no" and pred == "yes": fp += 1
-            else:                               tn += 1
-        p, r, f1 = prf(tp, fp, fn, tn)
-        out[float(round(t, 2))] = {"P": p, "R": r, "F1": f1,
-                                    "tp": tp, "fp": fp, "fn": fn, "tn": tn}
-        if best is None or f1 > best[3]:
-            best = (float(round(t, 2)), p, r, f1)
-    return rows_posterior, out, best
+        p = tp / max(1, tp + fp); r = tp / max(1, tp + fn)
+        f1s.append(2 * p * r / max(1e-9, p + r))
+    f1s.sort()
+    lo = f1s[int(0.025 * B)]; hi = f1s[int(0.975 * B)]
+    return (lo, hi)
+
+
+def cross_validate(rows, priors, thresholds, k, seed, mode="naive"):
+    """Leak-free CV. For each fold: fit verdict/trace (+ stacker, if mode==
+    'stack') AND pick the threshold on the OTHER folds (train), then predict
+    the held-out fold with everything frozen. Returns out-of-fold (gold, pred)
+    pairs, per-fold F1s, and the mean threshold chosen across folds."""
+    folds = stratified_folds(rows, k, seed)
+    oof = []                 # (gold, pred) for every row, predicted once
+    oof_scores = []          # (gold, p_post) for the ranking/AUC metric
+    fold_f1s = []
+    chosen_thr = []
+    for fi in range(k):
+        test_idx = folds[fi]
+        train_idx = [i for fj in range(k) if fj != fi for i in folds[fj]]
+        train_rows = [rows[i] for i in train_idx]
+
+        verdict_cal, _ = fit_verdict_calibration(train_rows)
+        trace_w        = fit_trace_logistic(train_rows)
+
+        train_tri = stream_triples(train_idx, priors, rows, verdict_cal, trace_w)
+        stacker_w = fit_stacker(train_tri) if mode == "stack" else None
+
+        train_post = apply_fusion(train_tri, mode, stacker_w)
+        t = best_threshold(train_post, thresholds)   # chosen on TRAIN only
+        chosen_thr.append(t)
+
+        test_tri  = stream_triples(test_idx, priors, rows, verdict_cal, trace_w)
+        test_post = apply_fusion(test_tri, mode, stacker_w)
+        for gold, p_post in test_post:
+            oof.append((gold, "yes" if p_post >= t else "no"))
+            oof_scores.append((gold, p_post))
+        _, _, f1 = f1_from_posteriors(test_post, t)
+        fold_f1s.append(f1)
+    return oof, oof_scores, fold_f1s, float(np.mean(chosen_thr))
+
+
+def roc_auc(scored):
+    """ROC-AUC from list of (gold, score) via the Mann-Whitney U statistic.
+    Threshold-free and invariant to class balance, so — unlike F1 — it is NOT
+    gamed by 'predict all YES' (which has AUC=0.5). Answers: does the score
+    rank true-causal pairs above non-causal ones?"""
+    pos = [s for g, s in scored if g == "yes"]
+    neg = [s for g, s in scored if g == "no"]
+    if not pos or not neg:
+        return 0.5
+    # rank all scores (average ranks for ties)
+    allv = sorted(((s, i) for i, (_, s) in enumerate(scored)),
+                  key=lambda x: x[0])
+    ranks = [0.0] * len(scored)
+    i = 0
+    while i < len(allv):
+        j = i
+        while j + 1 < len(allv) and allv[j + 1][0] == allv[i][0]:
+            j += 1
+        avg = (i + j) / 2.0 + 1.0          # 1-based average rank
+        for k in range(i, j + 1):
+            ranks[allv[k][1]] = avg
+        i = j + 1
+    pos_idx = [i for i, (g, _) in enumerate(scored) if g == "yes"]
+    sum_pos = sum(ranks[i] for i in pos_idx)
+    n_pos, n_neg = len(pos), len(neg)
+    u = sum_pos - n_pos * (n_pos + 1) / 2.0
+    return u / (n_pos * n_neg)
+
+
+def verdict_pseudo_prob(pred, conf):
+    """Monotone P(yes) score for the raw LLM verdict, for AUC baseline."""
+    if conf is None:
+        return 0.75 if pred == "yes" else 0.25
+    conf = max(0.0, min(1.0, conf))
+    return conf if pred == "yes" else 1.0 - conf
+
+
+def f1_of_pairs(pairs):
+    tp = fp = fn = tn = 0
+    for gold, pred in pairs:
+        if gold == "yes" and pred == "yes": tp += 1
+        elif gold == "yes":                 fn += 1
+        elif gold == "no" and pred == "yes": fp += 1
+        else:                               tn += 1
+    return prf(tp, fp, fn, tn)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("eval_files", nargs="+")
     ap.add_argument("--bank", default="maven_bank.npz")
-    ap.add_argument("--train-frac", type=float, default=0.3,
-                    help="held-out fraction used to fit streams B and C "
-                         "(rest is the test split)")
+    ap.add_argument("--folds", type=int, default=5,
+                    help="k for stratified cross-validation (leak-free)")
+    ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--knn-k", type=int, default=25,
                     help="k for the MAVEN kNN prior")
+    ap.add_argument("--boot", type=int, default=2000,
+                    help="bootstrap resamples for the F1 confidence interval")
+    ap.add_argument("--fusion", choices=["naive", "stack", "both"],
+                    default="both",
+                    help="naive=fixed log-odds sum; stack=logistic regression "
+                         "over the 3 streams fit on train folds")
     args = ap.parse_args()
 
     print(f"loading MAVEN bank from {args.bank} (k={args.knn_k})…",
@@ -247,53 +434,76 @@ def main():
           f"{prior_obj.base_rate:.3f}", file=sys.stderr)
 
     thresholds = np.linspace(0.05, 0.95, 19)
+    modes = ["naive", "stack"] if args.fusion == "both" else [args.fusion]
 
     print()
-    print(f"{'file':<46} {'binary F1':>10} {'tri F1':>10} "
-          f"{'P':>6} {'R':>6} {'thr':>5} {'n_test':>7}")
-    print("-" * 110)
+    print(f"{'file':<34} {'fusion':>6} {'binary':>7} {'allYES':>7} "
+          f"{'tri(CV)':>8} {'95% CI':>15} {'triAUC':>7} {'rawAUC':>7} "
+          f"{'P':>6} {'R':>6} {'thr':>5} {'n':>4}")
+    print("-" * 130)
 
     summary_lines = []
+    last_trace_w = None
     for f in args.eval_files:
         d = json.load(open(f))
         rows = d.get("predictions") or []
+        rows = [r for r in rows if r.get("gold") in ("yes", "no")]
         if not rows: continue
-        n_train = max(2, int(len(rows) * args.train_frac))
-        train = rows[:n_train]
-        test  = rows[n_train:]
 
-        verdict_cal, _raw = fit_verdict_calibration(train)
-        trace_w           = fit_trace_logistic(train)
+        # Stream A (MAVEN prior) depends only on the pair, never on labels —
+        # compute once per row and reuse across every fold and fusion mode.
+        priors = [prior_obj.prior(r.get("cause", ""), r.get("effect", ""))
+                  for r in rows]
 
-        # Baseline binary F1 on the test split (apples-to-apples)
-        bt = bf = bp = bn = 0
-        for r in test:
-            if r["gold"] == "yes" and r["pred"] == "yes": bt += 1
-            elif r["gold"] == "yes":                       bf += 1
-            elif r["gold"] == "no" and r["pred"] == "yes": bp += 1
-            else:                                          bn += 1
-        base_p, base_r, base_f1 = prf(bt, bp, bf, bn)
+        # --- reference baselines on the SAME rows ---
+        binary_pairs = [(r["gold"], r["pred"]) for r in rows]
+        _, _, binary_f1 = f1_of_pairs(binary_pairs)
+        allyes_pairs = [(r["gold"], "yes") for r in rows]
+        _, _, allyes_f1 = f1_of_pairs(allyes_pairs)
+        # Ranking AUC of the raw LLM verdict+confidence (no fusion, no folds).
+        raw_auc = roc_auc([(r["gold"], verdict_pseudo_prob(
+            r["pred"], r.get("confidence"))) for r in rows])
+        last_trace_w = fit_trace_logistic(rows)  # for the weight dump only
 
-        _, per_t, best = evaluate(test, prior_obj.prior, verdict_cal,
-                                   trace_w, thresholds)
-        t, p, r, f1 = best
+        for mode in modes:
+            oof, oof_scores, fold_f1s, mean_thr = cross_validate(
+                rows, priors, thresholds, args.folds, args.seed, mode=mode)
+            tri_p, tri_r, tri_f1 = f1_of_pairs(oof)
+            ci_lo, ci_hi = bootstrap_f1_ci(oof, B=args.boot, seed=args.seed)
+            fold_sd = float(np.std(fold_f1s))
+            tri_auc = roc_auc(oof_scores)
 
-        print(f"{Path(f).name:<46} {base_f1:>10.3f} {f1:>10.3f} "
-              f"{p:>6.3f} {r:>6.3f} {t:>5.2f} {len(test):>7d}")
-        summary_lines.append({"file": Path(f).name, "n_test": len(test),
-                              "binary_f1": base_f1, "tri_f1": f1,
-                              "tri_P": p, "tri_R": r, "tri_threshold": t})
+            print(f"{Path(f).name:<34} {mode:>6} {binary_f1:>7.3f} "
+                  f"{allyes_f1:>7.3f} {tri_f1:>8.3f} "
+                  f"[{ci_lo:.3f},{ci_hi:.3f}] "
+                  f"{tri_auc:>7.3f} {raw_auc:>7.3f} "
+                  f"{tri_p:>6.3f} {tri_r:>6.3f} {mean_thr:>5.2f} {len(rows):>4d}")
+            summary_lines.append({
+                "file": Path(f).name, "fusion": mode, "n": len(rows),
+                "folds": args.folds, "binary_f1": binary_f1,
+                "all_yes_f1": allyes_f1, "tri_f1_cv": tri_f1,
+                "tri_f1_ci95": [ci_lo, ci_hi],
+                "tri_f1_fold_mean": float(np.mean(fold_f1s)),
+                "tri_f1_fold_sd": fold_sd,
+                "tri_auc_oof": tri_auc, "raw_verdict_auc": raw_auc,
+                "tri_P": tri_p, "tri_R": tri_r, "mean_threshold": mean_thr,
+                "beats_all_yes": tri_f1 > allyes_f1,
+                "beats_binary": tri_f1 > binary_f1,
+            })
 
-    # Brief learned-weights dump for the LAST file (most informative)
-    print(f"\nLearned trace-feature weights (last file in arg list):")
-    print(f"  bias = {trace_w[-1]:+.3f}")
-    for i, name in enumerate(FEATURE_NAMES):
-        print(f"  {name:<18}  {trace_w[i]:+.3f}")
-    print(f"  reason_len         {trace_w[FEATURE_DIM-1]:+.3f}")
+    # Trace-feature weights fit on the LAST file (interpretability only).
+    if last_trace_w is not None:
+        print(f"\nLearned trace-feature weights (last file, full-data fit):")
+        print(f"  bias = {last_trace_w[-1]:+.3f}")
+        for i, name in enumerate(FEATURE_NAMES):
+            print(f"  {name:<18}  {last_trace_w[i]:+.3f}")
+        print(f"  reason_len         {last_trace_w[FEATURE_DIM-1]:+.3f}")
 
     Path("triangulate_results.json").write_text(json.dumps(
         {"per_file": summary_lines, "knn_k": args.knn_k,
-         "train_frac": args.train_frac}, indent=2))
+         "folds": args.folds, "seed": args.seed,
+         "eval": "stratified k-fold CV; threshold frozen from train folds; "
+                 "out-of-fold F1 with bootstrap CI"}, indent=2))
     print(f"\nSaved summary to triangulate_results.json")
 
 
