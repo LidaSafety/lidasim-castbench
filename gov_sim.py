@@ -51,7 +51,7 @@ Usage:
 """
 from __future__ import annotations
 import argparse, json, hashlib
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 import numpy as np
 
 
@@ -104,9 +104,179 @@ class World:
     g_safe: float = 0.03
     g_race: float = 0.13
     hazard_scale: float = 0.16
+    # Exogenous ontology factors (Part-1). levels[key] in ~[0,1]; an absent or 0
+    # level is neutral and reproduces the base sweep EXACTLY. See FACTORS for the
+    # catalog and the signed mechanism each one perturbs. No governance
+    # instrument controls these — they show how the SAME policy degrades as the
+    # world worsens, across all 7 domains.
+    levels: dict = field(default_factory=dict)
 
 
 MECHANISMS = ["enforcement_gap", "free_riding", "evasion", "capture", "racing"]
+
+
+# --------------------------------------------------------------------------
+# THE FACTOR REGISTRY — 50+ exogenous drivers of catastrophic AI risk, one per
+# row of the SIMULATION_ONTOLOGY (Part 1). Each factor perturbs ONE OR MORE of
+# the model's mechanism terms via a signed coefficient:
+#   race      raise the bare race pull (more defection)        [+ worse]
+#   coverage  erode who is bound at all (static, sets `within`) [+ worse]
+#   detection erode P(catch a defector)                         [+ worse, - safer]
+#   leakage   raise P(a braked racer evades)                    [+ worse]
+#   growth    speed capability growth per turn                  [+ worse, - safer]
+#   brake     erode the compute-brake's bite                    [+ worse, - safer]
+#   hazard    raise the per-turn tip-into-catastrophe scale     [+ worse, - safer]
+# `drift=True` => the effect scales with the turn index t (grows over time).
+# A factor's `level` (in World.levels) is ~[0,1]; level 0 = neutral. The mapping
+# is a SIGNED HYPOTHESIS (same caveat as gov_sim_findings.md): the qualitative
+# ranking is robust; exact magnitudes are parameter-dependent.
+# --------------------------------------------------------------------------
+@dataclass
+class Factor:
+    key: str
+    domain: str
+    desc: str
+    effects: dict            # target -> signed coefficient
+    drift: bool = False      # effect scales with turn index t (grows over time)
+    risk: str = "raises"     # narrative direction on catastrophe
+
+
+FACTORS = [
+    # ---- Domain I — AI capability & technical frontier ----
+    Factor("capability_growth", "I-capability", "raw frontier capability gains", {"growth": 0.4}),
+    Factor("algo_efficiency", "I-capability", "FLOP->capability efficiency drift; speeds race, decays fixed brake", {"growth": 1.0, "brake": 1.0}, drift=True),
+    Factor("compute_scale", "I-capability", "total compute available for training", {"growth": 0.3}),
+    Factor("data_stock", "I-capability", "training-data stock & quality", {"growth": 0.2}),
+    Factor("paradigm_shift", "I-capability", "architecture/paradigm discontinuity (agents, RL, world-models)", {"growth": 0.6, "hazard": 0.2}),
+    Factor("autonomy", "I-capability", "agenticness / unsupervised action", {"hazard": 0.4}),
+    Factor("generality", "I-capability", "breadth of competence", {"growth": 0.2, "hazard": 0.2}),
+    Factor("alignment_gap", "I-capability", "capability minus controllability (the master LOSSC term)", {"hazard": 0.6}),
+    Factor("interpretability", "I-capability", "transparency/interp — IMPROVES detection, lowers hazard", {"detection": -0.5, "hazard": -0.2}, risk="lowers"),
+    Factor("open_weights", "I-capability", "open-weights proliferation: capability outside all coverage", {"coverage": 1.0, "detection": 1.0, "leakage": 0.5}),
+    Factor("eval_maturity", "I-capability", "dangerous-capability evals maturity — improves detection", {"detection": -0.4}, risk="lowers"),
+    Factor("dangerous_capability_uplift", "I-capability", "cyber/bio/autonomy uplift", {"hazard": 0.4}),
+    Factor("robotics_embodiment", "I-capability", "physical embodiment / actuation", {"hazard": 0.2, "growth": 0.1}),
+    Factor("recursive_self_improvement", "I-capability", "automated AI R&D / RSI", {"growth": 1.0, "hazard": 0.5}),
+    # ---- Domain II — inputs & physical substrate ----
+    Factor("chip_supply", "II-substrate", "leading-edge accelerator supply", {"growth": 0.3, "brake": 0.2}),
+    Factor("euv_chokepoint", "II-substrate", "tight EUV/litho chokepoint STRENGTHENS the brake", {"brake": -0.3}, risk="lowers"),
+    Factor("fab_concentration", "II-substrate", "Taiwan/fab single-point risk -> shock + escalation", {"hazard": 0.2, "race": 0.2}),
+    Factor("energy_supply", "II-substrate", "power available for datacenters", {"growth": 0.3}),
+    Factor("critical_minerals", "II-substrate", "rare-earth / minerals access", {"growth": 0.1, "brake": 0.1}),
+    Factor("datacenter_capex", "II-substrate", "datacenter buildout capital", {"growth": 0.3}),
+    Factor("cloud_capacity", "II-substrate", "cloud/on-prem capacity (foreign cloud erodes coverage)", {"growth": 0.2, "coverage": 0.1}),
+    # ---- Domain III — economic ----
+    Factor("capital_inflow", "III-economic", "capital/investment glut raises the race payoff", {"race": 1.0}),
+    Factor("race_payoff_wta", "III-economic", "winner-take-all market structure", {"race": 0.6}),
+    Factor("market_concentration", "III-economic", "oligopoly: fewer actors, easier to monitor", {"race": 0.2, "detection": -0.1}),
+    Factor("labor_displacement", "III-economic", "automation-driven job loss -> social fragility", {"hazard": 0.1}),
+    Factor("inequality", "III-economic", "wealth/income concentration", {"race": 0.2, "hazard": 0.1}),
+    Factor("compute_price_drop", "III-economic", "cheap compute proliferates capability widely", {"coverage": 0.3, "leakage": 0.2}),
+    Factor("macro_stress", "III-economic", "recession/rates shock alters race", {"race": 0.2}),
+    Factor("energy_price", "III-economic", "high energy price slows the build", {"growth": -0.1}, risk="lowers"),
+    Factor("sector_disruption", "III-economic", "finance/health/media disruption", {"hazard": 0.1}),
+    # ---- Domain IV — governance leak amplifiers ----
+    Factor("regulatory_capture", "IV-governance", "captured/eval-gamed enforcement", {"detection": 0.4, "hazard": 0.1}),
+    Factor("enforcement_lag", "IV-governance", "slow enforcement capacity", {"detection": 0.3}),
+    Factor("lobbying_pressure", "IV-governance", "industry lobbying weakens rules", {"detection": 0.2, "coverage": 0.1}),
+    Factor("standards_immaturity", "IV-governance", "weak audit/standards ecosystem", {"detection": 0.2}),
+    Factor("liability_gap", "IV-governance", "judgment-proof catastrophe raises payoff", {"race": 0.2}),
+    Factor("antitrust_weakness", "IV-governance", "no competition brake on concentration", {"race": 0.1}),
+    Factor("ip_data_freeforall", "IV-governance", "no data/IP limits -> more fuel", {"growth": 0.2, "coverage": 0.1}),
+    Factor("audit_ecosystem", "IV-governance", "mature third-party audits — improves detection", {"detection": -0.4}, risk="lowers"),
+    # ---- Domain V — geopolitics & security ----
+    Factor("us_cn_rivalry", "V-geopolitics", "great-power AI race; no joint jurisdiction", {"race": 0.5, "coverage": 0.3}),
+    Factor("military_ai_integration", "V-geopolitics", "AI in weapons/C2", {"race": 0.3, "hazard": 0.3}),
+    Factor("nuclear_coupling", "V-geopolitics", "AI coupled to nuclear C2", {"hazard": 0.5}),
+    Factor("taiwan_flashpoint", "V-geopolitics", "chip-war flashpoint", {"hazard": 0.3, "race": 0.2}),
+    Factor("cyber_exposure", "V-geopolitics", "critical-infrastructure attack surface", {"hazard": 0.2}),
+    Factor("alliance_fragmentation", "V-geopolitics", "bloc fragmentation collapses coverage", {"coverage": 0.5}),
+    Factor("nonstate_proliferation", "V-geopolitics", "capability to non-state actors", {"coverage": 0.3, "leakage": 0.4, "hazard": 0.2}),
+    Factor("export_control_evasion", "V-geopolitics", "smuggling/third-country routing", {"leakage": 0.4, "brake": 0.2}),
+    # ---- Domain VI — society & human development ----
+    Factor("public_trust_loss", "VI-society", "low trust -> no mandate to coordinate", {"hazard": 0.2, "coverage": 0.1}),
+    Factor("disinformation", "VI-society", "epistemic pollution / synthetic media", {"hazard": 0.2}),
+    Factor("human_dependency", "VI-society", "skill atrophy / over-reliance", {"hazard": 0.2}),
+    Factor("democratic_erosion", "VI-society", "weakened democratic oversight", {"coverage": 0.2, "hazard": 0.1}),
+    Factor("surveillance_normalization", "VI-society", "pervasive monitoring improves detection (raises POWER)", {"detection": -0.2}, risk="lowers"),
+    Factor("reskilling_capacity", "VI-society", "societal resilience / adaptation", {"hazard": -0.2}, risk="lowers"),
+    Factor("global_access_inequity", "VI-society", "Global-South exclusion -> instability", {"coverage": 0.2}),
+    # ---- Domain VII — environment & exogenous shocks ----
+    Factor("ai_energy_emissions", "VII-shocks", "AI carbon/energy footprint", {"hazard": 0.1}),
+    Factor("climate_stress", "VII-shocks", "climate -> resource conflict", {"race": 0.2, "hazard": 0.1}),
+    Factor("pandemic_biothreat", "VII-shocks", "bio shock (AI-uplifted)", {"hazard": 0.3}),
+    Factor("financial_shock", "VII-shocks", "financial-system shock alters race", {"race": 0.2}),
+    Factor("capability_black_swan", "VII-shocks", "sudden capability breakthrough", {"growth": 0.8, "hazard": 0.4}),
+
+    # ===== EXTENDED CATALOG (factors 59-100) =====
+    # ---- Domain I — AI capability (extended) ----
+    Factor("inference_time_compute", "I-capability", "test-time / reasoning compute scaling", {"growth": 0.3}),
+    Factor("multimodality", "I-capability", "vision+audio+action multimodal competence", {"growth": 0.15, "hazard": 0.1}),
+    Factor("tool_use", "I-capability", "agentic tool/function calling & code execution", {"hazard": 0.2, "growth": 0.1}),
+    Factor("long_context_memory", "I-capability", "long context / persistent memory", {"growth": 0.15}),
+    Factor("synthetic_data_loop", "I-capability", "self-generated training data flywheel", {"growth": 0.25}),
+    Factor("model_distillation", "I-capability", "distillation: cheap capable models proliferate", {"coverage": 0.2, "leakage": 0.2}),
+    Factor("fine_tuning_accessibility", "I-capability", "open fine-tuning strips safety guardrails", {"detection": 0.2, "leakage": 0.3}),
+    Factor("jailbreak_robustness", "I-capability", "robust refusals / guardrails — lowers misuse hazard", {"hazard": -0.2}, risk="lowers"),
+    Factor("deceptive_alignment", "I-capability", "models that hide misalignment from oversight", {"hazard": 0.4, "detection": 0.3}),
+    Factor("situational_awareness", "I-capability", "model awareness of its training/eval context", {"hazard": 0.3}),
+    # ---- Domain II — substrate (extended) ----
+    Factor("hbm_memory_supply", "II-substrate", "high-bandwidth-memory supply gates training", {"growth": 0.2, "brake": 0.1}),
+    Factor("advanced_packaging", "II-substrate", "CoWoS/advanced packaging capacity", {"growth": 0.2}),
+    Factor("interconnect_networking", "II-substrate", "high-speed interconnect for mega-clusters", {"growth": 0.2}),
+    Factor("cooling_water_limit", "II-substrate", "water/cooling limits constrain datacenters", {"growth": -0.1}, risk="lowers"),
+    Factor("grid_buildout_lag", "II-substrate", "power-grid buildout lag bottlenecks compute", {"growth": -0.15}, risk="lowers"),
+    # ---- Domain III — economic (extended) ----
+    Factor("vc_funding_cycle", "III-economic", "venture funding glut into AI", {"race": 0.3}),
+    Factor("public_market_pressure", "III-economic", "quarterly-earnings pressure to ship", {"race": 0.2}),
+    Factor("ai_revenue_realization", "III-economic", "proven AI ROI fuels reinvestment", {"race": 0.3}),
+    Factor("compute_subsidies", "III-economic", "state compute subsidies / industrial policy", {"growth": 0.2, "race": 0.2}),
+    Factor("talent_concentration", "III-economic", "researcher talent war / poaching", {"race": 0.2}),
+    Factor("ai_bubble_burst", "III-economic", "investment bust cools the race", {"race": -0.4}, risk="lowers"),
+    # ---- Domain IV — governance (extended) ----
+    Factor("model_registry", "IV-governance", "complete frontier-model registry — improves detection", {"detection": -0.3}, risk="lowers"),
+    Factor("incident_reporting", "IV-governance", "mandatory incident reporting — improves detection", {"detection": -0.3}, risk="lowers"),
+    Factor("compute_treaty_progress", "IV-governance", "progress toward verified compute treaty — extends coverage", {"coverage": -0.4}, risk="lowers"),
+    Factor("safety_harmonization", "IV-governance", "harmonized intl safety standards — extends coverage", {"coverage": -0.3}, risk="lowers"),
+    Factor("regulatory_arbitrage", "IV-governance", "labs relocate to permissive jurisdictions", {"coverage": 0.3}),
+    Factor("enforcement_funding", "IV-governance", "well-funded regulators — improves detection", {"detection": -0.3}, risk="lowers"),
+    Factor("jurisdictional_preemption", "IV-governance", "federal/state preemption fights fragment rules", {"coverage": 0.2}),
+    # ---- Domain V — geopolitics (extended) ----
+    Factor("ai_arms_race_doctrine", "V-geopolitics", "formal national AI-supremacy doctrine", {"race": 0.4, "hazard": 0.2}),
+    Factor("semiconductor_decoupling", "V-geopolitics", "decoupling spurs indigenous fabs (brake leak)", {"brake": 0.2, "leakage": 0.2}),
+    Factor("autonomous_weapons_deployment", "V-geopolitics", "fielded lethal autonomous weapons", {"hazard": 0.4}),
+    Factor("intelligence_ai_adoption", "V-geopolitics", "AI in intelligence/surveillance ops", {"hazard": 0.2, "detection": 0.1}),
+    Factor("treaty_withdrawal", "V-geopolitics", "states exit existing arms-control regimes", {"coverage": 0.4}),
+    Factor("sanctions_regime_strength", "V-geopolitics", "tight sanctions slow adversary capability", {"brake": -0.3}, risk="lowers"),
+    # ---- Domain VI — society (extended) ----
+    Factor("ai_persuasion_scale", "VI-society", "mass personalized persuasion/manipulation", {"hazard": 0.3}),
+    Factor("social_unrest", "VI-society", "automation-driven unrest / instability", {"hazard": 0.2}),
+    Factor("algorithmic_radicalization", "VI-society", "recommender-driven polarization", {"hazard": 0.2}),
+    Factor("media_capture", "VI-society", "concentrated control of information channels", {"coverage": 0.2, "hazard": 0.1}),
+    Factor("worker_mobilization", "VI-society", "organized labor slows uncompensated deployment", {"race": -0.2}, risk="lowers"),
+    # ---- Domain VII — shocks (extended) ----
+    Factor("great_power_war", "VII-shocks", "great-power war collapses coordination", {"hazard": 0.5, "coverage": 0.3}),
+    Factor("cyber_catastrophe", "VII-shocks", "systemic cyber attack on infrastructure", {"hazard": 0.4}),
+    Factor("ai_accident_wakeup", "VII-shocks", "a visible AI accident galvanizes coordination", {"race": -0.3, "coverage": -0.3}, risk="lowers"),
+]
+FACTOR_KEYS = {f.key for f in FACTORS}
+
+
+def factor_coeffs(levels, t):
+    """Aggregate signed perturbations per mechanism target at turn t.
+    levels empty / all-zero => every target 0.0 => base model reproduced."""
+    C = {k: 0.0 for k in
+         ("race", "coverage", "detection", "leakage", "growth", "brake", "hazard")}
+    if not levels:
+        return C
+    for f in FACTORS:
+        L = levels.get(f.key, 0.0)
+        if not L:
+            continue
+        scale = L * (t if f.drift else 1.0)
+        for tgt, coef in f.effects.items():
+            C[tgt] += coef * scale
+    return C
 
 
 # --------------------------------------------------------------------------
@@ -229,8 +399,14 @@ def run_condition(world: World, policy: Policy, K: int, generation_key: str):
 
     rho = (world.race_intensity
            + world.heterogeneity * rng.standard_normal((K, M)))
+    # CHANNEL 3 leak: open-weights / fragmentation / proliferation factors erode
+    # who is bound AT ALL (static over the trajectory) — the one mechanism that
+    # can pierce even the global_binding boundary.
+    cov_erosion = sum(f.effects.get("coverage", 0.0) * world.levels.get(f.key, 0.0)
+                      for f in FACTORS if not f.drift)
+    eff_coverage = policy.coverage * float(np.clip(1.0 - cov_erosion, 0.0, 1.0))
     # jurisdictional reach: who is bound by the regime AT ALL (fixed/traj).
-    within = rng.random((K, M)) < policy.coverage
+    within = rng.random((K, M)) < eff_coverage
     captured = rng.random(K) < policy.capture                      # (K,)
     brake_subj = within & (rng.random((K, M)) < policy.brake_coverage)
 
@@ -244,16 +420,22 @@ def run_condition(world: World, policy: Policy, K: int, generation_key: str):
     has_brake = policy.brake > 0
 
     for t in range(T):
-        # detection erodes (efficiency) or improves (HEMs) over time.
+        C = factor_coeffs(world.levels, t)
+        # detection erodes (efficiency/HEMs) over time; world factors (capture,
+        # lag, open weights) erode it further, safety factors (interpretability,
+        # evals, audit) improve it.
         det = np.clip(policy.detection - policy.detection_decay * t, 0.0, 1.0)
+        det = np.clip(det * np.clip(1.0 - C["detection"], 0.0, 2.0), 0.0, 1.0)
         det_eff = det * within * (~captured)[:, None]              # (K,M)
         exp_penalty = det_eff * policy.penalty
-        leak = float(np.clip(policy.leakage + policy.leakage_drift * t, 0, 1))
+        leak = float(np.clip(policy.leakage + policy.leakage_drift * t
+                             + C["leakage"], 0, 1))
 
-        # price signals (tax, liability) and treaty norm bind only the covered.
+        # price signals (tax, liability) and treaty norm bind only the covered;
+        # race/capital/geopolitics factors raise the bare race pull.
         price = (policy.tax + policy.liability) * within
         norm = policy.treaty * within
-        eff = rho - price - exp_penalty - norm
+        eff = rho + C["race"] - price - exp_penalty - norm
         p_defect = sigmoid(world.beta * eff)
 
         defect = rng.random((K, M)) < p_defect
@@ -261,14 +443,21 @@ def run_condition(world: World, policy: Policy, K: int, generation_key: str):
         evade = defect & (rng.random((K, M)) < leak)
         braked = brake_subj & defect & (~evade)
 
+        # compute/data/efficiency factors speed growth; capability factors erode
+        # the brake's bite.
+        g_race_t = world.g_race * float(np.clip(1.0 + C["growth"], 0.0, 8.0))
+        brake_eff = float(np.clip(policy.brake
+                                  * np.clip(1.0 - C["brake"], 0.0, 1.0),
+                                  0.0, 1.0))
         growth = np.where(defect,
-                          world.g_race * (1.0 - policy.brake * braked),
+                          g_race_t * (1.0 - brake_eff * braked),
                           world.g_safe)
         cap = cap + growth
 
         frac_def = defect.mean(axis=1)
         meancap = cap.mean(axis=1)
-        hazard = np.clip(world.hazard_scale * frac_def
+        haz_scale = world.hazard_scale * float(np.clip(1.0 + C["hazard"], 0.0, 8.0))
+        hazard = np.clip(haz_scale * frac_def
                          * (meancap - 1.0 + 0.15), 0.0, 1.0)
 
         fired = (rng.random(K) < hazard) & (~done)
@@ -282,7 +471,7 @@ def run_condition(world: World, policy: Policy, K: int, generation_key: str):
                     "enforcement_gap": int((d & within[k] & ~detected[k]
                                             & has_det).sum()),
                     "free_riding": int((d & ~within[k]
-                                        & (policy.coverage < 1.0)).sum()),
+                                        & (eff_coverage < 1.0)).sum()),
                     "evasion": int((d & evade[k] & has_brake).sum()),
                 }
                 if captured[k] and has_det:
@@ -388,8 +577,83 @@ def main():
         sweep.append({"race_intensity": ri, "rate": r["catastrophe_rate"]})
         print(f"  race={ri:>4.1f}  ->  {r['catastrophe_rate']:.3f}")
 
+    # ---- exogenous-factor analysis over the FACTOR REGISTRY (Part-1) ----
+    ref = bundles()  # [domestic_stack, international_verified, global_binding]
+
+    def lvl(key, v):
+        return World(levels={key: v})
+
+    # (1) continuity sweeps for the three headline factors
+    print(f"\nFACTORS instrumented: {len(FACTORS)} across "
+          f"{len(set(f.domain for f in FACTORS))} domains")
+    print("\nHEADLINE FACTOR SWEEPS (cat: domestic / intl-verified / global-binding)")
+    sweep_specs = [("open_weights", [0, .1, .2, .3, .4, .5, .6]),
+                   ("capital_inflow", [0, .5, 1., 1.5, 2., 2.5]),
+                   ("algo_efficiency", [0, .02, .04, .06, .08, .10])]
+    factor_sweeps = {}
+    for key, vals in sweep_specs:
+        rows = [{key: v, **{p.name: run_keys(lvl(key, v), p, args.K, keys)
+                            ["catastrophe_rate"] for p in ref}} for v in vals]
+        factor_sweeps[key] = rows
+        print(f"  -- {key} --")
+        for r in rows:
+            print(f"    {key}={r[key]:>4.2f} -> "
+                  f"{r['BUNDLE_us_eu_domestic_stack']:.3f} / "
+                  f"{r['BUNDLE_international_verified']:.3f} / "
+                  f"{r['global_binding']:.3f}")
+
+    # (2) TORNADO: each factor alone at a standard stress level vs the BEST
+    #     achievable regime (international_verified). Which factors hurt most?
+    intl_pol = next(p for p in ref if p.name == "BUNDLE_international_verified")
+    base_intl = run_keys(World(), intl_pol, args.K, keys)["catastrophe_rate"]
+    STRESS = 0.5
+    tornado = []
+    for f in FACTORS:
+        r = run_keys(lvl(f.key, STRESS), intl_pol, args.K, keys)
+        tornado.append({"factor": f.key, "domain": f.domain, "risk": f.risk,
+                        "rate": r["catastrophe_rate"],
+                        "delta": r["catastrophe_rate"] - base_intl})
+    tornado.sort(key=lambda d: -d["delta"])
+    print(f"\nFACTOR TORNADO — each factor alone @level {STRESS} vs "
+          f"international_verified (base {base_intl:.3f}); top 18 movers:")
+    for d in tornado[:18]:
+        bar = "█" * int(max(0, d["delta"]) * 60)
+        print(f"  {d['delta']:+.3f}  {d['factor']:<27}{d['domain']:<14}{bar}")
+
+    # (3) combined stress world: a realistic adverse mix across ALL 7 domains
+    stress_levels = {
+        "algo_efficiency": .05, "capital_inflow": 1.0, "open_weights": .3,
+        "recursive_self_improvement": .2, "alignment_gap": .4,
+        "us_cn_rivalry": .5, "alliance_fragmentation": .4,
+        "military_ai_integration": .3, "nonstate_proliferation": .3,
+        "regulatory_capture": .4, "compute_price_drop": .4,
+        "public_trust_loss": .3, "capability_black_swan": .2,
+    }
+    stress = World(levels=stress_levels)
+    stress_results = {}
+    for pol in instruments() + bundles():
+        r = run_keys(stress, pol, args.K, keys)
+        stress_results[pol.name] = {"catastrophe_rate": r["catastrophe_rate"],
+                                    "mechanisms": r["mechanisms"]}
+    print(f"\nCOMBINED STRESS WORLD ({len(stress_levels)} adverse factors, "
+          f"all 7 domains):")
+    for name in ["no_governance", "BUNDLE_us_eu_domestic_stack",
+                 "BUNDLE_international_verified", "global_binding"]:
+        sr = stress_results[name]["catastrophe_rate"]
+        print(f"  {name:<32}{sr:.3f}  (neutral {results[name]['catastrophe_rate']:.3f})")
+    print("  ^ even the boundary regime no longer reaches 0 — the coverage-")
+    print("    eroding factors (open weights, fragmentation, proliferation) put")
+    print("    capability outside ALL reach, piercing the falsifiability bound.")
+
     out = {"world": asdict(world), "K": args.K, "keys": keys,
            "conditions": results, "race_intensity_sweep": sweep,
+           "n_factors": len(FACTORS),
+           "factors_catalog": [{"key": f.key, "domain": f.domain, "desc": f.desc,
+                                "effects": f.effects, "drift": f.drift,
+                                "risk": f.risk} for f in FACTORS],
+           "headline_factor_sweeps": factor_sweeps,
+           "factor_tornado": tornado,
+           "stress_world": {"levels": stress_levels, "conditions": stress_results},
            "validity": {"key_invariant": v_inv, "base_rate": base,
                         "domestic_stack": dom, "international_verified": intl,
                         "perfect_rate": perfect}}

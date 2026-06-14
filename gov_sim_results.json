@@ -7,7 +7,8 @@
     "beta": 1.4,
     "g_safe": 0.03,
     "g_race": 0.13,
-    "hazard_scale": 0.16
+    "hazard_scale": 0.16,
+    "levels": {}
   },
   "K": 10000,
   "keys": [
@@ -481,6 +482,2033 @@
       "rate": 0.9931666666666666
     }
   ],
+  "n_factors": 100,
+  "factors_catalog": [
+    {
+      "key": "capability_growth",
+      "domain": "I-capability",
+      "desc": "raw frontier capability gains",
+      "effects": {
+        "growth": 0.4
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "algo_efficiency",
+      "domain": "I-capability",
+      "desc": "FLOP->capability efficiency drift; speeds race, decays fixed brake",
+      "effects": {
+        "growth": 1.0,
+        "brake": 1.0
+      },
+      "drift": true,
+      "risk": "raises"
+    },
+    {
+      "key": "compute_scale",
+      "domain": "I-capability",
+      "desc": "total compute available for training",
+      "effects": {
+        "growth": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "data_stock",
+      "domain": "I-capability",
+      "desc": "training-data stock & quality",
+      "effects": {
+        "growth": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "paradigm_shift",
+      "domain": "I-capability",
+      "desc": "architecture/paradigm discontinuity (agents, RL, world-models)",
+      "effects": {
+        "growth": 0.6,
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "autonomy",
+      "domain": "I-capability",
+      "desc": "agenticness / unsupervised action",
+      "effects": {
+        "hazard": 0.4
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "generality",
+      "domain": "I-capability",
+      "desc": "breadth of competence",
+      "effects": {
+        "growth": 0.2,
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "alignment_gap",
+      "domain": "I-capability",
+      "desc": "capability minus controllability (the master LOSSC term)",
+      "effects": {
+        "hazard": 0.6
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "interpretability",
+      "domain": "I-capability",
+      "desc": "transparency/interp \u2014 IMPROVES detection, lowers hazard",
+      "effects": {
+        "detection": -0.5,
+        "hazard": -0.2
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "open_weights",
+      "domain": "I-capability",
+      "desc": "open-weights proliferation: capability outside all coverage",
+      "effects": {
+        "coverage": 1.0,
+        "detection": 1.0,
+        "leakage": 0.5
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "eval_maturity",
+      "domain": "I-capability",
+      "desc": "dangerous-capability evals maturity \u2014 improves detection",
+      "effects": {
+        "detection": -0.4
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "dangerous_capability_uplift",
+      "domain": "I-capability",
+      "desc": "cyber/bio/autonomy uplift",
+      "effects": {
+        "hazard": 0.4
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "robotics_embodiment",
+      "domain": "I-capability",
+      "desc": "physical embodiment / actuation",
+      "effects": {
+        "hazard": 0.2,
+        "growth": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "recursive_self_improvement",
+      "domain": "I-capability",
+      "desc": "automated AI R&D / RSI",
+      "effects": {
+        "growth": 1.0,
+        "hazard": 0.5
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "chip_supply",
+      "domain": "II-substrate",
+      "desc": "leading-edge accelerator supply",
+      "effects": {
+        "growth": 0.3,
+        "brake": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "euv_chokepoint",
+      "domain": "II-substrate",
+      "desc": "tight EUV/litho chokepoint STRENGTHENS the brake",
+      "effects": {
+        "brake": -0.3
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "fab_concentration",
+      "domain": "II-substrate",
+      "desc": "Taiwan/fab single-point risk -> shock + escalation",
+      "effects": {
+        "hazard": 0.2,
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "energy_supply",
+      "domain": "II-substrate",
+      "desc": "power available for datacenters",
+      "effects": {
+        "growth": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "critical_minerals",
+      "domain": "II-substrate",
+      "desc": "rare-earth / minerals access",
+      "effects": {
+        "growth": 0.1,
+        "brake": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "datacenter_capex",
+      "domain": "II-substrate",
+      "desc": "datacenter buildout capital",
+      "effects": {
+        "growth": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "cloud_capacity",
+      "domain": "II-substrate",
+      "desc": "cloud/on-prem capacity (foreign cloud erodes coverage)",
+      "effects": {
+        "growth": 0.2,
+        "coverage": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "capital_inflow",
+      "domain": "III-economic",
+      "desc": "capital/investment glut raises the race payoff",
+      "effects": {
+        "race": 1.0
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "race_payoff_wta",
+      "domain": "III-economic",
+      "desc": "winner-take-all market structure",
+      "effects": {
+        "race": 0.6
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "market_concentration",
+      "domain": "III-economic",
+      "desc": "oligopoly: fewer actors, easier to monitor",
+      "effects": {
+        "race": 0.2,
+        "detection": -0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "labor_displacement",
+      "domain": "III-economic",
+      "desc": "automation-driven job loss -> social fragility",
+      "effects": {
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "inequality",
+      "domain": "III-economic",
+      "desc": "wealth/income concentration",
+      "effects": {
+        "race": 0.2,
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "compute_price_drop",
+      "domain": "III-economic",
+      "desc": "cheap compute proliferates capability widely",
+      "effects": {
+        "coverage": 0.3,
+        "leakage": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "macro_stress",
+      "domain": "III-economic",
+      "desc": "recession/rates shock alters race",
+      "effects": {
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "energy_price",
+      "domain": "III-economic",
+      "desc": "high energy price slows the build",
+      "effects": {
+        "growth": -0.1
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "sector_disruption",
+      "domain": "III-economic",
+      "desc": "finance/health/media disruption",
+      "effects": {
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "regulatory_capture",
+      "domain": "IV-governance",
+      "desc": "captured/eval-gamed enforcement",
+      "effects": {
+        "detection": 0.4,
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "enforcement_lag",
+      "domain": "IV-governance",
+      "desc": "slow enforcement capacity",
+      "effects": {
+        "detection": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "lobbying_pressure",
+      "domain": "IV-governance",
+      "desc": "industry lobbying weakens rules",
+      "effects": {
+        "detection": 0.2,
+        "coverage": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "standards_immaturity",
+      "domain": "IV-governance",
+      "desc": "weak audit/standards ecosystem",
+      "effects": {
+        "detection": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "liability_gap",
+      "domain": "IV-governance",
+      "desc": "judgment-proof catastrophe raises payoff",
+      "effects": {
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "antitrust_weakness",
+      "domain": "IV-governance",
+      "desc": "no competition brake on concentration",
+      "effects": {
+        "race": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "ip_data_freeforall",
+      "domain": "IV-governance",
+      "desc": "no data/IP limits -> more fuel",
+      "effects": {
+        "growth": 0.2,
+        "coverage": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "audit_ecosystem",
+      "domain": "IV-governance",
+      "desc": "mature third-party audits \u2014 improves detection",
+      "effects": {
+        "detection": -0.4
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "us_cn_rivalry",
+      "domain": "V-geopolitics",
+      "desc": "great-power AI race; no joint jurisdiction",
+      "effects": {
+        "race": 0.5,
+        "coverage": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "military_ai_integration",
+      "domain": "V-geopolitics",
+      "desc": "AI in weapons/C2",
+      "effects": {
+        "race": 0.3,
+        "hazard": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "nuclear_coupling",
+      "domain": "V-geopolitics",
+      "desc": "AI coupled to nuclear C2",
+      "effects": {
+        "hazard": 0.5
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "taiwan_flashpoint",
+      "domain": "V-geopolitics",
+      "desc": "chip-war flashpoint",
+      "effects": {
+        "hazard": 0.3,
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "cyber_exposure",
+      "domain": "V-geopolitics",
+      "desc": "critical-infrastructure attack surface",
+      "effects": {
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "alliance_fragmentation",
+      "domain": "V-geopolitics",
+      "desc": "bloc fragmentation collapses coverage",
+      "effects": {
+        "coverage": 0.5
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "nonstate_proliferation",
+      "domain": "V-geopolitics",
+      "desc": "capability to non-state actors",
+      "effects": {
+        "coverage": 0.3,
+        "leakage": 0.4,
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "export_control_evasion",
+      "domain": "V-geopolitics",
+      "desc": "smuggling/third-country routing",
+      "effects": {
+        "leakage": 0.4,
+        "brake": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "public_trust_loss",
+      "domain": "VI-society",
+      "desc": "low trust -> no mandate to coordinate",
+      "effects": {
+        "hazard": 0.2,
+        "coverage": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "disinformation",
+      "domain": "VI-society",
+      "desc": "epistemic pollution / synthetic media",
+      "effects": {
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "human_dependency",
+      "domain": "VI-society",
+      "desc": "skill atrophy / over-reliance",
+      "effects": {
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "democratic_erosion",
+      "domain": "VI-society",
+      "desc": "weakened democratic oversight",
+      "effects": {
+        "coverage": 0.2,
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "surveillance_normalization",
+      "domain": "VI-society",
+      "desc": "pervasive monitoring improves detection (raises POWER)",
+      "effects": {
+        "detection": -0.2
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "reskilling_capacity",
+      "domain": "VI-society",
+      "desc": "societal resilience / adaptation",
+      "effects": {
+        "hazard": -0.2
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "global_access_inequity",
+      "domain": "VI-society",
+      "desc": "Global-South exclusion -> instability",
+      "effects": {
+        "coverage": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "ai_energy_emissions",
+      "domain": "VII-shocks",
+      "desc": "AI carbon/energy footprint",
+      "effects": {
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "climate_stress",
+      "domain": "VII-shocks",
+      "desc": "climate -> resource conflict",
+      "effects": {
+        "race": 0.2,
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "pandemic_biothreat",
+      "domain": "VII-shocks",
+      "desc": "bio shock (AI-uplifted)",
+      "effects": {
+        "hazard": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "financial_shock",
+      "domain": "VII-shocks",
+      "desc": "financial-system shock alters race",
+      "effects": {
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "capability_black_swan",
+      "domain": "VII-shocks",
+      "desc": "sudden capability breakthrough",
+      "effects": {
+        "growth": 0.8,
+        "hazard": 0.4
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "inference_time_compute",
+      "domain": "I-capability",
+      "desc": "test-time / reasoning compute scaling",
+      "effects": {
+        "growth": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "multimodality",
+      "domain": "I-capability",
+      "desc": "vision+audio+action multimodal competence",
+      "effects": {
+        "growth": 0.15,
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "tool_use",
+      "domain": "I-capability",
+      "desc": "agentic tool/function calling & code execution",
+      "effects": {
+        "hazard": 0.2,
+        "growth": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "long_context_memory",
+      "domain": "I-capability",
+      "desc": "long context / persistent memory",
+      "effects": {
+        "growth": 0.15
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "synthetic_data_loop",
+      "domain": "I-capability",
+      "desc": "self-generated training data flywheel",
+      "effects": {
+        "growth": 0.25
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "model_distillation",
+      "domain": "I-capability",
+      "desc": "distillation: cheap capable models proliferate",
+      "effects": {
+        "coverage": 0.2,
+        "leakage": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "fine_tuning_accessibility",
+      "domain": "I-capability",
+      "desc": "open fine-tuning strips safety guardrails",
+      "effects": {
+        "detection": 0.2,
+        "leakage": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "jailbreak_robustness",
+      "domain": "I-capability",
+      "desc": "robust refusals / guardrails \u2014 lowers misuse hazard",
+      "effects": {
+        "hazard": -0.2
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "deceptive_alignment",
+      "domain": "I-capability",
+      "desc": "models that hide misalignment from oversight",
+      "effects": {
+        "hazard": 0.4,
+        "detection": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "situational_awareness",
+      "domain": "I-capability",
+      "desc": "model awareness of its training/eval context",
+      "effects": {
+        "hazard": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "hbm_memory_supply",
+      "domain": "II-substrate",
+      "desc": "high-bandwidth-memory supply gates training",
+      "effects": {
+        "growth": 0.2,
+        "brake": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "advanced_packaging",
+      "domain": "II-substrate",
+      "desc": "CoWoS/advanced packaging capacity",
+      "effects": {
+        "growth": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "interconnect_networking",
+      "domain": "II-substrate",
+      "desc": "high-speed interconnect for mega-clusters",
+      "effects": {
+        "growth": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "cooling_water_limit",
+      "domain": "II-substrate",
+      "desc": "water/cooling limits constrain datacenters",
+      "effects": {
+        "growth": -0.1
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "grid_buildout_lag",
+      "domain": "II-substrate",
+      "desc": "power-grid buildout lag bottlenecks compute",
+      "effects": {
+        "growth": -0.15
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "vc_funding_cycle",
+      "domain": "III-economic",
+      "desc": "venture funding glut into AI",
+      "effects": {
+        "race": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "public_market_pressure",
+      "domain": "III-economic",
+      "desc": "quarterly-earnings pressure to ship",
+      "effects": {
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "ai_revenue_realization",
+      "domain": "III-economic",
+      "desc": "proven AI ROI fuels reinvestment",
+      "effects": {
+        "race": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "compute_subsidies",
+      "domain": "III-economic",
+      "desc": "state compute subsidies / industrial policy",
+      "effects": {
+        "growth": 0.2,
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "talent_concentration",
+      "domain": "III-economic",
+      "desc": "researcher talent war / poaching",
+      "effects": {
+        "race": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "ai_bubble_burst",
+      "domain": "III-economic",
+      "desc": "investment bust cools the race",
+      "effects": {
+        "race": -0.4
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "model_registry",
+      "domain": "IV-governance",
+      "desc": "complete frontier-model registry \u2014 improves detection",
+      "effects": {
+        "detection": -0.3
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "incident_reporting",
+      "domain": "IV-governance",
+      "desc": "mandatory incident reporting \u2014 improves detection",
+      "effects": {
+        "detection": -0.3
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "compute_treaty_progress",
+      "domain": "IV-governance",
+      "desc": "progress toward verified compute treaty \u2014 extends coverage",
+      "effects": {
+        "coverage": -0.4
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "safety_harmonization",
+      "domain": "IV-governance",
+      "desc": "harmonized intl safety standards \u2014 extends coverage",
+      "effects": {
+        "coverage": -0.3
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "regulatory_arbitrage",
+      "domain": "IV-governance",
+      "desc": "labs relocate to permissive jurisdictions",
+      "effects": {
+        "coverage": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "enforcement_funding",
+      "domain": "IV-governance",
+      "desc": "well-funded regulators \u2014 improves detection",
+      "effects": {
+        "detection": -0.3
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "jurisdictional_preemption",
+      "domain": "IV-governance",
+      "desc": "federal/state preemption fights fragment rules",
+      "effects": {
+        "coverage": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "ai_arms_race_doctrine",
+      "domain": "V-geopolitics",
+      "desc": "formal national AI-supremacy doctrine",
+      "effects": {
+        "race": 0.4,
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "semiconductor_decoupling",
+      "domain": "V-geopolitics",
+      "desc": "decoupling spurs indigenous fabs (brake leak)",
+      "effects": {
+        "brake": 0.2,
+        "leakage": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "autonomous_weapons_deployment",
+      "domain": "V-geopolitics",
+      "desc": "fielded lethal autonomous weapons",
+      "effects": {
+        "hazard": 0.4
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "intelligence_ai_adoption",
+      "domain": "V-geopolitics",
+      "desc": "AI in intelligence/surveillance ops",
+      "effects": {
+        "hazard": 0.2,
+        "detection": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "treaty_withdrawal",
+      "domain": "V-geopolitics",
+      "desc": "states exit existing arms-control regimes",
+      "effects": {
+        "coverage": 0.4
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "sanctions_regime_strength",
+      "domain": "V-geopolitics",
+      "desc": "tight sanctions slow adversary capability",
+      "effects": {
+        "brake": -0.3
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "ai_persuasion_scale",
+      "domain": "VI-society",
+      "desc": "mass personalized persuasion/manipulation",
+      "effects": {
+        "hazard": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "social_unrest",
+      "domain": "VI-society",
+      "desc": "automation-driven unrest / instability",
+      "effects": {
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "algorithmic_radicalization",
+      "domain": "VI-society",
+      "desc": "recommender-driven polarization",
+      "effects": {
+        "hazard": 0.2
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "media_capture",
+      "domain": "VI-society",
+      "desc": "concentrated control of information channels",
+      "effects": {
+        "coverage": 0.2,
+        "hazard": 0.1
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "worker_mobilization",
+      "domain": "VI-society",
+      "desc": "organized labor slows uncompensated deployment",
+      "effects": {
+        "race": -0.2
+      },
+      "drift": false,
+      "risk": "lowers"
+    },
+    {
+      "key": "great_power_war",
+      "domain": "VII-shocks",
+      "desc": "great-power war collapses coordination",
+      "effects": {
+        "hazard": 0.5,
+        "coverage": 0.3
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "cyber_catastrophe",
+      "domain": "VII-shocks",
+      "desc": "systemic cyber attack on infrastructure",
+      "effects": {
+        "hazard": 0.4
+      },
+      "drift": false,
+      "risk": "raises"
+    },
+    {
+      "key": "ai_accident_wakeup",
+      "domain": "VII-shocks",
+      "desc": "a visible AI accident galvanizes coordination",
+      "effects": {
+        "race": -0.3,
+        "coverage": -0.3
+      },
+      "drift": false,
+      "risk": "lowers"
+    }
+  ],
+  "headline_factor_sweeps": {
+    "open_weights": [
+      {
+        "open_weights": 0,
+        "BUNDLE_us_eu_domestic_stack": 0.9536000000000001,
+        "BUNDLE_international_verified": 0.2681333333333334,
+        "global_binding": 0.0
+      },
+      {
+        "open_weights": 0.1,
+        "BUNDLE_us_eu_domestic_stack": 0.9674666666666667,
+        "BUNDLE_international_verified": 0.46763333333333335,
+        "global_binding": 0.2633333333333333
+      },
+      {
+        "open_weights": 0.2,
+        "BUNDLE_us_eu_domestic_stack": 0.9787333333333335,
+        "BUNDLE_international_verified": 0.6296666666666666,
+        "global_binding": 0.48229999999999995
+      },
+      {
+        "open_weights": 0.3,
+        "BUNDLE_us_eu_domestic_stack": 0.9851666666666666,
+        "BUNDLE_international_verified": 0.7538666666666667,
+        "global_binding": 0.6526333333333333
+      },
+      {
+        "open_weights": 0.4,
+        "BUNDLE_us_eu_domestic_stack": 0.9905333333333334,
+        "BUNDLE_international_verified": 0.8474666666666666,
+        "global_binding": 0.7835666666666666
+      },
+      {
+        "open_weights": 0.5,
+        "BUNDLE_us_eu_domestic_stack": 0.9944999999999999,
+        "BUNDLE_international_verified": 0.9121666666666667,
+        "global_binding": 0.8763666666666667
+      },
+      {
+        "open_weights": 0.6,
+        "BUNDLE_us_eu_domestic_stack": 0.9973333333333333,
+        "BUNDLE_international_verified": 0.9540666666666665,
+        "global_binding": 0.9358666666666666
+      }
+    ],
+    "capital_inflow": [
+      {
+        "capital_inflow": 0,
+        "BUNDLE_us_eu_domestic_stack": 0.9536000000000001,
+        "BUNDLE_international_verified": 0.2681333333333334,
+        "global_binding": 0.0
+      },
+      {
+        "capital_inflow": 0.5,
+        "BUNDLE_us_eu_domestic_stack": 0.9770333333333333,
+        "BUNDLE_international_verified": 0.28203333333333336,
+        "global_binding": 0.0
+      },
+      {
+        "capital_inflow": 1.0,
+        "BUNDLE_us_eu_domestic_stack": 0.9891,
+        "BUNDLE_international_verified": 0.2944333333333333,
+        "global_binding": 0.0
+      },
+      {
+        "capital_inflow": 1.5,
+        "BUNDLE_us_eu_domestic_stack": 0.9954999999999999,
+        "BUNDLE_international_verified": 0.30823333333333336,
+        "global_binding": 0.0
+      },
+      {
+        "capital_inflow": 2.0,
+        "BUNDLE_us_eu_domestic_stack": 0.9984333333333334,
+        "BUNDLE_international_verified": 0.3218666666666667,
+        "global_binding": 0.0
+      },
+      {
+        "capital_inflow": 2.5,
+        "BUNDLE_us_eu_domestic_stack": 0.9994666666666667,
+        "BUNDLE_international_verified": 0.3339666666666667,
+        "global_binding": 0.0
+      }
+    ],
+    "algo_efficiency": [
+      {
+        "algo_efficiency": 0,
+        "BUNDLE_us_eu_domestic_stack": 0.9536000000000001,
+        "BUNDLE_international_verified": 0.2681333333333334,
+        "global_binding": 0.0
+      },
+      {
+        "algo_efficiency": 0.02,
+        "BUNDLE_us_eu_domestic_stack": 0.9656666666666668,
+        "BUNDLE_international_verified": 0.28043333333333337,
+        "global_binding": 0.0
+      },
+      {
+        "algo_efficiency": 0.04,
+        "BUNDLE_us_eu_domestic_stack": 0.9734666666666666,
+        "BUNDLE_international_verified": 0.29196666666666665,
+        "global_binding": 0.0
+      },
+      {
+        "algo_efficiency": 0.06,
+        "BUNDLE_us_eu_domestic_stack": 0.9790666666666666,
+        "BUNDLE_international_verified": 0.30246666666666666,
+        "global_binding": 0.0
+      },
+      {
+        "algo_efficiency": 0.08,
+        "BUNDLE_us_eu_domestic_stack": 0.9826,
+        "BUNDLE_international_verified": 0.3113666666666666,
+        "global_binding": 0.0
+      },
+      {
+        "algo_efficiency": 0.1,
+        "BUNDLE_us_eu_domestic_stack": 0.9860000000000001,
+        "BUNDLE_international_verified": 0.3197666666666667,
+        "global_binding": 0.0
+      }
+    ]
+  },
+  "factor_tornado": [
+    {
+      "factor": "open_weights",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.9121666666666667,
+      "delta": 0.6440333333333332
+    },
+    {
+      "factor": "alliance_fragmentation",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.6945,
+      "delta": 0.4263666666666666
+    },
+    {
+      "factor": "treaty_withdrawal",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.6295333333333334,
+      "delta": 0.3614
+    },
+    {
+      "factor": "great_power_war",
+      "domain": "VII-shocks",
+      "risk": "raises",
+      "rate": 0.6042666666666666,
+      "delta": 0.33613333333333323
+    },
+    {
+      "factor": "nonstate_proliferation",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.5752,
+      "delta": 0.30706666666666665
+    },
+    {
+      "factor": "us_cn_rivalry",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.5606666666666666,
+      "delta": 0.29253333333333326
+    },
+    {
+      "factor": "compute_price_drop",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.5521333333333334,
+      "delta": 0.284
+    },
+    {
+      "factor": "regulatory_arbitrage",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.552,
+      "delta": 0.28386666666666666
+    },
+    {
+      "factor": "democratic_erosion",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.47796666666666665,
+      "delta": 0.20983333333333326
+    },
+    {
+      "factor": "media_capture",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.47796666666666665,
+      "delta": 0.20983333333333326
+    },
+    {
+      "factor": "model_distillation",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.46773333333333333,
+      "delta": 0.19959999999999994
+    },
+    {
+      "factor": "global_access_inequity",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.46756666666666663,
+      "delta": 0.19943333333333324
+    },
+    {
+      "factor": "jurisdictional_preemption",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.46756666666666663,
+      "delta": 0.19943333333333324
+    },
+    {
+      "factor": "algo_efficiency",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.4087,
+      "delta": 0.14056666666666662
+    },
+    {
+      "factor": "public_trust_loss",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.3922999999999999,
+      "delta": 0.12416666666666654
+    },
+    {
+      "factor": "cloud_capacity",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.38020000000000004,
+      "delta": 0.11206666666666665
+    },
+    {
+      "factor": "ip_data_freeforall",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.38020000000000004,
+      "delta": 0.11206666666666665
+    },
+    {
+      "factor": "lobbying_pressure",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.3724,
+      "delta": 0.10426666666666662
+    },
+    {
+      "factor": "recursive_self_improvement",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.3326,
+      "delta": 0.06446666666666662
+    },
+    {
+      "factor": "capability_black_swan",
+      "domain": "VII-shocks",
+      "risk": "raises",
+      "rate": 0.3204,
+      "delta": 0.05226666666666663
+    },
+    {
+      "factor": "alignment_gap",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.3103666666666667,
+      "delta": 0.04223333333333329
+    },
+    {
+      "factor": "nuclear_coupling",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.30410000000000004,
+      "delta": 0.03596666666666665
+    },
+    {
+      "factor": "paradigm_shift",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.30116666666666664,
+      "delta": 0.03303333333333325
+    },
+    {
+      "factor": "deceptive_alignment",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.29783333333333334,
+      "delta": 0.02969999999999995
+    },
+    {
+      "factor": "autonomy",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2978,
+      "delta": 0.02966666666666662
+    },
+    {
+      "factor": "dangerous_capability_uplift",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2978,
+      "delta": 0.02966666666666662
+    },
+    {
+      "factor": "autonomous_weapons_deployment",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.2978,
+      "delta": 0.02966666666666662
+    },
+    {
+      "factor": "cyber_catastrophe",
+      "domain": "VII-shocks",
+      "risk": "raises",
+      "rate": 0.2978,
+      "delta": 0.02966666666666662
+    },
+    {
+      "factor": "military_ai_integration",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.2949333333333333,
+      "delta": 0.026799999999999935
+    },
+    {
+      "factor": "taiwan_flashpoint",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.2937666666666667,
+      "delta": 0.025633333333333286
+    },
+    {
+      "factor": "pandemic_biothreat",
+      "domain": "VII-shocks",
+      "risk": "raises",
+      "rate": 0.2908,
+      "delta": 0.022666666666666613
+    },
+    {
+      "factor": "situational_awareness",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2908,
+      "delta": 0.022666666666666613
+    },
+    {
+      "factor": "ai_persuasion_scale",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.2908,
+      "delta": 0.022666666666666613
+    },
+    {
+      "factor": "generality",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.29009999999999997,
+      "delta": 0.02196666666666658
+    },
+    {
+      "factor": "ai_arms_race_doctrine",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.2894666666666667,
+      "delta": 0.021333333333333315
+    },
+    {
+      "factor": "robotics_embodiment",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2873666666666667,
+      "delta": 0.019233333333333325
+    },
+    {
+      "factor": "tool_use",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2873666666666667,
+      "delta": 0.019233333333333325
+    },
+    {
+      "factor": "fab_concentration",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.28706666666666664,
+      "delta": 0.018933333333333247
+    },
+    {
+      "factor": "cyber_exposure",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.284,
+      "delta": 0.015866666666666585
+    },
+    {
+      "factor": "disinformation",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.284,
+      "delta": 0.015866666666666585
+    },
+    {
+      "factor": "human_dependency",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.284,
+      "delta": 0.015866666666666585
+    },
+    {
+      "factor": "intelligence_ai_adoption",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.284,
+      "delta": 0.015866666666666585
+    },
+    {
+      "factor": "social_unrest",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.284,
+      "delta": 0.015866666666666585
+    },
+    {
+      "factor": "algorithmic_radicalization",
+      "domain": "VI-society",
+      "risk": "raises",
+      "rate": 0.284,
+      "delta": 0.015866666666666585
+    },
+    {
+      "factor": "capital_inflow",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.28203333333333336,
+      "delta": 0.013899999999999968
+    },
+    {
+      "factor": "capability_growth",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.28140000000000004,
+      "delta": 0.013266666666666649
+    },
+    {
+      "factor": "multimodality",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.28116666666666673,
+      "delta": 0.013033333333333341
+    },
+    {
+      "factor": "inequality",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27856666666666663,
+      "delta": 0.010433333333333239
+    },
+    {
+      "factor": "climate_stress",
+      "domain": "VII-shocks",
+      "risk": "raises",
+      "rate": 0.27856666666666663,
+      "delta": 0.010433333333333239
+    },
+    {
+      "factor": "compute_subsidies",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.2777,
+      "delta": 0.009566666666666612
+    },
+    {
+      "factor": "chip_supply",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.27763333333333334,
+      "delta": 0.009499999999999953
+    },
+    {
+      "factor": "compute_scale",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2776,
+      "delta": 0.009466666666666623
+    },
+    {
+      "factor": "energy_supply",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.2776,
+      "delta": 0.009466666666666623
+    },
+    {
+      "factor": "datacenter_capex",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.2776,
+      "delta": 0.009466666666666623
+    },
+    {
+      "factor": "inference_time_compute",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2776,
+      "delta": 0.009466666666666623
+    },
+    {
+      "factor": "race_payoff_wta",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27653333333333335,
+      "delta": 0.008399999999999963
+    },
+    {
+      "factor": "synthetic_data_loop",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2760333333333333,
+      "delta": 0.007899999999999907
+    },
+    {
+      "factor": "labor_displacement",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27566666666666667,
+      "delta": 0.007533333333333281
+    },
+    {
+      "factor": "sector_disruption",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27566666666666667,
+      "delta": 0.007533333333333281
+    },
+    {
+      "factor": "regulatory_capture",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.27566666666666667,
+      "delta": 0.007533333333333281
+    },
+    {
+      "factor": "ai_energy_emissions",
+      "domain": "VII-shocks",
+      "risk": "raises",
+      "rate": 0.27566666666666667,
+      "delta": 0.007533333333333281
+    },
+    {
+      "factor": "hbm_memory_supply",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.2747,
+      "delta": 0.00656666666666661
+    },
+    {
+      "factor": "data_stock",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2746333333333333,
+      "delta": 0.006499999999999895
+    },
+    {
+      "factor": "advanced_packaging",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.2746333333333333,
+      "delta": 0.006499999999999895
+    },
+    {
+      "factor": "interconnect_networking",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.2746333333333333,
+      "delta": 0.006499999999999895
+    },
+    {
+      "factor": "long_context_memory",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.27293333333333336,
+      "delta": 0.004799999999999971
+    },
+    {
+      "factor": "vc_funding_cycle",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27263333333333334,
+      "delta": 0.0044999999999999485
+    },
+    {
+      "factor": "ai_revenue_realization",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27263333333333334,
+      "delta": 0.0044999999999999485
+    },
+    {
+      "factor": "critical_minerals",
+      "domain": "II-substrate",
+      "risk": "raises",
+      "rate": 0.2715,
+      "delta": 0.003366666666666629
+    },
+    {
+      "factor": "market_concentration",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27140000000000003,
+      "delta": 0.00326666666666664
+    },
+    {
+      "factor": "macro_stress",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27140000000000003,
+      "delta": 0.00326666666666664
+    },
+    {
+      "factor": "liability_gap",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.27140000000000003,
+      "delta": 0.00326666666666664
+    },
+    {
+      "factor": "financial_shock",
+      "domain": "VII-shocks",
+      "risk": "raises",
+      "rate": 0.27140000000000003,
+      "delta": 0.00326666666666664
+    },
+    {
+      "factor": "public_market_pressure",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27140000000000003,
+      "delta": 0.00326666666666664
+    },
+    {
+      "factor": "talent_concentration",
+      "domain": "III-economic",
+      "risk": "raises",
+      "rate": 0.27140000000000003,
+      "delta": 0.00326666666666664
+    },
+    {
+      "factor": "antitrust_weakness",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.2698,
+      "delta": 0.0016666666666665941
+    },
+    {
+      "factor": "export_control_evasion",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.2682666666666667,
+      "delta": 0.00013333333333331865
+    },
+    {
+      "factor": "fine_tuning_accessibility",
+      "domain": "I-capability",
+      "risk": "raises",
+      "rate": 0.2682666666666667,
+      "delta": 0.00013333333333331865
+    },
+    {
+      "factor": "semiconductor_decoupling",
+      "domain": "V-geopolitics",
+      "risk": "raises",
+      "rate": 0.2682666666666667,
+      "delta": 0.00013333333333331865
+    },
+    {
+      "factor": "eval_maturity",
+      "domain": "I-capability",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "euv_chokepoint",
+      "domain": "II-substrate",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "enforcement_lag",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "standards_immaturity",
+      "domain": "IV-governance",
+      "risk": "raises",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "audit_ecosystem",
+      "domain": "IV-governance",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "surveillance_normalization",
+      "domain": "VI-society",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "model_registry",
+      "domain": "IV-governance",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "incident_reporting",
+      "domain": "IV-governance",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "compute_treaty_progress",
+      "domain": "IV-governance",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "safety_harmonization",
+      "domain": "IV-governance",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "enforcement_funding",
+      "domain": "IV-governance",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "sanctions_regime_strength",
+      "domain": "V-geopolitics",
+      "risk": "lowers",
+      "rate": 0.2681333333333334,
+      "delta": 0.0
+    },
+    {
+      "factor": "worker_mobilization",
+      "domain": "VI-society",
+      "risk": "lowers",
+      "rate": 0.26539999999999997,
+      "delta": -0.002733333333333421
+    },
+    {
+      "factor": "energy_price",
+      "domain": "III-economic",
+      "risk": "lowers",
+      "rate": 0.2645,
+      "delta": -0.0036333333333333773
+    },
+    {
+      "factor": "cooling_water_limit",
+      "domain": "II-substrate",
+      "risk": "lowers",
+      "rate": 0.2645,
+      "delta": -0.0036333333333333773
+    },
+    {
+      "factor": "ai_accident_wakeup",
+      "domain": "VII-shocks",
+      "risk": "lowers",
+      "rate": 0.2637,
+      "delta": -0.0044333333333334
+    },
+    {
+      "factor": "grid_buildout_lag",
+      "domain": "II-substrate",
+      "risk": "lowers",
+      "rate": 0.2628,
+      "delta": -0.005333333333333412
+    },
+    {
+      "factor": "ai_bubble_burst",
+      "domain": "III-economic",
+      "risk": "lowers",
+      "rate": 0.26253333333333334,
+      "delta": -0.005600000000000049
+    },
+    {
+      "factor": "interpretability",
+      "domain": "I-capability",
+      "risk": "lowers",
+      "rate": 0.251,
+      "delta": -0.01713333333333339
+    },
+    {
+      "factor": "reskilling_capacity",
+      "domain": "VI-society",
+      "risk": "lowers",
+      "rate": 0.251,
+      "delta": -0.01713333333333339
+    },
+    {
+      "factor": "jailbreak_robustness",
+      "domain": "I-capability",
+      "risk": "lowers",
+      "rate": 0.251,
+      "delta": -0.01713333333333339
+    }
+  ],
+  "stress_world": {
+    "levels": {
+      "algo_efficiency": 0.05,
+      "capital_inflow": 1.0,
+      "open_weights": 0.3,
+      "recursive_self_improvement": 0.2,
+      "alignment_gap": 0.4,
+      "us_cn_rivalry": 0.5,
+      "alliance_fragmentation": 0.4,
+      "military_ai_integration": 0.3,
+      "nonstate_proliferation": 0.3,
+      "regulatory_capture": 0.4,
+      "compute_price_drop": 0.4,
+      "public_trust_loss": 0.3,
+      "capability_black_swan": 0.2
+    },
+    "conditions": {
+      "no_governance": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0,
+          "free_riding": 1.0,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "voluntary_rsp": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0025,
+          "free_riding": 0.9974999999999999,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "compute_threshold_reporting": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0018000000000000002,
+          "free_riding": 0.9982000000000001,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "kyc_compute": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0009333333333333333,
+          "free_riding": 0.9990666666666667,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "export_controls": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0,
+          "free_riding": 0.8259,
+          "evasion": 0.1741,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "mandatory_evals_licensing": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0010666666666666667,
+          "free_riding": 0.9989333333333333,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "strict_liability": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0,
+          "free_riding": 1.0,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "compute_tax": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0,
+          "free_riding": 1.0,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "whistleblower_protection": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0019999999999999996,
+          "free_riding": 0.9979999999999999,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "hardware_enabled_governance": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0012,
+          "free_riding": 0.9920333333333332,
+          "evasion": 0.0067666666666666665,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "intl_compute_treaty": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0009666666666666666,
+          "free_riding": 0.9990333333333333,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "BUNDLE_us_eu_domestic_stack": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 6.666666666666667e-05,
+          "free_riding": 0.9234666666666667,
+          "evasion": 0.07646666666666667,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "BUNDLE_international_verified": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 3.3333333333333335e-05,
+          "free_riding": 0.9994999999999999,
+          "evasion": 0.00046666666666666666,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      },
+      "global_binding": {
+        "catastrophe_rate": 1.0,
+        "mechanisms": {
+          "enforcement_gap": 0.0,
+          "free_riding": 1.0,
+          "evasion": 0.0,
+          "capture": 0.0,
+          "racing": 0.0
+        }
+      }
+    }
+  },
   "validity": {
     "key_invariant": true,
     "base_rate": 1.0,
