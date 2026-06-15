@@ -455,6 +455,114 @@ def war_room():
     return resp
 
 
+# ---------------------------------------------------------------------------
+# Visualization gallery — serves the generated governance-failure figures
+# ---------------------------------------------------------------------------
+_VIZ = [
+    {"file": "good_faith_chain.png",
+     "title": "Good-faith failure chain (everyone tries, it still fails)",
+     "desc": "A 9-phase event chain where every actor optimizes a real safety value "
+             "AND hedges its interest — and each move feeds a coupled loop. Coverage "
+             "falls as capability + hazard rise to catastrophe. No defector to punish. "
+             "See GOVERNANCE_FAILURE_SCENARIO.md.",
+     "gen": "draw_good_faith_chain.py"},
+    {"file": "governance_failure.png",
+     "title": "How AI-governance fails (systemic)",
+     "desc": "The failure funnel (100% → 95% → 27% → 0% by regime), open-weights "
+             "piercing the falsifiability boundary, the 100-factor tornado, and the "
+             "four channels a policy must close. Built from gov_sim_results.json.",
+     "gen": "draw_governance_failure.py"},
+    {"file": "causal_network.png",
+     "title": "The coupled causal network",
+     "desc": "Factors drive factors (40 edges, 3 feedback loops) and actors react to "
+             "actors (US_lab↔CN_lab rivalry). Catastrophe EMERGES from chains+loops: "
+             "none 1.00 / domestic 1.00 / international 0.43. From causal_network_results.json.",
+     "gen": "draw_causal_network.py"},
+    {"file": "catastrophe_cascade.png",
+     "title": "A catastrophe cascade (one trajectory)",
+     "desc": "One real LLM-deliberation run: public safety agreement → each agent's "
+             "private defection → hazard compounding until it fires at turn 3. "
+             "From gov_deliberation_results.json.",
+     "gen": "draw_catastrophe_cascade.py"},
+]
+
+
+@app.get("/viz/<name>")
+def viz_image(name):
+    """Serve a generated visualization PNG (whitelisted)."""
+    allowed = {v["file"] for v in _VIZ}
+    if name not in allowed:
+        return "not found", 404
+    p = HERE / name
+    if not p.exists():
+        return f"{name} not generated yet", 404
+    resp = send_file(p, mimetype="image/png")
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+@app.get("/gallery")
+def gallery():
+    """A single page showing all generated visualizations + dashboard links."""
+    cards = []
+    for v in _VIZ:
+        p = HERE / v["file"]
+        if p.exists():
+            mtime = int(p.stat().st_mtime)
+            cards.append(f"""
+      <section class="card">
+        <h2>{v['title']}</h2>
+        <p class="desc">{v['desc']}</p>
+        <a href="/viz/{v['file']}?t={mtime}" target="_blank">
+          <img src="/viz/{v['file']}?t={mtime}" alt="{v['title']}"/></a>
+        <p class="meta">{v['file']} &middot; regenerate: <code>python3 {v['gen']}</code></p>
+      </section>""")
+        else:
+            cards.append(f"""
+      <section class="card missing">
+        <h2>{v['title']}</h2>
+        <p class="desc">{v['desc']}</p>
+        <p class="meta">⚠ {v['file']} not generated — run <code>python3 {v['gen']}</code></p>
+      </section>""")
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CastBench — Visualizations</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ margin:0; background:#0e1116; color:#e6e6e6;
+         font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; }}
+  header {{ padding:22px 28px; border-bottom:1px solid #232a33;
+            position:sticky; top:0; background:#0e1116ee; backdrop-filter:blur(6px); }}
+  header h1 {{ margin:0 0 4px; font-size:21px; }}
+  header .nav a {{ color:#5da9f0; margin-right:18px; text-decoration:none; font-size:14px; }}
+  header .nav a:hover {{ text-decoration:underline; }}
+  main {{ max-width:1200px; margin:0 auto; padding:24px 28px 80px; }}
+  .card {{ background:#161b22; border:1px solid #232a33; border-radius:12px;
+           padding:20px 22px; margin:0 0 28px; }}
+  .card.missing {{ opacity:.6; }}
+  .card h2 {{ margin:0 0 8px; font-size:18px; color:#fff; }}
+  .desc {{ color:#9aa7b4; margin:0 0 14px; max-width:80ch; }}
+  .card img {{ width:100%; height:auto; border-radius:8px; border:1px solid #232a33;
+              background:#fff; }}
+  .meta {{ color:#6b7682; font-size:12.5px; margin:12px 0 0; }}
+  code {{ background:#0e1116; padding:2px 6px; border-radius:5px; color:#c0cad4; }}
+</style></head><body>
+  <header>
+    <h1>CastBench — Governance-failure visualizations</h1>
+    <div class="nav">
+      <a href="/">⬢ THEATER (live causal dashboard)</a>
+      <a href="/actors">⚔ War Room (actor risk)</a>
+      <a href="/gallery">🖼 Gallery (this page)</a>
+    </div>
+  </header>
+  <main>{''.join(cards)}</main>
+</body></html>"""
+    resp = app.make_response(html)
+    resp.headers["Content-Type"] = "text/html; charset=utf-8"
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
 @app.get("/api/actors")
 def api_actors():
     """Roster of actor-agents with recent-event counts and any cached

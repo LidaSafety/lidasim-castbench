@@ -271,7 +271,7 @@ def factor_coeffs(levels, t):
         return C
     for f in FACTORS:
         L = levels.get(f.key, 0.0)
-        if not L:
+        if np.isscalar(L) and not L:        # skip zero scalars; arrays pass through
             continue
         scale = L * (t if f.drift else 1.0)
         for tgt, coef in f.effects.items():

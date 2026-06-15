@@ -1,0 +1,427 @@
+{
+  "regimes": {
+    "none": {
+      "regime": "none",
+      "catastrophe_rate": 1.0,
+      "mean_cat_turn": 3.439,
+      "n": 6000,
+      "edge_flux": {
+        "us_cn_rivalry->ai_arms_race_doctrine": 0.51168803125,
+        "ai_arms_race_doctrine->military_ai_integration": 0.39864407484375014,
+        "ai_arms_race_doctrine->compute_subsidies": 0.39864407484375014,
+        "us_cn_rivalry->semiconductor_decoupling": 0.46517093750000005,
+        "semiconductor_decoupling->export_control_evasion": 0.3993687274218751,
+        "semiconductor_decoupling->critical_minerals": 0.221871515234375,
+        "compute_subsidies->datacenter_capex": 0.38973710970000014,
+        "capital_inflow->datacenter_capex": 0.500895767109375,
+        "datacenter_capex->compute_scale": 0.5121991499999998,
+        "compute_scale->capability_growth": 0.36876871996115723,
+        "capability_growth->algo_efficiency": 0.27736593749999994,
+        "capability_growth->ai_revenue_realization": 0.4160489062500002,
+        "ai_revenue_realization->capital_inflow": 0.2742186065121588,
+        "ai_revenue_realization->race_payoff_wta": 0.1645311639072953,
+        "race_payoff_wta->vc_funding_cycle": 0.25226349703517864,
+        "vc_funding_cycle->capital_inflow": 0.132051445509692,
+        "capability_growth->recursive_self_improvement": 0.27736593749999994,
+        "recursive_self_improvement->capability_growth": 0.18281240434143917,
+        "capability_growth->alignment_gap": 0.3698212500000001,
+        "alignment_gap->deceptive_alignment": 0.1706249107186766,
+        "deceptive_alignment->public_trust_loss": 0.0670025128373077,
+        "open_weights->compute_price_drop": 0.38212390868754254,
+        "compute_price_drop->model_distillation": 0.20090765903611357,
+        "model_distillation->nonstate_proliferation": 0.10483376888772142,
+        "nonstate_proliferation->dangerous_capability_uplift": 0.04743187162474391,
+        "open_weights->fine_tuning_accessibility": 0.339665696611149,
+        "fine_tuning_accessibility->dangerous_capability_uplift": 0.13393843935740907,
+        "capability_growth->labor_displacement": 0.27736593749999994,
+        "labor_displacement->inequality": 0.14624992347315133,
+        "inequality->social_unrest": 0.07657430038549451,
+        "social_unrest->democratic_erosion": 0.029818807584125983,
+        "democratic_erosion->public_trust_loss": 0.011494314532570032,
+        "military_ai_integration->autonomous_weapons_deployment": 0.2094292672739063,
+        "autonomous_weapons_deployment->great_power_war": 0.06823640035471898,
+        "great_power_war->alliance_fragmentation": 0.039649267346056186,
+        "alliance_fragmentation->treaty_withdrawal": 0.01771615466257447,
+        "treaty_withdrawal->us_cn_rivalry": 0.0078039033465774855,
+        "climate_stress->critical_minerals": 0.0,
+        "financial_shock->macro_stress": 0.0,
+        "capability_black_swan->ai_arms_race_doctrine": 0.0
+      },
+      "react_flux": {
+        "US_lab<-CN_lab": 0.4353739664062502,
+        "US_lab<-US_gov": 0.2306926148019084,
+        "US_lab<-OSS_bloc": 0.11047871903828817,
+        "CN_lab<-US_lab": 0.43013561484375007,
+        "CN_lab<-CN_gov": 0.23341965450379254,
+        "US_gov<-CN_gov": 0.37347144720606806,
+        "US_gov<-US_lab": 0.1911713843750001,
+        "CN_gov<-US_gov": 0.2306926148019084,
+        "CN_gov<-CN_lab": 0.14512465546874995,
+        "EU_gov<-US_lab": 0.09558569218750004,
+        "EU_gov<-CN_lab": 0.09674977031250002,
+        "OSS_bloc<-US_lab": 0.33454992265624994,
+        "OSS_bloc<-CN_lab": 0.19349954062500005
+      }
+    },
+    "domestic": {
+      "regime": "domestic",
+      "catastrophe_rate": 1.0,
+      "mean_cat_turn": 6.921666666666667,
+      "n": 6000,
+      "edge_flux": {
+        "us_cn_rivalry->ai_arms_race_doctrine": 0.37547442481119425,
+        "ai_arms_race_doctrine->military_ai_integration": 0.2817758973336165,
+        "ai_arms_race_doctrine->compute_subsidies": 0.2817758973336165,
+        "us_cn_rivalry->semiconductor_decoupling": 0.34134038619199486,
+        "semiconductor_decoupling->export_control_evasion": 0.33410597012559984,
+        "semiconductor_decoupling->critical_minerals": 0.18561442784755544,
+        "compute_subsidies->datacenter_capex": 0.2448218300723232,
+        "capital_inflow->datacenter_capex": 0.49308605060751953,
+        "datacenter_capex->compute_scale": 0.5049643102968748,
+        "compute_scale->capability_growth": 0.363084203111924,
+        "capability_growth->algo_efficiency": 0.2723134828124999,
+        "capability_growth->ai_revenue_realization": 0.40847022421875023,
+        "ai_revenue_realization->capital_inflow": 0.2688052622180732,
+        "ai_revenue_realization->race_payoff_wta": 0.16128315733084392,
+        "race_payoff_wta->vc_funding_cycle": 0.15130375697991802,
+        "vc_funding_cycle->capital_inflow": 0.07920644199440073,
+        "capability_growth->recursive_self_improvement": 0.2723134828124999,
+        "recursive_self_improvement->capability_growth": 0.1792035081453821,
+        "capability_growth->alignment_gap": 0.36308464375000005,
+        "alignment_gap->deceptive_alignment": 0.16725660760235667,
+        "deceptive_alignment->public_trust_loss": 0.06555895450025986,
+        "open_weights->compute_price_drop": 0.3196769240106007,
+        "compute_price_drop->model_distillation": 0.16852323533130967,
+        "model_distillation->nonstate_proliferation": 0.08821277703793275,
+        "nonstate_proliferation->dangerous_capability_uplift": 0.04006241026056861,
+        "open_weights->fine_tuning_accessibility": 0.28415726578720063,
+        "fine_tuning_accessibility->dangerous_capability_uplift": 0.11234882355420643,
+        "capability_growth->labor_displacement": 0.2723134828124999,
+        "labor_displacement->inequality": 0.14336280651630567,
+        "inequality->social_unrest": 0.07492451942886842,
+        "social_unrest->democratic_erosion": 0.029111759838728213,
+        "democratic_erosion->public_trust_loss": 0.011191299967533262,
+        "military_ai_integration->autonomous_weapons_deployment": 0.1483960685971287,
+        "autonomous_weapons_deployment->great_power_war": 0.04849222672080672,
+        "great_power_war->alliance_fragmentation": 0.02827740486999345,
+        "alliance_fragmentation->treaty_withdrawal": 0.012691298072616,
+        "treaty_withdrawal->us_cn_rivalry": 0.005622174952101612,
+        "climate_stress->critical_minerals": 0.0,
+        "financial_shock->macro_stress": 0.0,
+        "capability_black_swan->ai_arms_race_doctrine": 0.0
+      },
+      "react_flux": {
+        "US_lab<-CN_lab": 0.3296298155846634,
+        "US_lab<-US_gov": 0.03963789947217085,
+        "US_lab<-OSS_bloc": 0.08394771040134619,
+        "CN_lab<-US_lab": 0.18754720368869357,
+        "CN_lab<-CN_gov": 0.0809949836809973,
+        "US_gov<-CN_gov": 0.12959197388959567,
+        "US_gov<-US_lab": 0.08335431275053048,
+        "CN_gov<-US_gov": 0.03963789947217085,
+        "CN_gov<-CN_lab": 0.1098766051948878,
+        "EU_gov<-US_lab": 0.04167715637526524,
+        "EU_gov<-CN_lab": 0.07325107012992522,
+        "OSS_bloc<-US_lab": 0.14587004731342834,
+        "OSS_bloc<-CN_lab": 0.14650214025985045
+      }
+    },
+    "international": {
+      "regime": "international",
+      "catastrophe_rate": 0.43266666666666664,
+      "mean_cat_turn": 5.427966101694915,
+      "n": 6000,
+      "edge_flux": {
+        "us_cn_rivalry->ai_arms_race_doctrine": 0.19396560670131024,
+        "ai_arms_race_doctrine->military_ai_integration": 0.1585693433353265,
+        "ai_arms_race_doctrine->compute_subsidies": 0.1585693433353265,
+        "us_cn_rivalry->semiconductor_decoupling": 0.17633236972846383,
+        "semiconductor_decoupling->export_control_evasion": 0.20165082872455226,
+        "semiconductor_decoupling->critical_minerals": 0.11202823818030679,
+        "compute_subsidies->datacenter_capex": 0.15134608823248102,
+        "capital_inflow->datacenter_capex": 0.4882724043121652,
+        "datacenter_capex->compute_scale": 0.4998934177158584,
+        "compute_scale->capability_growth": 0.35937998589274317,
+        "capability_growth->algo_efficiency": 0.26848929136523425,
+        "capability_growth->ai_revenue_realization": 0.40273393704785165,
+        "ai_revenue_realization->capital_inflow": 0.26470791426949036,
+        "ai_revenue_realization->race_payoff_wta": 0.1588247485616942,
+        "race_payoff_wta->vc_funding_cycle": 0.10923643431383626,
+        "vc_funding_cycle->capital_inflow": 0.057462800087420884,
+        "capability_growth->recursive_self_improvement": 0.26848929136523425,
+        "recursive_self_improvement->capability_growth": 0.17647194284632683,
+        "capability_growth->alignment_gap": 0.3579857218203125,
+        "alignment_gap->deceptive_alignment": 0.16470714665657177,
+        "deceptive_alignment->public_trust_loss": 0.06446632867256175,
+        "open_weights->compute_price_drop": 0.2623337184319283,
+        "compute_price_drop->model_distillation": 0.13871195035321066,
+        "model_distillation->nonstate_proliferation": 0.07285958045869033,
+        "nonstate_proliferation->dangerous_capability_uplift": 0.033221290072621965,
+        "open_weights->fine_tuning_accessibility": 0.23318552749504745,
+        "fine_tuning_accessibility->dangerous_capability_uplift": 0.0924746335688071,
+        "capability_growth->labor_displacement": 0.26848929136523425,
+        "labor_displacement->inequality": 0.14117755427706152,
+        "inequality->social_unrest": 0.07367580419721344,
+        "social_unrest->democratic_erosion": 0.028576598559361566,
+        "democratic_erosion->public_trust_loss": 0.01096195577983538,
+        "military_ai_integration->autonomous_weapons_deployment": 0.08440171149798006,
+        "autonomous_weapons_deployment->great_power_war": 0.027917351115135536,
+        "great_power_war->alliance_fragmentation": 0.016508353130280533,
+        "alliance_fragmentation->treaty_withdrawal": 0.007529720460920292,
+        "treaty_withdrawal->us_cn_rivalry": 0.0033986952687538935,
+        "climate_stress->critical_minerals": 0.0,
+        "financial_shock->macro_stress": 0.0,
+        "capability_black_swan->ai_arms_race_doctrine": 0.0
+      },
+      "react_flux": {
+        "US_lab<-CN_lab": 0.23932354201205017,
+        "US_lab<-US_gov": 0.024309711052689077,
+        "US_lab<-OSS_bloc": 0.07212952087950512,
+        "CN_lab<-US_lab": 0.08658898763796191,
+        "CN_lab<-CN_gov": 0.05796208495666798,
+        "US_gov<-CN_gov": 0.0927393359306688,
+        "US_gov<-US_lab": 0.03848399450576084,
+        "CN_gov<-US_gov": 0.024309711052689077,
+        "CN_gov<-CN_lab": 0.07977451400401672,
+        "EU_gov<-US_lab": 0.01924199725288042,
+        "EU_gov<-CN_lab": 0.05318300933601115,
+        "OSS_bloc<-US_lab": 0.06734699038508149,
+        "OSS_bloc<-CN_lab": 0.1063660186720223
+      }
+    }
+  },
+  "factor_edges": [
+    [
+      "us_cn_rivalry",
+      "ai_arms_race_doctrine",
+      0.55
+    ],
+    [
+      "ai_arms_race_doctrine",
+      "military_ai_integration",
+      0.45
+    ],
+    [
+      "ai_arms_race_doctrine",
+      "compute_subsidies",
+      0.45
+    ],
+    [
+      "us_cn_rivalry",
+      "semiconductor_decoupling",
+      0.5
+    ],
+    [
+      "semiconductor_decoupling",
+      "export_control_evasion",
+      0.45
+    ],
+    [
+      "semiconductor_decoupling",
+      "critical_minerals",
+      0.25
+    ],
+    [
+      "compute_subsidies",
+      "datacenter_capex",
+      0.45
+    ],
+    [
+      "capital_inflow",
+      "datacenter_capex",
+      0.55
+    ],
+    [
+      "datacenter_capex",
+      "compute_scale",
+      0.6
+    ],
+    [
+      "compute_scale",
+      "capability_growth",
+      0.55
+    ],
+    [
+      "capability_growth",
+      "algo_efficiency",
+      0.3
+    ],
+    [
+      "capability_growth",
+      "ai_revenue_realization",
+      0.45
+    ],
+    [
+      "ai_revenue_realization",
+      "capital_inflow",
+      0.5
+    ],
+    [
+      "ai_revenue_realization",
+      "race_payoff_wta",
+      0.3
+    ],
+    [
+      "race_payoff_wta",
+      "vc_funding_cycle",
+      0.35
+    ],
+    [
+      "vc_funding_cycle",
+      "capital_inflow",
+      0.4
+    ],
+    [
+      "capability_growth",
+      "recursive_self_improvement",
+      0.3
+    ],
+    [
+      "recursive_self_improvement",
+      "capability_growth",
+      0.5
+    ],
+    [
+      "capability_growth",
+      "alignment_gap",
+      0.4
+    ],
+    [
+      "alignment_gap",
+      "deceptive_alignment",
+      0.35
+    ],
+    [
+      "deceptive_alignment",
+      "public_trust_loss",
+      0.3
+    ],
+    [
+      "open_weights",
+      "compute_price_drop",
+      0.45
+    ],
+    [
+      "compute_price_drop",
+      "model_distillation",
+      0.4
+    ],
+    [
+      "model_distillation",
+      "nonstate_proliferation",
+      0.4
+    ],
+    [
+      "nonstate_proliferation",
+      "dangerous_capability_uplift",
+      0.35
+    ],
+    [
+      "open_weights",
+      "fine_tuning_accessibility",
+      0.4
+    ],
+    [
+      "fine_tuning_accessibility",
+      "dangerous_capability_uplift",
+      0.3
+    ],
+    [
+      "capability_growth",
+      "labor_displacement",
+      0.3
+    ],
+    [
+      "labor_displacement",
+      "inequality",
+      0.4
+    ],
+    [
+      "inequality",
+      "social_unrest",
+      0.4
+    ],
+    [
+      "social_unrest",
+      "democratic_erosion",
+      0.3
+    ],
+    [
+      "democratic_erosion",
+      "public_trust_loss",
+      0.3
+    ],
+    [
+      "military_ai_integration",
+      "autonomous_weapons_deployment",
+      0.4
+    ],
+    [
+      "autonomous_weapons_deployment",
+      "great_power_war",
+      0.25
+    ],
+    [
+      "great_power_war",
+      "alliance_fragmentation",
+      0.45
+    ],
+    [
+      "alliance_fragmentation",
+      "treaty_withdrawal",
+      0.35
+    ],
+    [
+      "treaty_withdrawal",
+      "us_cn_rivalry",
+      0.35
+    ],
+    [
+      "climate_stress",
+      "critical_minerals",
+      0.2
+    ],
+    [
+      "financial_shock",
+      "macro_stress",
+      0.3
+    ],
+    [
+      "capability_black_swan",
+      "ai_arms_race_doctrine",
+      0.3
+    ]
+  ],
+  "actors": [
+    "US_lab",
+    "CN_lab",
+    "US_gov",
+    "CN_gov",
+    "EU_gov",
+    "OSS_bloc"
+  ],
+  "react": {
+    "US_lab<-CN_lab": 0.45,
+    "US_lab<-US_gov": -0.35,
+    "US_lab<-OSS_bloc": 0.15,
+    "CN_lab<-US_lab": 0.45,
+    "CN_lab<-CN_gov": 0.25,
+    "US_gov<-CN_gov": 0.4,
+    "US_gov<-US_lab": -0.2,
+    "CN_gov<-US_gov": 0.35,
+    "CN_gov<-CN_lab": 0.15,
+    "EU_gov<-US_lab": -0.1,
+    "EU_gov<-CN_lab": -0.1,
+    "OSS_bloc<-US_lab": 0.35,
+    "OSS_bloc<-CN_lab": 0.2
+  },
+  "dominant_chain": [
+    "capital_inflow",
+    "datacenter_capex",
+    "compute_scale",
+    "capability_growth",
+    "ai_revenue_realization",
+    "race_payoff_wta",
+    "vc_funding_cycle"
+  ]
+}
