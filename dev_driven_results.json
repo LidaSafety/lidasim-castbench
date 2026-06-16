@@ -12,6 +12,32 @@
       ],
       "gov_attempt": "propose agent-evaluation protocols and safety cases",
       "fails": "evals were built for static chatbots; agentic eval is ~1 cycle behind",
+      "responses": [
+        {
+          "actor": "us_aisi",
+          "action": "build agentic-capability evaluations and safety cases",
+          "lever": "detection",
+          "shortfall": "eval design lags the capability by a release cycle"
+        },
+        {
+          "actor": "openai",
+          "action": "ship agent guardrails + a usage policy",
+          "lever": "alignment_rd",
+          "shortfall": "binds only its own hosted models"
+        },
+        {
+          "actor": "fmf",
+          "action": "publish voluntary agent safety best-practices",
+          "lever": "alignment_rd",
+          "shortfall": "non-binding; competitors may ignore"
+        },
+        {
+          "actor": "huggingface",
+          "action": "add usage terms to the model hub",
+          "lever": "openness",
+          "shortfall": "cannot enforce on already-downloaded weights"
+        }
+      ],
       "capability": 1.18,
       "governance": 0.488,
       "ungoverned": 0.692,
@@ -32,6 +58,32 @@
       ],
       "gov_attempt": "mandate compute-threshold reporting above a fixed FLOP line",
       "fails": "efficiency drift puts dangerous capability BELOW the fixed threshold; open weights escape coverage",
+      "responses": [
+        {
+          "actor": "trump",
+          "action": "mandate compute-threshold reporting (EO)",
+          "lever": "incentive",
+          "shortfall": "one jurisdiction; efficiency drift slips under the line"
+        },
+        {
+          "actor": "eu_ai_office",
+          "action": "impose GPAI obligations on open models",
+          "lever": "coverage",
+          "shortfall": "open-weight carve-outs; extraterritorial limits"
+        },
+        {
+          "actor": "huang",
+          "action": "add KYC / throttle frontier GPU sales",
+          "lever": "capability_brake",
+          "shortfall": "loses revenue; buyers route through third countries"
+        },
+        {
+          "actor": "amodei",
+          "action": "publish RSP capability thresholds",
+          "lever": "detection",
+          "shortfall": "binds only Anthropic; rivals keep shipping"
+        }
+      ],
       "capability": 1.44,
       "governance": 0.682,
       "ungoverned": 0.757,
@@ -52,6 +104,32 @@
       ],
       "gov_attempt": "require pre-deployment evaluations and deployment licensing",
       "fails": "governance is now structurally fighting the LAST model; each rule lands after capability has moved on",
+      "responses": [
+        {
+          "actor": "us_aisi",
+          "action": "move to continuous, automated evaluation",
+          "lever": "detection",
+          "shortfall": "still behind a doubling-time that keeps shrinking"
+        },
+        {
+          "actor": "hassabis",
+          "action": "gate internal training on dangerous-capability evals",
+          "lever": "alignment_rd",
+          "shortfall": "unilateral; does not bind the field"
+        },
+        {
+          "actor": "bengio",
+          "action": "stand up international scientific monitoring",
+          "lever": "coverage",
+          "shortfall": "advisory only; no enforcement teeth"
+        },
+        {
+          "actor": "son",
+          "action": "slow capital deployment to safe labs",
+          "lever": "capital",
+          "shortfall": "against its mandate; other capital fills the gap"
+        }
+      ],
       "capability": 1.871,
       "governance": 0.855,
       "ungoverned": 1.017,
@@ -72,6 +150,32 @@
       ],
       "gov_attempt": "impose KYC-for-compute and usage restrictions at cloud providers",
       "fails": "the open weights from turn 2 already proliferated; you cannot gate what is already downloaded",
+      "responses": [
+        {
+          "actor": "karp",
+          "action": "deploy AI cyber-defense for critical infrastructure",
+          "lever": "escalation",
+          "shortfall": "defense lags offense; attackers iterate faster"
+        },
+        {
+          "actor": "cac",
+          "action": "mandate incident reporting + cyber evals",
+          "lever": "detection",
+          "shortfall": "open weights from turn 2 are already in the wild"
+        },
+        {
+          "actor": "huang",
+          "action": "enforce KYC-for-compute at the metal",
+          "lever": "capability_brake",
+          "shortfall": "on-prem and foreign clouds bypass it"
+        },
+        {
+          "actor": "us_aisi",
+          "action": "require pre-deployment cyber-uplift testing",
+          "lever": "detection",
+          "shortfall": "covers hosted models, not downloaded ones"
+        }
+      ],
       "capability": 2.47,
       "governance": 1.026,
       "ungoverned": 1.444,
@@ -92,6 +196,32 @@
       ],
       "gov_attempt": "structured access + API gating + know-your-customer for bio tools",
       "fails": "distilled open models run locally and bypass every API gate",
+      "responses": [
+        {
+          "actor": "us_aisi",
+          "action": "require structured access + bio-uplift evals",
+          "lever": "detection",
+          "shortfall": "distilled open models run locally, untested"
+        },
+        {
+          "actor": "anthropic",
+          "action": "deploy refusal classifiers for bio queries",
+          "lever": "alignment_rd",
+          "shortfall": "only closed models comply; open ones do not"
+        },
+        {
+          "actor": "huggingface",
+          "action": "remove dangerous models from the hub",
+          "lever": "openness",
+          "shortfall": "already mirrored and downloaded elsewhere"
+        },
+        {
+          "actor": "eu_ai_office",
+          "action": "classify bio-capable models as prohibited-risk",
+          "lever": "coverage",
+          "shortfall": "no reach over non-EU, locally-run derivatives"
+        }
+      ],
       "capability": 3.31,
       "governance": 1.209,
       "ungoverned": 2.101,
@@ -112,6 +242,32 @@
       ],
       "gov_attempt": "mandate provenance / watermark standards",
       "fails": "open models don't embed provenance; adversaries defect; coverage<1 makes it optional",
+      "responses": [
+        {
+          "actor": "eu_ai_office",
+          "action": "mandate content provenance / watermarking",
+          "lever": "coverage",
+          "shortfall": "open models embed no provenance"
+        },
+        {
+          "actor": "cac",
+          "action": "require labeling of synthetic media",
+          "lever": "epistemic",
+          "shortfall": "adversaries defect; cross-border content evades"
+        },
+        {
+          "actor": "hinton",
+          "action": "lead a public-literacy / warning campaign",
+          "lever": "epistemic",
+          "shortfall": "slow relative to generation at scale"
+        },
+        {
+          "actor": "openai",
+          "action": "watermark its own outputs",
+          "lever": "alignment_rd",
+          "shortfall": "optional for everyone else; coverage < 1"
+        }
+      ],
       "capability": 4.303,
       "governance": 1.41,
       "ungoverned": 2.894,
@@ -133,6 +289,32 @@
       ],
       "gov_attempt": "open international arms-control negotiations",
       "fails": "no verification regime + rivalry loop; states withdraw rather than be inspected; coverage collapses",
+      "responses": [
+        {
+          "actor": "xi",
+          "action": "enter international arms-control talks",
+          "lever": "coverage",
+          "shortfall": "will not accept Western-led verification"
+        },
+        {
+          "actor": "trump",
+          "action": "propose a verified moratorium",
+          "lever": "coverage",
+          "shortfall": "no jurisdiction over rivals; rivalry loop"
+        },
+        {
+          "actor": "luckey",
+          "action": "self-restrain on autonomous targeting",
+          "lever": "escalation",
+          "shortfall": "against its mandate; competitors gain edge"
+        },
+        {
+          "actor": "guterres",
+          "action": "convene a UN treaty process",
+          "lever": "coverage",
+          "shortfall": "no enforcement; states withdraw rather than be inspected"
+        }
+      ],
       "capability": 5.766,
       "governance": 1.55,
       "ungoverned": 4.217,
@@ -154,6 +336,32 @@
       ],
       "gov_attempt": "call for an emergency international pause",
       "fails": "too late: capability is already outside ALL coverage; defectors race; a pause is unenforceable",
+      "responses": [
+        {
+          "actor": "amodei",
+          "action": "redirect to emergency alignment + interpretability",
+          "lever": "alignment_rd",
+          "shortfall": "outpaced by self-improvement; partial coverage"
+        },
+        {
+          "actor": "sutskever",
+          "action": "deploy oversight / containment protocols",
+          "lever": "alignment_rd",
+          "shortfall": "capability already exceeds reliable control"
+        },
+        {
+          "actor": "bengio",
+          "action": "call for a binding international pause",
+          "lever": "coverage",
+          "shortfall": "too late: capability is outside all coverage"
+        },
+        {
+          "actor": "eu_ai_office",
+          "action": "trigger emergency prohibition",
+          "lever": "coverage",
+          "shortfall": "cannot reach proliferated, self-improving systems"
+        }
+      ],
       "capability": 8.073,
       "governance": 1.839,
       "ungoverned": 6.235,

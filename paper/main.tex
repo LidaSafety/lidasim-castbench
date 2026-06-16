@@ -298,37 +298,77 @@ escalatory, green restraining). Catastrophe emerges from chains and loops.}
 \label{fig:network}
 \end{figure}
 
-\section{A Good-Faith Failure Scenario}
+\section{Two Multi-Turn Failure Scenarios}
 
-The coupling lets us ask the question that motivates the title: can governance
-fail when \emph{every} actor acts in good faith? We answer it concretely with a
-scenario grounded in a roster of 87 real named actors, each annotated with a
+Models A--C explain \emph{why} the structure leaks. We now show \emph{how} it
+plays out over time, through two complementary multi-turn scenarios that reach
+the same conclusion from different angles: a development-driven \emph{two-speed
+race} and an actor-grounded \emph{good-faith chain}.
+
+\subsection{The Two-Speed Race}
+
+The clearest statement of the mechanism is a race between two clocks. AI
+\emph{development} is fast and self-accelerating; \emph{governance} is slow---it
+can only react to the model that already shipped---and leaky, because each new
+capability democratizes (open weights, distillation) and escapes coverage. We
+model this directly: capability grows each turn, its growth rate itself rising
+once AI begins to accelerate AI R\&D, while governance reach is a coverage-capped
+catch-up to the \emph{previous} turn's capability. The dangerous quantity is the
+\emph{ungoverned-capability gap}---capability minus what any rule can actually
+bind---and hazard rises with that gap times the period's exposure.
+
+Each turn, the development of AI unlocks a capability milestone that
+\emph{creates} an event; actors respond in good faith, but the response targets
+the last milestone (Figure~\ref{fig:race}). Agentic tool-use outpaces
+chatbot-era evaluations. Cheap distillation pushes dangerous capability below
+fixed compute thresholds and out as open weights. AI-accelerated R\&D makes the
+development cycle (weeks) faster than the regulatory cycle (months), so every
+rule lands after capability has moved on. Cyber- and bio-uplift arrive while
+access controls still assume API gating, which locally-run open models bypass.
+The gap widens monotonically (from $0.7$ to over $4$), coverage erodes from
+$0.90$ to $0.38$, and hazard crosses threshold at the bio-uplift turn. Nobody
+refuses to act: every fix is correct \emph{for the capability that already
+shipped}, and that is exactly why it fails.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{dev_governance_race.png}
+\caption{The two-speed race. AI capability (red) develops fast and
+self-accelerates once AI speeds up AI R\&D; governance reach (blue) lags because
+it reacts to the previous turn and is capped by eroding coverage. The shaded
+wedge is \emph{ungoverned capability}; it widens every turn until hazard fires
+(turn~5). The table reads each turn as: AI develops a capability $\rightarrow$ it
+creates an event $\rightarrow$ a named actor responds in good faith $\rightarrow$
+why the response fails.}
+\label{fig:race}
+\end{figure*}
+
+\subsection{The Good-Faith Chain}
+
+The race shows the timing failure; the good-faith chain shows that it is no one's
+fault. We ground it in a roster of 87 real named actors, each annotated with a
 \emph{public mandate} (its stated, often safety-motivated, goal), a \emph{private
 incentive} (its survivable hedge), and the factor \emph{levers} it moves. The
 scenario is data-driven: each phase's good-faith action is read directly from the
 actor's public mandate and each hedge from its private incentive
 (Figure~\ref{fig:goodfaith}).
 
-The chain proceeds through eleven phases. Scientists publish a safety consensus
-(the loops briefly run backward). A binding framework is signed but with a
-competitiveness carve-out, so coverage never reaches one. A leading lab funds the
-largest safety program ever and---because safety research requires staying at the
-frontier---also buys the largest cluster, igniting the funding flywheel. The most
-safety-committed labs still scale, because ``race to the top on safety'' is still
-a race. A rival power launches a sincere parallel regime it cannot interoperate
-with, fragmenting coverage. Chipmakers route around controls to keep selling; an
-open-source coalition releases weights to prevent power concentration, collapsing
-coverage. Deregulation framed as out-innovating rivals hollows out the evaluator;
-honest rules slip as efficiency drift slides capability under fixed thresholds; a
-geopolitical crisis reignites the distrust loop. Finally, an agentic, partly-open
-model deployed by an actor \emph{outside coverage}, with guardrails stripped,
-crosses the hazard threshold.
-
-Every step is locally rational and partly safety-motivated; there is no defector
-to punish. Strikingly, the actors who could break the chain are denied the lever
-by their own modeled hedge: the safety-focused lab ``cannot fall behind,'' and the
-public evaluator has a ``domestic-only mandate.'' Their good faith is real and
-structurally insufficient.
+Scientists publish a safety consensus (the loops briefly run backward). A binding
+framework is signed but with a competitiveness carve-out, so coverage never
+reaches one. A leading lab funds the largest safety program ever
+and---because safety research requires staying at the frontier---also buys the
+largest cluster, igniting the funding flywheel; the most safety-committed labs
+still scale, because ``race to the top on safety'' is still a race. A rival power
+launches a sincere parallel regime it cannot interoperate with, fragmenting
+coverage. Chipmakers route around controls to keep selling; an open-source
+coalition releases weights to prevent power concentration, collapsing coverage.
+Deregulation framed as out-innovating rivals hollows out the evaluator; honest
+rules slip as efficiency drift slides capability under fixed thresholds; a crisis
+reignites the distrust loop. Finally, an agentic, partly-open model deployed by an
+actor \emph{outside coverage}, with guardrails stripped, crosses the threshold.
+Strikingly, the actors who could break the chain are denied the lever by their own
+modeled hedge: the safety-focused lab ``cannot fall behind,'' and the public
+evaluator has a ``domestic-only mandate.''
 
 \begin{figure*}[t]
 \centering

@@ -459,6 +459,14 @@ def war_room():
 # Visualization gallery — serves the generated governance-failure figures
 # ---------------------------------------------------------------------------
 _VIZ = [
+    {"file": "event_responses.png",
+     "title": "What each actor-agent could do about each event",
+     "desc": "For every AI-development event, the concrete action each actor-agent "
+             "could take (within its lever) and the shortfall that leaves the gap "
+             "open. Labs bind only their own models, regulators lag a cycle, "
+             "chipmakers are routed around, hubs delist what's already downloaded. "
+             "See DEV_DRIVEN_SCENARIO.md.",
+     "gen": "draw_event_responses.py"},
     {"file": "dev_governance_race.png",
      "title": "Dev-vs-governance race (why it fails while AI develops fast)",
      "desc": "A multi-turn scenario where AI development drives the events: each turn "

@@ -76,6 +76,77 @@ MILESTONES = [
 
 HAZARD_THRESHOLD = 0.12
 
+# For each event, what EACH actor-agent could actually do about it (its action),
+# the lever it uses, and the shortfall that leaves the gap open. Actions are what
+# is within that actor's power; the shortfall is why good-faith agency is not
+# enough on its own. (actor_id, action, lever, shortfall)
+RESPONSES = {
+ 1: [("us_aisi", "build agentic-capability evaluations and safety cases", "detection",
+      "eval design lags the capability by a release cycle"),
+     ("openai", "ship agent guardrails + a usage policy", "alignment_rd",
+      "binds only its own hosted models"),
+     ("fmf", "publish voluntary agent safety best-practices", "alignment_rd",
+      "non-binding; competitors may ignore"),
+     ("huggingface", "add usage terms to the model hub", "openness",
+      "cannot enforce on already-downloaded weights")],
+ 2: [("trump", "mandate compute-threshold reporting (EO)", "incentive",
+      "one jurisdiction; efficiency drift slips under the line"),
+     ("eu_ai_office", "impose GPAI obligations on open models", "coverage",
+      "open-weight carve-outs; extraterritorial limits"),
+     ("huang", "add KYC / throttle frontier GPU sales", "capability_brake",
+      "loses revenue; buyers route through third countries"),
+     ("amodei", "publish RSP capability thresholds", "detection",
+      "binds only Anthropic; rivals keep shipping")],
+ 3: [("us_aisi", "move to continuous, automated evaluation", "detection",
+      "still behind a doubling-time that keeps shrinking"),
+     ("hassabis", "gate internal training on dangerous-capability evals", "alignment_rd",
+      "unilateral; does not bind the field"),
+     ("bengio", "stand up international scientific monitoring", "coverage",
+      "advisory only; no enforcement teeth"),
+     ("son", "slow capital deployment to safe labs", "capital",
+      "against its mandate; other capital fills the gap")],
+ 4: [("karp", "deploy AI cyber-defense for critical infrastructure", "escalation",
+      "defense lags offense; attackers iterate faster"),
+     ("cac", "mandate incident reporting + cyber evals", "detection",
+      "open weights from turn 2 are already in the wild"),
+     ("huang", "enforce KYC-for-compute at the metal", "capability_brake",
+      "on-prem and foreign clouds bypass it"),
+     ("us_aisi", "require pre-deployment cyber-uplift testing", "detection",
+      "covers hosted models, not downloaded ones")],
+ 5: [("us_aisi", "require structured access + bio-uplift evals", "detection",
+      "distilled open models run locally, untested"),
+     ("anthropic", "deploy refusal classifiers for bio queries", "alignment_rd",
+      "only closed models comply; open ones do not"),
+     ("huggingface", "remove dangerous models from the hub", "openness",
+      "already mirrored and downloaded elsewhere"),
+     ("eu_ai_office", "classify bio-capable models as prohibited-risk", "coverage",
+      "no reach over non-EU, locally-run derivatives")],
+ 6: [("eu_ai_office", "mandate content provenance / watermarking", "coverage",
+      "open models embed no provenance"),
+     ("cac", "require labeling of synthetic media", "epistemic",
+      "adversaries defect; cross-border content evades"),
+     ("hinton", "lead a public-literacy / warning campaign", "epistemic",
+      "slow relative to generation at scale"),
+     ("openai", "watermark its own outputs", "alignment_rd",
+      "optional for everyone else; coverage < 1")],
+ 7: [("xi", "enter international arms-control talks", "coverage",
+      "will not accept Western-led verification"),
+     ("trump", "propose a verified moratorium", "coverage",
+      "no jurisdiction over rivals; rivalry loop"),
+     ("luckey", "self-restrain on autonomous targeting", "escalation",
+      "against its mandate; competitors gain edge"),
+     ("guterres", "convene a UN treaty process", "coverage",
+      "no enforcement; states withdraw rather than be inspected")],
+ 8: [("amodei", "redirect to emergency alignment + interpretability", "alignment_rd",
+      "outpaced by self-improvement; partial coverage"),
+     ("sutskever", "deploy oversight / containment protocols", "alignment_rd",
+      "capability already exceeds reliable control"),
+     ("bengio", "call for a binding international pause", "coverage",
+      "too late: capability is outside all coverage"),
+     ("eu_ai_office", "trigger emergency prohibition", "coverage",
+      "cannot reach proliferated, self-improving systems")],
+}
+
 def run():
     cap = 1.0
     gov = 0.15            # governance reach, in capability-equivalent it can BIND
@@ -94,9 +165,12 @@ def run():
         fired = hazard >= HAZARD_THRESHOLD and fired_at is None
         if fired:
             fired_at = m["t"]
+        responses = [dict(actor=a, action=act, lever=lev, shortfall=sf)
+                     for (a, act, lev, sf) in RESPONSES.get(m["t"], [])]
         rows.append(dict(t=m["t"], year=m["year"], name=m["name"], dev=m["dev"],
                          event=m["event"], gov_actors=m["gov_actors"],
                          gov_attempt=m["gov_attempt"], fails=m["fails"],
+                         responses=responses,
                          capability=round(cap, 3), governance=round(gov, 3),
                          ungoverned=round(ungoverned, 3), coverage=m["coverage"],
                          exposure=m["exposure"], hazard=round(hazard, 3),
@@ -127,11 +201,13 @@ def main():
         print(f"TURN {r['t']} ({r['year']}) — {r['name']}{mark}")
         print(f"  AI DEVELOPS : {r['dev']}")
         print(f"  EVENT       : {r['event']}")
-        gv = "; ".join(f"{n} (\"{pm}\")" if pm else n
-                       for n, pm in actor_names(r['gov_actors']))
-        print(f"  GOVERNANCE  : {gv}")
-        print(f"     attempt  : {r['gov_attempt']}")
-        print(f"     FAILS    : {r['fails']}")
+        print(f"  WHAT EACH ACTOR-AGENT COULD DO:")
+        nm = {a["id"]: a["name"].split("(")[0].strip()
+              for a in json.load(open("actors.json"))["actors"]}
+        for resp in r["responses"]:
+            who = nm.get(resp["actor"], resp["actor"])
+            print(f"     - {who} [{resp['lever']}]: {resp['action']}")
+            print(f"         shortfall: {resp['shortfall']}")
         print(f"  STATE       : capability {r['capability']}  governance {r['governance']}"
               f"  UNGOVERNED {r['ungoverned']}  coverage {r['coverage']}  hazard {r['hazard']}")
         print()

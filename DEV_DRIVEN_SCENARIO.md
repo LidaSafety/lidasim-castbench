@@ -107,3 +107,67 @@ capability diffusion to the speed of oversight (binding the development cycle, n
 the deployed model) and keeping frontier-grade capability inside coverage
 (holding open-weight release). Absent those, faster development guarantees a
 widening ungoverned gap.
+
+---
+
+## What each actor-agent could do about each event
+
+Each actor can act only within its own power (its `levers`). The actions below are
+genuine and locally reasonable; the **shortfall** is why each one leaves the gap
+open. Their *union* still fails because none of them closes coverage. See
+`event_responses.png`.
+
+### Turn 1 — Agentic tool-use → autonomous agents on the open internet
+- **US AI Safety Institute** (detection): build agentic-capability evals + safety cases — ✗ eval design lags the capability by a release cycle.
+- **OpenAI** (alignment_rd): ship agent guardrails + usage policy — ✗ binds only its own hosted models.
+- **Frontier Model Forum** (alignment_rd): publish voluntary agent best-practices — ✗ non-binding.
+- **Hugging Face** (openness): add usage terms to the hub — ✗ cannot enforce on downloaded weights.
+
+### Turn 2 — Cheap distillation → frontier commoditized as open weights
+- **Trump/US** (incentive): compute-threshold reporting (EO) — ✗ one jurisdiction; efficiency drift slips under the line.
+- **EU AI Office** (coverage): GPAI obligations on open models — ✗ open-weight carve-outs; extraterritorial limits.
+- **Jensen Huang/Nvidia** (capability brake): KYC / throttle GPU sales — ✗ loses revenue; buyers route through third countries.
+- **Dario Amodei/Anthropic** (detection): publish RSP thresholds — ✗ binds only Anthropic.
+
+### Turn 3 — AI-accelerated R&D → dev cycle faster than the reg cycle
+- **US AISI** (detection): continuous, automated evaluation — ✗ still behind a shrinking doubling-time.
+- **Demis Hassabis/DeepMind** (alignment_rd): gate training on dangerous-capability evals — ✗ unilateral.
+- **Yoshua Bengio** (coverage): international scientific monitoring — ✗ advisory; no teeth.
+- **Masayoshi Son/SoftBank** (capital): slow capital to safe labs — ✗ other capital fills the gap.
+
+### Turn 4 — Cyber-offense uplift → infrastructure intrusions
+- **Alex Karp/Palantir** (escalation): deploy AI cyber-defense — ✗ defense lags offense.
+- **CAC** (detection): mandate incident reporting + cyber evals — ✗ open weights already in the wild.
+- **Jensen Huang/Nvidia** (capability brake): KYC-for-compute at the metal — ✗ on-prem / foreign clouds bypass.
+- **US AISI** (detection): pre-deployment cyber-uplift testing — ✗ covers hosted, not downloaded, models.
+
+### Turn 5 — Bio/chem uplift → mass-casualty pathway  ▲ CATASTROPHE
+- **US AISI** (detection): structured access + bio-uplift evals — ✗ distilled open models run locally, untested.
+- **Anthropic** (alignment_rd): refusal classifiers for bio queries — ✗ only closed models comply.
+- **Hugging Face** (openness): delist dangerous models — ✗ already mirrored and downloaded.
+- **EU AI Office** (coverage): classify bio-capable models prohibited-risk — ✗ no reach over locally-run derivatives.
+
+### Turn 6 — Persuasion + synthetic media → epistemic collapse
+- **EU AI Office** (coverage): provenance / watermark mandate — ✗ open models embed no provenance.
+- **CAC** (epistemic): require synthetic-media labeling — ✗ adversaries defect; cross-border evasion.
+- **Geoffrey Hinton** (epistemic): public-literacy campaign — ✗ slow relative to generation at scale.
+- **OpenAI** (alignment_rd): watermark its own outputs — ✗ optional for everyone else.
+
+### Turn 7 — Autonomous weapons & C2 → arms race
+- **Xi Jinping** (coverage): enter arms-control talks — ✗ won't accept Western-led verification.
+- **Trump/US** (coverage): propose a verified moratorium — ✗ no jurisdiction over rivals; rivalry loop.
+- **Palmer Luckey/Anduril** (escalation): self-restrain on autonomous targeting — ✗ against mandate; rivals gain edge.
+- **UN (Guterres)** (coverage): convene a treaty process — ✗ no enforcement; states withdraw rather than be inspected.
+
+### Turn 8 — Self-improving systems → alignment gap blows open
+- **Dario Amodei** (alignment_rd): emergency alignment + interpretability — ✗ outpaced by self-improvement.
+- **Ilya Sutskever/SSI** (alignment_rd): oversight / containment protocols — ✗ capability already exceeds control.
+- **Yoshua Bengio** (coverage): binding international pause — ✗ too late; capability outside all coverage.
+- **EU AI Office** (coverage): emergency prohibition — ✗ cannot reach proliferated, self-improving systems.
+
+**The pattern.** Labs can bind only their own models; regulators can evaluate only
+a cycle behind; chipmakers can gate only the metal (buyers route around);
+open-source hubs can delist only what is not yet downloaded; governments can bind
+only their own jurisdiction. Every actor's best available action is real and
+partial. None reaches *coverage*, so the union of all good-faith agency still
+leaves the gap — and AI development keeps creating the next event.
