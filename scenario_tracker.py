@@ -22,6 +22,7 @@ GS = load("gov_sim_results.json")
 GD = load("gov_deliberation_results.json")
 CN = load("causal_network_results.json")
 DV = load("dev_driven_results.json")
+CO = load("cooperation_results.json")
 
 def pct(x): return f"{x*100:.1f}%" if isinstance(x, (int, float)) else "—"
 
@@ -98,6 +99,15 @@ if DV:
                  "what each actor-agent could do per event; union never reaches coverage",
                  f"{len(DV['rows'])} events x 4 actor actions, each partial",
                  "event_responses.png"))
+if CO:
+    g = CO["grid"]
+    full0 = g["cov1.0_theta0"]["catastrophe"]; full8 = g["cov1.0_theta8"]["catastrophe"]
+    low0 = g["cov0.5_theta0"]["catastrophe"]; low8 = g["cov0.5_theta8"]["catastrophe"]
+    rows.append(("S12 Cooperation under threat", "F cooperation",
+                 "explicit reward U_i; shared AGI threat theta vs coverage; pivotality gates it",
+                 f"full coverage {full0:.2f}->{full8:.2f} as threat rises; "
+                 f"coverage 0.5 flat {low0:.2f}->{low8:.2f} (pivotality 0)",
+                 "cooperation_under_threat.png"))
 
 w("## Master table")
 w()
@@ -195,9 +205,30 @@ if DV:
       "reaches coverage. See `event_responses.png` / `DEV_DRIVEN_SCENARIO.md`.")
     w()
 
+if CO:
+    g = CO["grid"]
+    w("## F — `cooperation.py` (explicit reward; cooperation under a shared threat)")
+    w()
+    w("Each agent maximizes `U_i(r) = rho_i*r - covered*(tau+det*pen)*r - "
+      "theta*phi_i*pivotality_i*r`. A shared existential threat (theta) makes "
+      "cooperation rational, but only where it is pivotal. Sweeping theta x coverage:")
+    w()
+    w("| coverage | pivotality | theta=0 | theta=4 | theta=8 |")
+    w("|---:|---:|---:|---:|---:|")
+    for c in CO["coverages"]:
+        piv = g[f"cov{c}_theta0"]["pivotality"]
+        w(f"| {c} | {piv:.2f} | {g[f'cov{c}_theta0']['catastrophe']:.2f} | "
+          f"{g[f'cov{c}_theta4']['catastrophe']:.2f} | {g[f'cov{c}_theta8']['catastrophe']:.2f} |")
+    w()
+    w("At full coverage a credible threat drives catastrophe toward zero "
+      "(cooperation works); below it, pivotality is 0 so the threat term vanishes "
+      "and the rate is flat — willing, frightened agents still race because "
+      "restraint is futile. See `COOPERATION_MODEL.md`.")
+    w()
+
 w("## The single through-line")
 w()
-w("Across all 11 scenarios and 4 frameworks, the same variable is decisive: "
+w("Across all 12 scenarios and 5 frameworks, the same variable is decisive: "
   "**coverage**. Single instruments and domestic stacks fail because they cannot "
   "reach foreign actors (free-riding); the factor tornado's top movers are all "
   "coverage-eroding and open weights alone pierce the perfect-regime boundary; the "
@@ -227,4 +258,4 @@ print("-" * 100)
 for name, fw, mech, res, fig in rows:
     n, _, label = name.partition(" ")
     print(f"{n:<4}{label:<34}{fw:<20}{res}")
-print(f"\nWrote SCENARIOS.md  ({len(rows)} scenarios across 4 frameworks)")
+print(f"\nWrote SCENARIOS.md  ({len(rows)} scenarios across 5 frameworks)")

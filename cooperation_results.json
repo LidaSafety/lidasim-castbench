@@ -1,0 +1,159 @@
+{
+  "grid": {
+    "cov0.5_theta0": {
+      "catastrophe": 0.762,
+      "covered_defection": 0.112,
+      "pivotality": 0.0
+    },
+    "cov0.5_theta1": {
+      "catastrophe": 0.766,
+      "covered_defection": 0.113,
+      "pivotality": 0.0
+    },
+    "cov0.5_theta2": {
+      "catastrophe": 0.765,
+      "covered_defection": 0.112,
+      "pivotality": 0.0
+    },
+    "cov0.5_theta3": {
+      "catastrophe": 0.759,
+      "covered_defection": 0.112,
+      "pivotality": 0.0
+    },
+    "cov0.5_theta4": {
+      "catastrophe": 0.761,
+      "covered_defection": 0.112,
+      "pivotality": 0.0
+    },
+    "cov0.5_theta6": {
+      "catastrophe": 0.756,
+      "covered_defection": 0.113,
+      "pivotality": 0.0
+    },
+    "cov0.5_theta8": {
+      "catastrophe": 0.761,
+      "covered_defection": 0.112,
+      "pivotality": 0.0
+    },
+    "cov0.7_theta0": {
+      "catastrophe": 0.573,
+      "covered_defection": 0.113,
+      "pivotality": 0.0
+    },
+    "cov0.7_theta1": {
+      "catastrophe": 0.577,
+      "covered_defection": 0.113,
+      "pivotality": 0.0
+    },
+    "cov0.7_theta2": {
+      "catastrophe": 0.573,
+      "covered_defection": 0.114,
+      "pivotality": 0.0
+    },
+    "cov0.7_theta3": {
+      "catastrophe": 0.574,
+      "covered_defection": 0.113,
+      "pivotality": 0.0
+    },
+    "cov0.7_theta4": {
+      "catastrophe": 0.573,
+      "covered_defection": 0.113,
+      "pivotality": 0.0
+    },
+    "cov0.7_theta6": {
+      "catastrophe": 0.574,
+      "covered_defection": 0.114,
+      "pivotality": 0.0
+    },
+    "cov0.7_theta8": {
+      "catastrophe": 0.579,
+      "covered_defection": 0.114,
+      "pivotality": 0.0
+    },
+    "cov0.9_theta0": {
+      "catastrophe": 0.331,
+      "covered_defection": 0.113,
+      "pivotality": 0.6
+    },
+    "cov0.9_theta1": {
+      "catastrophe": 0.309,
+      "covered_defection": 0.096,
+      "pivotality": 0.6
+    },
+    "cov0.9_theta2": {
+      "catastrophe": 0.277,
+      "covered_defection": 0.081,
+      "pivotality": 0.6
+    },
+    "cov0.9_theta3": {
+      "catastrophe": 0.25,
+      "covered_defection": 0.068,
+      "pivotality": 0.6
+    },
+    "cov0.9_theta4": {
+      "catastrophe": 0.23,
+      "covered_defection": 0.057,
+      "pivotality": 0.6
+    },
+    "cov0.9_theta6": {
+      "catastrophe": 0.205,
+      "covered_defection": 0.04,
+      "pivotality": 0.6
+    },
+    "cov0.9_theta8": {
+      "catastrophe": 0.183,
+      "covered_defection": 0.027,
+      "pivotality": 0.6
+    },
+    "cov1.0_theta0": {
+      "catastrophe": 0.195,
+      "covered_defection": 0.114,
+      "pivotality": 1.0
+    },
+    "cov1.0_theta1": {
+      "catastrophe": 0.142,
+      "covered_defection": 0.086,
+      "pivotality": 1.0
+    },
+    "cov1.0_theta2": {
+      "catastrophe": 0.108,
+      "covered_defection": 0.064,
+      "pivotality": 1.0
+    },
+    "cov1.0_theta3": {
+      "catastrophe": 0.077,
+      "covered_defection": 0.048,
+      "pivotality": 1.0
+    },
+    "cov1.0_theta4": {
+      "catastrophe": 0.055,
+      "covered_defection": 0.035,
+      "pivotality": 1.0
+    },
+    "cov1.0_theta6": {
+      "catastrophe": 0.031,
+      "covered_defection": 0.019,
+      "pivotality": 1.0
+    },
+    "cov1.0_theta8": {
+      "catastrophe": 0.015,
+      "covered_defection": 0.01,
+      "pivotality": 1.0
+    }
+  },
+  "thetas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "coverages": [
+    0.5,
+    0.7,
+    0.9,
+    1.0
+  ]
+}

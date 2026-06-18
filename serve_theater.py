@@ -459,6 +459,14 @@ def war_room():
 # Visualization gallery — serves the generated governance-failure figures
 # ---------------------------------------------------------------------------
 _VIZ = [
+    {"file": "cooperation_under_threat.png",
+     "title": "Cooperation under a shared existential threat",
+     "desc": "Explicit agent reward U_i = rho*r - policy*r - theta*phi*pivotality*r. "
+             "A credible AGI/superAI threat (theta) makes cooperation rational and "
+             "prevents catastrophe ONLY at full coverage (0.19->0.02); below it "
+             "pivotality is 0, so the threat changes nothing and willing, frightened "
+             "agents still race. See COOPERATION_MODEL.md.",
+     "gen": "draw_cooperation.py"},
     {"file": "event_responses.png",
      "title": "What each actor-agent could do about each event",
      "desc": "For every AI-development event, the concrete action each actor-agent "
