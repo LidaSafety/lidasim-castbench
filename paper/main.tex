@@ -231,6 +231,35 @@ free-rider problem and by leakage that grows over time. A race-intensity sweep
 confirms the policy is fixed while the incentive it must counter is not:
 catastrophe rises from $78\%$ to $99\%$ as the race heats up.
 
+\subsection{Why a Shared Threat Does Not Rescue Cooperation}
+
+A natural hope is that a sufficiently frightening AGI/superAI threat is a common
+enemy that forces cooperation. We make this precise with each agent's reward.
+Agent $i$ choosing race level $r_i\in[0,1]$ earns
+\begin{equation*}
+U_i(r_i) = \rho_i r_i - c_i(\tau{+}\,d\,p)\,r_i - \theta\,\phi_i\,\pi_i\,r_i,
+\end{equation*}
+where $\rho_i$ is its private pull (capability/market lead), $c_i$ marks coverage
+by the regime, $(\tau,d,p)$ are tax, detection, and penalty, $\theta$ is the
+\emph{salience of the existential threat}, $\phi_i\!\ll\!1$ the share of the global
+catastrophe cost $i$ internalizes (it is externalized onto all of humanity), and
+$\pi_i=\mathrm{clip}(1-\tfrac{1-\text{coverage}}{\gamma},0,1)$ its
+\emph{pivotality}---the probability its restraint changes the outcome. Agent $i$
+cooperates iff $\theta\phi_i\pi_i + c_i(\tau{+}dp)\ge\rho_i$, so raising $\theta$
+does push every agent toward cooperation.
+
+But two terms fail below full coverage. \emph{Externalization}: $\phi_i\!\ll\!1$,
+so even an unbounded cost, thinly spread, need not beat $\rho_i$. \emph{Pivotality
+collapse}: when holdouts outside the regime can cause catastrophe alone,
+$\pi_i\!\to\!0$, and the threat term $\theta\phi_i\pi_i$ vanishes \emph{however
+large $\theta$ is}---restraint buys nothing, so rational agents do not pay for it.
+Sweeping $\theta$ (Appendix, Figure~\ref{fig:coop}) confirms it: at full coverage
+catastrophe falls $0.19\!\to\!0.02$ as the threat becomes credible, but at
+coverage $\le0.7$ the curve is flat ($\approx0.57$ and $0.76$) regardless of
+$\theta$. Cooperation fails not from missing fear but from \emph{futility}: below
+full coverage, restraint is worthless, so agents who would gladly cooperate still
+race.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{governance_failure.png}
@@ -534,6 +563,23 @@ box its private incentive, the red box the causal loop the move feeds. The botto
 panel shows coverage falling as capability and hazard rise to catastrophe---all
 driven by good-faith moves.}
 \label{fig:goodfaith}
+\end{figure*}
+
+\section{Cooperation Under a Shared Threat (Supplementary Figure)}
+
+Figure~\ref{fig:coop} accompanies Section~3.4: raising the existential-threat
+salience $\theta$ prevents catastrophe only at full coverage; below it,
+pivotality is zero and the threat term has no effect.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{cooperation_under_threat.png}
+\caption{Cooperation under a shared existential threat. (A)~Catastrophe vs.\ threat
+salience $\theta$ by coverage: full coverage falls toward zero as the threat
+becomes credible, but coverage $\le0.7$ is flat because pivotality is zero.
+(B)~Covered agents reduce defection under threat only when they are pivotal (high
+coverage). Governance fails though every agent would cooperate.}
+\label{fig:coop}
 \end{figure*}
 
 \end{document}
