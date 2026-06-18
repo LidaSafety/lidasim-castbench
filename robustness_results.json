@@ -1,0 +1,83 @@
+{
+  "T1_extraterritorial": [
+    {
+      "extraterritorial": 0.0,
+      "catastrophe": 0.955,
+      "free_riding": 0.626
+    },
+    {
+      "extraterritorial": 0.2,
+      "catastrophe": 0.951,
+      "free_riding": 0.609
+    },
+    {
+      "extraterritorial": 0.4,
+      "catastrophe": 0.947,
+      "free_riding": 0.59
+    },
+    {
+      "extraterritorial": 0.6,
+      "catastrophe": 0.943,
+      "free_riding": 0.572
+    },
+    {
+      "extraterritorial": 0.8,
+      "catastrophe": 0.938,
+      "free_riding": 0.552
+    },
+    {
+      "extraterritorial": 1.0,
+      "catastrophe": 0.932,
+      "free_riding": 0.534
+    }
+  ],
+  "T2_coverage_x_stringency": [
+    {
+      "coverage": 0.3,
+      "by_penalty": {
+        "0.5": 1.0,
+        "2.0": 0.998,
+        "5.0": 0.981,
+        "12.0": 0.973
+      }
+    },
+    {
+      "coverage": 0.5,
+      "by_penalty": {
+        "0.5": 0.999,
+        "2.0": 0.991,
+        "5.0": 0.908,
+        "12.0": 0.875
+      }
+    },
+    {
+      "coverage": 0.7,
+      "by_penalty": {
+        "0.5": 0.999,
+        "2.0": 0.977,
+        "5.0": 0.738,
+        "12.0": 0.658
+      }
+    },
+    {
+      "coverage": 0.9,
+      "by_penalty": {
+        "0.5": 0.998,
+        "2.0": 0.95,
+        "5.0": 0.423,
+        "12.0": 0.268
+      }
+    },
+    {
+      "coverage": 1.0,
+      "by_penalty": {
+        "0.5": 0.997,
+        "2.0": 0.927,
+        "5.0": 0.192,
+        "12.0": 0.0
+      }
+    }
+  ],
+  "T3_tornado_coverage_share_top10": 10,
+  "base_intl": 0.265
+}

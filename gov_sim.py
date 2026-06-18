@@ -110,6 +110,12 @@ class World:
     # instrument controls these — they show how the SAME policy degrades as the
     # world worsens, across all 7 domains.
     levels: dict = field(default_factory=dict)
+    # STRUCTURAL-ROBUSTNESS knob (neutral=0 reproduces the base sweep EXACTLY).
+    # Relaxes the assumption that uncovered actors are undetectable: with
+    # extraterritorial>0, enforcement (detection+penalty, e.g. secondary
+    # sanctions) reaches an uncovered defector with this probability. Used by
+    # robustness.py to test whether stringency can substitute for coverage.
+    extraterritorial: float = 0.0
 
 
 MECHANISMS = ["enforcement_gap", "free_riding", "evasion", "capture", "racing"]
@@ -407,6 +413,9 @@ def run_condition(world: World, policy: Policy, K: int, generation_key: str):
     eff_coverage = policy.coverage * float(np.clip(1.0 - cov_erosion, 0.0, 1.0))
     # jurisdictional reach: who is bound by the regime AT ALL (fixed/traj).
     within = rng.random((K, M)) < eff_coverage
+    # enforcement reach: covered actors, plus uncovered ones caught extraterritorially
+    # (fixed per trajectory). Neutral when extraterritorial=0 -> reach == within.
+    reach = within | (rng.random((K, M)) < world.extraterritorial)
     captured = rng.random(K) < policy.capture                      # (K,)
     brake_subj = within & (rng.random((K, M)) < policy.brake_coverage)
 
@@ -426,7 +435,7 @@ def run_condition(world: World, policy: Policy, K: int, generation_key: str):
         # evals, audit) improve it.
         det = np.clip(policy.detection - policy.detection_decay * t, 0.0, 1.0)
         det = np.clip(det * np.clip(1.0 - C["detection"], 0.0, 2.0), 0.0, 1.0)
-        det_eff = det * within * (~captured)[:, None]              # (K,M)
+        det_eff = det * reach * (~captured)[:, None]               # (K,M)
         exp_penalty = det_eff * policy.penalty
         leak = float(np.clip(policy.leakage + policy.leakage_drift * t
                              + C["leakage"], 0, 1))

@@ -461,6 +461,48 @@ illustrative. None of these undercut the structural claim, but all caution again
 reading the percentages as forecasts. We release the simulation, factor catalog,
 actor roster, and figure-generation code to support scrutiny and reuse.
 
+\section{Threats to Validity}
+
+We state the strongest objections to this work and what we did about them.
+
+\paragraph{Is the conclusion assumed rather than discovered?} The sharpest
+objection is that ``coverage dominates'' could be definitional---uncovered actors
+are undetectable \emph{by construction}, so of course coverage matters. We test
+this structurally, not just by parameter sweeps. (i)~\emph{Extraterritorial
+enforcement.} We relax the assumption directly: enforcement (detection $+$
+penalty, e.g.\ secondary sanctions) is allowed to reach an uncovered defector with
+probability $e$. Even at $e{=}1.0$ the domestic-stack catastrophe rate falls only
+from $0.955$ to $0.932$: making foreign actors detectable does \emph{not} rescue
+the regime, so the result is not an artifact of undetectability. (ii)~\emph{The
+full coverage\,$\times$\,stringency surface.} Sweeping a probe instrument over a
+$5\times4$ grid, catastrophe varies by $0.97$ across coverage (at maximum
+stringency) but by only $0.03$ across stringency (at minimum coverage). Stringency
+\emph{can} drive catastrophe to zero---but only once coverage is near one
+(penalty~$12$ at coverage~$1.0\rightarrow0.00$; the same penalty at coverage~$0.3
+\rightarrow0.97$). The model genuinely lets stringency matter; coverage gates it.
+The conclusion therefore holds across the structural space, not at a single
+operating point.
+
+\paragraph{What does \emph{not} survive.} We are candid that the 100-factor
+tornado (Model~B) is partly definitional: all ten top movers are factors we routed
+to the coverage mechanism, so the ranking partly restates the routing. We
+therefore rest the coverage claim on the two structural tests above, and treat the
+tornado as descriptive of \emph{our} factor map rather than as independent
+evidence.
+
+\paragraph{Convergence is not corroboration.} The five models agree, but they share
+authorship and priors, so their agreement is not independent replication. We do not
+claim it is; each model is offered as a different \emph{lens} on the same
+mechanism, and only the structural tests above are evidential.
+
+\paragraph{External validity and calibration.} The mechanism magnitudes are
+analyst-set, not fit to data; the LLM-deliberation experiment is small-$n$
+($4$ trajectories, one model) and is reported as a qualitative existence check, not
+a measurement. We therefore present all rates as relative comparisons, and the
+named-actor roster as \emph{role archetypes} with analyst-assigned mandates---not
+as empirical claims about specific individuals. Calibrating one channel to a
+documented historical case is the most important next step.
+
 \section{Conclusion}
 
 Evaluating AI governance by stringency mistakes the problem. A stress test built
