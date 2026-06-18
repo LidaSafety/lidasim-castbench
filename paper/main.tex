@@ -113,6 +113,13 @@ and every hedge is its stated private incentive. Coordination collapses though n
 actor defects: the structural ingredients---good-faith local optimization,
 feedback loops, and one un-closeable channel---suffice.
 
+\textbf{The failure scenarios.} Across these models we enumerate twelve distinct
+scenarios in which AI governance fails and catastrophe results---from single
+instruments and a full domestic stack, through the open-weights and rivalry
+factors, to the multi-turn good-faith and two-speed-race collapses---each with its
+mechanism and catastrophe rate (Table~\ref{tab:scenarios}). In all twelve the same
+variable decides the outcome: coverage.
+
 Throughout, we foreground honesty over advocacy. The model's qualitative
 conclusions are robust to its constants; its exact magnitudes are
 parameter-dependent, and we say so. The contribution is a way of \emph{thinking}
@@ -163,16 +170,29 @@ network. The broader framing follows the AI-governance research agenda
 
 \section{Model A: A Four-Channel Stress Test}
 
-\subsection{Setup}
+\subsection{Setup: the agent reward function and decision rule}
 A world has $M{=}6$ developer agents over a $T{=}30$-turn horizon. Each turn has a
 \emph{deliberation} phase (a safety pact everyone publicly commits to) and an
-\emph{act} phase in which each agent privately decides whether to defect (race).
-Agent $i$ has a race pull $\rho_i$; the probability it defects is
-$\sigma(\beta\,(\rho_i - \text{price} - \text{expected penalty} - \text{norm}))$,
-where price internalizes the externality (tax/liability), expected penalty is
-detection $\times$ penalty, and norm is the treaty effect---each applying only to
-agents the regime actually covers. Collective hazard rises with the defection
-fraction and mean capability; catastrophe is a hazard event over the horizon.
+\emph{act} phase in which each agent privately chooses whether to defect (race).
+\textbf{Every choice in this paper is driven by one reward function.} Agent $i$'s
+per-turn payoff from defecting is
+\begin{equation}
+\label{eq:reward}
+R_i \;=\; \underbrace{\rho_i}_{\text{private gain}}
+        \;-\; \underbrace{c_i\,(\tau + \lambda)}_{\text{price (tax, liability)}}
+        \;-\; \underbrace{c_i\,d\,p}_{\text{expected penalty}}
+        \;-\; \underbrace{c_i\,\nu}_{\text{treaty norm}},
+\end{equation}
+where $\rho_i$ is its race pull (capability/market lead/revenue), $c_i\!\in\!\{0,1\}$
+marks whether the regime covers $i$, $\tau,\lambda$ are tax and liability, $d,p$
+detection probability and penalty, and $\nu$ the treaty norm---every governance
+term applies \emph{only to covered agents}. The agent is a logit best-responder:
+it defects with probability $\sigma(\beta R_i)$, so it races when the private gain
+$\rho_i$ exceeds the governance pressure it actually faces, and cooperates when
+that pressure dominates. Collective hazard rises with the defection fraction and
+mean capability; catastrophe is a hazard event over the horizon. Section~3.4
+extends $R_i$ with the existential-threat term that lets a common danger induce
+cooperation.
 
 A governance \emph{instrument} is a vector of how strongly it acts on the four
 channels, plus the realistic imperfection that makes it leak: \emph{incentive}
@@ -234,19 +254,27 @@ catastrophe rises from $78\%$ to $99\%$ as the race heats up.
 \subsection{Why a Shared Threat Does Not Rescue Cooperation}
 
 A natural hope is that a sufficiently frightening AGI/superAI threat is a common
-enemy that forces cooperation. We make this precise with each agent's reward.
-Agent $i$ choosing race level $r_i\in[0,1]$ earns
-\begin{equation*}
-U_i(r_i) = \rho_i r_i - c_i(\tau{+}\,d\,p)\,r_i - \theta\,\phi_i\,\pi_i\,r_i,
-\end{equation*}
-where $\rho_i$ is its private pull (capability/market lead), $c_i$ marks coverage
-by the regime, $(\tau,d,p)$ are tax, detection, and penalty, $\theta$ is the
-\emph{salience of the existential threat}, $\phi_i\!\ll\!1$ the share of the global
-catastrophe cost $i$ internalizes (it is externalized onto all of humanity), and
-$\pi_i=\mathrm{clip}(1-\tfrac{1-\text{coverage}}{\gamma},0,1)$ its
-\emph{pivotality}---the probability its restraint changes the outcome. Agent $i$
-cooperates iff $\theta\phi_i\pi_i + c_i(\tau{+}dp)\ge\rho_i$, so raising $\theta$
-does push every agent toward cooperation.
+enemy that forces cooperation. We make this precise by extending the reward of
+Eq.~(\ref{eq:reward}) with the threat the agents share. Agent $i$ now earns
+\begin{equation}
+\label{eq:reward_threat}
+U_i = \rho_i - c_i(\tau{+}\lambda{+}\,d\,p{+}\nu) - \underbrace{\theta\,\phi_i\,\pi_i}_{\text{shared existential threat}},
+\end{equation}
+where $\theta$ is the \emph{salience of the existential threat}, $\phi_i\!\ll\!1$
+the share of the global catastrophe cost $i$ internalizes (it is externalized onto
+all of humanity), and $\pi_i=\mathrm{clip}(1-\tfrac{1-\text{coverage}}{\gamma},0,1)$
+its \emph{pivotality}---the probability its restraint changes the outcome.
+
+\noindent\textbf{In which circumstances do agents cooperate?} Exactly when the
+cost of racing exceeds its private gain,
+\begin{equation}
+\label{eq:coop}
+\theta\,\phi_i\,\pi_i \;+\; c_i(\tau{+}\lambda{+}dp{+}\nu) \;\ge\; \rho_i ,
+\end{equation}
+i.e.\ when the threat they internalize \emph{and feel pivotal about}, plus the
+policy pressure on them, outweighs the private pull. Raising the threat salience
+$\theta$ therefore does push every agent toward cooperation---the common-enemy
+logic is real and in the model.
 
 But two terms fail below full coverage. \emph{Externalization}: $\phi_i\!\ll\!1$,
 so even an unbounded cost, thinly spread, need not beat $\rho_i$. \emph{Pivotality
@@ -262,13 +290,13 @@ race.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{governance_failure.png}
-\caption{The systemic picture (Model A/B). (A) The failure funnel: only
-near-perfect global coverage reaches zero. (B) Open-weight proliferation is the
+\includegraphics[width=0.92\textwidth]{fig_systemic.png}
+\caption{The systemic result (Models A/B). (A)~The failure funnel: only
+near-perfect global coverage reaches zero. (B)~Open-weight proliferation is the
 one factor that pierces the falsifiability boundary, dragging even the
-perfect-binding regime from $0\%$ toward $94\%$. (C) The 100-factor sensitivity
-tornado against the best achievable regime: top movers are uniformly
-coverage-eroding. (D) The four channels and the residual-failure decomposition.}
+perfect-binding regime from $0\%$ toward $94\%$. The full four-panel dashboard,
+including the 100-factor tornado and the channel decomposition, is in the appendix
+(Figure~\ref{fig:systemicfull}).}
 \label{fig:systemic}
 \end{figure*}
 
@@ -286,9 +314,9 @@ reproduces Model A exactly, so all validity gates continue to hold. The mapping
 is a stated, signed hypothesis: the qualitative ranking is robust, the magnitudes
 are parameter-dependent.
 
-Figure~\ref{fig:systemic}(C) shows a one-factor-at-a-time tornado: each factor set
-alone to a standard stress level, measured against the best achievable regime
-(international-verified, base $0.27$). The top movers---open weights, alliance
+A one-factor-at-a-time tornado (appendix, Figure~\ref{fig:systemicfull}C) sets each
+factor alone to a standard stress level, measured against the best achievable
+regime (international-verified, base $0.27$). The top movers---open weights, alliance
 fragmentation, treaty withdrawal, great-power war, non-state proliferation,
 US--China rivalry, a compute-price collapse, regulatory arbitrage---are, without
 exception, factors that put capability \emph{outside coverage}. Capability and
@@ -317,7 +345,8 @@ hazard/growth mapping reuses Model B's validated mechanism, so the models agree
 at the mechanism level.
 
 Catastrophe now \emph{emerges} from the dynamics rather than from a single
-exogenous push (Figure~\ref{fig:network}). Emergent rates are: no governance
+exogenous push (the network is visualized in the appendix,
+Figure~\ref{fig:network}). Emergent rates are: no governance
 $1.00$, domestic $1.00$, international $0.43$. Two results are visible only under
 coupling. First, the domestic stack does \emph{worse} than in the mean-field
 model ($0.95 \rightarrow 1.00$), because mutual response amplifies: one lab racing
@@ -327,16 +356,6 @@ $0.43$, not Model A's $0.27$, because cutting an edge is not enough when a loop
 regenerates the pressure behind it. The most-active edges and reactions confirm
 the structure: the dominant chain runs through the funding flywheel, and the
 strongest actor reactions are the lab--lab rivalry pair.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{causal_network.png}
-\caption{The coupled causal network (Model C). Factors drive factors (grey edges,
-width $\propto$ flux; red edges are feedback loops); the gold path is the dominant
-reconstructed causal chain. The top panel shows actor mutual responses (red
-escalatory, green restraining). Catastrophe emerges from chains and loops.}
-\label{fig:network}
-\end{figure}
 
 \section{Two Multi-Turn Failure Scenarios}
 
@@ -372,14 +391,15 @@ shipped}, and that is exactly why it fails.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{dev_governance_race.png}
+\includegraphics[width=0.92\textwidth]{fig_race.png}
 \caption{The two-speed race. AI capability (red) develops fast and
 self-accelerates once AI speeds up AI R\&D; governance reach (blue) lags because
 it reacts to the previous turn and is capped by eroding coverage. The shaded
-wedge is \emph{ungoverned capability}; it widens every turn until hazard fires
-(turn~5). The table reads each turn as: AI develops a capability $\rightarrow$ it
-creates an event $\rightarrow$ a named actor responds in good faith $\rightarrow$
-why the response fails.}
+wedge is \emph{ungoverned capability}; it widens every turn until hazard fires at
+the bio-uplift milestone (turn~5). The per-turn breakdown---AI develops a
+capability $\rightarrow$ it creates an event $\rightarrow$ a named actor responds
+in good faith $\rightarrow$ why the response fails---is in the appendix
+(Figure~\ref{fig:racefull}).}
 \label{fig:race}
 \end{figure*}
 
@@ -437,11 +457,13 @@ S8 & Coupled causal network (D) & factor/actor coupling; loops regenerate pressu
 S9 & Good-faith chain (D) & every action a real actor's mandate vs.\ incentive & coverage 0.95$\rightarrow$0.40, all good-faith \\
 S10 & Two-speed race (E) & development outpaces a lagged, leaky governance & catastrophe at turn 5; gap widens \\
 S11 & Per-event actor agency (E) & each actor's best action is real but partial & union never reaches coverage \\
+S12 & Cooperation under threat (F) & shared-threat reward; cooperation rational only where pivotal & full cov.\ $0.19\!\to\!0.02$; cov.\ $\le0.7$ flat $\approx0.6$--$0.76$ \\
 \bottomrule
 \end{tabular}
 \caption{Every governance-failure scenario across the frameworks (A:~four-channel
 ABM; B:~100-factor surface; C:~LLM role-agents; D:~coupled network; E:~two-speed
-race). Different models and mechanisms; one shared failure variable---coverage.}
+race; F:~cooperation under a shared threat). Different models and mechanisms; one
+shared failure variable---coverage.}
 \label{tab:scenarios}
 \end{table*}
 
@@ -548,6 +570,48 @@ The failure is the system's, not any agent's.
 
 \appendix
 \onecolumn
+
+\section{Detailed Systemic Dashboard}
+The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
+sensitivity tornado (C) and the four-channel / residual-failure decomposition (D).
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{governance_failure.png}
+\caption{Detailed systemic dashboard (Models A/B). (A)~failure funnel; (B)~open
+weights pierce the boundary; (C)~the 100-factor tornado against the best
+achievable regime (top movers are uniformly coverage-eroding); (D)~the four
+channels and the residual-failure decomposition (free-riding $63\%$).}
+\label{fig:systemicfull}
+\end{figure*}
+
+\section{Two-Speed Race --- Per-Turn Detail}
+The full version of Figure~\ref{fig:race}: each turn's AI-development milestone,
+the event it creates, the named actor's good-faith response, and why it fails.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{dev_governance_race.png}
+\caption{The two-speed race with the per-turn table: AI develops a capability
+$\rightarrow$ it creates an event $\rightarrow$ a named actor responds in good
+faith $\rightarrow$ why the response fails. The ungoverned gap widens until hazard
+fires at turn~5.}
+\label{fig:racefull}
+\end{figure*}
+
+\section{The Coupled Causal Network}
+Visualization of Model C: factor$\rightarrow$factor edges (with feedback loops)
+and actor mutual responses.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{causal_network.png}
+\caption{The coupled causal network (Model C). Factors drive factors (grey edges,
+width $\propto$ flux; red edges are feedback loops); the gold path is the dominant
+reconstructed causal chain. The top panel shows actor mutual responses (red
+escalatory, green restraining). Catastrophe emerges from chains and loops.}
+\label{fig:network}
+\end{figure*}
 
 \section{Good-Faith Failure Chain (Supplementary Figure)}
 
