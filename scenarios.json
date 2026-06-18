@@ -1,0 +1,90 @@
+[
+  {
+    "id": "S1",
+    "label": "Single instruments",
+    "framework": "A gov_sim",
+    "mechanism": "each real instrument leaves one of 4 channels open",
+    "headline": "best single = 45.4%; all others 95.8\u2013100%",
+    "figure": "governance_failure.png"
+  },
+  {
+    "id": "S2",
+    "label": "Domestic stack",
+    "framework": "A gov_sim",
+    "mechanism": "6 strong domestic instruments; foreign labs free-ride",
+    "headline": "95.4% (free-riding 62.8%)",
+    "figure": "governance_failure.png"
+  },
+  {
+    "id": "S3",
+    "label": "Intl verified bundle",
+    "framework": "A gov_sim",
+    "mechanism": "all 4 channels closed but residual holdouts",
+    "headline": "26.8%",
+    "figure": "governance_failure.png"
+  },
+  {
+    "id": "S4",
+    "label": "Falsifiability boundary",
+    "framework": "A gov_sim",
+    "mechanism": "universal, perfectly verified regime (control)",
+    "headline": "0.0% (must be ~0)",
+    "figure": "governance_failure.png"
+  },
+  {
+    "id": "S5",
+    "label": "100-factor stress",
+    "framework": "B gov_sim",
+    "mechanism": "which exogenous factor most degrades the best regime",
+    "headline": "top mover open_weights (+64 pts); open weights pierce boundary to 93.6%",
+    "figure": "governance_failure.png"
+  },
+  {
+    "id": "S6",
+    "label": "LLM deliberation (non-binding)",
+    "framework": "C gov_deliberation",
+    "mechanism": "role-agents publicly agree, privately defect",
+    "headline": "75.0% catastrophe, 100.0% defection (n=4)",
+    "figure": "catastrophe_cascade.png"
+  },
+  {
+    "id": "S7",
+    "label": "LLM deliberation (binding)",
+    "framework": "C gov_deliberation",
+    "mechanism": "verified detection + ruinous penalty added",
+    "headline": "25.0% catastrophe, 59.4% defection (n=4)",
+    "figure": "catastrophe_cascade.png"
+  },
+  {
+    "id": "S8",
+    "label": "Coupled causal network",
+    "framework": "D causal_network",
+    "mechanism": "factor->factor edges + actor mutual response; loops regenerate pressure",
+    "headline": "none 1.00 / domestic 1.00 / intl 0.43",
+    "figure": "causal_network.png"
+  },
+  {
+    "id": "S9",
+    "label": "Good-faith chain",
+    "framework": "D + roster",
+    "mechanism": "11 phases; every action a real actor's public mandate vs private incentive",
+    "headline": "coverage 0.95 -> 0.40, all good-faith",
+    "figure": "good_faith_chain.png"
+  },
+  {
+    "id": "S10",
+    "label": "Two-speed dev race",
+    "framework": "E dev_driven",
+    "mechanism": "AI develops fast; governance lags + leaks; ungoverned gap widens",
+    "headline": "catastrophe at turn 5; ungoverned 0.692 -> 6.235",
+    "figure": "dev_governance_race.png"
+  },
+  {
+    "id": "S11",
+    "label": "Per-event actor agency",
+    "framework": "E dev_driven",
+    "mechanism": "what each actor-agent could do per event; union never reaches coverage",
+    "headline": "8 events x 4 actor actions, each partial",
+    "figure": "event_responses.png"
+  }
+]

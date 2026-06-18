@@ -568,9 +568,90 @@ def gallery():
       <a href="/">⬢ THEATER (live causal dashboard)</a>
       <a href="/actors">⚔ War Room (actor risk)</a>
       <a href="/gallery">🖼 Gallery (this page)</a>
+      <a href="/scenarios">📋 Scenario tracker</a>
     </div>
   </header>
   <main>{''.join(cards)}</main>
+</body></html>"""
+    resp = app.make_response(html)
+    resp.headers["Content-Type"] = "text/html; charset=utf-8"
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.get("/scenarios")
+def scenarios():
+    """Consolidated index of all governance-failure scenarios (from the tracker),
+    each linked to its figure. Reads scenarios.json (written by scenario_tracker.py)."""
+    p = HERE / "scenarios.json"
+    try:
+        scen = json.loads(p.read_text()) if p.exists() else []
+    except Exception:
+        scen = []
+    fw_colors = {"A": "#2980b9", "B": "#16a085", "C": "#8e44ad",
+                 "D": "#c0392b", "E": "#e67e22"}
+    rows = []
+    seen_fw = set()
+    for s in scen:
+        fwkey = s["framework"].split()[0]
+        col = fw_colors.get(fwkey, "#7f8c8d")
+        fig = s.get("figure", "")
+        thumb = (f'<a href="/viz/{fig}" target="_blank">'
+                 f'<img src="/viz/{fig}" alt="{fig}"/></a>') if fig else ""
+        rows.append(f"""
+      <tr>
+        <td class="id">{s['id']}</td>
+        <td><b>{s['label']}</b><div class="mech">{s['mechanism']}</div></td>
+        <td><span class="fw" style="background:{col}">{s['framework']}</span></td>
+        <td class="hl">{s['headline']}</td>
+        <td class="thumb">{thumb}</td>
+      </tr>""")
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CastBench — Scenario tracker</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ margin:0; background:#0e1116; color:#e6e6e6;
+         font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; }}
+  header {{ padding:20px 28px; border-bottom:1px solid #232a33; position:sticky;
+            top:0; background:#0e1116ee; backdrop-filter:blur(6px); }}
+  header h1 {{ margin:0 0 4px; font-size:20px; }}
+  header .nav a {{ color:#5da9f0; margin-right:16px; text-decoration:none; font-size:13px; }}
+  header .nav a:hover {{ text-decoration:underline; }}
+  main {{ max-width:1280px; margin:0 auto; padding:22px 28px 80px; }}
+  p.lead {{ color:#9aa7b4; }}
+  table {{ width:100%; border-collapse:collapse; }}
+  th, td {{ text-align:left; padding:12px 12px; border-bottom:1px solid #232a33;
+            vertical-align:top; }}
+  th {{ color:#9aa7b4; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }}
+  td.id {{ color:#6b7682; font-weight:bold; white-space:nowrap; }}
+  .mech {{ color:#8a949e; font-size:12px; margin-top:3px; max-width:34ch; }}
+  .fw {{ color:#fff; padding:2px 8px; border-radius:10px; font-size:11px; white-space:nowrap; }}
+  td.hl {{ font-size:13px; max-width:30ch; }}
+  td.thumb img {{ width:190px; border-radius:6px; border:1px solid #232a33; background:#fff; }}
+  code {{ background:#161b22; padding:2px 6px; border-radius:5px; }}
+</style></head><body>
+  <header>
+    <h1>CastBench — Governance-failure scenario tracker</h1>
+    <div class="nav">
+      <a href="/">⬢ THEATER</a>
+      <a href="/actors">⚔ War Room</a>
+      <a href="/gallery">🖼 Gallery</a>
+      <a href="/scenarios">📋 Scenario tracker (this page)</a>
+    </div>
+  </header>
+  <main>
+    <p class="lead">{len(scen)} governance-failure scenarios across 4 frameworks,
+    pulled live from each model's result file. The decisive variable in every one
+    is <b>coverage</b>: catastrophe is preventable (global binding = 0%), but every
+    achievable regime leaves capability outside coverage. Regenerate with
+    <code>python3 scenario_tracker.py</code>.</p>
+    <table>
+      <tr><th>#</th><th>Scenario / mechanism</th><th>Framework</th>
+          <th>Headline result</th><th>Figure</th></tr>
+      {''.join(rows)}
+    </table>
+  </main>
 </body></html>"""
     resp = app.make_response(html)
     resp.headers["Content-Type"] = "text/html; charset=utf-8"

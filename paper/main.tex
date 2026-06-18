@@ -118,6 +118,17 @@ conclusions are robust to its constants; its exact magnitudes are
 parameter-dependent, and we say so. The contribution is a way of \emph{thinking}
 about why governance leaks, supported by a reproducible simulation.
 
+\paragraph{Relevance to the AI Alignment track.} This paper is squarely a
+contribution on \emph{transparent governance frameworks, economic incentives,
+institutional accountability, and pluralistic coordination methods}. It provides
+a falsifiable, reproducible evaluation tool for governance regimes (catastrophe is
+preventable by construction, so a regime's failure is a measured signal), and it
+isolates the conditions under which shared evaluation standards and international
+cooperation succeed or fail---precisely the ``conflicting human values'' and
+``international cooperation through shared evaluation standards'' the track calls
+for. We release the simulator, the 100-factor catalog, the actor roster, and all
+figure-generation code as practical, reusable evaluation tooling.
+
 \section{Related Work}
 
 \paragraph{LLM social simulations.} Generative agent-based modeling
@@ -383,6 +394,38 @@ driven by good-faith moves.}
 
 \section{Discussion}
 
+Table~\ref{tab:scenarios} consolidates the failure scenarios our frameworks
+produce. They span four models and very different mechanisms---instrument
+analysis, a 100-factor sensitivity surface, LLM role-agents, a coupled
+factor/actor network, and a development-driven race---yet every one fails through
+the same variable.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llp{6.2cm}l}
+\toprule
+\# & Scenario & Mechanism & Headline result \\
+\midrule
+S1 & Single instruments (A) & each real instrument leaves one of four channels open & best single 45.4\%; others 95.8--100\% \\
+S2 & Domestic stack (A) & six strong domestic instruments; foreign labs free-ride & 95.4\% (free-riding 63\%) \\
+S3 & Intl. verified bundle (A) & all four channels closed but residual holdouts & 26.8\% \\
+S4 & Falsifiability boundary (A) & universal, perfectly verified regime (control) & 0.0\% \\
+S5 & 100-factor stress (B) & which exogenous factor most degrades the best regime & open weights $+64$ pts; pierce boundary to 94\% \\
+S6 & LLM deliberation, non-binding (C) & role-agents publicly agree, privately defect & 75\% catastrophe, 100\% defection \\
+S7 & LLM deliberation, binding (C) & verified detection + ruinous penalty added & 25\% catastrophe, 59\% defection \\
+S8 & Coupled causal network (D) & factor/actor coupling; loops regenerate pressure & none 1.00 / domestic 1.00 / intl. 0.43 \\
+S9 & Good-faith chain (D) & every action a real actor's mandate vs. incentive & coverage 0.95$\rightarrow$0.40, all good-faith \\
+S10 & Two-speed race (E) & development outpaces a lagged, leaky governance & catastrophe at turn 5; gap widens monotonically \\
+S11 & Per-event actor agency (E) & each actor's best action is real but partial & union never reaches coverage \\
+\bottomrule
+\end{tabular}
+\caption{Every governance-failure scenario across the frameworks (A:~four-channel
+ABM; B:~100-factor surface; C:~LLM role-agents; D:~coupled network; E:~two-speed
+race). Different models and mechanisms; one shared failure variable---coverage.}
+\label{tab:scenarios}
+\end{table*}
+
 \paragraph{What would change it.} Per the model, the cure is not more sincerity or
 more stringency---both are present in the good-faith scenario and neither
 suffices. The two things that close the gap are exactly the two the good-faith
@@ -391,12 +434,30 @@ path never delivers: compliance that is \emph{not} conditioned on rivals
 capability. Both keep capability \emph{inside} coverage. Absent them, the loops
 win.
 
-\paragraph{Coverage as the master variable.} Across all three models the same
-variable is decisive. In Model A it is the dominant residual mechanism
+\paragraph{Coverage as the master variable.} Across every scenario in
+Table~\ref{tab:scenarios} the same variable is decisive. In Model A it is the
+dominant residual mechanism
 (free-riding); in Model B every top tornado mover is coverage-eroding and open
 weights alone pierce the boundary; in Model C the coverage-collapsing phases are
 the ones that make catastrophe inevitable. Stringency is a second-order knob once
 coverage is below one.
+
+\paragraph{Robustness.} The qualitative conclusions do not depend on fine-tuned
+constants. Three checks support this. First, \emph{key-invariance} (V1): across
+independent random seeds the catastrophe-rate spread stays below $0.05$, so the
+ordering of regimes is not an artifact of a particular draw. Second, the
+\emph{race-intensity sweep} moves the domestic-stack rate over $78\%$--$99\%$ as
+the competitive pressure varies across its full plausible range, yet the policy
+ranking and the dominance of the coverage mechanism are preserved throughout---
+the levels move, the conclusion does not. Third, the \emph{100-factor tornado} is
+itself a global one-at-a-time sensitivity analysis: every factor that materially
+degrades the best achievable regime is coverage-eroding, and the result holds
+whether a factor is pushed through capability, economics, geopolitics, or
+governance. The boundary conditions are the strongest evidence: the universal,
+verified regime is $0.0\%$ and no-governance is $100\%$ under all seeds, so the
+model is neither rigged to fail nor to succeed. What \emph{is}
+parameter-dependent is the exact percentage attached to any realistic regime;
+we report those as relative comparisons, not forecasts.
 
 \section{Limitations}
 
