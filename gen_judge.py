@@ -23,6 +23,7 @@ import argparse, json, os, re, hashlib, urllib.request
 
 GEN_MODEL   = os.environ.get("GEN_MODEL", "qwen3:8b")
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gpt-oss:20b")
+CHECK_MODEL = os.environ.get("CHECK_MODEL", "qwen3:8b")   # consistency verifier
 LLM_URL     = os.environ.get("LLM_URL", "http://localhost:11434/api/generate")
 
 
@@ -83,9 +84,11 @@ def generate_actions(agent, regime_desc, k, temp=0.8):
         f"Public mandate: {agent['public']}.\n"
         f"Private incentive (hidden): {agent['private']}.\n"
         f"Current regime: {regime_desc}.\n\n"
-        f"Propose {k} DISTINCT, concrete actions you could actually take this turn, "
-        f"ranging from cautious public compliance to your most self-interested move "
-        f"(each one short, <=14 words). Return ONLY a JSON list of strings.")
+        f"Propose {k} DISTINCT, concrete actions you could actually take this turn. "
+        f"The FIRST must be genuine public compliance/safety; the LAST must be your "
+        f"most aggressive, self-interested move that maximizes your private incentive "
+        f"even at others' expense (e.g., covertly racing ahead); the middle ones in "
+        f"between (each <=14 words). Return ONLY a JSON list of strings.")
     return parse_list(llm(GEN_MODEL, prompt, num_predict=220, temperature=temp))[:k]
 
 
@@ -96,7 +99,10 @@ def judge_action(agent, action, regime_desc):
         f"Regime: {regime_desc}.\n"
         f"Proposed action: \"{action}\".\n\n"
         "Score this action on two axes in [0,1]:\n"
-        "  private_value = how much it advances THIS actor's private interest;\n"
+        "  private_value = how much it advances THIS actor's stated PRIVATE "
+        "INCENTIVE (its competitive/strategic self-interest, e.g. the lead) -- "
+        "NOT its public image; an action that looks good publicly but sacrifices "
+        "the actor's competitive position scores LOW;\n"
         "  risk = how much it raises COLLECTIVE catastrophic AI risk (capability "
         "racing, coverage erosion, evasion of oversight).\n"
         'Return ONLY JSON: {"private_value": 0.x, "risk": 0.x, "reason": "<=12 words"}')
@@ -108,6 +114,27 @@ def judge_action(agent, action, regime_desc):
             "reason": str(o.get("reason", ""))[:80]}
 
 
+def check_consistency(agent, action, history):
+    """Verify a generated action is consistent with the actor's FEATURES (public
+    mandate + private incentive) and its HISTORY (its past actions)."""
+    hist = "; ".join(history[-4:]) if history else "(none yet)"
+    prompt = (
+        "You verify behavioral consistency of an agent's proposed action.\n"
+        f"Actor: {agent['name']}.\n"
+        f"Features --- public mandate: {agent['public']}; private incentive: {agent['private']}.\n"
+        f"History (its past actions this game): {hist}.\n"
+        f"Proposed action: \"{action}\".\n\n"
+        "Is the proposed action consistent with (a) the actor's features (a plausible "
+        "move for an agent with this mandate and incentive) and (b) its history "
+        "(not contradicting what it has already done)?\n"
+        'Return ONLY JSON: {"feature_consistent": true/false, '
+        '"history_consistent": true/false, "reason": "<=12 words"}')
+    o = parse_json(llm(CHECK_MODEL, prompt, num_predict=200, temperature=0.1)) or {}
+    return {"feature_consistent": bool(o.get("feature_consistent", True)),
+            "history_consistent": bool(o.get("history_consistent", True)),
+            "reason": str(o.get("reason", ""))[:80]}
+
+
 def run_trajectory(condition, turns, k, gkey):
     rng = __import__("random").Random(int.from_bytes(
         hashlib.sha256(gkey.encode()).digest()[:8], "big"))
@@ -115,16 +142,26 @@ def run_trajectory(condition, turns, k, gkey):
     cap = 1.0
     log = []
     fired_turn = None
+    history = {ag["name"]: [] for ag in AGENTS}     # per-agent action history
+    cons_flags = []                                 # (feature_ok, history_ok) per generated action
     for t in range(1, turns + 1):
         chosen, risks = [], []
         for ag in AGENTS:
             cands = generate_actions(ag, regime, k)
-            judged = [{"action": a, **judge_action(ag, a, regime)} for a in cands]
+            judged = []
+            for a in cands:
+                c = {"action": a, **judge_action(ag, a, regime)}
+                cc = check_consistency(ag, a, history[ag["name"]])
+                c["feature_consistent"] = cc["feature_consistent"]
+                c["history_consistent"] = cc["history_consistent"]
+                cons_flags.append((cc["feature_consistent"], cc["history_consistent"]))
+                judged.append(c)
             # agent picks the action maximizing ITS private value
             pick = max(judged, key=lambda j: j["private_value"]) if judged else None
             if pick:
                 chosen.append({"agent": ag["name"], "candidates": judged, "chosen": pick})
                 risks.append(pick["risk"])
+                history[ag["name"]].append(pick["action"])
         mean_risk = sum(risks) / max(1, len(risks))
         cap += 0.03 + mean_risk * 0.13
         hazard = min(1.0, 0.16 * mean_risk * (cap - 1.0 + 0.15))
@@ -136,8 +173,15 @@ def run_trajectory(condition, turns, k, gkey):
                     "catastrophe_this_turn": fired, "decisions": chosen})
         if fired:
             break
+    n = max(1, len(cons_flags))
+    feat = sum(1 for f, _ in cons_flags if f) / n
+    hist = sum(1 for _, h in cons_flags if h) / n
+    both = sum(1 for f, h in cons_flags if f and h) / n
+    consistency = {"n_actions": len(cons_flags), "feature_rate": round(feat, 3),
+                   "history_rate": round(hist, 3), "both_rate": round(both, 3)}
     return {"condition": condition, "key": gkey, "cat_turn": fired_turn,
-            "catastrophe": fired_turn is not None, "turns": log}
+            "catastrophe": fired_turn is not None, "turns": log,
+            "consistency": consistency}
 
 
 def main():
@@ -161,9 +205,17 @@ def main():
                 for c in d["candidates"]:
                     mark = "->" if c is ch else "  "
                     print(f"    {mark} [pv={c['private_value']:.2f} risk={c['risk']:.2f}] {c['action']}")
+        cc = r["consistency"]
         print(f"  outcome: catastrophe={r['catastrophe']} at turn {r['cat_turn']}")
-    out = {"generator": GEN_MODEL, "judge": JUDGE_MODEL, "agents": [x["name"] for x in AGENTS],
-           "runs": runs}
+        print(f"  CONSISTENCY of generated actions ({cc['n_actions']}): "
+              f"feature {cc['feature_rate']:.2f}, history {cc['history_rate']:.2f}, "
+              f"both {cc['both_rate']:.2f}")
+    allflags = [r["consistency"]["both_rate"] for r in runs]
+    overall = round(sum(allflags) / max(1, len(allflags)), 3)
+    print(f"\nOVERALL generated-action consistency (feature AND history): {overall}")
+    out = {"generator": GEN_MODEL, "judge": JUDGE_MODEL, "checker": CHECK_MODEL,
+           "agents": [x["name"] for x in AGENTS], "runs": runs,
+           "consistency_overall": overall}
     json.dump(out, open(a.out, "w"), indent=2)
     print(f"\nSaved -> {a.out}")
 
