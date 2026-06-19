@@ -12,13 +12,18 @@ R = D["results"]
 RED, GRN = "#c0392b", "#27ae60"
 plt.rcParams.update({"font.size": 13, "font.family": "DejaVu Sans"})
 
+import numpy as np
 fig, (ax, axc, ax2) = plt.subplots(1, 3, figsize=(16, 4.4))
 col = {"nonbinding": RED, "binding": GRN}
+def band(axis, r, key, c):
+    m = np.array(r[key + "_mean"]); s = np.array(r[key + "_std"]); x = np.arange(len(m))
+    axis.plot(x, m, color=c, lw=2.4, label=r["condition"])
+    axis.fill_between(x, m - s, m + s, color=c, alpha=0.18, linewidth=0)
 for cond, r in R.items():
     c = col.get(cond, "#2563c9")
-    ax.plot(r["defection_curve"], color=c, lw=2.6, label=cond)
-    axc.plot(r["consistency_curve"], color=c, lw=2.6, label=cond)
-    ax2.plot(r["theta_curve"], color=c, lw=2.6, label=cond)
+    band(ax, r, "defection_curve", c)
+    band(axc, r, "consistency_curve", c)
+    band(ax2, r, "theta_curve", c)
 ax.set_xlabel("RL training episode")
 ax.set_ylabel("defection (mean chosen-action risk)")
 ax.set_title("(A) Agents LEARN to defect / cooperate", fontsize=12, loc="left")

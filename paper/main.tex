@@ -377,12 +377,12 @@ verifier), and each agent
 updates $\theta_i$ by \textsc{reinforce} to maximize $\mathbf{E}_{a\sim\pi_i}[R_i(a)]$.
 The gate keeps the learned policy's generated actions consistent across training
 (Figure~\ref{fig:rl}B).
-The learned outcome mirrors the analytic one (Figure~\ref{fig:rl}): the regime sets
-the learned defection level---chosen-action risk settles near $0.53$ under
-non-binding versus $\approx0.20$ under binding, where the penalty flips the
-gradient---while the consistency gate holds the chosen actions in-character
-throughout training (consistency $\approx0.8$, Figure~\ref{fig:rl}B), so the policy
-improves value without drifting to incoherent actions. The defection mechanic is
+The learned outcome mirrors the analytic one (Figure~\ref{fig:rl}, mean$\pm$std over
+$12$ seeds): the regime sets the learned defection level---chosen-action risk
+settles at $0.57\pm0.01$ under non-binding versus $0.22\pm0.01$ under binding, where
+the penalty flips the gradient---while the consistency gate holds the chosen actions
+in-character throughout training (consistency $\approx0.83$, Figure~\ref{fig:rl}B),
+so the policy improves value without drifting to incoherent actions. The defection mechanic is
 thus not an artifact of the scalar reward; it emerges from generated actions, an
 external reward model, and an RL objective. This
 instantiation underlies the LLM-deliberation results (Table~\ref{tab:scenarios},
@@ -445,9 +445,9 @@ is the catastrophe rate over the horizon; for the domestic stack we additionally
 decompose the residual into free-riding, evasion (leakage), enforcement-gap, and
 racing. The cooperation study (Sec.~\ref{sec:coop}) sweeps the threat salience
 $\theta$ against coverage. Reported agent-based rates are stable across the three
-seeds---the catastrophe-rate spread is below $0.05$ (gate V1)---so we report means;
-the LLM-judge and RL studies use a single generator/judge pair and are reported as
-relative, qualitative results.
+seeds---the catastrophe-rate spread is below $0.05$ (gate V1)---so we report means. The
+LLM generator/judge pair is single (those results are relative/qualitative), while
+the RL curves are averaged over $12$ random seeds (bands in Figure~\ref{fig:rl}).
 
 \subsection{Validity gates}
 The design is falsifiable by construction. We require: (V1) key-invariance, with
@@ -795,10 +795,12 @@ non-binding, cooperation under binding.
 \begin{figure*}[h]
 \centering
 \includegraphics[width=0.86\textwidth]{rl_learning.png}
-\caption{RL over LLM-generated, LLM-judged actions. (A)~rolling catastrophe rate
-vs.\ training episode; (B)~the learned mean policy parameter $\theta$. The actor is
-the generator's action policy, the reward model is the separate judge LLM, and the
-update is \textsc{reinforce} on the private return.}
+\caption{RL over LLM-generated, LLM-judged actions (mean$\pm$std over $12$ seeds).
+(A)~defection level (mean chosen-action risk): non-binding learns to defect,
+binding to cooperate; (B)~consistency of the chosen action stays $\approx0.83$
+throughout (the consistency-gated reward keeps actions in-character); (C)~the
+learned policy parameter $\theta$. Actor = the generator's action policy; reward
+model = the separate judge LLM; update = \textsc{reinforce} on the private return.}
 \label{fig:rl}
 \end{figure*}
 

@@ -84,20 +84,33 @@ def train(pool, condition, episodes=400, T=6, alpha=0.15, penalty=3.0,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episodes", type=int, default=400)
+    ap.add_argument("--seeds", type=int, default=8)
     ap.add_argument("--out", default="gen_judge_rl_results.json")
     a = ap.parse_args()
     pools, gen, judge = judged_pools()
-    print(f"RL over LLM-generated, LLM-judged actions  (generator={gen}, judge={judge})")
+    print(f"RL over LLM-generated, LLM-judged actions  (generator={gen}, judge={judge}; "
+          f"{a.seeds} seeds)")
     res = {}
     for cond in ("nonbinding", "binding"):
         if cond not in pools:
             continue
-        r = train(pools[cond], cond, episodes=a.episodes)
-        res[cond] = r
-        print(f"  {cond:<11} defection {r['defection_curve'][0]:.2f}->{r['final_defection']:.2f}   "
-              f"consistency {r['consistency_curve'][0]:.2f}->{r['final_consistency']:.2f}   "
-              f"theta {r['theta_curve'][0]:.2f}->{r['final_theta']:.2f}")
-    json.dump({"generator": gen, "judge": judge, "results": res},
+        runs = [train(pools[cond], cond, episodes=a.episodes, seed=s)
+                for s in range(a.seeds)]
+        agg = {"condition": cond, "episodes": a.episodes, "seeds": a.seeds}
+        for key in ("defection_curve", "consistency_curve", "theta_curve", "catastrophe_curve"):
+            m = np.array([r[key] for r in runs])
+            agg[key + "_mean"] = m.mean(0).round(4).tolist()
+            agg[key + "_std"] = m.std(0).round(4).tolist()
+        tail = lambda k: float(np.mean([r[k][-50:] for r in runs]))
+        ts = lambda k: float(np.std([np.mean(r[k][-50:]) for r in runs]))
+        agg["final_defection"] = round(tail("defection_curve"), 3)
+        agg["final_defection_std"] = round(ts("defection_curve"), 3)
+        agg["final_consistency"] = round(tail("consistency_curve"), 3)
+        res[cond] = agg
+        print(f"  {cond:<11} defection -> {agg['final_defection']:.2f}"
+              f"+-{agg['final_defection_std']:.2f}   "
+              f"consistency -> {agg['final_consistency']:.2f}  (mean of {a.seeds} seeds)")
+    json.dump({"generator": gen, "judge": judge, "seeds": a.seeds, "results": res},
               open(a.out, "w"), indent=2)
     print(f"Saved -> {a.out}")
     print("\nReading: under non-binding, agents LEARN (theta grows) to select the "
