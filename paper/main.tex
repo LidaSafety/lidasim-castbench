@@ -170,18 +170,29 @@ network. The broader framing follows the AI-governance research agenda
 
 \section{Model A: A Four-Channel Stress Test}
 
-\subsection{Setup: the agent reward function and decision rule}
-A world has $M{=}6$ developer agents over a $T{=}30$-turn horizon. Each turn has a
-\emph{deliberation} phase (a safety pact everyone publicly commits to) and an
-\emph{act} phase in which each agent privately chooses whether to defect (race).
+\subsection{Problem formulation}
+We model AI governance as a finite-horizon stochastic game
+\begin{equation*}
+\mathcal{G} = \langle\, N,\; S,\; \{A_i\}_{i\in N},\; P,\; \{R_i\}_{i\in N},\; T \,\rangle,
+\end{equation*}
+with $N$ developer agents ($|N|{=}M{=}6$); global state $s_t\in S$ comprising each
+agent's capability, the coverage mask $\{c_i\}$, and the exogenous factor levels;
+action $a_i\in A_i=[0,1]$, the agent's \emph{race level} $r_i$ ($0$ = comply, $1$ =
+full race); stochastic transition $P$ (capability growth plus a hazard draw that
+can terminate the episode in catastrophe); per-agent reward $R_i$ (Eq.~\ref{eq:reward});
+and horizon $T{=}30$ turns. Table~\ref{tab:notation} lists every symbol. Unlike a
+Dec-POMDP for control, the object of study is not an optimal joint policy but the
+\emph{equilibrium behavior of self-interested agents under a governance regime}---and
+whether that regime drives the catastrophe rate to zero.
+
+Each turn has a \emph{deliberation} phase (a safety pact everyone publicly commits
+to) and an \emph{act} phase in which each agent privately chooses its race level.
 \textbf{Every choice in this paper is driven by one reward function.} Agent $i$'s
 per-turn payoff from defecting is
 \begin{equation}
 \label{eq:reward}
 R_i \;=\; \underbrace{\rho_i}_{\text{private gain}}
-        \;-\; \underbrace{c_i\,(\tau + \lambda)}_{\text{price (tax, liability)}}
-        \;-\; \underbrace{c_i\,d\,p}_{\text{expected penalty}}
-        \;-\; \underbrace{c_i\,\nu}_{\text{treaty norm}},
+        \;-\; \underbrace{c_i\,(\tau + \lambda + d\,p + \nu)}_{\text{governance pressure (covered agents only)}},
 \end{equation}
 where $\rho_i$ is its race pull (capability/market lead/revenue), $c_i\!\in\!\{0,1\}$
 marks whether the regime covers $i$, $\tau,\lambda$ are tax and liability, $d,p$
@@ -200,6 +211,43 @@ channels, plus the realistic imperfection that makes it leak: \emph{incentive}
 capture and efficiency drift), \emph{coverage} (jurisdictional reach; foreign
 actors free-ride), and \emph{capability} (compute caps/export controls; subject
 to leakage that grows over time).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{4.2cm} p{2.1cm}@{}}
+\toprule
+Symbol & Meaning & Range \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Agents \& parameters}}\\
+$M$ & developer agents (labs / nation-states) & $6$ \\
+$\rho_i$ & private race pull (capability, market lead, revenue) & heterog. \\
+$\phi_i$ & share of the global catastrophe cost $i$ internalizes & $\ll 1$ \\
+$c_i$ & agent $i$ is covered by the regime & $\{0,1\}$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Actions} (chosen each turn to maximize $R_i$, Eq.~\ref{eq:reward})}\\
+$r_i$ & race level ($0$=comply/safe pace, $1$=full race) & $[0,1]$ \\
+$\mathrm{defect}_i$ & races this turn & $\sim\!\sigma(\beta R_i)$ \\
+$\mathrm{evade}_i$ & a defector evades the capability brake & $\{0,1\}$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{State} (evolves over $T{=}30$ turns)}\\
+$\mathrm{cap}(t)$ & collective capability & grows w/ defection \\
+$\text{coverage}$ & fraction of agents bound by the regime & $[0,1]$ \\
+$\pi_i$ & pivotality: P($i$'s restraint changes outcome) & $[0,1]$ \\
+$H(t)$ & per-turn hazard (catastrophe probability) & $\propto$ defect$\times$cap \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Governance \& threat levers}}\\
+$\tau,\lambda$ & tax, liability (price) & $\ge 0$ \\
+$d,p$ & detection probability, penalty & $d\!\in\![0,1]$ \\
+$\nu$ & treaty norm & $\ge 0$ \\
+$\theta$ & salience of the existential AGI/superAI threat & $\ge 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Model components: the agents, their action space, the state variables,
+and the governance/threat levers. All choices are driven by the reward $R_i$
+(Eq.~\ref{eq:reward}); Section~3.4 adds the threat term.}
+\label{tab:notation}
+\end{table}
 
 \subsection{Validity gates}
 The design is falsifiable by construction. We require: (V1) key-invariance, with
@@ -645,5 +693,65 @@ becomes credible, but coverage $\le0.7$ is flat because pivotality is zero.
 coverage). Governance fails though every agent would cooperate.}
 \label{fig:coop}
 \end{figure*}
+
+\section{Actors and Agent Roster}
+
+\textbf{Actor types.} The 87-actor roster is organized into six declared types,
+each acting through a characteristic governance lever:
+(1)~\emph{individuals (humans)}---heads of state, lab CEOs, scientists, central
+bankers; (2)~\emph{companies}---frontier AI labs, chipmakers, lithography, and
+open-weight releasers; (3)~\emph{governments}---national executives and state
+agencies; (4)~\emph{regulators / governance bodies}---domestic and international
+safety institutes and standards bodies; (5)~\emph{investors / capital}---venture
+and sovereign funds; and (6)~\emph{civil society / multilateral}---unions, NGOs,
+and the UN. The abstract simulations (Models~A/C/F) reduce these to six strategic
+agent-nodes---two frontier labs (\textsc{US\_lab}, \textsc{CN\_lab}), three
+governments (\textsc{US\_gov}, \textsc{CN\_gov}, \textsc{EU\_gov}), and an
+open-source bloc (\textsc{OSS\_bloc})---while the good-faith and two-speed-race
+scenarios use the named actors. Table~\ref{tab:actors} declares representative
+actors \emph{by type}, each with the public mandate (good-faith action) and
+private incentive (hedge) that drive its choices.
+
+\begin{table*}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}l l p{4.7cm} p{4.7cm}@{}}
+\toprule
+Actor & Lever & Public mandate (good faith) & Private incentive (hedge) \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Type 1 --- Individuals (humans):} heads of state, CEOs, scientists}\\
+Sam Altman (CEO) & frontier, capital & build AGI that benefits all humanity, with safety & stay at the frontier; raise capital faster than rivals \\
+Dario Amodei (CEO) & alignment R\&D & frontier safety; race to the top on safety & cannot fall behind the capability frontier \\
+Xi Jinping (head of state) & coverage, compute & indigenous AI + chip self-sufficiency & never accept Western-led verification \\
+Donald Trump (head of state) & coverage, incentive & American AI dominance; deregulation & win the race vs.\ China; resist binding limits \\
+Geoffrey Hinton (scientist) & alignment R\&D & warn the public about loss-of-control risk & credibility as the field's conscience \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Type 2 --- Companies:} AI labs, chipmakers, open-weight releasers}\\
+OpenAI / Anthropic & frontier & set the capability frontier and release policy & survive at the frontier; capture market \\
+Nvidia / TSMC / ASML & compute brake & supply accelerated computing and fabs & maximize demand; route around controls \\
+Meta / Hugging Face & openness & democratize open models & commoditize closed rivals; grow platform \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Type 3 --- Governments:} national executives and state agencies}\\
+United States & coverage, incentive & national AI leadership and security & out-compete rivals; avoid binding limits \\
+China (CAC) & coverage, epistemic & indigenous capacity; content control & party control; resist external verification \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Type 4 --- Regulators / governance bodies}}\\
+US / UK AISI & detection & pre-deployment evals; raise the safety floor & domestic-only mandate; capture / defunding \\
+EU AI Office & coverage, detection & enforce the AI Act; risk-tiered rules & extraterritorial limits; innovation pressure \\
+Frontier Model Forum & alignment R\&D & voluntary frontier safety best-practices & self-regulation is soft and non-binding \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Type 5 --- Investors / capital}}\\
+SoftBank / a16z / MGX & capital, race & fund the AGI buildout & outsized returns; block ``doomer'' regulation \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Type 6 --- Civil society / multilateral}}\\
+UN; safety NGOs; unions & coverage, epistemic & coordination, advocacy, worker protection & no enforcement; limited resources \\
+\bottomrule
+\end{tabular}
+\caption{Representative actors from the 87-actor roster, \emph{declared by type}
+(human / company / government / regulator / investor / civil-society). Each entry's
+good-faith action is its public mandate and its hedge is its private incentive; the
+lever connects it to the factor network. The full roster is released with the code.}
+\label{tab:actors}
+\end{table*}
 
 \end{document}
