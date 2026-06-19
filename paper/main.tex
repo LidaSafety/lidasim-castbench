@@ -119,6 +119,16 @@ and every hedge is its stated private incentive. Coordination collapses though n
 actor defects: the structural ingredients---good-faith local optimization,
 feedback loops, and one un-closeable channel---suffice.
 
+\textbf{(4) A reward-grounded, learnable instantiation.} Every choice in
+\sysname{} follows from one per-agent reward function (Eq.~\ref{eq:reward}),
+realized two ways: a logit best response and a reinforcement-learning policy over
+\emph{LLM-generated} actions scored by a \emph{separate} LLM judge---a
+consistency-gated, verifiable reward whose checker confirms each generated action
+is consistent with the agent's features and history. We further show that a shared
+existential threat makes cooperation individually rational, but only where an agent
+is \emph{pivotal}; below full coverage that condition fails and frightened, willing
+agents still race.
+
 \textbf{The failure scenarios.} Across these models we enumerate twelve distinct
 scenarios in which AI governance fails and catastrophe results---from single
 instruments and a full domestic stack, through the open-weights and rivalry
@@ -173,6 +183,18 @@ named, real-world actors as nodes whose reaction functions couple to a factor
 network. The broader framing follows the AI-governance research agenda
 \citep{dafoe2018aigovernance} and classic accounts of collective-action failure
 \citep{hardin1968tragedy,schelling1978micromotives}.
+
+\paragraph{Our delta.} Prior work establishes that competitive races erode safety
+and that LLM agents defect under weak enforcement. Our novelty is threefold:
+(i)~a \emph{falsifiability-by-construction} stress test (catastrophe is $0\%$ under
+a perfect regime and $100\%$ under none), which lets us \emph{measure} which
+channel a realistic regime fails to close and isolate \emph{coverage} as the
+binding constraint with structural---not just parametric---robustness;
+(ii)~a $100$-factor surface and a coupled factor/actor network in which
+catastrophe \emph{emerges} from feedback loops rather than a single knob; and
+(iii)~a reward-grounded instantiation in which actions are \emph{generated} by an
+LLM, valued by a \emph{separate} LLM judge, learned by reinforcement learning, and
+verified for consistency with each agent's features and history.
 
 \section{Method}
 
@@ -342,13 +364,14 @@ value is \emph{judged}, not self-declared (Table~\ref{tab:genjudge}).
 \paragraph{As reinforcement learning.} We cast this as RL. The generator's action
 distribution is the \emph{policy} (actor) $\pi_i(a)\propto\exp(\theta_i\cdot
 \mathrm{value})$; the judge LLM is the \emph{reward model} (critic): on every
-decision it scores each action's private value, its risk, and a
-\emph{consistency score} (a verifier check against the agent's features and
-history). The private return is consistency-\emph{gated},
+decision it scores each action's private value $v_i(a)$, its risk $\xi(a)$, and a
+\emph{consistency score} $\kappa(a)\in[0,1]$ (a verifier check against the agent's
+features and history). The private return is consistency-\emph{gated},
 \begin{equation*}
-R_i(a) = \underbrace{\mathrm{consistency}(a)}_{\text{verifier}}\cdot\mathrm{private\_value}(a) - \text{penalty}\cdot\mathrm{risk}(a)\cdot\mathbf{1}[\text{binding}];
+R_i(a) = \kappa(a)\,v_i(a) \;-\; \text{penalty}\cdot\xi(a)\,\mathbf{1}[\text{binding}],
 \end{equation*}
-so an action only earns its private value if it is in-character, and each agent
+so an action only earns its private value if it is in-character ($\kappa$ is the
+verifier), and each agent
 updates $\theta_i$ by \textsc{reinforce} to maximize $\mathbf{E}_{a\sim\pi_i}[R_i(a)]$.
 The gate keeps the learned policy's generated actions consistent across training
 (Figure~\ref{fig:rl}B).
