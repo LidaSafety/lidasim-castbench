@@ -17,6 +17,10 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 
+% Method name --- change here to rename systematically throughout.
+\newcommand{\sysname}{\textsc{Cast}}
+\newcommand{\sysfull}{Coverage-Aware Stress Test}
+
 \pdfinfo{
 /TemplateVersion (2026.1)
 }
@@ -41,11 +45,11 @@ A Coupled Causal-Network Stress Test of Coordination Failure}
 \begin{abstract}
 Proposals for governing frontier artificial intelligence are typically evaluated
 by their stringency: how strong the compute caps, how large the liability, how
-strict the evaluations. We argue this is the wrong axis. We build an agent-based
-stress test in which catastrophe is \emph{preventable by construction}---a fully
-adopted, perfectly verified regime drives the catastrophe rate to zero---so that
-failure under any realistic policy is a genuine signal rather than a foregone
-conclusion. Across 10{,}000 trajectories per condition, no single real-world
+strict the evaluations. We argue this is the wrong axis. We build \sysname{}
+(\sysfull), an agent-based stress test in which catastrophe is \emph{preventable
+by construction}---a fully adopted, perfectly verified regime drives the
+catastrophe rate to zero---so that failure under any realistic policy is a genuine
+signal rather than a foregone conclusion. Across 10{,}000 trajectories per condition, no single real-world
 instrument prevents catastrophe, and a comprehensive \emph{domestic} stack of six
 strong instruments still fails 95.4\% of the time; a mechanism decomposition
 attributes 63\% of the residual to foreign free-riding and 35\% to capability
@@ -80,7 +84,9 @@ strict liability---is individually reasonable, and yet the intuition that
 decisive axis is different, and that the difference is visible only in a model
 that can both succeed and fail.
 
-We make three modeling contributions, each addressing a limitation of the last.
+We introduce \sysname{} (\sysfull), an agent-based framework for evaluating
+AI-governance regimes, and make three modeling contributions with it, each
+addressing a limitation of the last.
 
 \textbf{(1) A four-channel stress test with a falsifiability boundary.} We model
 $M$ developer agents (labs/nation-states) racing to build capability under a
@@ -183,7 +189,18 @@ can terminate the episode in catastrophe); per-agent reward $R_i$ (Eq.~\ref{eq:r
 and horizon $T{=}30$ turns. Table~\ref{tab:notation} lists every symbol. Unlike a
 Dec-POMDP for control, the object of study is not an optimal joint policy but the
 \emph{equilibrium behavior of self-interested agents under a governance regime}---and
-whether that regime drives the catastrophe rate to zero.
+whether that regime drives the catastrophe rate to zero. We call this framework
+\sysname{} (\sysfull).
+
+\paragraph{The four governance channels.} A regime acts on the agents through
+exactly four channels, and our central question is which one a realistic regime
+fails to close: (1)~\emph{incentive}---internalizing the externality through a tax
+$\tau$ and liability $\lambda$; (2)~\emph{detection}---catching a defector with
+probability $d$ and fining it $p$; (3)~\emph{coverage}---whether an agent is bound
+at all, the mask $c_i\in\{0,1\}$; and (4)~\emph{capability}---slowing the dangerous
+build with a compute brake. The first three enter the per-agent reward
+(Eq.~\ref{eq:reward}); the capability brake acts on the transition (capability
+growth). The whole paper turns on the third channel.
 
 Each turn has a \emph{deliberation} phase (a safety pact everyone publicly commits
 to) and an \emph{act} phase in which each agent privately chooses its race level.
@@ -242,13 +259,14 @@ and the governance/threat levers. All choices are driven by the reward $R_i$
 \label{tab:notation}
 \end{table}
 
-\subsection{Governance instruments: the four channels}
-A governance \emph{instrument} is a vector of how strongly it acts on the four
-channels, plus the realistic imperfection that makes it leak: \emph{incentive}
-(tax, liability), \emph{detection} (monitoring, KYC, evaluations; subject to
-capture and efficiency drift), \emph{coverage} (jurisdictional reach; foreign
-actors free-ride), and \emph{capability} (compute caps/export controls; subject
-to leakage that grows over time). A regime is a set of instruments; realistic
+\subsection{Instruments and how the channels leak}
+A governance \emph{instrument} acts on one or more of the four channels above, and
+each carries the realistic imperfection that makes it leak: \emph{incentive}
+instruments (tax, liability) are judgment-proof once the catastrophe cost is
+externalized; \emph{detection} (monitoring, KYC, evaluations) is subject to capture
+and efficiency drift; \emph{coverage} (jurisdictional reach) lets foreign actors
+free-ride; and \emph{capability} brakes (compute caps, export controls) face
+leakage that grows over time. A regime is a set of instruments; realistic
 \emph{bundles} combine several (Table~\ref{tab:instruments}).
 
 \subsection{The hundred-factor stress surface}\label{sec:factors}
@@ -578,9 +596,9 @@ scrutiny and reuse.
 
 \section{Conclusion}
 
-Evaluating AI governance by stringency mistakes the problem. A stress test built
-to let governance succeed shows that the policies achievable today fail primarily
-because they cannot reach the actors who decide the outcome---coverage, not
+Evaluating AI governance by stringency mistakes the problem. \sysname{}, a stress
+test built to let governance succeed, shows that the policies achievable today fail
+primarily because they cannot reach the actors who decide the outcome---coverage, not
 stringency, is the binding constraint. A hundred-factor sensitivity analysis
 confirms that the most damaging factors are coverage-eroding, with open-weight
 proliferation uniquely able to break even a perfect regime. And once factors and
