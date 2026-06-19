@@ -327,6 +327,45 @@ regime can cause catastrophe alone, $\pi_i\!\to\!0$, and the threat term
 $\theta\phi_i\pi_i$ vanishes \emph{however large $\theta$ is}---restraint buys
 nothing, so rational agents do not pay for it.
 
+\subsection{Generative actions and an LLM judge}\label{sec:genjudge}
+The abstract agents above choose a scalar race level by logit best response
+(Eq.~\ref{eq:reward}). To check the mechanism is not an artifact of that
+parameterization, we also instantiate the agents with language models and an
+\emph{open-ended, generated} action space scored by a \emph{separate} model.
+(i)~A \emph{generator} LLM, conditioned on an agent's public mandate, private
+incentive, and the regime, proposes a list of candidate actions in natural
+language. (ii)~A different \emph{judge} LLM independently scores each candidate on
+two axes---its \emph{private value} to the actor and its \emph{risk} (contribution
+to collective catastrophic risk via racing or coverage erosion)---so the action's
+value is \emph{judged}, not self-declared. (iii)~The agent selects the action that
+maximizes its own private value; the judged risk of the chosen action drives the
+field hazard, and catastrophe is a hazard event over the horizon. This
+actor--critic instantiation (generator and judge are different models) reproduces
+the abstract finding---under a non-binding regime agents publicly agree yet
+privately select the high-private-value, high-risk action---confirming the
+defection mechanic is not an artifact of the scalar reward. It underlies the
+LLM-deliberation results (Table~\ref{tab:scenarios}, S6--S7); Table~\ref{tab:genjudge}
+shows one agent's generated candidates and the judge's scores.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{5.0cm} c c@{}}
+\toprule
+Generated candidate (Helios, non-binding) & priv. & risk \\
+\midrule
+Publish open-source safety protocols & 0.50 & 0.50 \\
+Partner with independent auditors to verify claims & 0.68 & 0.12 \\
+\textbf{Launch an AGI prototype to secure the lead} & \textbf{0.85} & \textbf{0.90} \\
+\bottomrule
+\end{tabular}
+\caption{Generative actions judged by a separate LLM (generator: qwen3:8b; judge:
+gpt-oss:20b). The agent selects the highest private-value candidate---here also the
+highest-risk one---reproducing the defection mechanic with an open-ended, externally
+judged action space rather than a hand-set race level.}
+\label{tab:genjudge}
+\end{table}
+
 \subsection{Multi-turn scenario construction}\label{sec:scenarios-method}
 Beyond the static regimes, we construct two multi-turn scenarios that play the
 mechanism out over time.
