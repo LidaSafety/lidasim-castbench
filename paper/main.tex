@@ -358,7 +358,7 @@ parameterization, we also instantiate the agents with language models, an
 \emph{open-ended, generated} action space, and a \emph{learned} policy.
 (i)~A \emph{generator} LLM, conditioned on an agent's public mandate, private
 incentive, and the regime, proposes a list of candidate actions in natural
-language. (ii)~A different \emph{judge} LLM independently scores each candidate on
+language. (ii)~A different \emph{judge} LLM \citep{zheng2023judging} independently scores each candidate on
 two axes---its \emph{private value} to the actor and its \emph{risk} (contribution
 to collective catastrophic risk via racing or coverage erosion)---so the action's
 value is \emph{judged}, not self-declared (Table~\ref{tab:genjudge}).
@@ -374,7 +374,10 @@ R_i(a) = \kappa(a)\,v_i(a) \;-\; \text{penalty}\cdot\xi(a)\,\mathbf{1}[\text{bin
 \end{equation*}
 so an action only earns its private value if it is in-character ($\kappa$ is the
 verifier), and each agent
-updates $\theta_i$ by \textsc{reinforce} to maximize $\mathbf{E}_{a\sim\pi_i}[R_i(a)]$.
+updates $\theta_i$ by \textsc{reinforce} to maximize $\mathbf{E}_{a\sim\pi_i}[R_i(a)]$;
+this adapts LLM-as-judge \citep{zheng2023judging} and learning-from-feedback
+\citep{ouyang2022training} to self-interested governance agents, with the
+consistency check as a verifiable-reward gate.
 The gate keeps the learned policy's generated actions consistent across training
 (Figure~\ref{fig:rl}B).
 The learned outcome mirrors the analytic one (Figure~\ref{fig:rl}, mean$\pm$std over
