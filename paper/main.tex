@@ -43,33 +43,28 @@ A Coupled Causal-Network Stress Test of Coordination Failure}
 \maketitle
 
 \begin{abstract}
-Proposals for governing frontier artificial intelligence are typically evaluated
-by their stringency: how strong the compute caps, how large the liability, how
-strict the evaluations. We argue this is the wrong axis. We build \sysname{}
-(\sysfull), an agent-based stress test in which catastrophe is \emph{preventable
-by construction}---a fully adopted, perfectly verified regime drives the
-catastrophe rate to zero---so that failure under any realistic policy is a genuine
-signal rather than a foregone conclusion. Across 10{,}000 trajectories per condition, no single real-world
-instrument prevents catastrophe, and a comprehensive \emph{domestic} stack of six
-strong instruments still fails 95.4\% of the time; a mechanism decomposition
-attributes 63\% of the residual to foreign free-riding and 35\% to capability
-leakage, and essentially none to domestic non-compliance. The binding constraint
-is \emph{coverage}, not stringency. We then instrument 100 exogenous risk
-factors across seven domains and show, via a one-factor sensitivity tornado, that
-the factors which most degrade the best achievable regime are precisely those
-that erode coverage---and that open-weight proliferation is the only factor that
-pierces the otherwise-zero falsifiability boundary. Finally, we add the coupling
-the mean-field model omits: a network in which factors drive other factors
-(with feedback loops) and named actors react to one another. Catastrophe then
-\emph{emerges} from good-faith behavior alone: in a worked, roster-grounded
-scenario where every actor's action is its stated public mandate and every hedge
-is its stated private incentive, coordination still collapses---because each
-safety-motivated move feeds a loop no single actor can stop. Every choice follows
-from one per-agent reward function, instantiated both analytically and as a
-reinforcement-learning policy over LLM-generated actions scored by a separate LLM
-judge with a consistency verifier. The lesson is structural: good-faith local
-optimization, plus feedback, plus one un-closeable channel, is sufficient for
-failure.
+Proposals to govern frontier AI are usually judged by their stringency: the size
+of the compute caps, the liability, the strictness of the evaluations. We argue
+that the decisive axis is instead coverage, meaning which actors a regime can
+actually bind. We study this with \sysname{} (\sysfull), an agent-based stress test
+for governance regimes. The model is constructed so that catastrophe is
+preventable: a universal, fully verified regime drives the catastrophe rate to
+zero, while no governance yields 100\%. A failure under a realistic policy is
+therefore a measured signal rather than an assumption. Across 10{,}000 trajectories
+per condition, no single instrument prevents catastrophe, and a comprehensive
+domestic stack of six strong instruments still fails 95\% of the time. A mechanism
+decomposition attributes 63\% of that residual to foreign free-riding and 35\% to
+capability leakage, with almost none to domestic non-compliance. A 100-factor
+sensitivity analysis then shows that the factors which most degrade the best
+achievable regime are precisely those that erode coverage, and that open-weight
+proliferation is the only factor able to break even the perfect regime. Finally,
+we couple the model so that factors drive other factors and named actors react to
+one another. Catastrophe now emerges from good-faith behavior alone: in a scenario
+where every actor follows its stated public mandate and private incentive,
+coordination still collapses. Throughout, each decision follows from one
+per-agent reward function, realized both analytically and as a reinforcement-learning
+policy over LLM-generated actions scored by a separate LLM judge. The conclusion is
+structural: coverage, not stringency, is the binding constraint on AI governance.
 \end{abstract}
 
 % \begin{links}
@@ -78,70 +73,60 @@ failure.
 
 \section{Introduction}
 
-Why does AI governance keep failing on paper? Almost every proposed
-instrument---responsible scaling policies, compute-threshold reporting,
-know-your-customer rules for compute, export controls, mandatory evaluations,
-strict liability---is individually reasonable, and yet the intuition that
-``writing more policy'' will prevent catastrophe is rarely stress-tested as a
-\emph{dynamical} claim. The default evaluation axis is stringency. We argue the
-decisive axis is different, and that the difference is visible only in a model
-that can both succeed and fail.
+Why does AI governance keep failing on paper? Almost every proposed instrument is
+individually reasonable: responsible scaling policies, compute-threshold reporting,
+know-your-customer rules for compute, export controls, mandatory evaluations, and
+strict liability. Yet the claim that more policy prevents catastrophe is rarely
+tested as a dynamical one, and such proposals are usually compared by stringency.
+We argue that the decisive axis is coverage instead, and that the difference
+becomes visible only in a model that can both succeed and fail.
 
 We introduce \sysname{} (\sysfull), an agent-based framework for evaluating
-AI-governance regimes, and make four contributions with it.
+AI-governance regimes, and make four contributions.
 
 \textbf{(1) A four-channel stress test with a falsifiability boundary.} We model
-$M$ developer agents (labs/nation-states) racing to build capability under a
-governance regime characterized by how strongly it closes four channels:
-\emph{incentive}, \emph{detection}, \emph{coverage}, and \emph{capability}. The
-model is deliberately built so that a universal, perfectly verified regime drives
-catastrophe to $\approx0$; a no-governance world reaches $100\%$. Because the
-model \emph{can} succeed, a failure under realistic policy is meaningful rather
-than rigged. The headline result is that a full \emph{domestic} stack of six
-strong instruments still fails $95.4\%$ of the time, with $63\%$ of the residual
-driven by foreign free-riding---the binding constraint is coverage, not
-stringency.
+$M$ developer agents (labs or nation-states) that race to build capability under a
+governance regime. A regime acts through four channels: incentive, detection,
+coverage, and capability. The model is built so that a universal, fully verified
+regime drives catastrophe to near zero, while no governance reaches $100\%$.
+Because the model can succeed, a failure under realistic policy is meaningful
+rather than rigged. Our headline result is that a full domestic stack of six strong
+instruments still fails $95\%$ of the time, and $63\%$ of that residual is foreign
+free-riding. The binding constraint is coverage, not stringency.
 
-\textbf{(2) A hundred-factor stress surface.} Real catastrophic risk is driven by
-far more than four governance channels. We instrument 100 exogenous factors
-across seven domains (capability, substrate, economic, governance, geopolitics,
-society, shocks), each perturbing the model's mechanism terms through a signed
-coefficient. A one-factor-at-a-time tornado against the \emph{best achievable}
-regime shows that the most damaging factors are uniformly coverage-eroding, and
-that open-weight proliferation is the single factor that breaks even the
-perfect-binding boundary.
+\textbf{(2) A hundred-factor stress surface.} Real catastrophic risk involves far
+more than four governance channels. We instrument 100 exogenous factors across
+seven domains (capability, substrate, economic, governance, geopolitics, society,
+and shocks), each perturbing the model through a signed coefficient. A one-factor
+sensitivity analysis against the best achievable regime shows that the most
+damaging factors are uniformly coverage-eroding, and that open-weight proliferation
+alone breaks even the perfect regime.
 
 \textbf{(3) A coupled causal network.} The first two models are mean-field: agents
-decide independently and factors are static knobs. We add the missing coupling---
-factor$\rightarrow$factor causal edges (including feedback loops) and
-actor$\rightarrow$actor reaction functions---so that catastrophe \emph{emerges}
-from chains and loops. We then present a worked scenario, grounded in a roster of
-real named actors, in which every action is that actor's stated public mandate
-and every hedge is its stated private incentive. Coordination collapses though no
-actor defects: the structural ingredients---good-faith local optimization,
-feedback loops, and one un-closeable channel---suffice.
+decide independently and factors are static. We add the missing coupling, with
+factor-to-factor edges (including feedback loops) and actor-to-actor reactions, so
+that catastrophe emerges from chains and loops rather than a single input. A worked
+scenario, grounded in a roster of real named actors, then shows coordination
+collapsing even though no actor defects. The structural ingredients are sufficient
+on their own: good-faith local optimization, feedback loops, and one un-closeable
+channel.
 
-\textbf{(4) A reward-grounded, learnable instantiation.} Every choice in
-\sysname{} follows from one per-agent reward function (Eq.~\ref{eq:reward}),
-realized two ways: a logit best response and a reinforcement-learning policy over
-\emph{LLM-generated} actions scored by a \emph{separate} LLM judge---a
-consistency-gated, verifiable reward whose checker confirms each generated action
-is consistent with the agent's features and history. We further show that a shared
-existential threat makes cooperation individually rational, but only where an agent
-is \emph{pivotal}; below full coverage that condition fails and frightened, willing
-agents still race.
+\textbf{(4) A reward-grounded, learnable instantiation.} Every decision in
+\sysname{} follows from one per-agent reward function (Eq.~\ref{eq:reward}). We
+realize it two ways: a logit best response, and a reinforcement-learning policy
+over actions generated by one LLM and scored by a separate LLM judge, with a
+consistency check as a verifiable reward. We further show that a shared existential
+threat makes cooperation rational only where an agent is pivotal. Below full
+coverage that condition fails, and willing, frightened agents still race.
 
-\textbf{The failure scenarios.} Across these models we enumerate twelve distinct
-scenarios in which AI governance fails and catastrophe results---from single
-instruments and a full domestic stack, through the open-weights and rivalry
-factors, to the multi-turn good-faith and two-speed-race collapses---each with its
-mechanism and catastrophe rate (Table~\ref{tab:scenarios}). In all twelve the same
-variable decides the outcome: coverage.
+Together these models yield twelve scenarios in which AI governance fails and
+catastrophe follows, ranging from single instruments and a full domestic stack to
+the multi-turn good-faith and two-speed-race collapses (Table~\ref{tab:scenarios}).
+In every one, the same variable decides the outcome: coverage.
 
-Throughout, we foreground honesty over advocacy. The model's qualitative
-conclusions are robust to its constants; its exact magnitudes are
-parameter-dependent, and we say so. The contribution is a way of \emph{thinking}
-about why governance leaks, supported by a reproducible simulation.
+We favor honesty over advocacy. The qualitative conclusions are robust to the
+model's constants, while the exact magnitudes are parameter-dependent, and we say
+so throughout. The aim is a reproducible way to reason about why governance leaks.
 
 \paragraph{Relevance to the AI Alignment track.} This paper is squarely a
 contribution on \emph{transparent governance frameworks, economic incentives,
