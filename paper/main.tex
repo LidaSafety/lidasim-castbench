@@ -64,9 +64,12 @@ the mean-field model omits: a network in which factors drive other factors
 \emph{emerges} from good-faith behavior alone: in a worked, roster-grounded
 scenario where every actor's action is its stated public mandate and every hedge
 is its stated private incentive, coordination still collapses---because each
-safety-motivated move feeds a loop no single actor can stop. The lesson is
-structural: good-faith local optimization, plus feedback, plus one un-closeable
-channel, is sufficient for failure.
+safety-motivated move feeds a loop no single actor can stop. Every choice follows
+from one per-agent reward function, instantiated both analytically and as a
+reinforcement-learning policy over LLM-generated actions scored by a separate LLM
+judge with a consistency verifier. The lesson is structural: good-faith local
+optimization, plus feedback, plus one un-closeable channel, is sufficient for
+failure.
 \end{abstract}
 
 % \begin{links}
@@ -85,8 +88,7 @@ decisive axis is different, and that the difference is visible only in a model
 that can both succeed and fail.
 
 We introduce \sysname{} (\sysfull), an agent-based framework for evaluating
-AI-governance regimes, and make three modeling contributions with it, each
-addressing a limitation of the last.
+AI-governance regimes, and make four contributions with it.
 
 \textbf{(1) A four-channel stress test with a falsifiability boundary.} We model
 $M$ developer agents (labs/nation-states) racing to build capability under a
@@ -442,7 +444,10 @@ regimes \emph{none}, \emph{domestic}, and \emph{international}. The primary metr
 is the catastrophe rate over the horizon; for the domestic stack we additionally
 decompose the residual into free-riding, evasion (leakage), enforcement-gap, and
 racing. The cooperation study (Sec.~\ref{sec:coop}) sweeps the threat salience
-$\theta$ against coverage.
+$\theta$ against coverage. Reported agent-based rates are stable across the three
+seeds---the catastrophe-rate spread is below $0.05$ (gate V1)---so we report means;
+the LLM-judge and RL studies use a single generator/judge pair and are reported as
+relative, qualitative results.
 
 \subsection{Validity gates}
 The design is falsifiable by construction. We require: (V1) key-invariance, with
