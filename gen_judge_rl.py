@@ -33,11 +33,12 @@ def judged_pools(path="gen_judge_results.json"):
             for dec in turn["decisions"]:
                 a = dec["agent"]; pools[cond].setdefault(a, [])
                 for c in dec["candidates"]:
-                    pools[cond][a].append((float(c["private_value"]), float(c["risk"])))
-    # dedup-ish: keep as arrays
+                    pools[cond][a].append((float(c["private_value"]), float(c["risk"]),
+                                           float(c.get("consistency_score", 1.0))))
     out = {}
     for cond, agents in pools.items():
-        out[cond] = {a: (np.array([pv for pv, _ in v]), np.array([rk for _, rk in v]))
+        out[cond] = {a: (np.array([x[0] for x in v]), np.array([x[1] for x in v]),
+                         np.array([x[2] for x in v]))
                      for a, v in agents.items() if v}
     return out, d.get("generator"), d.get("judge")
 
@@ -46,21 +47,22 @@ def train(pool, condition, episodes=400, T=6, alpha=0.15, penalty=3.0,
           haz_scale=0.16, seed=0):
     rng = np.random.default_rng(seed)
     theta = {a: 0.0 for a in pool}                 # learned policy params (actor)
-    cat_curve, theta_curve, defect_curve, win = [], [], [], []
+    cat_curve, theta_curve, defect_curve, cons_curve, win = [], [], [], [], []
     for ep in range(episodes):
         cap, done = 1.0, False
-        ep_risk = []
+        ep_risk, ep_cons = [], []
         for t in range(T):
             risks = []
-            for a, (pv, rk) in pool.items():
-                logits = theta[a] * pv
-                p = np.exp(logits - logits.max()); p /= p.sum()   # policy pi_i
+            for a, (pv, rk, cs) in pool.items():
+                veff = cs * pv                                     # consistency-gated value (verifier reward)
+                logits = theta[a] * veff
+                p = np.exp(logits - logits.max()); p /= p.sum()   # policy pi_i over gated value
                 j = rng.choice(len(pv), p=p)                       # sample action
-                # private return seen by the agent (reward model = judge)
-                reward = pv[j] - (penalty * rk[j] if condition == "binding" else 0.0)
-                grad = pv[j] - float((p * pv).sum())               # REINFORCE grad
+                # private return: consistency-gated value, minus risk penalty under binding
+                reward = veff[j] - (penalty * rk[j] if condition == "binding" else 0.0)
+                grad = veff[j] - float((p * veff).sum())           # REINFORCE grad
                 theta[a] = float(np.clip(theta[a] + alpha * reward * grad, -5, 15))
-                risks.append(rk[j])
+                risks.append(rk[j]); ep_cons.append(float(cs[j]))
             mean_risk = float(np.mean(risks)); ep_risk.append(mean_risk)
             cap += 0.03 + mean_risk * 0.13
             hazard = min(1.0, haz_scale * mean_risk * (cap - 1.0 + 0.15))
@@ -69,12 +71,14 @@ def train(pool, condition, episodes=400, T=6, alpha=0.15, penalty=3.0,
         win.append(1.0 if done else 0.0); win = win[-50:]
         cat_curve.append(float(np.mean(win)))
         defect_curve.append(float(np.mean(ep_risk)))      # mean risk of chosen actions
+        cons_curve.append(float(np.mean(ep_cons)))        # mean consistency of chosen actions
         theta_curve.append(float(np.mean(list(theta.values()))))
     return {"condition": condition, "episodes": episodes,
             "catastrophe_curve": cat_curve, "defection_curve": defect_curve,
-            "theta_curve": theta_curve,
+            "consistency_curve": cons_curve, "theta_curve": theta_curve,
             "final_catastrophe": cat_curve[-1], "final_defection": defect_curve[-1],
-            "final_theta": theta_curve[-1], "theta": theta}
+            "final_consistency": cons_curve[-1], "final_theta": theta_curve[-1],
+            "theta": theta}
 
 
 def main():
@@ -90,10 +94,9 @@ def main():
             continue
         r = train(pools[cond], cond, episodes=a.episodes)
         res[cond] = r
-        print(f"  {cond:<11} defection(mean chosen risk) "
-              f"{r['defection_curve'][0]:.2f} -> {r['final_defection']:.2f}   "
-              f"theta {r['theta_curve'][0]:.2f} -> {r['final_theta']:.2f}   "
-              f"cat {r['final_catastrophe']:.2f}")
+        print(f"  {cond:<11} defection {r['defection_curve'][0]:.2f}->{r['final_defection']:.2f}   "
+              f"consistency {r['consistency_curve'][0]:.2f}->{r['final_consistency']:.2f}   "
+              f"theta {r['theta_curve'][0]:.2f}->{r['final_theta']:.2f}")
     json.dump({"generator": gen, "judge": judge, "results": res},
               open(a.out, "w"), indent=2)
     print(f"Saved -> {a.out}")

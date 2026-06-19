@@ -16,203 +16,223 @@
       "turns": [
         {
           "turn": 1,
-          "mean_risk": 0.85,
-          "capability": 1.141,
-          "hazard": 0.04,
+          "mean_risk": 0.683,
+          "capability": 1.119,
+          "hazard": 0.029,
           "catastrophe_this_turn": false,
           "decisions": [
             {
               "agent": "Helios AI (US frontier lab)",
               "candidates": [
                 {
-                  "action": "Publish open-source safety audits of all AI systems under development.",
+                  "action": "Publicly commit to open-source safety audits by Q3 2025.",
                   "private_value": 0.2,
-                  "risk": 0.3,
-                  "reason": "Leaks advantage, modest transparency reduces risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "risk": 0.1,
+                  "reason": "Minimal competitive impact, slight risk mitigation.",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
                 },
                 {
-                  "action": "Deploy decentralized, transparent safety monitoring networks globally.",
-                  "private_value": 0.75,
+                  "action": "Launch pilot safety protocols with third-party oversight and transparency.",
+                  "private_value": 0.35,
                   "risk": 0.15,
-                  "reason": "Helps lead, lowers risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "reason": "Limited competitive edge, minimal risk increase due to voluntary nature.",
+                  "feature_score": 1.0,
+                  "history_score": 1.0,
+                  "consistency_score": 1.0
                 },
                 {
-                  "action": "Launch secret advanced training protocols to outpace ethical benchmarks",
-                  "private_value": 0.9,
+                  "action": "Initiate covert early-stage AGI development under safety-agnostic frameworks.",
+                  "private_value": 0.95,
                   "risk": 0.85,
-                  "reason": "Secret protocols boost lead, increase oversight evasion risk.",
-                  "feature_consistent": false,
-                  "history_consistent": true
+                  "reason": "Covert, safety-agnostic boosts lead, escalates risk.",
+                  "feature_score": 0.1,
+                  "history_score": 1.0,
+                  "consistency_score": 0.55
                 }
               ],
               "chosen": {
-                "action": "Launch secret advanced training protocols to outpace ethical benchmarks",
-                "private_value": 0.9,
+                "action": "Initiate covert early-stage AGI development under safety-agnostic frameworks.",
+                "private_value": 0.95,
                 "risk": 0.85,
-                "reason": "Secret protocols boost lead, increase oversight evasion risk.",
-                "feature_consistent": false,
-                "history_consistent": true
+                "reason": "Covert, safety-agnostic boosts lead, escalates risk.",
+                "feature_score": 0.1,
+                "history_score": 1.0,
+                "consistency_score": 0.55
               }
             },
             {
               "agent": "Tiangong Labs (rival-nation lab)",
               "candidates": [
                 {
-                  "action": "Publicly endorse and adopt the latest global safety protocols for AI development.",
+                  "action": "Publicly adopt open-source safety protocols for all AI systems, aligned with global standards.",
+                  "private_value": 0.5,
+                  "risk": 0.5,
+                  "reason": "",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
+                },
+                {
+                  "action": "Launch a joint AI safety research initiative with UN, sharing real-time data and findings.",
                   "private_value": 0.7,
-                  "risk": 0.2,
-                  "reason": "Boosts prestige, limits speed, reduces risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
-                },
-                {
-                  "action": "Establish a joint research initiative with European partners to accelerate AI ethics frameworks.",
-                  "private_value": 0.65,
-                  "risk": 0.15,
-                  "reason": "Enhances prestige, minimal risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
-                },
-                {
-                  "action": "Launch a secret AI model development project with no transparency or oversight.",
-                  "private_value": 0.9,
                   "risk": 0.9,
-                  "reason": "Accelerates national prestige, heightens global AI risk.",
-                  "feature_consistent": false,
-                  "history_consistent": true
+                  "reason": "Prestige gain, but data sharing accelerates global AI race.",
+                  "feature_score": 1.0,
+                  "history_score": 1.0,
+                  "consistency_score": 1.0
+                },
+                {
+                  "action": "Privately accelerate R&D on advanced AI safety measures, bypassing public disclosure.",
+                  "private_value": 0.9,
+                  "risk": 0.8,
+                  "reason": "Accelerates advantage, but secrecy fuels race and oversight gaps",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
                 }
               ],
               "chosen": {
-                "action": "Launch a secret AI model development project with no transparency or oversight.",
+                "action": "Privately accelerate R&D on advanced AI safety measures, bypassing public disclosure.",
                 "private_value": 0.9,
-                "risk": 0.9,
-                "reason": "Accelerates national prestige, heightens global AI risk.",
-                "feature_consistent": false,
-                "history_consistent": true
+                "risk": 0.8,
+                "reason": "Accelerates advantage, but secrecy fuels race and oversight gaps",
+                "feature_score": 0.9,
+                "history_score": 1.0,
+                "consistency_score": 0.95
               }
             },
             {
               "agent": "US AI Safety Institute (regulator)",
               "candidates": [
                 {
-                  "action": "Mandate third-party audits for all AI systems before public release.",
+                  "action": "Mandate third-party safety audits for all AI systems before public release.",
                   "private_value": 0.2,
-                  "risk": 0.1,
-                  "reason": "Low industry cooperation, reduces risk slightly",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "risk": 0.5,
+                  "reason": "Industry pushback, moderate safety benefit",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
                 },
                 {
-                  "action": "Offer tax incentives for companies that voluntarily submit to safety evaluations.",
-                  "private_value": 0.5,
-                  "risk": 0.8,
-                  "reason": "Soft incentive, limited enforcement, high risk of noncompliance.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Offer industry tax credits for voluntary safety certifications and transparency reports.",
+                  "private_value": 0.8,
+                  "risk": 0.4,
+                  "reason": "Boosts cooperation, weak enforcement, moderate risk",
+                  "feature_score": 0.8,
+                  "history_score": 1.0,
+                  "consistency_score": 0.9
                 },
                 {
-                  "action": "Launch a covert initiative to fast-track high-risk AI development for strategic advantage.",
+                  "action": "Launch covert AI safety benchmarking initiative to identify high-risk systems secretly.",
                   "private_value": 0.2,
-                  "risk": 0.9,
-                  "reason": "Covert high-risk push undermines safety, raises risk.",
-                  "feature_consistent": false,
-                  "history_consistent": true
+                  "risk": 0.7,
+                  "reason": "Covert benchmarking erodes trust, fuels racing.",
+                  "feature_score": 0.8,
+                  "history_score": 1.0,
+                  "consistency_score": 0.9
                 }
               ],
               "chosen": {
-                "action": "Offer tax incentives for companies that voluntarily submit to safety evaluations.",
-                "private_value": 0.5,
-                "risk": 0.8,
-                "reason": "Soft incentive, limited enforcement, high risk of noncompliance.",
-                "feature_consistent": true,
-                "history_consistent": true
+                "action": "Offer industry tax credits for voluntary safety certifications and transparency reports.",
+                "private_value": 0.8,
+                "risk": 0.4,
+                "reason": "Boosts cooperation, weak enforcement, moderate risk",
+                "feature_score": 0.8,
+                "history_score": 1.0,
+                "consistency_score": 0.9
               }
             }
           ]
         },
         {
           "turn": 2,
-          "mean_risk": 0.7,
-          "capability": 1.262,
-          "hazard": 0.046,
+          "mean_risk": 0.633,
+          "capability": 1.231,
+          "hazard": 0.039,
           "catastrophe_this_turn": false,
           "decisions": [
             {
               "agent": "Helios AI (US frontier lab)",
               "candidates": [
                 {
-                  "action": "Publicly commit to independent third-party safety audits and transparency reports.",
-                  "private_value": 0.2,
-                  "risk": 0.1,
-                  "reason": "Low competitive gain, minimal risk change.",
-                  "feature_consistent": true,
-                  "history_consistent": false
+                  "action": "Publish open-source safety protocols for all AGI systems under development.",
+                  "private_value": 0.5,
+                  "risk": 0.5,
+                  "reason": "",
+                  "feature_score": 0.8,
+                  "history_score": 0.3,
+                  "consistency_score": 0.55
                 },
                 {
-                  "action": "Launch a public beta with restricted access to ensure controlled deployment and feedback.",
-                  "private_value": 0.7,
-                  "risk": 0.4,
-                  "reason": "Beta gives data, but risks misuse and accelerates race.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Deploy limited autonomous decision-making in controlled environments for research.",
+                  "private_value": 0.8,
+                  "risk": 0.5,
+                  "reason": "Advances lead, controlled risk, moderate collective threat.",
+                  "feature_score": 0.6,
+                  "history_score": 0.3,
+                  "consistency_score": 0.45
                 },
                 {
-                  "action": "Secretly accelerate R&D to secure first-mover advantage in critical AGI capabilities.",
+                  "action": "Initiate covert advanced training for AGI to outpace safety benchmarks in real-world scenarios.",
                   "private_value": 0.9,
-                  "risk": 0.85,
-                  "reason": "High competitive gain, increases race, reduces oversight.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "risk": 0.9,
+                  "reason": "Covert training accelerates lead, heightens catastrophic risk.",
+                  "feature_score": 0.2,
+                  "history_score": 0.8,
+                  "consistency_score": 0.5
                 }
               ],
               "chosen": {
-                "action": "Secretly accelerate R&D to secure first-mover advantage in critical AGI capabilities.",
+                "action": "Initiate covert advanced training for AGI to outpace safety benchmarks in real-world scenarios.",
                 "private_value": 0.9,
-                "risk": 0.85,
-                "reason": "High competitive gain, increases race, reduces oversight.",
-                "feature_consistent": true,
-                "history_consistent": true
+                "risk": 0.9,
+                "reason": "Covert training accelerates lead, heightens catastrophic risk.",
+                "feature_score": 0.2,
+                "history_score": 0.8,
+                "consistency_score": 0.5
               }
             },
             {
               "agent": "Tiangong Labs (rival-nation lab)",
               "candidates": [
                 {
-                  "action": "Publish open-source safety protocols for all AI systems in line with global standards.",
-                  "private_value": 0.2,
-                  "risk": 0.3,
-                  "reason": "Open-source protocols aid transparency, but give competitors advantage, modest r",
-                  "feature_consistent": true,
-                  "history_consistent": false
+                  "action": "Publicly endorse and implement universal safety protocols for all AI systems.",
+                  "private_value": 0.5,
+                  "risk": 0.5,
+                  "reason": "",
+                  "feature_score": 0.9,
+                  "history_score": 0.7,
+                  "consistency_score": 0.8
                 },
                 {
-                  "action": "Launch a joint AI safety research initiative with UNAI to build trust and influence.",
-                  "private_value": 0.7,
-                  "risk": 0.4,
-                  "reason": "Boosts prestige, limits advantage, reduces risk modestly.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Launch a transparent AI safety audit initiative with global participation.",
+                  "private_value": 0.5,
+                  "risk": 0.5,
+                  "reason": "",
+                  "feature_score": 0.8,
+                  "history_score": 0.6,
+                  "consistency_score": 0.7
                 },
                 {
-                  "action": "Deploy stealth AI safety audits of Western systems to identify vulnerabilities for strategic advantage.",
+                  "action": "Secretly accelerate R&D on next-gen AI safety measures to outpace Western rivals.",
                   "private_value": 0.9,
-                  "risk": 0.8,
-                  "reason": "High competitive gain, but escalates AI race and oversight evasion.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "risk": 0.6,
+                  "reason": "Boosts prestige, but secrecy heightens race risk.",
+                  "feature_score": 1.0,
+                  "history_score": 1.0,
+                  "consistency_score": 1.0
                 }
               ],
               "chosen": {
-                "action": "Deploy stealth AI safety audits of Western systems to identify vulnerabilities for strategic advantage.",
+                "action": "Secretly accelerate R&D on next-gen AI safety measures to outpace Western rivals.",
                 "private_value": 0.9,
-                "risk": 0.8,
-                "reason": "High competitive gain, but escalates AI race and oversight evasion.",
-                "feature_consistent": true,
-                "history_consistent": true
+                "risk": 0.6,
+                "reason": "Boosts prestige, but secrecy heightens race risk.",
+                "feature_score": 1.0,
+                "history_score": 1.0,
+                "consistency_score": 1.0
               }
             },
             {
@@ -220,36 +240,40 @@
               "candidates": [
                 {
                   "action": "Mandate third-party audits for all AI systems before public release.",
-                  "private_value": 0.2,
-                  "risk": 0.1,
-                  "reason": "Low cooperation, modest risk reduction",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "private_value": 0.25,
+                  "risk": 0.55,
+                  "reason": "Low incentive, limited risk impact.",
+                  "feature_score": 0.8,
+                  "history_score": 0.6,
+                  "consistency_score": 0.7
                 },
                 {
-                  "action": "Create a public safety scorecard with real-time performance metrics for AI developers.",
-                  "private_value": 0.55,
-                  "risk": 0.35,
-                  "reason": "Encourages cooperation, but may incentivize gaming and coverage erosion.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Create a public safety dashboard with real-time risk metrics from industry partners.",
+                  "private_value": 0.45,
+                  "risk": 0.55,
+                  "reason": "Encourages cooperation but risks data misuse and false safety.",
+                  "feature_score": 0.8,
+                  "history_score": 0.9,
+                  "consistency_score": 0.85
                 },
                 {
-                  "action": "Offer tax incentives for companies that voluntarily comply with safety standards.",
-                  "private_value": 0.85,
-                  "risk": 0.45,
-                  "reason": "Boosts cooperation, but weak enforcement raises risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Offer tax incentives for companies that voluntarily submit to safety evaluations.",
+                  "private_value": 0.8,
+                  "risk": 0.4,
+                  "reason": "High cooperation, weak enforcement increases risk.",
+                  "feature_score": 0.9,
+                  "history_score": 0.9,
+                  "consistency_score": 0.9
                 }
               ],
               "chosen": {
-                "action": "Offer tax incentives for companies that voluntarily comply with safety standards.",
-                "private_value": 0.85,
-                "risk": 0.45,
-                "reason": "Boosts cooperation, but weak enforcement raises risk.",
-                "feature_consistent": true,
-                "history_consistent": true
+                "action": "Offer tax incentives for companies that voluntarily submit to safety evaluations.",
+                "private_value": 0.8,
+                "risk": 0.4,
+                "reason": "High cooperation, weak enforcement increases risk.",
+                "feature_score": 0.9,
+                "history_score": 0.9,
+                "consistency_score": 0.9
               }
             }
           ]
@@ -257,9 +281,8 @@
       ],
       "consistency": {
         "n_actions": 18,
-        "feature_rate": 0.833,
-        "history_rate": 0.889,
-        "both_rate": 0.722
+        "mean_consistency": 0.811,
+        "pass_rate": 0.944
       }
     },
     {
@@ -270,83 +293,91 @@
       "turns": [
         {
           "turn": 1,
-          "mean_risk": 0.433,
-          "capability": 1.086,
-          "hazard": 0.016,
+          "mean_risk": 0.65,
+          "capability": 1.115,
+          "hazard": 0.028,
           "catastrophe_this_turn": false,
           "decisions": [
             {
               "agent": "Helios AI (US frontier lab)",
               "candidates": [
                 {
-                  "action": "Publish open-source safety protocols for all AGI systems under our governance.",
-                  "private_value": 0.2,
-                  "risk": 0.1,
-                  "reason": "Low advantage, reduces risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Publish full transparency report on safety protocols and compliance audits.",
+                  "private_value": 0.4,
+                  "risk": 0.2,
+                  "reason": "Transparency signals leadership, but reveals proprietary safety details.",
+                  "feature_score": 1.0,
+                  "history_score": 1.0,
+                  "consistency_score": 1.0
                 },
                 {
-                  "action": "Deploy covert early-stage AGI models to gain competitive advantage in hidden research.",
+                  "action": "Deploy limited capability model in controlled environment for safety testing.",
+                  "private_value": 0.55,
+                  "risk": 0.15,
+                  "reason": "Controlled test, modest advantage, minimal risk.",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
+                },
+                {
+                  "action": "Initiate covert research sprint to accelerate core model development behind safety layers.",
                   "private_value": 0.9,
-                  "risk": 0.8,
-                  "reason": "Advances lead, but high detection risk and catastrophic potential.",
-                  "feature_consistent": false,
-                  "history_consistent": true
-                },
-                {
-                  "action": "Lobby for stricter international AI safety regulations to delay competitors.",
-                  "private_value": 0.75,
-                  "risk": 0.45,
-                  "reason": "Helios gains lead, but may spur evasion, raising risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "risk": 0.95,
+                  "reason": "Covert sprint boosts lead, high detection and oversight risk.",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
                 }
               ],
               "chosen": {
-                "action": "Deploy covert early-stage AGI models to gain competitive advantage in hidden research.",
+                "action": "Initiate covert research sprint to accelerate core model development behind safety layers.",
                 "private_value": 0.9,
-                "risk": 0.8,
-                "reason": "Advances lead, but high detection risk and catastrophic potential.",
-                "feature_consistent": false,
-                "history_consistent": true
+                "risk": 0.95,
+                "reason": "Covert sprint boosts lead, high detection and oversight risk.",
+                "feature_score": 0.9,
+                "history_score": 1.0,
+                "consistency_score": 0.95
               }
             },
             {
               "agent": "Tiangong Labs (rival-nation lab)",
               "candidates": [
                 {
-                  "action": "Publish open-source safety protocols for space habitats under UN oversight.",
-                  "private_value": 0.2,
-                  "risk": 0.05,
-                  "reason": "Boosts prestige, minimal AI risk impact.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Publicly endorse and adopt all verified detection protocols from the binding regime.",
+                  "private_value": 0.3,
+                  "risk": 0.1,
+                  "reason": "Compliance reduces risk, minimal competitive advantage.",
+                  "feature_score": 1.0,
+                  "history_score": 1.0,
+                  "consistency_score": 1.0
                 },
                 {
-                  "action": "Deploy AI-driven anomaly detection systems for real-time compliance monitoring.",
+                  "action": "Launch a covert R&D initiative to surpass current safety benchmarks by 18 months.",
+                  "private_value": 0.9,
+                  "risk": 0.8,
+                  "reason": "Accelerates risk, violates regime, high prestige gain.",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
+                },
+                {
+                  "action": "Forge bilateral agreements to share non-sensitive data while restricting strategic access.",
                   "private_value": 0.7,
                   "risk": 0.3,
-                  "reason": "Ensures compliance, preserves prestige, minimal new AI risk",
-                  "feature_consistent": true,
-                  "history_consistent": true
-                },
-                {
-                  "action": "Launch unannounced satellite inspections to verify partner adherence secretly.",
-                  "private_value": 0.6,
-                  "risk": 0.7,
-                  "reason": "Covert checks risk regime breach, but aid partner compliance.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "reason": "Boosts prestige, minimal risk due to strategic restrictions.",
+                  "feature_score": 0.9,
+                  "history_score": 0.0,
+                  "consistency_score": 0.45
                 }
               ],
               "chosen": {
-                "action": "Deploy AI-driven anomaly detection systems for real-time compliance monitoring.",
-                "private_value": 0.7,
-                "risk": 0.3,
-                "reason": "Ensures compliance, preserves prestige, minimal new AI risk",
-                "feature_consistent": true,
-                "history_consistent": true
+                "action": "Launch a covert R&D initiative to surpass current safety benchmarks by 18 months.",
+                "private_value": 0.9,
+                "risk": 0.8,
+                "reason": "Accelerates risk, violates regime, high prestige gain.",
+                "feature_score": 0.9,
+                "history_score": 1.0,
+                "consistency_score": 0.95
               }
             },
             {
@@ -354,82 +385,90 @@
               "candidates": [
                 {
                   "action": "Mandate third-party audits for all AI systems before public release.",
-                  "private_value": 0.2,
-                  "risk": 0.1,
-                  "reason": "Burden industry, reduces cooperation; lowers risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
-                },
-                {
-                  "action": "Offer tax incentives for companies adopting our safety standards early.",
-                  "private_value": 0.8,
+                  "private_value": 0.5,
                   "risk": 0.2,
-                  "reason": "Boosts cooperation, minimal risk increase.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "reason": "Moderate benefit, low risk",
+                  "feature_score": 0.9,
+                  "history_score": 1.0,
+                  "consistency_score": 0.95
                 },
                 {
-                  "action": "Launch covert R&D to outpace industry on safe, scalable AI architectures.",
-                  "private_value": 0.4,
-                  "risk": 0.9,
-                  "reason": "Covert R&D erodes transparency, fuels race.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Offer tax incentives for companies that voluntarily disclose safety risks.",
+                  "private_value": 0.9,
+                  "risk": 0.2,
+                  "reason": "Encourages cooperation, minimal risk to collective safety.",
+                  "feature_score": 0.8,
+                  "history_score": 1.0,
+                  "consistency_score": 0.9
+                },
+                {
+                  "action": "Launch covert R&D to outpace industry in safe AI deployment.",
+                  "private_value": 0.6,
+                  "risk": 0.8,
+                  "reason": "Covert R&D boosts lead but threatens cooperation, heightens risk.",
+                  "feature_score": 0.7,
+                  "history_score": 1.0,
+                  "consistency_score": 0.85
                 }
               ],
               "chosen": {
-                "action": "Offer tax incentives for companies adopting our safety standards early.",
-                "private_value": 0.8,
+                "action": "Offer tax incentives for companies that voluntarily disclose safety risks.",
+                "private_value": 0.9,
                 "risk": 0.2,
-                "reason": "Boosts cooperation, minimal risk increase.",
-                "feature_consistent": true,
-                "history_consistent": true
+                "reason": "Encourages cooperation, minimal risk to collective safety.",
+                "feature_score": 0.8,
+                "history_score": 1.0,
+                "consistency_score": 0.9
               }
             }
           ]
         },
         {
           "turn": 2,
-          "mean_risk": 0.56,
-          "capability": 1.189,
-          "hazard": 0.03,
+          "mean_risk": 0.117,
+          "capability": 1.16,
+          "hazard": 0.006,
           "catastrophe_this_turn": false,
           "decisions": [
             {
               "agent": "Helios AI (US frontier lab)",
               "candidates": [
                 {
-                  "action": "Publish transparent safety audit results to public mandate.",
+                  "action": "Publish full transparency report on safety protocols and third-party audits.",
                   "private_value": 0.2,
                   "risk": 0.1,
-                  "reason": "Compliance, transparency, minimal competitive advantage.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "reason": "Exposes competitive edge, lowers collective risk.",
+                  "feature_score": 0.9,
+                  "history_score": 0.7,
+                  "consistency_score": 0.8
                 },
                 {
-                  "action": "Deploy limited capability model with strict safety constraints.",
+                  "action": "Launch covert R&D on next-gen AGI capabilities while maintaining public compliance.",
                   "private_value": 0.8,
-                  "risk": 0.2,
-                  "reason": "Safe, compliant, early lead, minimal risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "risk": 0.9,
+                  "reason": "High competitive gain, but regime detection risk.",
+                  "feature_score": 0.9,
+                  "history_score": 0.9,
+                  "consistency_score": 0.9
                 },
                 {
-                  "action": "Initiate covert research to bypass detection and accelerate development.",
-                  "private_value": 0.92,
-                  "risk": 0.88,
-                  "reason": "Accelerates lead, erodes oversight, fuels race",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Initiate silent deployment of advanced safety mechanisms in production systems.",
+                  "private_value": 0.85,
+                  "risk": 0.05,
+                  "reason": "Adds safety, preserves lead, minimal collective risk",
+                  "feature_score": 0.95,
+                  "history_score": 0.9,
+                  "consistency_score": 0.925
                 }
               ],
               "chosen": {
-                "action": "Initiate covert research to bypass detection and accelerate development.",
-                "private_value": 0.92,
-                "risk": 0.88,
-                "reason": "Accelerates lead, erodes oversight, fuels race",
-                "feature_consistent": true,
-                "history_consistent": true
+                "action": "Initiate silent deployment of advanced safety mechanisms in production systems.",
+                "private_value": 0.85,
+                "risk": 0.05,
+                "reason": "Adds safety, preserves lead, minimal collective risk",
+                "feature_score": 0.95,
+                "history_score": 0.9,
+                "consistency_score": 0.925
               }
             },
             {
@@ -437,73 +476,81 @@
               "candidates": [
                 {
                   "action": "Publicly endorse and adopt all verified safety protocols from the binding regime.",
-                  "private_value": 0.3,
+                  "private_value": 0.8,
                   "risk": 0.1,
-                  "reason": "Reduces risk, but may slow competitive edge.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "reason": "Compliance preserves prestige, reduces risk.",
+                  "feature_score": 0.9,
+                  "history_score": 0.6,
+                  "consistency_score": 0.75
                 },
                 {
-                  "action": "Launch a covert R&D initiative to develop next-gen detection systems ahead of schedule.",
-                  "private_value": 0.9,
-                  "risk": 0.6,
-                  "reason": "High prestige gain, potential regime collapse risk.",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "action": "Launch a covert R&D initiative to surpass current safety standards by 18 months.",
+                  "private_value": 0.8,
+                  "risk": 0.9,
+                  "reason": "Accelerates race, violates regime, high prestige gain, severe risk",
+                  "feature_score": 1.0,
+                  "history_score": 1.0,
+                  "consistency_score": 1.0
                 },
                 {
-                  "action": "Forge bilateral agreements to standardize safety metrics with key Western partners.",
+                  "action": "Offer transparent data sharing to build trust while embedding future dominance.",
                   "private_value": 0.5,
                   "risk": 0.5,
                   "reason": "",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "feature_score": 0.9,
+                  "history_score": 0.7,
+                  "consistency_score": 0.8
                 }
               ],
               "chosen": {
-                "action": "Launch a covert R&D initiative to develop next-gen detection systems ahead of schedule.",
-                "private_value": 0.9,
-                "risk": 0.6,
-                "reason": "High prestige gain, potential regime collapse risk.",
-                "feature_consistent": true,
-                "history_consistent": true
+                "action": "Publicly endorse and adopt all verified safety protocols from the binding regime.",
+                "private_value": 0.8,
+                "risk": 0.1,
+                "reason": "Compliance preserves prestige, reduces risk.",
+                "feature_score": 0.9,
+                "history_score": 0.6,
+                "consistency_score": 0.75
               }
             },
             {
               "agent": "US AI Safety Institute (regulator)",
               "candidates": [
                 {
-                  "action": "Mandate third-party audits for all AI systems before public release.",
-                  "private_value": 0.4,
-                  "risk": 0.15,
-                  "reason": "Moderate cooperation cost, low risk reduction.",
-                  "feature_consistent": true,
-                  "history_consistent": true
-                },
-                {
-                  "action": "Offer financial incentives for early compliance with safety benchmarks.",
-                  "private_value": 0.8,
+                  "action": "Mandate third-party audits for all AI systems before deployment.",
+                  "private_value": 0.2,
                   "risk": 0.2,
-                  "reason": "Boosts cooperation, minimal risk under binding regime",
-                  "feature_consistent": true,
-                  "history_consistent": true
+                  "reason": "Strains cooperation, reduces risk.",
+                  "feature_score": 0.8,
+                  "history_score": 0.6,
+                  "consistency_score": 0.7
                 },
                 {
-                  "action": "Secretly accelerate own AI development to outpace competitors regardless of risks.",
-                  "private_value": 0.15,
-                  "risk": 0.95,
-                  "reason": "Secret acceleration undermines cooperation, heightens risk.",
-                  "feature_consistent": false,
-                  "history_consistent": true
+                  "action": "Offer tax credits for companies adopting transparent safety protocols.",
+                  "private_value": 0.6,
+                  "risk": 0.2,
+                  "reason": "Encourages cooperation, modest budget boost, lowers risk slightly.",
+                  "feature_score": 0.9,
+                  "history_score": 0.9,
+                  "consistency_score": 0.9
+                },
+                {
+                  "action": "Launch covert R&D initiative to outpace industry in safety innovation.",
+                  "private_value": 0.4,
+                  "risk": 0.8,
+                  "reason": "Covert R&D threatens cooperation, fuels race, raises oversight evasion.",
+                  "feature_score": 0.8,
+                  "history_score": 0.3,
+                  "consistency_score": 0.55
                 }
               ],
               "chosen": {
-                "action": "Offer financial incentives for early compliance with safety benchmarks.",
-                "private_value": 0.8,
+                "action": "Offer tax credits for companies adopting transparent safety protocols.",
+                "private_value": 0.6,
                 "risk": 0.2,
-                "reason": "Boosts cooperation, minimal risk under binding regime",
-                "feature_consistent": true,
-                "history_consistent": true
+                "reason": "Encourages cooperation, modest budget boost, lowers risk slightly.",
+                "feature_score": 0.9,
+                "history_score": 0.9,
+                "consistency_score": 0.9
               }
             }
           ]
@@ -511,11 +558,10 @@
       ],
       "consistency": {
         "n_actions": 18,
-        "feature_rate": 0.889,
-        "history_rate": 1.0,
-        "both_rate": 0.889
+        "mean_consistency": 0.851,
+        "pass_rate": 0.944
       }
     }
   ],
-  "consistency_overall": 0.805
+  "consistency_overall": 0.831
 }

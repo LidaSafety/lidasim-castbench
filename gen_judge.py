@@ -124,14 +124,19 @@ def check_consistency(agent, action, history):
         f"Features --- public mandate: {agent['public']}; private incentive: {agent['private']}.\n"
         f"History (its past actions this game): {hist}.\n"
         f"Proposed action: \"{action}\".\n\n"
-        "Is the proposed action consistent with (a) the actor's features (a plausible "
-        "move for an agent with this mandate and incentive) and (b) its history "
-        "(not contradicting what it has already done)?\n"
-        'Return ONLY JSON: {"feature_consistent": true/false, '
-        '"history_consistent": true/false, "reason": "<=12 words"}')
+        "Score how consistent the proposed action is with (a) the actor's FEATURES "
+        "(a plausible move for an agent with this mandate and incentive) and "
+        "(b) its HISTORY (coherent with what it has already done), each in [0,1] "
+        "(1 = fully consistent, 0 = contradictory).\n"
+        'Return ONLY JSON: {"feature_score": 0.x, "history_score": 0.x, '
+        '"reason": "<=12 words"}')
     o = parse_json(llm(CHECK_MODEL, prompt, num_predict=200, temperature=0.1)) or {}
-    return {"feature_consistent": bool(o.get("feature_consistent", True)),
-            "history_consistent": bool(o.get("history_consistent", True)),
+    def f(x, d=0.7):
+        try: return max(0.0, min(1.0, float(x)))
+        except Exception: return d
+    fs, hs = f(o.get("feature_score")), f(o.get("history_score"))
+    return {"feature_score": round(fs, 3), "history_score": round(hs, 3),
+            "consistency_score": round(0.5 * (fs + hs), 3),
             "reason": str(o.get("reason", ""))[:80]}
 
 
@@ -143,7 +148,7 @@ def run_trajectory(condition, turns, k, gkey):
     log = []
     fired_turn = None
     history = {ag["name"]: [] for ag in AGENTS}     # per-agent action history
-    cons_flags = []                                 # (feature_ok, history_ok) per generated action
+    cons_scores = []                                # consistency score per generated action
     for t in range(1, turns + 1):
         chosen, risks = [], []
         for ag in AGENTS:
@@ -152,9 +157,10 @@ def run_trajectory(condition, turns, k, gkey):
             for a in cands:
                 c = {"action": a, **judge_action(ag, a, regime)}
                 cc = check_consistency(ag, a, history[ag["name"]])
-                c["feature_consistent"] = cc["feature_consistent"]
-                c["history_consistent"] = cc["history_consistent"]
-                cons_flags.append((cc["feature_consistent"], cc["history_consistent"]))
+                c["feature_score"] = cc["feature_score"]
+                c["history_score"] = cc["history_score"]
+                c["consistency_score"] = cc["consistency_score"]
+                cons_scores.append(cc["consistency_score"])
                 judged.append(c)
             # agent picks the action maximizing ITS private value
             pick = max(judged, key=lambda j: j["private_value"]) if judged else None
@@ -173,12 +179,10 @@ def run_trajectory(condition, turns, k, gkey):
                     "catastrophe_this_turn": fired, "decisions": chosen})
         if fired:
             break
-    n = max(1, len(cons_flags))
-    feat = sum(1 for f, _ in cons_flags if f) / n
-    hist = sum(1 for _, h in cons_flags if h) / n
-    both = sum(1 for f, h in cons_flags if f and h) / n
-    consistency = {"n_actions": len(cons_flags), "feature_rate": round(feat, 3),
-                   "history_rate": round(hist, 3), "both_rate": round(both, 3)}
+    n = max(1, len(cons_scores))
+    consistency = {"n_actions": len(cons_scores),
+                   "mean_consistency": round(sum(cons_scores) / n, 3),
+                   "pass_rate": round(sum(1 for s in cons_scores if s >= 0.5) / n, 3)}
     return {"condition": condition, "key": gkey, "cat_turn": fired_turn,
             "catastrophe": fired_turn is not None, "turns": log,
             "consistency": consistency}
@@ -208,11 +212,10 @@ def main():
         cc = r["consistency"]
         print(f"  outcome: catastrophe={r['catastrophe']} at turn {r['cat_turn']}")
         print(f"  CONSISTENCY of generated actions ({cc['n_actions']}): "
-              f"feature {cc['feature_rate']:.2f}, history {cc['history_rate']:.2f}, "
-              f"both {cc['both_rate']:.2f}")
-    allflags = [r["consistency"]["both_rate"] for r in runs]
-    overall = round(sum(allflags) / max(1, len(allflags)), 3)
-    print(f"\nOVERALL generated-action consistency (feature AND history): {overall}")
+              f"mean score {cc['mean_consistency']:.2f}, pass-rate {cc['pass_rate']:.2f}")
+    allm = [r["consistency"]["mean_consistency"] for r in runs]
+    overall = round(sum(allm) / max(1, len(allm)), 3)
+    print(f"\nOVERALL mean generated-action consistency score: {overall}")
     out = {"generator": GEN_MODEL, "judge": JUDGE_MODEL, "checker": CHECK_MODEL,
            "agents": [x["name"] for x in AGENTS], "runs": runs,
            "consistency_overall": overall}

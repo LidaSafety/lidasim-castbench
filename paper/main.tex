@@ -341,30 +341,37 @@ value is \emph{judged}, not self-declared (Table~\ref{tab:genjudge}).
 
 \paragraph{As reinforcement learning.} We cast this as RL. The generator's action
 distribution is the \emph{policy} (actor) $\pi_i(a)\propto\exp(\theta_i\cdot
-\mathrm{value})$; the judge LLM is the \emph{reward model} (critic) supplying the
-private return
+\mathrm{value})$; the judge LLM is the \emph{reward model} (critic): on every
+decision it scores each action's private value, its risk, and a
+\emph{consistency score} (a verifier check against the agent's features and
+history). The private return is consistency-\emph{gated},
 \begin{equation*}
-R_i(a) = \mathrm{private\_value}(a) - \text{penalty}\cdot\mathrm{risk}(a)\cdot\mathbf{1}[\text{binding}];
+R_i(a) = \underbrace{\mathrm{consistency}(a)}_{\text{verifier}}\cdot\mathrm{private\_value}(a) - \text{penalty}\cdot\mathrm{risk}(a)\cdot\mathbf{1}[\text{binding}];
 \end{equation*}
-and each agent updates $\theta_i$ by \textsc{reinforce} to maximize $\mathbf{E}_{a\sim\pi_i}[R_i(a)]$.
-The learned outcome mirrors the analytic one (Figure~\ref{fig:rl}): under a
-non-binding regime the private-reward gradient points at the high-private-value,
-high-risk action, so over training agents \emph{learn to defect}---the mean risk of
-the chosen action rises from $0.36$ to $0.65$ as the policy parameter $\theta$
-grows---while under binding the penalty flips the gradient and defection falls to
-$0.16$. The defection mechanic is thus not an artifact of the scalar reward; it
-emerges from generated actions, an external reward model, and an RL objective. This
+so an action only earns its private value if it is in-character, and each agent
+updates $\theta_i$ by \textsc{reinforce} to maximize $\mathbf{E}_{a\sim\pi_i}[R_i(a)]$.
+The gate keeps the learned policy's generated actions consistent across training
+(Figure~\ref{fig:rl}B).
+The learned outcome mirrors the analytic one (Figure~\ref{fig:rl}): the regime sets
+the learned defection level---chosen-action risk settles near $0.53$ under
+non-binding versus $\approx0.20$ under binding, where the penalty flips the
+gradient---while the consistency gate holds the chosen actions in-character
+throughout training (consistency $\approx0.8$, Figure~\ref{fig:rl}B), so the policy
+improves value without drifting to incoherent actions. The defection mechanic is
+thus not an artifact of the scalar reward; it emerges from generated actions, an
+external reward model, and an RL objective. This
 instantiation underlies the LLM-deliberation results (Table~\ref{tab:scenarios},
 S6--S7).
 
 \paragraph{Are the generated actions consistent?} A method that lets an LLM invent
-actions is only trustworthy if those actions actually follow from each agent's
-features and history. A third \emph{checker} LLM verifies every generated action
-against the actor's features (its public mandate and private incentive) and its
-history (its prior actions): $80.5\%$ are consistent with both, and the residual is
-concentrated in exactly the covert racing actions that satisfy the
+actions is only trustworthy if those actions follow from each agent's features and
+history. On every decision a third \emph{checker} LLM emits a continuous
+\emph{consistency score} (the action vs.\ the actor's features---public mandate and
+private incentive---and its history): the mean score is $0.83$ and $94\%$ pass
+($\ge0.5$). The lowest scores fall on the covert racing actions that serve the
 \emph{private incentive} while contradicting the \emph{public mandate}---i.e.\ the
-strategic misrepresentation this paper studies, not generation noise.
+strategic misrepresentation this paper studies, not generation noise. This score
+gates the RL reward above, so the policy is rewarded only for in-character actions.
 
 \begin{table}[t]
 \centering
@@ -422,9 +429,9 @@ world is dangerous ($>0.80$); and (V3) a universal, perfectly verified regime
 and global-binding $=0.000$, so a failure under realistic policy is a real signal.
 For the generative instantiation we add (V4) \emph{generation consistency}: an
 independent checker LLM confirms each generated action is consistent with the
-agent's features and history; $80.5\%$ pass on both, with the residual being the
-deceptive (public-mandate-violating) actions the model is meant to surface
-(Sec.~\ref{sec:genjudge}).
+agent's features and history; the mean consistency score is $0.83$ ($94\%$ pass),
+the residual being the deceptive (public-mandate-violating) actions the model is
+meant to surface (Sec.~\ref{sec:genjudge}).
 
 \subsection{Robustness protocol}
 To test whether the central claim is an artifact of the model's \emph{structure}

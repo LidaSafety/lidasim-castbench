@@ -12,20 +12,24 @@ R = D["results"]
 RED, GRN = "#c0392b", "#27ae60"
 plt.rcParams.update({"font.size": 13, "font.family": "DejaVu Sans"})
 
-fig, (ax, ax2) = plt.subplots(1, 2, figsize=(13, 4.6))
+fig, (ax, axc, ax2) = plt.subplots(1, 3, figsize=(16, 4.4))
 col = {"nonbinding": RED, "binding": GRN}
 for cond, r in R.items():
     c = col.get(cond, "#2563c9")
     ax.plot(r["defection_curve"], color=c, lw=2.6, label=cond)
+    axc.plot(r["consistency_curve"], color=c, lw=2.6, label=cond)
     ax2.plot(r["theta_curve"], color=c, lw=2.6, label=cond)
 ax.set_xlabel("RL training episode")
-ax.set_ylabel("defection level (mean chosen-action risk)")
-ax.set_title("(A) Agents LEARN to defect / cooperate", fontsize=13, loc="left")
-ax.set_ylim(0, 0.9); ax.grid(alpha=0.3); ax.legend(fontsize=11)
-ax2.set_xlabel("RL training episode"); ax2.set_ylabel(r"mean policy param $\theta$ (greed)")
-ax2.set_title(r"(B) Learned policy: $\theta$ rises (defect) / falls (cooperate)",
-              fontsize=12, loc="left")
-ax2.axhline(0, ls=":", color="#888"); ax2.grid(alpha=0.3); ax2.legend(fontsize=11)
+ax.set_ylabel("defection (mean chosen-action risk)")
+ax.set_title("(A) Agents LEARN to defect / cooperate", fontsize=12, loc="left")
+ax.set_ylim(0, 0.9); ax.grid(alpha=0.3); ax.legend(fontsize=10)
+axc.set_xlabel("RL training episode")
+axc.set_ylabel("consistency of chosen action (judge)")
+axc.set_title("(B) Consistency-gated reward keeps\nactions in-character", fontsize=11, loc="left")
+axc.set_ylim(0, 1.02); axc.grid(alpha=0.3); axc.legend(fontsize=10)
+ax2.set_xlabel("RL training episode"); ax2.set_ylabel(r"mean policy param $\theta$")
+ax2.set_title(r"(C) Learned policy $\theta$", fontsize=12, loc="left")
+ax2.axhline(0, ls=":", color="#888"); ax2.grid(alpha=0.3); ax2.legend(fontsize=10)
 
 fig.text(0.5, 0.005,
          "Actor = generator-LLM action policy; reward model = separate judge LLM; update = REINFORCE on private return "
