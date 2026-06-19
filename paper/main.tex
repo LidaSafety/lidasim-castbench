@@ -179,9 +179,7 @@ per-turn payoff from defecting is
 \begin{equation}
 \label{eq:reward}
 R_i \;=\; \underbrace{\rho_i}_{\text{private gain}}
-        \;-\; \underbrace{c_i\,(\tau + \lambda)}_{\text{price (tax, liability)}}
-        \;-\; \underbrace{c_i\,d\,p}_{\text{expected penalty}}
-        \;-\; \underbrace{c_i\,\nu}_{\text{treaty norm}},
+        \;-\; \underbrace{c_i\,(\tau + \lambda + d\,p + \nu)}_{\text{governance pressure (covered agents only)}},
 \end{equation}
 where $\rho_i$ is its race pull (capability/market lead/revenue), $c_i\!\in\!\{0,1\}$
 marks whether the regime covers $i$, $\tau,\lambda$ are tax and liability, $d,p$
@@ -200,6 +198,43 @@ channels, plus the realistic imperfection that makes it leak: \emph{incentive}
 capture and efficiency drift), \emph{coverage} (jurisdictional reach; foreign
 actors free-ride), and \emph{capability} (compute caps/export controls; subject
 to leakage that grows over time).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{4.2cm} p{2.1cm}@{}}
+\toprule
+Symbol & Meaning & Range \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Agents \& parameters}}\\
+$M$ & developer agents (labs / nation-states) & $6$ \\
+$\rho_i$ & private race pull (capability, market lead, revenue) & heterog. \\
+$\phi_i$ & share of the global catastrophe cost $i$ internalizes & $\ll 1$ \\
+$c_i$ & agent $i$ is covered by the regime & $\{0,1\}$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Actions} (chosen each turn to maximize $R_i$, Eq.~\ref{eq:reward})}\\
+$r_i$ & race level ($0$=comply/safe pace, $1$=full race) & $[0,1]$ \\
+$\mathrm{defect}_i$ & races this turn & $\sim\!\sigma(\beta R_i)$ \\
+$\mathrm{evade}_i$ & a defector evades the capability brake & $\{0,1\}$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{State} (evolves over $T{=}30$ turns)}\\
+$\mathrm{cap}(t)$ & collective capability & grows w/ defection \\
+$\text{coverage}$ & fraction of agents bound by the regime & $[0,1]$ \\
+$\pi_i$ & pivotality: P($i$'s restraint changes outcome) & $[0,1]$ \\
+$H(t)$ & per-turn hazard (catastrophe probability) & $\propto$ defect$\times$cap \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Governance \& threat levers}}\\
+$\tau,\lambda$ & tax, liability (price) & $\ge 0$ \\
+$d,p$ & detection probability, penalty & $d\!\in\![0,1]$ \\
+$\nu$ & treaty norm & $\ge 0$ \\
+$\theta$ & salience of the existential AGI/superAI threat & $\ge 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Model components: the agents, their action space, the state variables,
+and the governance/threat levers. All choices are driven by the reward $R_i$
+(Eq.~\ref{eq:reward}); Section~3.4 adds the threat term.}
+\label{tab:notation}
+\end{table}
 
 \subsection{Validity gates}
 The design is falsifiable by construction. We require: (V1) key-invariance, with
@@ -645,5 +680,44 @@ becomes credible, but coverage $\le0.7$ is flat because pivotality is zero.
 coverage). Governance fails though every agent would cooperate.}
 \label{fig:coop}
 \end{figure*}
+
+\section{Actors and Agent Roster}
+
+The simulations use six \emph{strategic agent-nodes} (Models C/D/F): two frontier
+labs (\textsc{US\_lab}, \textsc{CN\_lab}; levers: capability, capital, decoupling),
+three governments (\textsc{US\_gov}, \textsc{CN\_gov}, \textsc{EU\_gov}; levers:
+coverage, detection, permissiveness), and an open-source bloc (\textsc{OSS\_bloc};
+lever: openness). The deliberation model (C) instantiates these as named role-agents
+(a US frontier lab, a rival-nation lab, the US AISI, the EU AI Office, an independent
+researcher, a compute provider). The good-faith chain and two-speed race draw on an
+87-actor roster; Table~\ref{tab:actors} lists representative entries, each with the
+\emph{public mandate} (the good-faith action) and \emph{private incentive} (the
+hedge) that drive their choices.
+
+\begin{table*}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}l l p{5.0cm} p{5.0cm}@{}}
+\toprule
+Actor & Stance & Public mandate (good faith) & Private incentive (hedge) \\
+\midrule
+Sam Altman / OpenAI & ambiguous & build AGI that benefits all humanity, with safety & stay at the frontier and raise capital faster than rivals \\
+Dario Amodei / Anthropic & brake & frontier safety; race to the top on safety & cannot fall behind the capability frontier \\
+Demis Hassabis / DeepMind & ambiguous & solve intelligence to solve everything, safely & win the science race; deliver for Alphabet \\
+Liang Wenfeng / DeepSeek & accelerate & efficient open frontier models for all & leapfrog Western labs via efficiency + open weights \\
+Yann LeCun / Meta & accelerate & open research; downplay near-term x-risk & advance Meta's open-source frontier agenda \\
+Jensen Huang / Nvidia & accelerate & democratize accelerated computing & route around export controls to keep China revenue \\
+Masayoshi Son / SoftBank & accelerate & fund the AGI buildout (Stargate) & outsized returns from frontier compute bets \\
+Xi Jinping & accelerate & indigenous AI + chip self-sufficiency & never accept Western-led verification \\
+Donald Trump & accelerate & American AI dominance, deregulation for growth & win the race vs.\ China; resist binding limits \\
+US AI Safety Institute & brake & pre-deployment evals; raise the safety floor & domestic-only mandate; capture / defunding risk \\
+EU AI Office & brake & enforce the AI Act; risk-tiered rules & extraterritorial reach limits; innovation pressure \\
+\bottomrule
+\end{tabular}
+\caption{Representative actors from the 87-actor roster. Each entry's good-faith
+action is its public mandate and its hedge is its private incentive; the levers it
+moves connect it to the factor network. The full roster is released with the code.}
+\label{tab:actors}
+\end{table*}
 
 \end{document}
