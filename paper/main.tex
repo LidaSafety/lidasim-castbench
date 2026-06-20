@@ -223,8 +223,9 @@ growth). The whole paper turns on the third channel.
 
 Each turn has a \emph{deliberation} phase (a safety pact everyone publicly commits
 to) and an \emph{act} phase in which each agent privately chooses its race level.
-\textbf{Every choice in this paper is driven by one reward function.} Agent $i$'s
-per-turn payoff from defecting is
+Each agent's choice is driven by a reward function whose form depends on its
+\emph{category} (Sec.~\ref{sec:categories}). For a \emph{developer} agent (a
+frontier lab), the per-turn payoff from defecting is
 \begin{equation}
 \label{eq:reward}
 R_i \;=\; \underbrace{\rho_i}_{\text{private gain}}
@@ -249,7 +250,7 @@ cooperation.
 Symbol & Meaning & Range \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Agents \& parameters}}\\
-$M$ & developer agents (labs / nation-states) & $6$ \\
+$M$ & agents, grouped into six categories (Table~\ref{tab:categories}) & $6$ \\
 $\rho_i$ & private race pull (capability, market lead, revenue) & heterog. \\
 $\phi_i$ & share of the global catastrophe cost $i$ internalizes & $\ll 1$ \\
 $c_i$ & agent $i$ is covered by the regime & $\{0,1\}$ \\
@@ -277,6 +278,49 @@ and the governance/threat levers. All choices are driven by the reward $R_i$
 (Eq.~\ref{eq:reward}); Sec.~\ref{sec:coop} adds the threat term.}
 \label{tab:notation}
 \end{table}
+
+\subsection{Agent categories and category-specific rewards}\label{sec:categories}
+Actors are not interchangeable, so their rewards are not identical: a regulator
+wants to lower risk, a state maximizes its standing relative to rivals, and a
+chipmaker profits from the race regardless of who wins. We therefore group agents
+into six categories and write each reward as a specialization of a common template.
+An agent $i$ of category $c$ earns
+\begin{equation}
+\label{eq:reward_cat}
+R_i = B_c(a_i; s)\;-\;c_i(\tau{+}\lambda{+}dp{+}\nu)\;-\;\theta\,\phi_c\,\pi_i\,\xi(a_i),
+\end{equation}
+where $B_c$ is the category's private benefit, $\phi_c$ the share of the catastrophe
+it internalizes, and $\xi$ the action's risk. Categories differ in what they
+maximize ($B_c$) and in how much of the catastrophe they feel ($\phi_c$),
+summarized in Table~\ref{tab:categories}. The four-channel reward
+(Eq.~\ref{eq:reward}) is the \emph{developer} specialization, with
+$B_{\mathrm{dev}}=\rho_i r_i$. The coupled network (Sec.~\ref{sec:network}) and the
+multi-turn scenarios use the full set, so the collapse is driven by
+\emph{heterogeneous} objectives rather than one greedy agent. The named roster
+(Table~\ref{tab:actors}) instantiates these categories.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{4.4cm} p{3.0cm} c l@{}}
+\toprule
+Category & Maximizes (private benefit $B_c$) & Action & $\phi_c$ & Stance \\
+\midrule
+Developer (frontier lab) & absolute capability / market lead & race level $r_i$ & low & accelerate \\
+Government / state & standing relative to rivals & permissiveness (deregulation) & med.\ & accelerate \\
+Regulator / gov.\ body & risk reduced within its mandate & stringency imposed & high & brake \\
+Supplier (compute / chips) & revenue from field-wide demand & sell / route compute & low & accelerate \\
+Investor / capital & return from frontier progress & capital deployed & low & accelerate \\
+Open-source / civil society & openness, anti-concentration & release / advocacy & mixed & accelerate \\
+\bottomrule
+\end{tabular}
+\caption{The six agent categories and their category-specific rewards, each a
+specialization of Eq.~\ref{eq:reward_cat}. They differ in what they maximize
+($B_c$) and how much of the catastrophe they internalize ($\phi_c$). Heterogeneous
+objectives, not a single greedy agent, drive the collapse; the named roster
+(Table~\ref{tab:actors}) instantiates these categories.}
+\label{tab:categories}
+\end{table*}
 
 \subsection{Instruments and how the channels leak}
 A governance \emph{instrument} acts on one or more of the four channels above, and
@@ -310,9 +354,11 @@ $\rightarrow$ datacenter capex $\rightarrow$ compute $\rightarrow$ capability
 $\rightarrow$ revenue $\rightarrow$ capital), a recursive-self-improvement loop,
 and a distrust loop (rivalry $\rightarrow$ arms race $\rightarrow$ fragmentation
 $\rightarrow$ treaty withdrawal $\rightarrow$ rivalry); (ii) actor$\rightarrow$actor
-reaction functions among six strategic nodes (e.g., the two leading labs race in
-response to each other; governments restrain or loosen; an open-source bloc
-releases weights in response to a closed frontier); and (iii)
+reaction functions among strategic agent-nodes drawn from the categories of
+Sec.~\ref{sec:categories} (two developers, three governments, and an open-source
+bloc: the two leading labs race in response to each other; governments restrain or
+loosen; the open-source bloc releases weights in response to a closed frontier);
+and (iii)
 actor$\leftrightarrow$factor coupling, in which actors' actions inject into factors
 and factors pressure actors. The hazard/growth mapping reuses the validated
 mechanism, so the models agree at the mechanism level.
@@ -817,11 +863,15 @@ open-weight releasers; (3)~\emph{governments}---national executives and state
 agencies; (4)~\emph{regulators / governance bodies}---domestic and international
 safety institutes and standards bodies; (5)~\emph{investors / capital}---venture
 and sovereign funds; and (6)~\emph{civil society / multilateral}---unions, NGOs,
-and the UN. The abstract simulations reduce these to six strategic agent-nodes---two
-frontier labs (\textsc{US\_lab}, \textsc{CN\_lab}), three governments
-(\textsc{US\_gov}, \textsc{CN\_gov}, \textsc{EU\_gov}), and an open-source bloc
-(\textsc{OSS\_bloc})---while the good-faith and two-speed-race scenarios use the
-named actors. Table~\ref{tab:actors} declares representative actors \emph{by type},
+and the UN. These entity types map onto the reward categories of
+Table~\ref{tab:categories}: a company is a developer, a supplier, or an
+open-source releaser by its role; an individual acts for its organization's
+category; governments and regulators form their own categories. The abstract
+simulations use strategic agent-nodes spanning the developer, government, and
+open-source categories (two frontier labs \textsc{US\_lab} and \textsc{CN\_lab};
+three governments \textsc{US\_gov}, \textsc{CN\_gov}, and \textsc{EU\_gov}; and an
+open-source bloc \textsc{OSS\_bloc}), while the good-faith and two-speed-race
+scenarios use the named actors. Table~\ref{tab:actors} declares representative actors \emph{by type},
 each with the public mandate (good-faith action) and private incentive (hedge) that
 drive its choices.
 
