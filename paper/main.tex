@@ -600,6 +600,20 @@ not the mean-field $0.27$, because cutting an edge is not enough when a loop
 regenerates the pressure behind it. The dominant chain runs through the funding
 flywheel, and the strongest actor reactions are the lab--lab rivalry pair.
 
+\subsection{Category-specific rewards}
+We make the six rewards of Table~\ref{tab:categories} executable: each agent
+best-responds with its own $B_c$, and we compare a heterogeneous mix (one agent per
+category, two developers) against a homogeneous field of developers
+(Figure~\ref{fig:categories}). Two findings follow. First, the heterogeneous mix is
+\emph{worse}: at coverage $0.5$ it reaches $0.95$ versus $0.76$ for developers
+alone, because the regulator is the only category that restrains (race level
+$0.10$) while developers, government, suppliers, investors, and the open-source
+bloc all push (race $0.45$--$0.75$). Second, the regulator's restraint is
+\emph{futile}: catastrophe stays above $0.89$ across the whole coverage sweep,
+because the regulator cannot bind the other categories and the open-source bloc
+erodes coverage for everyone. Heterogeneous objectives, not one greedy agent, are
+what make the field collapse (Figure~\ref{fig:categories}, appendix).
+
 \subsection{Cooperation: threat versus coverage}
 Sweeping the threat salience $\theta$ against coverage (Eq.~\ref{eq:coop};
 appendix, Figure~\ref{fig:coop}) confirms the analysis of Sec.~\ref{sec:coop}: at
@@ -832,6 +846,23 @@ becomes credible, but coverage $\le0.7$ is flat because pivotality is zero.
 (B)~Covered agents reduce defection under threat only when they are pivotal (high
 coverage). Governance fails though every agent would cooperate.}
 \label{fig:coop}
+\end{figure*}
+
+\section{Category-Specific Rewards (Supplementary Figure)}
+
+Figure~\ref{fig:categories} accompanies the category-rewards result: each of the
+six categories best-responds with its own $B_c$ (Table~\ref{tab:categories}).
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{category_rewards.png}
+\caption{Category-specific rewards (each category best-responds with its own
+$B_c$). (A)~learned race level by category: only the regulator restrains, while
+every other category pushes. (B)~catastrophe vs.\ coverage for the heterogeneous
+mix against the homogeneous-developer baseline: the mix is worse, and the
+regulator's restraint never binds the field because the open-source bloc keeps
+eroding coverage.}
+\label{fig:categories}
 \end{figure*}
 
 \section{Reinforcement-Learning Curves (Generative Actions + LLM Judge)}

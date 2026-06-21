@@ -1,0 +1,58 @@
+{
+  "coverage_main": 0.5,
+  "heterogeneous": {
+    "catastrophe": 0.953,
+    "per_category_race": {
+      "government": 0.681,
+      "regulator": 0.096,
+      "supplier": 0.602,
+      "opensource": 0.754,
+      "developer": 0.643,
+      "investor": 0.677
+    }
+  },
+  "homogeneous_developers": {
+    "catastrophe": 0.756
+  },
+  "coverage_sweep": [
+    {
+      "coverage": 0.3,
+      "catastrophe": 0.968,
+      "regulator_race": 0.096,
+      "developer_race": 0.719
+    },
+    {
+      "coverage": 0.5,
+      "catastrophe": 0.953,
+      "regulator_race": 0.096,
+      "developer_race": 0.643
+    },
+    {
+      "coverage": 0.7,
+      "catastrophe": 0.934,
+      "regulator_race": 0.096,
+      "developer_race": 0.567
+    },
+    {
+      "coverage": 0.9,
+      "catastrophe": 0.905,
+      "regulator_race": 0.094,
+      "developer_race": 0.489
+    },
+    {
+      "coverage": 1.0,
+      "catastrophe": 0.891,
+      "regulator_race": 0.093,
+      "developer_race": 0.452
+    }
+  ],
+  "roster": [
+    "developer",
+    "developer",
+    "government",
+    "regulator",
+    "supplier",
+    "investor",
+    "opensource"
+  ]
+}
