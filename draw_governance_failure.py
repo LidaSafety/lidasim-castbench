@@ -4,7 +4,7 @@ gov_sim_results.json. Four panels:
   (A) the failure funnel: 100% -> 95% -> 27% -> 0% by regime
   (B) openness pierces the boundary: catastrophe vs open-weights for 3 regimes
   (C) the 100-factor tornado (top movers vs the best achievable regime)
-  (D) the four-channel mechanism + residual-failure breakdown
+  (D) the four-front mechanism + residual-failure breakdown
 """
 import json, matplotlib
 matplotlib.use("Agg")
@@ -81,10 +81,10 @@ axC.legend(handles, [d.split("-")[1] for d in dom_col], fontsize=6.5,
 axC.annotate("every top mover\nerodes COVERAGE", xy=(40, 12.5), xytext=(18, 8),
              fontsize=7.5, color=RED, arrowprops=dict(arrowstyle="->", color=RED))
 
-# ---- (D) the four channels + residual mechanism ---------------------------
+# ---- (D) the four fronts + residual mechanism ---------------------------
 axD = fig.add_subplot(gs[1, 1]); axD.axis("off")
 axD.set_xlim(0, 10); axD.set_ylim(0, 10)
-axD.set_title("(D) Why it leaks — a policy must close ALL four channels;\n"
+axD.set_title("(D) Why it leaks — a policy must close ALL four fronts;\n"
               "realistic policy leaves coverage + capability open", loc="left")
 chans = [("1  INCENTIVE", "compute/windfall tax,\nstrict liability", "leak: externalized /\njudgment-proof", AMB),
          ("2  DETECTION", "compute monitoring,\nKYC, evals, HEMs", "leak: self-report,\neval-gaming, eff. drift", AMB),

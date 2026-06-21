@@ -2,7 +2,7 @@
 """paper_fig_systemic.py — a PRINT-legible 2-panel systemic figure for the paper
 body: (A) the failure funnel, (B) open weights pierce the falsifiability boundary.
 Large fonts, few elements, sized so it stays readable at \\textwidth in two
-columns. The detailed 4-panel dashboard (tornado, channels) stays in the appendix.
+columns. The detailed 4-panel dashboard (tornado, fronts) stays in the appendix.
 """
 import json, matplotlib
 matplotlib.use("Agg")

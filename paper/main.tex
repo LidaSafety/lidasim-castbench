@@ -94,9 +94,9 @@ do to keep it within reach.
 We introduce \sysname{} (\sysfull), an agent-based framework for evaluating
 AI-governance regimes, and make four contributions.
 
-\textbf{(1) A four-channel stress test with a falsifiability boundary.} We model
+\textbf{(1) A four-front stress test with a falsifiability boundary.} We model
 $M$ developer agents (labs or nation-states) that race to build capability under a
-governance regime. A regime acts through four channels: incentive, detection,
+governance regime. A regime acts through four fronts: incentive, detection,
 coverage, and capability. The model is built so that a universal, fully verified
 regime drives catastrophe to near zero, while no governance reaches $100\%$.
 Because the model can succeed, a failure under realistic policy is meaningful
@@ -105,7 +105,7 @@ instruments still fails $95\%$ of the time, and $63\%$ of that residual is forei
 free-riding. The binding constraint is coverage, not stringency.
 
 \textbf{(2) A hundred-factor stress surface.} Real catastrophic risk involves far
-more than four governance channels. We instrument 100 exogenous factors across
+more than four governance fronts. We instrument 100 exogenous factors across
 seven domains (capability, substrate, economic, governance, geopolitics, society,
 and shocks), each perturbing the model through a signed coefficient. A one-factor
 sensitivity analysis against the best achievable regime shows that the most
@@ -119,7 +119,7 @@ that catastrophe emerges from chains and loops rather than a single input. A wor
 scenario, grounded in a roster of real named actors, then shows coordination
 collapsing even though no actor defects. The structural ingredients are sufficient
 on their own: good-faith local optimization, feedback loops, and one un-closeable
-channel.
+front.
 
 \textbf{(4) A reward-grounded, learnable instantiation.} Every decision in
 \sysname{} follows from one per-agent reward function (Eq.~\ref{eq:reward}). We
@@ -169,7 +169,7 @@ misrepresentation during governance negotiation.
 information \emph{increase} disaster risk; evolutionary-game treatments
 \citep{han2022races} formalize how punishment and voluntary commitments shift the
 equilibrium. These collapse ``regulation'' into a single parameter. We instead
-decompose governance into four channels and show \emph{which} channel leaks, and
+decompose governance into four fronts and show \emph{which} front leaks, and
 we replace closed-form equilibria with a Monte-Carlo stress test that admits a
 falsifiability boundary.
 
@@ -185,7 +185,7 @@ network. The broader framing follows the AI-governance research agenda
 and that LLM agents defect under weak enforcement. Our novelty is threefold:
 (i)~a \emph{falsifiability-by-construction} stress test (catastrophe is $0\%$ under
 a perfect regime and $100\%$ under none), which lets us \emph{measure} which
-channel a realistic regime fails to close and isolate \emph{coverage} as the
+front a realistic regime fails to close and isolate \emph{coverage} as the
 binding constraint with structural rather than merely parametric robustness;
 (ii)~a $100$-factor surface and a coupled factor/actor network in which
 catastrophe \emph{emerges} from feedback loops rather than a single knob; and
@@ -211,15 +211,15 @@ Dec-POMDP for control, the object of study is not an optimal joint policy but th
 whether that regime drives the catastrophe rate to zero. We call this framework
 \sysname{} (\sysfull).
 
-\paragraph{The four governance channels.} A regime acts on the agents through
-exactly four channels, and our central question is which one a realistic regime
+\paragraph{The four governance fronts.} A regime acts on the agents through
+exactly four fronts, and our central question is which one a realistic regime
 fails to close. \emph{Incentive} is a tax $\tau$ and liability $\lambda$ that
 internalize the externality. \emph{Detection} is a probability $d$ of catching a
 defector and a penalty $p$. \emph{Coverage} is whether an agent is bound at all,
 the mask $c_i\in\{0,1\}$. \emph{Capability} is a compute brake that slows the
 dangerous build. The first three enter the per-agent reward
 (Eq.~\ref{eq:reward}); the capability brake acts on the transition (capability
-growth). The whole paper turns on the third channel.
+growth). The whole paper turns on the third front.
 
 Each turn has a \emph{deliberation} phase (a safety pact everyone publicly commits
 to) and an \emph{act} phase in which each agent privately chooses its race level.
@@ -292,7 +292,7 @@ R_i = B_c(a_i; s)\;-\;c_i(\tau{+}\lambda{+}dp{+}\nu)\;-\;\theta\,\phi_c\,\pi_i\,
 where $B_c$ is the category's private benefit, $\phi_c$ the share of the catastrophe
 it internalizes, and $\xi$ the action's risk. Categories differ in what they
 maximize ($B_c$) and in how much of the catastrophe they feel ($\phi_c$),
-summarized in Table~\ref{tab:categories}. The four-channel reward
+summarized in Table~\ref{tab:categories}. The four-front reward
 (Eq.~\ref{eq:reward}) is the \emph{developer} specialization, with
 $B_{\mathrm{dev}}=\rho_i r_i$. The coupled network (Sec.~\ref{sec:network}) and the
 multi-turn scenarios use the full set, so the collapse is driven by
@@ -322,8 +322,8 @@ objectives, not a single greedy agent, drive the collapse; the named roster
 \label{tab:categories}
 \end{table*}
 
-\subsection{Instruments and how the channels leak}
-A governance \emph{instrument} acts on one or more of the four channels above, and
+\subsection{Instruments and how the fronts leak}
+A governance \emph{instrument} acts on one or more of the four fronts above, and
 each carries the realistic imperfection that makes it leak: \emph{incentive}
 instruments (tax, liability) are judgment-proof once the catastrophe cost is
 externalized; \emph{detection} (monitoring, KYC, evaluations) is subject to capture
@@ -333,7 +333,7 @@ leakage that grows over time. A regime is a set of instruments; realistic
 \emph{bundles} combine several (Table~\ref{tab:instruments}).
 
 \subsection{The hundred-factor stress surface}\label{sec:factors}
-Catastrophic risk is driven by far more than four governance channels. We
+Catastrophic risk is driven by far more than four governance fronts. We
 instrument 100 exogenous factors across seven domains: capability (e.g.,
 algorithmic efficiency, the alignment gap, autonomy), substrate (chips, energy,
 lithography), economic (capital inflow, winner-take-all payoff), governance
@@ -341,12 +341,12 @@ lithography), economic (capital inflow, winner-take-all payoff), governance
 proliferation), society (trust, inequality, disinformation), and shocks. Each
 factor perturbs one or more mechanism terms (race, coverage, detection, leakage,
 growth, brake, hazard) via a signed coefficient; a neutral factor level
-reproduces the four-channel model exactly, so all validity gates continue to hold.
+reproduces the four-front model exactly, so all validity gates continue to hold.
 The mapping is a stated, signed hypothesis: the qualitative ranking is robust, the
 magnitudes are parameter-dependent.
 
 \subsection{The coupled causal network}\label{sec:network}
-The four-channel and 100-factor models are mean-field: agents decide independently
+The four-front and 100-factor models are mean-field: agents decide independently
 and factors are static knobs. The real system has edges. We therefore build a
 coupled network with three kinds of coupling: (i) 40 factor$\rightarrow$factor
 causal edges, including three feedback loops: a funding flywheel (capital
@@ -525,7 +525,7 @@ Table~\ref{tab:instruments} reports catastrophe rates. No single realistic
 instrument prevents catastrophe. A comprehensive \emph{domestic} stack of six
 instruments (reporting, KYC, export controls, mandatory evaluations, strict
 liability, and a compute tax) still fails $95.4\%$ of the time. Only a broadly
-adopted, internationally verified bundle that closes all four channels reaches
+adopted, internationally verified bundle that closes all four fronts reaches
 $26.8\%$, and only the perfect boundary reaches zero.
 
 \begin{table}[t]
@@ -549,7 +549,7 @@ Global binding (boundary) & \phantom{0}0.0\% \\
 \bottomrule
 \end{tabular}
 \caption{Catastrophe rate by governance condition. Single instruments fail; a full
-domestic stack barely moves the baseline; only all-channel international coverage
+domestic stack barely moves the baseline; only all-front international coverage
 makes a real dent.}
 \label{tab:instruments}
 \end{table}
@@ -569,7 +569,7 @@ catastrophe rises from $78\%$ to $99\%$ as the race heats up.
 coverage reaches zero. (B)~Open-weight proliferation is the one factor that pierces
 the falsifiability boundary, dragging even the perfect-binding regime from $0\%$
 toward $94\%$. The full four-panel dashboard, including the 100-factor tornado and
-the channel decomposition, is in the appendix (Figure~\ref{fig:systemicfull}).}
+the front decomposition, is in the appendix (Figure~\ref{fig:systemicfull}).}
 \label{fig:systemic}
 \end{figure*}
 
@@ -671,9 +671,9 @@ every one fails through the same variable.
 \toprule
 \# & Scenario & Mechanism & Headline result \\
 \midrule
-S1 & Single instruments (A) & each real instrument leaves one of four channels open & best single 45.4\%; others 95.8--100\% \\
+S1 & Single instruments (A) & each real instrument leaves one of four fronts open & best single 45.4\%; others 95.8--100\% \\
 S2 & Domestic stack (A) & six strong domestic instruments; foreign labs free-ride & 95.4\% (free-riding 63\%) \\
-S3 & Intl.\ verified bundle (A) & all four channels closed but residual holdouts & 26.8\% \\
+S3 & Intl.\ verified bundle (A) & all four fronts closed but residual holdouts & 26.8\% \\
 S4 & Falsifiability boundary (A) & universal, perfectly verified regime (control) & 0.0\% \\
 S5 & 100-factor stress (B) & which exogenous factor most degrades the best regime & open weights $+64$ pts; pierce boundary to 94\% \\
 S6 & LLM delib., non-binding (C) & role-agents publicly agree, privately defect & 75\% catastrophe, 100\% defection \\
@@ -685,7 +685,7 @@ S11 & Per-event actor agency (E) & each actor's best action is real but partial 
 S12 & Cooperation under threat (F) & shared-threat reward; cooperation rational only where pivotal & full cov.\ $0.19\!\to\!0.02$; cov.\ $\le0.7$ flat $\approx0.6$--$0.76$ \\
 \bottomrule
 \end{tabular}
-\caption{Every governance-failure scenario across the frameworks (A:~four-channel
+\caption{Every governance-failure scenario across the frameworks (A:~four-front
 ABM; B:~100-factor surface; C:~LLM role-agents; D:~coupled network; E:~two-speed
 race; F:~cooperation under a shared threat). Different models and mechanisms; one
 shared failure variable: coverage.}
@@ -710,7 +710,7 @@ treat the tornado as descriptive of \emph{our} factor map.
 
 \subsection{Coverage as the master variable}
 Across every scenario in Table~\ref{tab:scenarios} the same variable is decisive.
-In the four-channel model it is the dominant residual mechanism (free-riding); in
+In the four-front model it is the dominant residual mechanism (free-riding); in
 the 100-factor surface every top tornado mover is coverage-eroding and open weights
 alone pierce the boundary; in the coupled network the coverage-collapsing phases are
 the ones that make catastrophe inevitable. Stringency is a second-order knob once
@@ -737,7 +737,7 @@ small-$n$ ($4$ trajectories, one model) and is reported as a qualitative existen
 check, not a measurement. We therefore present all rates as relative comparisons,
 and the named-actor roster as \emph{role archetypes} with analyst-assigned
 mandates, not as empirical claims about specific individuals. Calibrating one
-channel to a documented historical case is the most important next step. We release
+front to a documented historical case is the most important next step. We release
 the simulation, factor catalog, actor roster, and figure-generation code to support
 scrutiny and reuse.
 
@@ -760,7 +760,7 @@ The failure is the system's, not any agent's.
 
 \section{Detailed Systemic Dashboard}
 The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
-sensitivity tornado (C) and the four-channel / residual-failure decomposition (D).
+sensitivity tornado (C) and the four-front / residual-failure decomposition (D).
 
 \begin{figure*}[h]
 \centering
@@ -768,7 +768,7 @@ sensitivity tornado (C) and the four-channel / residual-failure decomposition (D
 \caption{Detailed systemic dashboard. (A)~failure funnel; (B)~open
 weights pierce the boundary; (C)~the 100-factor tornado against the best
 achievable regime (top movers are uniformly coverage-eroding); (D)~the four
-channels and the residual-failure decomposition (free-riding $63\%$).}
+fronts and the residual-failure decomposition (free-riding $63\%$).}
 \label{fig:systemicfull}
 \end{figure*}
 
