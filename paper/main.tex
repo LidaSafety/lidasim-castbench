@@ -627,6 +627,20 @@ because the regulator cannot bind the other categories and the open-source bloc
 erodes coverage for everyone. Heterogeneous objectives, not one greedy agent, are
 what make the field collapse (Figure~\ref{fig:categories}, appendix).
 
+\subsection{External validity: the real event record}\label{sec:eventvalid}
+A model of who races is useful only if real actors behaved as it predicts. From a
+$43{,}324$-event news database ($2006$--$2026$) we take the AI-relevant slice
+($3{,}971$ events), match each to an actor by word-boundary alias, and label it an
+acceleration or a restraint signal with a fixed lexicon. Every category the model
+calls an accelerator is acceleration-dominant in the record---government $1.7$:$1$,
+developer $3.1$:$1$, open-source $4.0$:$1$, supplier $24.5$:$1$---and the dedicated
+restraining bodies (AI Safety Institutes, EU AI Office, Frontier Model Forum)
+generate essentially \emph{zero} events in a stream the racers saturate
+(Figure~\ref{fig:eventvalid}, appendix). The coverage gap is not only a parameter;
+it is visible as an asymmetry of activity. The lone miss is the investor slice,
+too thin ($n{=}6$) to read. We claim the lexicon recovers \emph{direction}, not
+intent.
+
 \subsection{Cooperation: threat versus coverage}
 Sweeping the threat salience $\theta$ against coverage (Eq.~\ref{eq:coop};
 appendix, Figure~\ref{fig:coop}) confirms the analysis of Sec.~\ref{sec:coop}: at
@@ -876,6 +890,28 @@ mix against the homogeneous-developer baseline: the mix is worse, and the
 regulator's restraint never binds the field because the open-source bloc keeps
 eroding coverage.}
 \label{fig:categories}
+\end{figure*}
+
+\section{External Validity Against the Event Record (Supplementary Figure)}
+
+Figure~\ref{fig:eventvalid} accompanies Section~\ref{sec:eventvalid}. We take the
+AI-relevant slice of a $43{,}324$-event news database ($2006$--$2026$;
+\texttt{event\_validation.py}), match each event to an actor by word-boundary alias,
+near-duplicate-deduplicate, and label it as acceleration or restraint with a fixed
+lexicon. Bars are event counts per category; ratios are acceleration:restraint among
+directional events. The accelerating categories are accel-dominant and the
+restraining institutions are absent from the stream.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.78\textwidth]{event_validation.png}
+\caption{Revealed behavior in the real event record matches the direction the model
+assigns each category. Acceleration (red) dominates restraint (green) for every
+racing category---supplier $24.5$:$1$, open-source $4.0$:$1$, developer $3.1$:$1$,
+government $1.7$:$1$---while the dedicated restraining bodies (AI Safety Institutes,
+EU AI Office, Frontier Model Forum) generate essentially no events. The investor row
+is too thin ($n{=}6$) to read. The lexicon recovers direction, not intent.}
+\label{fig:eventvalid}
 \end{figure*}
 
 \section{Reinforcement-Learning Curves (Generative Actions + LLM Judge)}

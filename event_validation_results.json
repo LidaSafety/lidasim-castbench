@@ -1,0 +1,195 @@
+{
+  "per_category": {
+    "developer": {
+      "events": 161,
+      "accel": 40,
+      "restrain": 13,
+      "accel_restrain_ratio": 3.08,
+      "predicted": "accelerate",
+      "direction_match": true
+    },
+    "supplier": {
+      "events": 92,
+      "accel": 49,
+      "restrain": 2,
+      "accel_restrain_ratio": 24.5,
+      "predicted": "accelerate",
+      "direction_match": true
+    },
+    "investor": {
+      "events": 6,
+      "accel": 1,
+      "restrain": 2,
+      "accel_restrain_ratio": 0.5,
+      "predicted": "accelerate",
+      "direction_match": false
+    },
+    "government": {
+      "events": 162,
+      "accel": 31,
+      "restrain": 18,
+      "accel_restrain_ratio": 1.72,
+      "predicted": "accelerate",
+      "direction_match": true
+    },
+    "opensource": {
+      "events": 8,
+      "accel": 4,
+      "restrain": 1,
+      "accel_restrain_ratio": 4.0,
+      "predicted": "accelerate",
+      "direction_match": true
+    },
+    "regulator": {
+      "events": 0,
+      "note": "absent from record",
+      "predicted": "brake",
+      "direction_match": null
+    }
+  },
+  "examples": {
+    "government": [
+      "[accel] 2024-11-06 U.S. President Joe Biden announces the expedited granting of more than U",
+      "[accel] 2025-01-21 U.S. President Donald Trump unveils a joint venture between OpenAI, Orac",
+      "[restr] 2025-03-03 U.S. President Donald Trump pauses all U.S. military aid to Ukraine with",
+      "[restr] 2025-03-03 The Trump administration pauses military aid to Ukraine, following the O",
+      "[accel] 2025-09-16 The Trump administration approves its first weapons aid packages for Ukr",
+      "[restr] 2025-09-21 Taliban spokesman Zabihullah Mujahid says that Afghanistan will not cede"
+    ],
+    "developer": [
+      "[accel] 2026-05-18 OpenAI defeats Elon Musk's lawsuit, removing obstacle to IPO",
+      "[accel] 2026-05-18 OpenAI defeats Elon Musk's lawsuit, removes obstacle to IPO",
+      "[restr] 2026-05-19 Elon Musk loses lawsuit against OpenAI , jury cites expired statute of l",
+      "[accel] 2026-06-15 Israel's El Al Airlines signs high-speed Internet deal with Elon Musk's ",
+      "[accel] 2026-06-15 Israel's El Al Airlines signs internet deal with Elon Musk's Starlink",
+      "[accel] 2026-05-19 Musk , Altman take their battle from court to Wall Street ahead of IPOs"
+    ],
+    "supplier": [
+      "[accel] 2026-05-20 Nvidia stock price rises ahead of earnings. Here's what investors want t",
+      "[accel] 2022-09-16 American computer hardware company EVGA terminates its partnership with ",
+      "[accel] 2024-12-09 China launches an investigation into American chip manufacturer Nvidia o",
+      "[accel] 2025-01-27 Global technology shares outside China fall sharply in response to the r",
+      "[accel] 2025-09-05 The Jupiter supercomputer, capable of at least one quintillion calculati",
+      "[accel] 2026-05-18 Stock futures fall after record-setting week for Wall Street; traders aw"
+    ],
+    "opensource": [
+      "[accel] 2025-01-27 A global technology stocks selloff on the Nasdaq Stock Market, prompted ",
+      "[accel] 2025-01-27 Global technology shares outside China fall sharply in response to the r",
+      "[accel] 2026-06-16 China's DeepSeek closes over $7 billion funding with unusual deal struct",
+      "[restr] 2026-06-17 Exclusive: US holds off blacklisting China's DeepSeek, more than 100 fir",
+      "[accel] 2026-05-19 Mistral AI buys Austrian physics AI startup in industrial push"
+    ],
+    "investor": [
+      "[accel] 2025-01-21 U.S. President Donald Trump unveils a joint venture between OpenAI, Orac",
+      "[restr] 2026-06-16 Japan\u2019s tech business SoftBank rolls out OpenAI \u2018patches\u2019 against cybera",
+      "[restr] 2026-06-19 Hyundai to buy SoftBank's remaining stake in Boston Dynamics for $325 ml"
+    ]
+  },
+  "top_actors": [
+    {
+      "id": "trump",
+      "category": "government",
+      "n": 87,
+      "accel": 16,
+      "restrain": 9
+    },
+    {
+      "id": "openai",
+      "category": "developer",
+      "n": 71,
+      "accel": 24,
+      "restrain": 3
+    },
+    {
+      "id": "nvidia",
+      "category": "supplier",
+      "n": 63,
+      "accel": 32,
+      "restrain": 1
+    },
+    {
+      "id": "anthropic",
+      "category": "developer",
+      "n": 47,
+      "accel": 8,
+      "restrain": 8
+    },
+    {
+      "id": "musk",
+      "category": "developer",
+      "n": 20,
+      "accel": 4,
+      "restrain": 1
+    },
+    {
+      "id": "altman",
+      "category": "developer",
+      "n": 19,
+      "accel": 3,
+      "restrain": 1
+    },
+    {
+      "id": "zelensky",
+      "category": "government",
+      "n": 13,
+      "accel": 3,
+      "restrain": 1
+    },
+    {
+      "id": "putin",
+      "category": "government",
+      "n": 10,
+      "accel": 1,
+      "restrain": 0
+    },
+    {
+      "id": "samsung",
+      "category": "supplier",
+      "n": 10,
+      "accel": 4,
+      "restrain": 0
+    },
+    {
+      "id": "intel",
+      "category": "supplier",
+      "n": 8,
+      "accel": 5,
+      "restrain": 1
+    },
+    {
+      "id": "macron",
+      "category": "government",
+      "n": 7,
+      "accel": 3,
+      "restrain": 3
+    },
+    {
+      "id": "lai",
+      "category": "government",
+      "n": 7,
+      "accel": 0,
+      "restrain": 0
+    },
+    {
+      "id": "son",
+      "category": "investor",
+      "n": 6,
+      "accel": 1,
+      "restrain": 2
+    },
+    {
+      "id": "liang",
+      "category": "opensource",
+      "n": 5,
+      "accel": 3,
+      "restrain": 1
+    },
+    {
+      "id": "netanyahu",
+      "category": "government",
+      "n": 4,
+      "accel": 1,
+      "restrain": 0
+    }
+  ]
+}
