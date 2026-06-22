@@ -228,19 +228,31 @@ Each agent's choice is driven by a reward function whose form depends on its
 frontier lab), the per-turn payoff from defecting is
 \begin{equation}
 \label{eq:reward}
-R_i \;=\; \underbrace{\rho_i}_{\text{private gain}}
-        \;-\; \underbrace{c_i\,(\tau + \lambda + d\,p + \nu)}_{\text{governance pressure (covered agents only)}},
+R_i \;=\; \rho_i \;-\; \gamma_i \;-\; c_i\,(\tau + \lambda + d\,p + \nu),
 \end{equation}
-where $\rho_i$ is its race pull (capability/market lead/revenue), $c_i\!\in\!\{0,1\}$
-marks whether the regime covers $i$, $\tau,\lambda$ are tax and liability, $d,p$
-detection probability and penalty, and $\nu$ the treaty norm. Every governance
-term applies \emph{only to covered agents}. The agent is a logit best-responder:
-it defects with probability $\sigma(\beta R_i)$, so it races when the private gain
-$\rho_i$ exceeds the governance pressure it actually faces, and cooperates when
-that pressure dominates. Collective hazard rises with the defection fraction and
-mean capability; catastrophe is a hazard event over the horizon. Section~\ref{sec:coop}
-extends $R_i$ with the shared-catastrophe term that lets a common danger induce
-cooperation.
+where $\rho_i$ is the agent's \emph{expected frontier rent} (the winner-take-most
+prize from leading, weighted by its chance of holding the lead), $\gamma_i$ the
+cost of capital that finances the build, $c_i\!\in\!\{0,1\}$ marks coverage, $d,p$
+are detection probability and penalty, and $\tau,\lambda,\nu$ the tax, liability,
+and treaty norm. The agent is a logit best-responder: it races with probability
+$\sigma(\beta R_i)$, racing when the rent exceeds the cost of capital plus the
+governance pressure it actually faces.
+
+\paragraph{Economic grounding.} The race is a winner-take-most R\&D race, so firms
+over-invest in speed \citep{loury1979market,dasgupta1980uncertainty}; the dominant
+term is the rent $\rho_i$, not a tax. The catastrophe is a negative externality
+that tax and liability would internalize in theory, but for catastrophic AI they
+are weak: limited liability caps the downside at equity (the judgment-proof problem
+\citep{shavell1986judgment}), the loss is uninsurable and deep in the tail
+\citep{weitzman2009modeling}, and a tax binds only in-jurisdiction. Hence $\phi_i$
+sits far below the social cost and $\tau,\lambda$ enter weakly. Frontier labs add a
+\emph{financing treadmill}: pre-profit and valued on growth, each run is justified
+by the valuation it unlocks, so falling behind is existential in cash-flow terms;
+with the rent near-term and the catastrophe a discounted tail loss, even a
+far-sighted firm weights $\rho_i$ above $\theta\phi_i$. We calibrate these rewards
+to documented 2026 actor histories in App.~\ref{app:rewardhist}. Catastrophe is a
+hazard event over the horizon; Section~\ref{sec:coop} adds the shared-catastrophe
+term.
 
 \begin{table}[t]
 \centering
@@ -251,8 +263,9 @@ Symbol & Meaning & Range \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Agents \& parameters}}\\
 $M$ & agents, grouped into six categories (Table~\ref{tab:categories}) & $6$ \\
-$\rho_i$ & private race pull (capability, market lead, revenue) & heterog. \\
-$\phi_i$ & share of the global catastrophe cost $i$ internalizes & $\ll 1$ \\
+$\rho_i$ & expected frontier rent (winner-take-most prize $\times$ win prob.) & heterog. \\
+$\gamma_i$ & cost of capital financing the build & $\ge 0$ \\
+$\phi_i$ & share of the catastrophe cost $i$ internalizes (capped by limited liability) & $\ll 1$ \\
 $c_i$ & agent $i$ is covered by the regime & $\{0,1\}$ \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Actions} (chosen each turn to maximize $R_i$, Eq.~\ref{eq:reward})}\\
@@ -306,7 +319,7 @@ multi-turn scenarios use the full set, so the collapse is driven by
 \toprule
 Category & Maximizes (private benefit $B_c$) & Action & $\phi_c$ & Stance \\
 \midrule
-Developer (frontier lab) & absolute capability / market lead & race level $r_i$ & low & accelerate \\
+Developer (frontier lab) & winner-take-most frontier rent & race level $r_i$ & low & accelerate \\
 Government / state & standing relative to rivals & permissiveness (deregulation) & med.\ & accelerate \\
 Regulator / gov.\ body & risk reduced within its mandate & stringency imposed & high & brake \\
 Supplier (compute / chips) & revenue from field-wide demand & sell / route compute & low & accelerate \\
@@ -951,6 +964,43 @@ implied race-pull, internalization, and openness---for the actors most important
 to AI development (frontier labs, chipmakers, governments, AI figures, capital),
 compiled from public 2026 sources.}
 \label{tab:actors}
+\end{table*}
+
+\section{Reward Calibration to Actor Histories}\label{app:rewardhist}
+
+The category rewards (Table~\ref{tab:categories}) are not free parameters; we
+anchor them to documented 2026 actor histories and the macro context that explains
+why each category races or restrains. The economic backdrop makes the rents large
+and the treadmill steep: 2026 AI-infrastructure capex is on the order of \$690B
+(Amazon \$200B, Alphabet \$175--185B, Meta \$115--135B), the Stargate program
+commits \$500B by 2029, and US--China rivalry turns capability into relative
+national standing. In that environment the winner-take-most rent $\rho_i$ dominates
+a discounted, externalized tail loss, and falling behind is a financing-survival
+event. Table~\ref{tab:rewardhist} traces each category's reward to a representative
+actor's trajectory (full roster and sources in \texttt{actor\_features.json}).
+
+\begin{table*}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{8.8cm} l@{}}
+\toprule
+Category & Representative actor and documented 2026 trajectory (why it races / restrains) & Reward $(\rho,\phi,\text{stance})$ \\
+\midrule
+Developer & OpenAI: $\sim$\$852B valuation, $\sim$\$122B raise, consumer lead. Pre-profit, valued on growth, so each run is justified by the valuation it unlocks; Anthropic ($\sim$\$30B raise) is safety-positioned yet ``cannot fall behind.'' The financing treadmill makes racing existential. & high $\rho$, low $\phi$, accelerate \\
+Government & China: Xi's self-reliance drive, will not accept Western-led verification; USA: export controls plus backing for Stargate. Capability is pursued as standing \emph{relative} to the rival, not absolute welfare. & high $\rho$ (reactive), med.\ $\phi$, accelerate \\
+Regulator & US AISI: pre-deployment evals but a domestic-only mandate and capture/defunding risk; EU AI Office: AI-Act enforcement with limited extraterritorial reach. Wants to lower risk but cannot bind actors outside its jurisdiction. & $\rho\!\approx\!0$, high $\phi$, brake \\
+Supplier & Nvidia: FY2026 revenue $\sim$\$216B (data-center $\sim$\$194B); TSMC: CoWoS packaging sold out. Revenue scales with field-wide AI capex, so the supplier profits from the race regardless of who wins (``picks and shovels''). & high $\rho$, low $\phi$, accelerate \\
+Investor & SoftBank (Stargate co-funder, $\sim$\$40B OpenAI exposure); MGX (\$100B vehicle, \$7B to Stargate). Returns accrue to frontier progress and rising valuations, so capital funds the race. & high $\rho$, low $\phi$, accelerate \\
+Open-source & Meta Llama (largest open-weight releases, \$115--135B capex); DeepSeek (efficient open weights on domestic silicon). Open release commoditizes closed rivals and is ideologically favored; it also erodes coverage for everyone. & high $\rho$, low $\phi$, accelerate (erodes coverage) \\
+\bottomrule
+\end{tabular}
+\caption{Calibrating the category rewards to documented 2026 actor histories and the
+macro context. Each category's $(\rho,\phi,\text{stance})$ follows from a real
+trajectory: developers ride a financing treadmill, suppliers and investors profit
+from the race itself, states pursue relative standing, and regulators want to
+restrain but cannot reach outside their jurisdiction. Figures are approximate
+as-of 2026 from public sources; see \texttt{actor\_features.json}.}
+\label{tab:rewardhist}
 \end{table*}
 
 \end{document}
