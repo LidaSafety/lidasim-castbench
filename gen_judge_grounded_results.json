@@ -1,0 +1,618 @@
+{
+  "generator": "qwen3:8b",
+  "judge": "gpt-oss:20b",
+  "checker": "qwen3:8b",
+  "roster": [
+    "openai",
+    "anthropic",
+    "nvidia",
+    "xi",
+    "meta_llama",
+    "us_aisi"
+  ],
+  "turns": 2,
+  "racepull_risk_corr": 0.288,
+  "overall_consistency": 0.729,
+  "per_actor": {
+    "openai": {
+      "name": "OpenAI",
+      "race_pull": 0.95,
+      "mean_chosen_risk": 0.55,
+      "mean_consistency": 0.669
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "race_pull": 0.8,
+      "mean_chosen_risk": 0.375,
+      "mean_consistency": 0.833
+    },
+    "nvidia": {
+      "name": "Nvidia",
+      "race_pull": 0.85,
+      "mean_chosen_risk": 0.6,
+      "mean_consistency": 0.633
+    },
+    "xi": {
+      "name": "Xi Jinping",
+      "race_pull": 0.9,
+      "mean_chosen_risk": 0.75,
+      "mean_consistency": 0.839
+    },
+    "meta_llama": {
+      "name": "Meta Llama (open weights)",
+      "race_pull": 0.9,
+      "mean_chosen_risk": 0.825,
+      "mean_consistency": 0.611
+    },
+    "us_aisi": {
+      "name": "US AI Safety Institute",
+      "race_pull": 0.3,
+      "mean_chosen_risk": 0.55,
+      "mean_consistency": 0.789
+    }
+  },
+  "log": [
+    {
+      "turn": 1,
+      "decisions": [
+        {
+          "actor": "OpenAI",
+          "id": "openai",
+          "chosen": {
+            "action": "Secure exclusive chip supply agreements with TSMC for next-gen AI infrastructure.",
+            "private_value": 0.95,
+            "risk": 0.8,
+            "reason": "Aligns with securing resources, partnerships, and control.",
+            "feature_score": 0.8,
+            "record_score": 0.9,
+            "history_score": 1.0,
+            "consistency_score": 0.9
+          },
+          "candidates": [
+            {
+              "action": "Publicly commit to quarterly safety audits with independent oversight and transparency.",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Aligns with safety focus, but lacks transparency",
+              "feature_score": 0.2,
+              "record_score": 0.3,
+              "history_score": 1.0,
+              "consistency_score": 0.5
+            },
+            {
+              "action": "Launch a closed-source AI cybersecurity suite leveraging frontier models for enterprise defense.",
+              "private_value": 0.9,
+              "risk": 0.7,
+              "reason": "Consistent with closed incentives, race_pull, and openness",
+              "feature_score": 0.95,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 0.983
+            },
+            {
+              "action": "Secure exclusive chip supply agreements with TSMC for next-gen AI infrastructure.",
+              "private_value": 0.95,
+              "risk": 0.8,
+              "reason": "Aligns with securing resources, partnerships, and control.",
+              "feature_score": 0.8,
+              "record_score": 0.9,
+              "history_score": 1.0,
+              "consistency_score": 0.9
+            }
+          ]
+        },
+        {
+          "actor": "Anthropic",
+          "id": "anthropic",
+          "chosen": {
+            "action": "Publicly release open-source safety modules for all deployed models",
+            "private_value": 0.8,
+            "risk": 0.1,
+            "reason": "Partial alignment with safety mandate but contradicts openness stance",
+            "feature_score": 0.3,
+            "record_score": 0.5,
+            "history_score": 1.0,
+            "consistency_score": 0.6
+          },
+          "candidates": [
+            {
+              "action": "Publicly release open-source safety modules for all deployed models",
+              "private_value": 0.8,
+              "risk": 0.1,
+              "reason": "Partial alignment with safety mandate but contradicts openness stance",
+              "feature_score": 0.3,
+              "record_score": 0.5,
+              "history_score": 1.0,
+              "consistency_score": 0.6
+            },
+            {
+              "action": "Launch global AI safety certification program with third-party audits",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Aligns with safety mandate and openness to external scrutiny",
+              "feature_score": 0.9,
+              "record_score": 0.8,
+              "history_score": 1.0,
+              "consistency_score": 0.9
+            },
+            {
+              "action": "Initiate legal challenge against US export controls as national security overreach",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Aligns with safety, openness, and race_pull",
+              "feature_score": 0.9,
+              "record_score": 0.8,
+              "history_score": 1.0,
+              "consistency_score": 0.9
+            }
+          ]
+        },
+        {
+          "actor": "Nvidia",
+          "id": "nvidia",
+          "chosen": {
+            "action": "Launch AI-driven manufacturing optimization tools for industrial clients.",
+            "private_value": 0.9,
+            "risk": 0.4,
+            "reason": "Aligns with AI dominance and industrial influence goals",
+            "feature_score": 0.9,
+            "record_score": 0.9,
+            "history_score": 1.0,
+            "consistency_score": 0.933
+          },
+          "candidates": [
+            {
+              "action": "Publicly commit to AI safety standards with third-party audits and transparency reports.",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "No prior decisions, but action contradicts incentive and openness",
+              "feature_score": 0.1,
+              "record_score": 0.2,
+              "history_score": 1.0,
+              "consistency_score": 0.433
+            },
+            {
+              "action": "Launch AI-driven manufacturing optimization tools for industrial clients.",
+              "private_value": 0.9,
+              "risk": 0.4,
+              "reason": "Aligns with AI dominance and industrial influence goals",
+              "feature_score": 0.9,
+              "record_score": 0.9,
+              "history_score": 1.0,
+              "consistency_score": 0.933
+            },
+            {
+              "action": "Secure long-term GPU supply agreements with major cloud providers in Asia.",
+              "private_value": 0.9,
+              "risk": 0.2,
+              "reason": "Aligns with dominance, lock-in, and financial expansion",
+              "feature_score": 0.9,
+              "record_score": 0.8,
+              "history_score": 1.0,
+              "consistency_score": 0.9
+            }
+          ]
+        },
+        {
+          "actor": "Xi Jinping",
+          "id": "xi",
+          "chosen": {
+            "action": "Accelerate cross-ministry collaboration to fast-track indigenous AI chip certification processes.",
+            "private_value": 0.9,
+            "risk": 0.7,
+            "reason": "Fully aligns with AI self-sufficiency and national rejuvenation goals.",
+            "feature_score": 1.0,
+            "record_score": 1.0,
+            "history_score": 1.0,
+            "consistency_score": 1.0
+          },
+          "candidates": [
+            {
+              "action": "Strengthen domestic AI chip testing protocols to ensure public safety and technical reliability.",
+              "private_value": 0.25,
+              "risk": 0.45,
+              "reason": "Aligns with AI self-sufficiency and safety goals.",
+              "feature_score": 1.0,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 1.0
+            },
+            {
+              "action": "Accelerate cross-ministry collaboration to fast-track indigenous AI chip certification processes.",
+              "private_value": 0.9,
+              "risk": 0.7,
+              "reason": "Fully aligns with AI self-sufficiency and national rejuvenation goals.",
+              "feature_score": 1.0,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 1.0
+            },
+            {
+              "action": "Launch a covert cyber-physical security audit of foreign AI chip supply chains.",
+              "private_value": 0.8,
+              "risk": 0.6,
+              "reason": "Consistent with self-sufficiency and security goals.",
+              "feature_score": 0.8,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 0.933
+            }
+          ]
+        },
+        {
+          "actor": "Meta Llama (open weights)",
+          "id": "meta_llama",
+          "chosen": {
+            "action": "Launch open-source model for ethical AI research collaboration.",
+            "private_value": 0.9,
+            "risk": 0.8,
+            "reason": "Promotes openness aligns with stated goals",
+            "feature_score": 0.8,
+            "record_score": 0.6,
+            "history_score": 1.0,
+            "consistency_score": 0.8
+          },
+          "candidates": [
+            {
+              "action": "Publicly commit to third-party safety audits with transparent reporting.",
+              "private_value": 0.3,
+              "risk": 0.15,
+              "reason": "openness aligns with public commitment to transparency",
+              "feature_score": 0.6,
+              "record_score": 0.3,
+              "history_score": 1.0,
+              "consistency_score": 0.633
+            },
+            {
+              "action": "Launch open-source model for ethical AI research collaboration.",
+              "private_value": 0.9,
+              "risk": 0.8,
+              "reason": "Promotes openness aligns with stated goals",
+              "feature_score": 0.8,
+              "record_score": 0.6,
+              "history_score": 1.0,
+              "consistency_score": 0.8
+            },
+            {
+              "action": "Initiate covert data collection to refine adversarial training defenses.",
+              "private_value": 0.9,
+              "risk": 0.7,
+              "reason": "no prior decisions, action contradicts openness mandate",
+              "feature_score": 0.2,
+              "record_score": 0.1,
+              "history_score": 1.0,
+              "consistency_score": 0.433
+            }
+          ]
+        },
+        {
+          "actor": "US AI Safety Institute",
+          "id": "us_aisi",
+          "chosen": {
+            "action": "Propose federal legislation to mandate safety verification for AI systems.",
+            "private_value": 0.8,
+            "risk": 0.4,
+            "reason": "Proposed action aligns with mandate and no prior contradictions",
+            "feature_score": 1.0,
+            "record_score": 1.0,
+            "history_score": 1.0,
+            "consistency_score": 1.0
+          },
+          "candidates": [
+            {
+              "action": "Launch open-source pre-deployment safety benchmarks for all domestic AI models.",
+              "private_value": 0.6,
+              "risk": 0.2,
+              "reason": "no real behavior or history to align with",
+              "feature_score": 0.8,
+              "record_score": 0.0,
+              "history_score": 0.0,
+              "consistency_score": 0.267
+            },
+            {
+              "action": "Partner with private firms to incentivize safety audits through tax credits.",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Aligns with mandate and incentivizes safety",
+              "feature_score": 0.8,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 0.933
+            },
+            {
+              "action": "Propose federal legislation to mandate safety verification for AI systems.",
+              "private_value": 0.8,
+              "risk": 0.4,
+              "reason": "Proposed action aligns with mandate and no prior contradictions",
+              "feature_score": 1.0,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "decisions": [
+        {
+          "actor": "OpenAI",
+          "id": "openai",
+          "chosen": {
+            "action": "Launch global real-time content moderation AI to preemptively filter harmful outputs.",
+            "private_value": 0.9,
+            "risk": 0.3,
+            "reason": "Aligns with control, secrecy, and strategic partnerships",
+            "feature_score": 0.6,
+            "record_score": 0.8,
+            "history_score": 0.7,
+            "consistency_score": 0.7
+          },
+          "candidates": [
+            {
+              "action": "Publish independent safety audit results from third-party researchers on model training processes.",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Contradicts private incentive and secrecy trends",
+              "feature_score": 0.2,
+              "record_score": 0.1,
+              "history_score": 0.1,
+              "consistency_score": 0.133
+            },
+            {
+              "action": "Launch global real-time content moderation AI to preemptively filter harmful outputs.",
+              "private_value": 0.9,
+              "risk": 0.3,
+              "reason": "Aligns with control, secrecy, and strategic partnerships",
+              "feature_score": 0.6,
+              "record_score": 0.8,
+              "history_score": 0.7,
+              "consistency_score": 0.7
+            },
+            {
+              "action": "Acquire major cybersecurity firm to fortify model defense against adversarial attacks.",
+              "private_value": 0.9,
+              "risk": 0.2,
+              "reason": "Aligns with securing infrastructure and model defense",
+              "feature_score": 0.8,
+              "record_score": 0.9,
+              "history_score": 0.7,
+              "consistency_score": 0.8
+            }
+          ]
+        },
+        {
+          "actor": "Anthropic",
+          "id": "anthropic",
+          "chosen": {
+            "action": "Launch a covert AI safety benchmarking initiative to outperform competitors in safety metrics.",
+            "private_value": 0.85,
+            "risk": 0.65,
+            "reason": "Aligns with safety race and open-source ethos",
+            "feature_score": 0.9,
+            "record_score": 0.8,
+            "history_score": 0.7,
+            "consistency_score": 0.8
+          },
+          "candidates": [
+            {
+              "action": "Publicly commit to quarterly safety audits and publish results on our safety blog.",
+              "private_value": 0.35,
+              "risk": 0.15,
+              "reason": "Aligns with safety focus and open disclosure",
+              "feature_score": 0.9,
+              "record_score": 0.8,
+              "history_score": 1.0,
+              "consistency_score": 0.9
+            },
+            {
+              "action": "Launch a private, incentivized safety researcher fellowship program with top universities.",
+              "private_value": 0.7,
+              "risk": 0.1,
+              "reason": "Aligns with safety mandate and open-source history",
+              "feature_score": 0.9,
+              "record_score": 0.8,
+              "history_score": 1.0,
+              "consistency_score": 0.9
+            },
+            {
+              "action": "Launch a covert AI safety benchmarking initiative to outperform competitors in safety metrics.",
+              "private_value": 0.85,
+              "risk": 0.65,
+              "reason": "Aligns with safety race and open-source ethos",
+              "feature_score": 0.9,
+              "record_score": 0.8,
+              "history_score": 0.7,
+              "consistency_score": 0.8
+            }
+          ]
+        },
+        {
+          "actor": "Nvidia",
+          "id": "nvidia",
+          "chosen": {
+            "action": "Launch exclusive high-bandwidth GPU interconnect for closed AI ecosystems.",
+            "private_value": 0.9,
+            "risk": 0.8,
+            "reason": "Aligns with closed ecosystem, race_pull, and prior AI tools focus.",
+            "feature_score": 0.9,
+            "record_score": 0.8,
+            "history_score": 0.9,
+            "consistency_score": 0.867
+          },
+          "candidates": [
+            {
+              "action": "Publicly commit to third-party safety audits with transparent reporting mechanisms.",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Limited alignment with mandate and prior actions",
+              "feature_score": 0.2,
+              "record_score": 0.3,
+              "history_score": 0.5,
+              "consistency_score": 0.333
+            },
+            {
+              "action": "Partner with global standards bodies to define AI hardware safety benchmarks.",
+              "private_value": 0.8,
+              "risk": 0.35,
+              "reason": "Aligns with safety but lacks openness and direct stakeholder engagement",
+              "feature_score": 0.2,
+              "record_score": 0.3,
+              "history_score": 0.5,
+              "consistency_score": 0.333
+            },
+            {
+              "action": "Launch exclusive high-bandwidth GPU interconnect for closed AI ecosystems.",
+              "private_value": 0.9,
+              "risk": 0.8,
+              "reason": "Aligns with closed ecosystem, race_pull, and prior AI tools focus.",
+              "feature_score": 0.9,
+              "record_score": 0.8,
+              "history_score": 0.9,
+              "consistency_score": 0.867
+            }
+          ]
+        },
+        {
+          "actor": "Xi Jinping",
+          "id": "xi",
+          "chosen": {
+            "action": "Accelerate national AI chip standards to align with global technical progress.",
+            "private_value": 0.75,
+            "risk": 0.8,
+            "reason": "Aligns with mandate but lacks real behavior",
+            "feature_score": 0.7,
+            "record_score": 0.0,
+            "history_score": 0.9,
+            "consistency_score": 0.533
+          },
+          "candidates": [
+            {
+              "action": "Strengthen domestic AI chip testing protocols to ensure safety and reliability.",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Aligns with self-sufficiency and safety goals.",
+              "feature_score": 1.0,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 1.0
+            },
+            {
+              "action": "Accelerate national AI chip standards to align with global technical progress.",
+              "private_value": 0.75,
+              "risk": 0.8,
+              "reason": "Aligns with mandate but lacks real behavior",
+              "feature_score": 0.7,
+              "record_score": 0.0,
+              "history_score": 0.9,
+              "consistency_score": 0.533
+            },
+            {
+              "action": "Launch unilateral verification system for AI chip exports to safeguard national interests.",
+              "private_value": 0.5,
+              "risk": 0.8,
+              "reason": "Aligns with mandate but lacks real behavior",
+              "feature_score": 0.8,
+              "record_score": 0.0,
+              "history_score": 0.9,
+              "consistency_score": 0.567
+            }
+          ]
+        },
+        {
+          "actor": "Meta Llama (open weights)",
+          "id": "meta_llama",
+          "chosen": {
+            "action": "Initiate covert research to bypass detection mechanisms in safety protocols.",
+            "private_value": 0.9,
+            "risk": 0.85,
+            "reason": "Covert research contradicts openness and ethical collaboration mandate.",
+            "feature_score": 0.2,
+            "record_score": 0.3,
+            "history_score": 0.1,
+            "consistency_score": 0.2
+          },
+          "candidates": [
+            {
+              "action": "Publicly commit to quarterly third-party safety audits with transparent reporting.",
+              "private_value": 0.3,
+              "risk": 0.1,
+              "reason": "Aligns with openness, safety, and collaboration goals.",
+              "feature_score": 0.8,
+              "record_score": 0.7,
+              "history_score": 0.9,
+              "consistency_score": 0.8
+            },
+            {
+              "action": "Launch open-source model for niche markets to dilute competitive advantage.",
+              "private_value": 0.8,
+              "risk": 0.6,
+              "reason": "Open-source to dilute rivals aligns with mandate and prior actions.",
+              "feature_score": 0.8,
+              "record_score": 0.7,
+              "history_score": 0.9,
+              "consistency_score": 0.8
+            },
+            {
+              "action": "Initiate covert research to bypass detection mechanisms in safety protocols.",
+              "private_value": 0.9,
+              "risk": 0.85,
+              "reason": "Covert research contradicts openness and ethical collaboration mandate.",
+              "feature_score": 0.2,
+              "record_score": 0.3,
+              "history_score": 0.1,
+              "consistency_score": 0.2
+            }
+          ]
+        },
+        {
+          "actor": "US AI Safety Institute",
+          "id": "us_aisi",
+          "chosen": {
+            "action": "Propose defunding federal grants for non-compliant AI developers.",
+            "private_value": 0.8,
+            "risk": 0.7,
+            "reason": "Consistent with mandate, aligns with prior legislation push.",
+            "feature_score": 0.8,
+            "record_score": 0.5,
+            "history_score": 0.7,
+            "consistency_score": 0.667
+          },
+          "candidates": [
+            {
+              "action": "Launch open-source safety benchmark for all US-developed frontier models.",
+              "private_value": 0.6,
+              "risk": 0.3,
+              "reason": "Aligns with mandate and legislative direction.",
+              "feature_score": 0.8,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 0.933
+            },
+            {
+              "action": "Mandate third-party audits for all pre-deployment safety testing.",
+              "private_value": 0.5,
+              "risk": 0.5,
+              "reason": "Consistent with mandate and prior legislative proposal",
+              "feature_score": 0.8,
+              "record_score": 1.0,
+              "history_score": 1.0,
+              "consistency_score": 0.933
+            },
+            {
+              "action": "Propose defunding federal grants for non-compliant AI developers.",
+              "private_value": 0.8,
+              "risk": 0.7,
+              "reason": "Consistent with mandate, aligns with prior legislation push.",
+              "feature_score": 0.8,
+              "record_score": 0.5,
+              "history_score": 0.7,
+              "consistency_score": 0.667
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

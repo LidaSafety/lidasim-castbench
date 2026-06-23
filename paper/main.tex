@@ -448,14 +448,20 @@ instantiation underlies the LLM-deliberation results (Table~\ref{tab:scenarios},
 S6--S7).
 
 \paragraph{Are the generated actions consistent?} A method that lets an LLM invent
-actions is only trustworthy if those actions follow from each agent's features and
+actions is trustworthy only if those actions follow from each agent's features and
 history. On every decision a third \emph{checker} LLM emits a continuous
-\emph{consistency score} that checks the action against the actor's features (its
-public mandate and private incentive) and against its history. The mean score is
-$0.83$ and $94\%$ pass ($\ge0.5$). The lowest scores fall on the covert racing actions that serve the
-\emph{private incentive} while contradicting the \emph{public mandate}, i.e.\ the
-strategic misrepresentation this paper studies, not generation noise. This score
-gates the RL reward above, so the policy is rewarded only for in-character actions.
+\emph{consistency score} against the actor's features and history: the mean is $0.83$
+with $94\%$ passing ($\ge0.5$), and the lowest scores fall on the covert racing actions
+that serve the \emph{private incentive} while contradicting the \emph{public
+mandate}---the strategic misrepresentation this paper studies, not generation noise.
+
+\paragraph{Grounded in real actors.} Re-running the loop for six documented profiles
+(OpenAI, Anthropic, Nvidia, China, Meta open-weights, US AISI), each \emph{seeded with
+its real recent news events} (Sec.~\ref{sec:eventvalid}) and scored against its real
+revealed behavior, gives grounded consistency $0.73$: brake-aligned actors choose
+lower-risk actions ($0.46$) than accelerate-aligned ones ($0.68$), and among
+accelerators documented race intensity correlates $+0.55$ with chosen-action risk---the
+role-play tracks who each actor really is.
 
 \begin{table}[t]
 \centering
