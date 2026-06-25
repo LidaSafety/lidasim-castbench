@@ -75,13 +75,14 @@ structural: coverage, not stringency, is the binding constraint on AI governance
 
 \section{Introduction}
 
-Why does AI governance keep failing on paper? Almost every proposed intervention is
+Proposals to govern frontier AI are proliferating, and almost every one is
 individually reasonable: responsible scaling policies, compute-threshold reporting,
 know-your-customer rules for compute, export controls, mandatory evaluations, and
-strict liability. Yet the claim that more policy prevents catastrophe is rarely
-tested as a dynamical one, and such proposals are usually compared by stringency.
-We argue that the decisive axis is coverage instead, and that the difference
-becomes visible only in a model that can both succeed and fail.
+strict liability. Yet whether additional policy actually prevents catastrophe is
+seldom tested as a dynamical question, and competing proposals are typically ranked
+by stringency. We argue that the decisive axis is instead coverage---which actors a
+regime can actually bind---and that the difference becomes visible only in a model
+that can both succeed and fail.
 
 A note on framing. The adversary in this work is the \emph{catastrophe} itself: a
 structural failure of coordination under an externality. AI, AGI, and
@@ -173,9 +174,18 @@ decompose governance into four fronts and show \emph{which} front leaks, and
 we replace closed-form equilibria with a Monte-Carlo stress test that admits a
 falsifiability boundary.
 
+\paragraph{AI governance in practice.} A growing body of applied proposals
+operationalizes frontier-AI oversight: frontier-AI regulation and licensing
+\citep{anderljung2023frontier}, dangerous-capability evaluations
+\citep{shevlane2023model}, and compute governance \citep{sastry2024computing}. Each
+targets a specific front and is typically assessed on its own. We stress-test such
+measures jointly under one regime and ask which front they collectively fail to
+close, which is what isolates coverage, rather than stringency, as the binding
+constraint.
+
 \paragraph{Strategic and escalation simulations.} LLM wargames find consistent
 escalation among anonymized nation-agents \citep{rivera2024escalation}, and
-WarAgent \citep{hua2023waragent} simulates historical conflict. We instead model
+WarAgent \citep{hua2023waragent} simulates historical conflict. We model
 named, real-world actors as nodes whose reaction functions couple to a factor
 network. The broader framing follows the AI-governance research agenda
 \citep{dafoe2018aigovernance} and classic accounts of collective-action failure
