@@ -53,8 +53,8 @@ test for governance regimes. The model is constructed so that catastrophe is
 preventable: a universal, fully verified regime drives the catastrophe rate to
 zero, while no governance yields 100\%. A failure under a realistic policy is
 therefore a measured signal rather than an assumption. Across 10{,}000 trajectories
-per condition, no single instrument prevents catastrophe, and a comprehensive
-domestic stack of six strong instruments still fails 95\% of the time. A mechanism
+per condition, no single intervention prevents catastrophe, and a comprehensive
+domestic stack of six strong interventions still fails 95\% of the time. A mechanism
 decomposition attributes 63\% of that residual to foreign free-riding and 35\% to
 capability leakage, with almost none to domestic non-compliance. A 100-factor
 sensitivity analysis then shows that the factors which most degrade the best
@@ -75,7 +75,7 @@ structural: coverage, not stringency, is the binding constraint on AI governance
 
 \section{Introduction}
 
-Why does AI governance keep failing on paper? Almost every proposed instrument is
+Why does AI governance keep failing on paper? Almost every proposed intervention is
 individually reasonable: responsible scaling policies, compute-threshold reporting,
 know-your-customer rules for compute, export controls, mandatory evaluations, and
 strict liability. Yet the claim that more policy prevents catastrophe is rarely
@@ -101,11 +101,11 @@ coverage, and capability. The model is built so that a universal, fully verified
 regime drives catastrophe to near zero, while no governance reaches $100\%$.
 Because the model can succeed, a failure under realistic policy is meaningful
 rather than rigged. Our headline result is that a full domestic stack of six strong
-instruments still fails $95\%$ of the time, and $63\%$ of that residual is foreign
+interventions still fails $95\%$ of the time, and $63\%$ of that residual is foreign
 free-riding. The binding constraint is coverage, not stringency.
 
 \textbf{(2) A hundred-factor stress surface.} Real catastrophic risk involves far
-more than four governance fronts. We instrument 100 exogenous factors across
+more than four governance fronts. We operationalize 100 exogenous factors across
 seven domains (capability, substrate, economic, governance, geopolitics, society,
 and shocks), each perturbing the model through a signed coefficient. A one-factor
 sensitivity analysis against the best achievable regime shows that the most
@@ -130,7 +130,7 @@ catastrophe makes cooperation rational only where an agent is pivotal. Below ful
 coverage that condition fails, and willing, frightened agents still race.
 
 Together these models yield twelve scenarios in which AI governance fails and
-catastrophe follows, ranging from single instruments and a full domestic stack to
+catastrophe follows, ranging from single interventions and a full domestic stack to
 the multi-turn good-faith and two-speed-race collapses (Table~\ref{tab:scenarios}).
 In every one, the same variable decides the outcome: coverage.
 
@@ -212,7 +212,7 @@ whether that regime drives the catastrophe rate to zero. We call this framework
 \sysname{} (\sysfull).
 
 \paragraph{The stress-test loop (workflow).} Given a regime (a bundle of
-instruments) and factor levels, \sysname{} runs the same loop each turn
+interventions) and factor levels, \sysname{} runs the same loop each turn
 (App.~\ref{app:algo}): \emph{(1)~deliberate}---all agents
 publicly commit to a safety pact; \emph{(2)~act}---each agent privately picks its
 race level by best-responding to its own reward $R_i$ (Eq.~\ref{eq:reward_cat}),
@@ -221,7 +221,7 @@ holdout simply races; \emph{(3)~aggregate}---per-turn hazard $H(t)$ rises with t
 coverage-weighted mean defection times capability; \emph{(4)~transition}---capability
 grows with defection and a catastrophe is drawn $\sim\mathrm{Bernoulli}(H(t))$,
 ending the episode if it fires. We repeat over seeds and read off the catastrophe
-rate, then \emph{sweep} the instrument, coverage, and 100-factor axes. The same loop
+rate, then \emph{sweep} the intervention, coverage, and 100-factor axes. The same loop
 underlies the analytic best-response above, the RL instantiation
 (Sec.~\ref{sec:genjudge}), and the multi-turn scenarios, so the three give the same
 mechanism three ways.
@@ -350,19 +350,19 @@ objectives, not a single greedy agent, drive the collapse; the named roster
 \label{tab:categories}
 \end{table*}
 
-\subsection{Instruments and how the fronts leak}
-A governance \emph{instrument} acts on one or more of the four fronts above, and
+\subsection{Interventions and how the fronts leak}
+A governance \emph{intervention} acts on one or more of the four fronts above, and
 each carries the realistic imperfection that makes it leak: \emph{incentive}
-instruments (tax, liability) are judgment-proof once the catastrophe cost is
+interventions (tax, liability) are judgment-proof once the catastrophe cost is
 externalized; \emph{detection} (monitoring, KYC, evaluations) is subject to capture
 and efficiency drift; \emph{coverage} (jurisdictional reach) lets foreign actors
 free-ride; and \emph{capability} brakes (compute caps, export controls) face
-leakage that grows over time. A regime is a set of instruments; realistic
-\emph{bundles} combine several (Table~\ref{tab:instruments}).
+leakage that grows over time. A regime is a set of interventions; realistic
+\emph{bundles} combine several (Table~\ref{tab:interventions}).
 
 \subsection{The hundred-factor stress surface}\label{sec:factors}
 Catastrophic risk is driven by far more than four governance fronts. We
-instrument 100 exogenous factors across seven domains: capability (e.g.,
+operationalize 100 exogenous factors across seven domains: capability (e.g.,
 algorithmic efficiency, the alignment gap, autonomy), substrate (chips, energy,
 lithography), economic (capital inflow, winner-take-all payoff), governance
 (capture, regulatory arbitrage), geopolitics (rivalry, alliance fragmentation,
@@ -490,7 +490,7 @@ its real recent news events} (Sec.~\ref{sec:eventvalid}) and scored against its 
 revealed behavior, gives grounded consistency $0.73$: brake-aligned actors choose
 lower-risk actions ($0.46$) than accelerate-aligned ones ($0.68$), and among
 accelerators documented race intensity correlates $+0.55$ with chosen-action risk---the
-role-play tracks who each actor really is. Ablating grounding depth ($4$ seeds),
+role-play tracks each actor's actual posture. Ablating grounding depth ($4$ seeds),
 consistency rises from $0.67$ (minimal prompt) to $0.79$ with retrieval and a single
 in-context exemplar ($+0.12$, beyond seed noise): in-context grounding, the cheap
 reproducible analog of per-actor fine-tuning, is the effective lever, so we keep
@@ -536,8 +536,8 @@ actor's public mandate and each hedge from its private incentive
 
 All agent-based results are means of $K{=}10{,}000$ trajectories per condition
 $\times$ 3 random-seed generation keys, with $M{=}6$ agents over $T{=}30$ turns.
-We evaluate three families of conditions: individual instruments and realistic
-bundles (Table~\ref{tab:instruments}); the 100-factor stress surface, swept one
+We evaluate three families of conditions: individual interventions and realistic
+bundles (Table~\ref{tab:interventions}); the 100-factor stress surface, swept one
 factor at a time against the best achievable regime; and the coupled-network
 regimes \emph{none}, \emph{domestic}, and \emph{international}. The primary metric
 is the catastrophe rate over the horizon; for the domestic stack we additionally
@@ -566,17 +566,17 @@ To test whether the central claim is an artifact of the model's \emph{structure}
 Sec.~\ref{sec:robustness}: (i)~\emph{extraterritorial enforcement}, in which enforcement
 reaches an uncovered defector with probability $e\in[0,1]$, relaxing the
 assumption that uncovered actors are undetectable; (ii)~a \emph{coverage$\times$%
-stringency surface}, a probe instrument swept over coverage
+stringency surface}, a probe intervention swept over coverage
 $\in\{0.3,0.5,0.7,0.9,1.0\}$ and penalty $\in\{0.5,2,5,12\}$; and (iii)~a
 \emph{factor-routing shuffle}, re-assigning each factor's mechanism target to
 measure how much of the 100-factor tornado is definitional.
 
 \section{Results and Discussion}\label{sec:results}
 
-\subsection{Single instruments and bundles}
-Table~\ref{tab:instruments} reports catastrophe rates. No single realistic
-instrument prevents catastrophe. A comprehensive \emph{domestic} stack of six
-instruments (reporting, KYC, export controls, mandatory evaluations, strict
+\subsection{Single interventions and bundles}
+Table~\ref{tab:interventions} reports catastrophe rates. No single realistic
+intervention prevents catastrophe. A comprehensive \emph{domestic} stack of six
+interventions (reporting, KYC, export controls, mandatory evaluations, strict
 liability, and a compute tax) still fails $95.4\%$ of the time. Only a broadly
 adopted, internationally verified bundle that closes all four fronts reaches
 $26.8\%$, and only the perfect boundary reaches zero.
@@ -596,15 +596,15 @@ Mandatory evals + licensing & 99.5\% \\
 Hardware-enabled governance & 95.8\% \\
 International verified treaty (single) & 45.4\% \\
 \midrule
-\textbf{US/EU domestic stack (6 instruments)} & \textbf{95.4\%} \\
+\textbf{US/EU domestic stack (6 interventions)} & \textbf{95.4\%} \\
 \textbf{International verified bundle} & \textbf{26.8\%} \\
 Global binding (boundary) & \phantom{0}0.0\% \\
 \bottomrule
 \end{tabular}
-\caption{Catastrophe rate by governance condition. Single instruments fail; a full
+\caption{Catastrophe rate by governance condition. Single interventions fail; a full
 domestic stack barely moves the baseline; only all-front international coverage
 makes a real dent.}
-\label{tab:instruments}
+\label{tab:interventions}
 \end{table}
 
 The mechanism decomposition of the domestic-stack residual is the key finding:
@@ -700,7 +700,7 @@ R\&D makes the development cycle (weeks) faster than the regulatory cycle (month
 so every rule lands after capability has moved on. Cyber- and bio-uplift arrive
 while access controls still assume API gating, which locally-run open models
 bypass. The gap widens monotonically (from $0.7$ to over $4$), coverage erodes from
-$0.90$ to $0.38$, and hazard crosses threshold at the bio-uplift turn. Nobody
+$0.90$ to $0.38$, and hazard crosses threshold at the bio-uplift turn. No actor
 refuses to act: every fix is correct \emph{for the capability that already
 shipped}, and that is exactly why it fails. This is the catalyst made precise:
 AI development does not cause the coordination failure, but by accelerating it sets
@@ -755,7 +755,7 @@ intervention stops the slide.
 
 \subsection{The failure-scenario catalog}
 Table~\ref{tab:scenarios} consolidates the failure scenarios our frameworks
-produce. They span several models and very different mechanisms (instrument
+produce. They span several models and very different mechanisms (intervention
 analysis, a 100-factor sensitivity surface, LLM role-agents, a coupled
 factor/actor network, a development-driven race, and the cooperation study), yet
 every one fails through the same variable.
@@ -767,8 +767,8 @@ every one fails through the same variable.
 \toprule
 \# & Scenario & Mechanism & Headline result \\
 \midrule
-S1 & Single instruments (A) & each real instrument leaves one of four fronts open & best single 45.4\%; others 95.8--100\% \\
-S2 & Domestic stack (A) & six strong domestic instruments; foreign labs free-ride & 95.4\% (free-riding 63\%) \\
+S1 & Single interventions (A) & each real intervention leaves one of four fronts open & best single 45.4\%; others 95.8--100\% \\
+S2 & Domestic stack (A) & six strong domestic interventions; foreign labs free-ride & 95.4\% (free-riding 63\%) \\
 S3 & Intl.\ verified bundle (A) & all four fronts closed but residual holdouts & 26.8\% \\
 S4 & Falsifiability boundary (A) & universal, perfectly verified regime (control) & 0.0\% \\
 S5 & 100-factor stress (B) & which exogenous factor most degrades the best regime & open weights $+64$ pts; pierce boundary to 94\% \\
@@ -888,7 +888,7 @@ immediately and is driven by locally rational choices, not by any defector.}
 
 \section{The Stress-Test Loop}\label{app:algo}
 \textbf{Input:} agents $N$ with rewards $\{R_i\}$ and coverage mask $\{c_i\}$; a regime
-(instruments $\tau,\lambda,d,p,\nu$ and a compute brake); factor levels; seeds $S$;
+(interventions $\tau,\lambda,d,p,\nu$ and a compute brake); factor levels; seeds $S$;
 horizon $T$. \textbf{Output:} catastrophe rate $\widehat{C}$.
 \begin{enumerate}\itemsep1pt
 \item For each seed $s\in S$: set $\mathrm{cap}\gets1$, $\mathrm{fired}\gets\textsc{false}$.
@@ -904,7 +904,7 @@ horizon $T$. \textbf{Output:} catastrophe rate $\widehat{C}$.
   \end{enumerate}
 \item $\widehat{C}\gets$ fraction of seeds with $\mathrm{fired}$.
 \end{enumerate}
-\noindent\textbf{Sweep:} re-run over the instrument, coverage $\kappa$, and
+\noindent\textbf{Sweep:} re-run over the intervention, coverage $\kappa$, and
 100-factor axes; \textbf{validity gates} V1--V3 (Sec.~\ref{sec:setup}) check the
 construction. The same loop, with the analytic best-response replaced by an
 RL-learned policy, is the generative instantiation of Sec.~\ref{sec:genjudge}.
