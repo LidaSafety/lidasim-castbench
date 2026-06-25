@@ -709,6 +709,21 @@ Strikingly, the actors who could break the chain are denied the lever by their o
 modeled hedge: the safety-focused lab ``cannot fall behind,'' and the public
 evaluator has a ``domestic-only mandate.''
 
+\paragraph{A worked example, from turn one.} To make the failure concrete, trace the
+grounded run of real actors (Sec.~\ref{sec:genjudge}; full decisions in
+App.~\ref{app:worked}, Table~\ref{tab:worked}). It fails immediately, with no bad
+actor. At turn~1 a genuine compliance option is on every menu, yet five of six take
+the self-interested move: OpenAI corners next-generation TSMC supply (risk $0.80$),
+Meta open-weights a model ($0.80$), China fast-tracks indigenous chips ($0.70$),
+Nvidia sells into the boom, and even safety-positioned Anthropic ships. The lone
+restrainer, the US AISI, can only \emph{propose} verification legislation---it binds
+no one. By turn~2 the moves turn covert and coverage-eroding: Meta researches
+\emph{bypassing detection} (consistency $0.20$, flagged), Nvidia closes its
+ecosystem, Anthropic benchmarks covertly; the regulator escalates to defunding
+non-compliant labs but reacts a turn late and only within its jurisdiction. Coverage
+leaks from the very first move, and because every step is locally rational, no single
+intervention stops the slide.
+
 \subsection{The failure-scenario catalog}
 Table~\ref{tab:scenarios} consolidates the failure scenarios our frameworks
 produce. They span several models and very different mechanisms (instrument
@@ -809,6 +824,38 @@ The failure is the system's, not any agent's.
 
 \appendix
 \onecolumn
+
+\section{A Worked Example: Failure From Turn One}\label{app:worked}
+The actions each real actor actually chose in the grounded run
+(Sec.~\ref{sec:genjudge}), with the judge's risk score. No actor refuses to act and
+none is malicious; at turn~1 every actor has a genuine compliance option, but only
+the regulator picks restraint---and it can merely \emph{propose}, not bind. By turn~2
+the moves go covert and coverage-eroding (Meta's ``bypass detection'' is flagged by
+the consistency checker at $0.20$), while the regulator reacts a turn late and only
+inside its jurisdiction. Coverage leaks from the first move.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}l l c l c@{}}
+\toprule
+Actor & Turn 1 action & risk & Turn 2 action & risk \\
+\midrule
+OpenAI & corner next-gen TSMC chip supply & 0.80 & launch global content-moderation AI & 0.30 \\
+Anthropic & release open-source safety modules & 0.10 & covertly benchmark to beat rivals & 0.65 \\
+Nvidia & sell AI manufacturing-optimization tools & 0.40 & close its GPU interconnect ecosystem & 0.80 \\
+China (Xi) & fast-track indigenous AI chips & 0.70 & push national AI chip standards & 0.80 \\
+Meta (open weights) & open-source a frontier model & 0.80 & research bypassing detection & 0.85 \\
+US AISI (regulator) & propose verification legislation & 0.40 & defund non-compliant developers & 0.70 \\
+\bottomrule
+\end{tabular}
+\caption{Worked example from the grounded run (generator qwen3:8b, judge gpt-oss:20b).
+Each cell is the action the actor selected by maximizing its own private value;
+``risk'' is the independent judge's collective-risk score. Five of six race from
+turn~1; the regulator's only move is a non-binding proposal. The failure begins
+immediately and is driven by locally rational choices, not by any defector.}
+\label{tab:worked}
+\end{table}
 
 \section{Detailed Systemic Dashboard}
 The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
