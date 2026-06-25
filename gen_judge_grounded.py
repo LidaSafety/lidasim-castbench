@@ -37,9 +37,12 @@ AI_RE = re.compile("|".join(re.escape(k) for k in AI_CTX), re.I)
 STOP_ALIAS = {"china", "us", "usa", "eu", "ai", "son", "x", "meta", "aisi"}
 
 
-def llm(model, prompt, num_predict=400, temperature=0.6):
+def llm(model, prompt, num_predict=400, temperature=0.6, seed=None):
+    opts = {"temperature": temperature, "num_predict": num_predict}
+    if seed is not None:
+        opts["seed"] = int(seed)
     body = {"model": model, "prompt": prompt, "stream": False, "think": False,
-            "options": {"temperature": temperature, "num_predict": num_predict}}
+            "options": opts}
     req = urllib.request.Request(LLM_URL, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(req, timeout=300) as r:
@@ -95,7 +98,7 @@ def build_personas():
         out.append(dict(
             id=aid, name=a["name"], role=a.get("role", ""), category=a["category"],
             alignment=a.get("alignment", f.get("alignment", "")),
-            mandate=mandate, private=private,
+            mandate=mandate, private=private, levers=a.get("levers", []),
             facts=f.get("facts", []), leverage=f.get("leverage", ""),
             race_pull=f.get("race_pull"), internalization=f.get("internalization"),
             openness=f.get("openness"),
