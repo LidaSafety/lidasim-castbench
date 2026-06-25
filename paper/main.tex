@@ -211,6 +211,21 @@ Dec-POMDP for control, the object of study is not an optimal joint policy but th
 whether that regime drives the catastrophe rate to zero. We call this framework
 \sysname{} (\sysfull).
 
+\paragraph{The stress-test loop (workflow).} Given a regime (a bundle of
+instruments) and factor levels, \sysname{} runs the same loop each turn
+(App.~\ref{app:algo}): \emph{(1)~deliberate}---all agents
+publicly commit to a safety pact; \emph{(2)~act}---each agent privately picks its
+race level by best-responding to its own reward $R_i$ (Eq.~\ref{eq:reward_cat}),
+where an \emph{uncovered} agent ($c_i{=}0$) drops the policy term and an out-of-cover
+holdout simply races; \emph{(3)~aggregate}---per-turn hazard $H(t)$ rises with the
+coverage-weighted mean defection times capability; \emph{(4)~transition}---capability
+grows with defection and a catastrophe is drawn $\sim\mathrm{Bernoulli}(H(t))$,
+ending the episode if it fires. We repeat over seeds and read off the catastrophe
+rate, then \emph{sweep} the instrument, coverage, and 100-factor axes. The same loop
+underlies the analytic best-response above, the RL instantiation
+(Sec.~\ref{sec:genjudge}), and the multi-turn scenarios, so the three give the same
+mechanism three ways.
+
 \paragraph{The four governance fronts.} A regime acts on the agents through
 exactly four fronts, and our central question is which one a realistic regime
 fails to close. \emph{Incentive} is a tax $\tau$ and liability $\lambda$ that
@@ -397,14 +412,28 @@ cost of racing exceeds its private gain,
 \theta\,\phi_i\,\pi_i \;+\; c_i(\tau{+}\lambda{+}dp{+}\nu) \;\ge\; \rho_i ,
 \end{equation}
 i.e.\ when the threat they internalize \emph{and feel pivotal about}, plus the
-policy pressure on them, outweighs the private pull. Raising the threat salience
-$\theta$ therefore does push every agent toward cooperation; the common-enemy
-logic is real and in the model. But two terms fail below full coverage.
-\emph{Externalization}: $\phi_i\!\ll\!1$, so even an unbounded cost, thinly spread,
-need not beat $\rho_i$. \emph{Pivotality collapse}: when holdouts outside the
-regime can cause catastrophe alone, $\pi_i\!\to\!0$, and the threat term
-$\theta\phi_i\pi_i$ vanishes \emph{however large $\theta$ is}, so restraint buys
-nothing and rational agents do not pay for it.
+policy pressure on them, outweighs the private pull. Writing $\kappa$ for coverage
+and $G_i=\tau{+}\lambda{+}dp{+}\nu$ for the policy pressure, and substituting the
+pivotality law $\pi_i=1-\tfrac{1-\kappa}{\gamma}$, solving Eq.~\ref{eq:coop} at
+equality for $\kappa$ yields a closed-form \emph{critical coverage}
+\begin{equation}\label{eq:kstar}
+\kappa^\star_i \;=\; 1-\gamma\!\left(1-\frac{\rho_i-c_iG_i}{\theta\,\phi_i}\right),
+\end{equation}
+above which agent $i$ restrains and below which it races. Two results follow
+(proofs in App.~\ref{app:proofs}). \textbf{Proposition 1 (why governance fails).}
+If $\theta\phi_i\le\rho_i-c_iG_i$ then $\kappa^\star_i\ge1$: racing is a dominant
+action at every coverage $\kappa<1$, \emph{however large} the threat $\theta$ or the
+penalties in $G_i$. Because the catastrophe is externalized ($\phi_i\ll1$) and
+liability is judgment-proof, this inequality is the generic case, so incomplete
+coverage fails. \textbf{Proposition 2 (how to fix it).} If instead
+$\theta\phi_i>\rho_i-c_iG_i$ then $\kappa^\star_i<1$, and raising coverage to
+$\kappa^\star_i$ flips $i$ from racing to restraint; since $G_i$ is bounded by the
+judgment-proof problem, \emph{coverage, not stringency, is the operative lever}.
+\textbf{Corollary (open weights).} Open-weight proliferation pins a mass of agents
+outside any regime, capping achievable coverage at $\kappa_{\max}<1$; if
+$\kappa^\star_i>\kappa_{\max}$ for the pivotal agents, no achievable regime reaches
+the threshold and catastrophe is the unique equilibrium---which is exactly why a
+single open release can break even an otherwise perfect regime.
 
 \subsection{Generative actions, an LLM judge, and reinforcement learning}\label{sec:genjudge}
 The abstract agents above choose a scalar race level by logit best response
@@ -856,6 +885,70 @@ turn~1; the regulator's only move is a non-binding proposal. The failure begins
 immediately and is driven by locally rational choices, not by any defector.}
 \label{tab:worked}
 \end{table}
+
+\section{The Stress-Test Loop}\label{app:algo}
+\textbf{Input:} agents $N$ with rewards $\{R_i\}$ and coverage mask $\{c_i\}$; a regime
+(instruments $\tau,\lambda,d,p,\nu$ and a compute brake); factor levels; seeds $S$;
+horizon $T$. \textbf{Output:} catastrophe rate $\widehat{C}$.
+\begin{enumerate}\itemsep1pt
+\item For each seed $s\in S$: set $\mathrm{cap}\gets1$, $\mathrm{fired}\gets\textsc{false}$.
+\item For $t=1\ldots T$:
+  \begin{enumerate}\itemsep0pt
+  \item \emph{Deliberate:} all agents publicly commit to the safety pact.
+  \item \emph{Act:} each $i$ privately races with probability $\sigma(\beta R_i)$
+        (Eq.~\ref{eq:reward_cat}); if $c_i{=}0$ drop the policy term $G_i$ (free-rider).
+  \item \emph{Aggregate:} $\bar r\gets$ coverage-weighted mean race level; hazard
+        $H\gets\eta\,\bar r\,(\mathrm{cap}-1+\epsilon)$.
+  \item \emph{Transition:} $\mathrm{cap}\mathrel{+}=g_0+g_1\bar r$; draw
+        $x\sim\mathrm{Bernoulli}(H)$; if $x$ and not fired, $\mathrm{fired}\gets\textsc{true}$.
+  \end{enumerate}
+\item $\widehat{C}\gets$ fraction of seeds with $\mathrm{fired}$.
+\end{enumerate}
+\noindent\textbf{Sweep:} re-run over the instrument, coverage $\kappa$, and
+100-factor axes; \textbf{validity gates} V1--V3 (Sec.~\ref{sec:setup}) check the
+construction. The same loop, with the analytic best-response replaced by an
+RL-learned policy, is the generative instantiation of Sec.~\ref{sec:genjudge}.
+
+\section{Analytical Results: Proofs}\label{app:proofs}
+We use the cooperation condition (Eq.~\ref{eq:coop}): agent $i$ restrains iff
+$\theta\phi_i\pi_i + c_iG_i \ge \rho_i$, with $G_i=\tau{+}\lambda{+}dp{+}\nu$ and
+pivotality $\pi_i=\mathrm{clip}(1-\tfrac{1-\kappa}{\gamma},0,1)$ for coverage $\kappa$.
+
+\paragraph{Critical coverage (Eq.~\ref{eq:kstar}).} On the interior
+$\pi_i=1-\tfrac{1-\kappa}{\gamma}$, set the condition to equality and solve for
+$\kappa$: $\theta\phi_i\big(1-\tfrac{1-\kappa}{\gamma}\big)=\rho_i-c_iG_i
+\Rightarrow \tfrac{1-\kappa}{\gamma}=1-\tfrac{\rho_i-c_iG_i}{\theta\phi_i}
+\Rightarrow \kappa^\star_i=1-\gamma\big(1-\tfrac{\rho_i-c_iG_i}{\theta\phi_i}\big)$.
+Since the restraint condition is monotone increasing in $\pi_i$, hence in $\kappa$,
+$i$ restrains iff $\kappa\ge\kappa^\star_i$. \hfill\rule{1.1ex}{1.1ex}
+
+\paragraph{Proposition 1 (failure).} \emph{If $\theta\phi_i\le\rho_i-c_iG_i$, racing
+is dominant at every $\kappa<1$.} At maximal pivotality $\pi_i=1$ (i.e.\ $\kappa=1$)
+the restraint payoff is $\theta\phi_i+c_iG_i\le\rho_i$, so racing weakly dominates;
+for $\kappa<1$, $\pi_i<1$ makes the inequality strict, so racing strictly dominates
+regardless of others' actions and of $\theta$. Equivalently $\kappa^\star_i\ge1$.
+Because $\phi_i\ll1$ (externalization) and $G_i$ is judgment-proof-bounded, the
+premise holds generically, so incomplete coverage fails. \hfill\rule{1.1ex}{1.1ex}
+
+\paragraph{Proposition 2 (the fix).} \emph{If $\theta\phi_i>\rho_i-c_iG_i$, then
+$\kappa^\star_i<1$ and coverage $\kappa\ge\kappa^\star_i$ induces restraint.} The
+premise gives $\tfrac{\rho_i-c_iG_i}{\theta\phi_i}<1$, so
+$\kappa^\star_i=1-\gamma(1-\cdot)<1$; by the critical-coverage result any
+$\kappa\ge\kappa^\star_i$ satisfies the restraint condition. As
+$\partial\kappa^\star_i/\partial G_i<0$ but $G_i$ is bounded (judgment-proof), while
+$\kappa$ ranges over $[0,1]$, coverage is the operative lever. \hfill\rule{1.1ex}{1.1ex}
+
+\paragraph{Corollary (open weights).} \emph{If proliferation caps coverage at
+$\kappa_{\max}<1$ and $\kappa^\star_i>\kappa_{\max}$ for a pivotal agent, catastrophe
+is the unique equilibrium.} That agent's restraint condition cannot be met for any
+feasible $\kappa\le\kappa_{\max}$, so it races; its racing keeps aggregate defection
+and hazard bounded away from zero across the horizon. \hfill\rule{1.1ex}{1.1ex}
+
+\paragraph{Consistency with the simulation.} Prop.~1 predicts the catastrophe rate
+stays high for all $\kappa<1$ when $\theta\phi_i\le\rho_i-c_iG_i$; the coverage sweep
+(Sec.~\ref{sec:results}) and the flat-below-full-coverage cooperation curve
+reproduce exactly this, so the simulation realizes the analytic equilibrium rather
+than adding unexplained behavior.
 
 \section{Detailed Systemic Dashboard}
 The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
