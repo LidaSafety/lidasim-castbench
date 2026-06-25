@@ -445,6 +445,22 @@ $\kappa^\star_i>\kappa_{\max}$ for the pivotal agents, no achievable regime reac
 the threshold and catastrophe is the unique equilibrium---which is exactly why a
 single open release can break even an otherwise perfect regime.
 
+\paragraph{Self-preservation: benefit vs.\ self-destruction.} An agent also weighs
+destruction of \emph{itself}: competitive death if it falls behind (the financing
+treadmill), and catastrophic death if a factor turns the hazard on it. With $D_i$ the
+competitive-death pressure paid when it does \emph{not} race, $T$ the threat to its own
+survival, and $L$ its stake, it picks $a_i$ to maximize
+\begin{equation}\label{eq:survival}
+V_i(a_i) = \rho_i a_i - D_i(1-a_i) - \phi^{\text{self}}_i\,T\,\pi_i\,L\,a_i,
+\end{equation}
+racing until its own discounted destruction beats benefit plus competitive survival,
+i.e.\ above $T^\star_i=(\rho_i+D_i)/(\phi^{\text{self}}_i\pi_i L)$. The competitive term
+$D_i$ raises $T^\star_i$ ($+0.22$ on average), so the profit-from-the-race categories
+(suppliers, investors, the treadmill-bound developer) have $T^\star_i>1$ and race even
+at maximal self-threat; only actors whose own survival \emph{is} the catastrophe (the
+regulator, then government) restrain (App.~\ref{app:survival},
+Fig.~\ref{fig:survival}).
+
 \subsection{Generative actions, an LLM judge, and reinforcement learning}\label{sec:genjudge}
 The abstract agents above choose a scalar race level by logit best response
 (Eq.~\ref{eq:reward}). To check the mechanism is not an artifact of that
@@ -1051,6 +1067,29 @@ mix against the homogeneous-developer baseline: the mix is worse, and the
 regulator's restraint never binds the field because the open-source bloc keeps
 eroding coverage.}
 \label{fig:categories}
+\end{figure*}
+
+\section{Self-Preservation: Benefit vs.\ the Actor's Own Destruction}\label{app:survival}
+
+Figure~\ref{fig:survival} accompanies Eq.~\ref{eq:survival}
+(\texttt{actor\_survival.py}): each actor balances benefit and competitive survival
+(race) against self-destruction from the catastrophe (restrain). It restrains only
+above the threat-to-self $T^\star_i=(\rho_i+D_i)/(\phi^{\text{self}}_i\pi_i L)$; the
+competitive-survival term $D_i$ pushes $T^\star_i$ up, for the profit-from-the-race
+categories past the maximum reachable threat.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{actor_survival.png}
+\caption{The actor's policy as a self-preservation balance. (A)~race level vs.\ the
+threat to the actor's \emph{own} survival: the regulator, government, and open-source
+bloc flip to restraint once self-destruction bites, but suppliers, investors, and the
+treadmill-bound developer race even at maximal self-threat. (B)~the flip threshold
+$T^\star$ with and without the competitive-survival (financing-treadmill) term; that
+term raises the bar for restraint, for several categories beyond the reachable
+$T{=}1$. Parameters grounded in the actor features (race\_pull$\to\rho$,
+internalization$\to\phi^{\text{self}}$).}
+\label{fig:survival}
 \end{figure*}
 
 \section{External Validity Against the Event Record (Supplementary Figure)}
