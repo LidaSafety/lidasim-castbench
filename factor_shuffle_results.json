@@ -1,0 +1,10 @@
+{
+  "base": 0.262,
+  "n_factors": 100,
+  "chance_share": 0.143,
+  "original_coverage_share_top10": 1.0,
+  "null_mean": 0.936,
+  "null_std": 0.118,
+  "null_p90": 1.0,
+  "original_percentile_in_null": 1.0
+}
