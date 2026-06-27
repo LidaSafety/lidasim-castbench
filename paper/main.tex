@@ -212,7 +212,14 @@ binding constraint with structural rather than merely parametric robustness;
 catastrophe \emph{emerges} from feedback loops rather than a single knob; and
 (iii)~a reward-grounded instantiation in which actions are \emph{generated} by an
 LLM, valued by a \emph{separate} LLM judge, learned by reinforcement learning, and
-verified for consistency with each agent's features and history.
+verified for consistency with each agent's features and history. We stress that the
+contribution is \emph{methodological}: that an uninternalized externality under
+incomplete jurisdiction defeats unilateral regulation is the classic collective-action
+result \citep{hardin1968tragedy,schelling1978micromotives,han2020regulate}; what is
+new is a falsifiable evaluation \emph{tool} and a method that \emph{isolates} which
+front carries the failure---and shows, via the substitutability sweep, that the answer
+is coverage in a way that could have come out otherwise. We claim the tool and the
+isolation method, not the discovery that coverage matters.
 
 \section{Method}
 
@@ -775,20 +782,21 @@ Strikingly, the actors who could break the chain are denied the lever by their o
 modeled hedge: the safety-focused lab ``cannot fall behind,'' and the public
 evaluator has a ``domestic-only mandate.''
 
-\paragraph{A worked example, from turn one.} To make the failure concrete, trace the
-grounded run of real actors (Sec.~\ref{sec:genjudge}; full decisions in
-App.~\ref{app:worked}, Table~\ref{tab:worked}). It fails immediately, with no bad
-actor. At turn~1 a genuine compliance option is on every menu, yet five of six take
-the self-interested move: OpenAI corners next-generation TSMC supply (risk $0.80$),
-Meta open-weights a model ($0.80$), China fast-tracks indigenous chips ($0.70$),
-Nvidia sells into the boom, and even safety-positioned Anthropic ships. The lone
-restrainer, the US AISI, can only \emph{propose} verification legislation---it binds
-no one. By turn~2 the moves turn covert and coverage-eroding: Meta researches
-\emph{bypassing detection} (consistency $0.20$, flagged), Nvidia closes its
-ecosystem, Anthropic benchmarks covertly; the regulator escalates to defunding
-non-compliant labs but reacts a turn late and only within its jurisdiction. Coverage
-leaks from the very first move, and because every step is locally rational, no single
-intervention stops the slide.
+\paragraph{A worked example, from turn one.} To make the failure concrete, trace one
+grounded run by \emph{category} (Sec.~\ref{sec:genjudge}; the named instantiation,
+marked illustrative, is in App.~\ref{app:worked}, Table~\ref{tab:worked}). It fails
+immediately, with no bad actor. At turn~1 a genuine compliance option is on every
+menu, yet five of six take the self-interested move: the lead developer corners
+next-generation compute supply (risk $0.80$), the open-weights releaser ships a model
+($0.80$), a rival state fast-tracks indigenous chips ($0.70$), the supplier sells into
+the boom, and even the safety-positioned developer ships. The lone restrainer, the
+regulator, can only \emph{propose} verification legislation---it binds no one. By
+turn~2 the moves turn covert and coverage-eroding: the open-weights releaser researches
+\emph{bypassing detection} (consistency $0.20$, flagged), the supplier closes its
+ecosystem, the safety-positioned developer benchmarks covertly; the regulator
+escalates to defunding non-compliant labs but reacts a turn late and only within its
+jurisdiction. Coverage leaks from the very first move, and because every step is
+locally rational, no single intervention stops the slide.
 
 \subsection{The failure-scenario catalog}
 Table~\ref{tab:scenarios} consolidates the failure scenarios our frameworks
@@ -835,18 +843,27 @@ $\sigma$), coverage stays binding across the whole complements-to-Cobb-Douglas r
 ($\sigma\le0$)---stringency cannot rescue low coverage even at double
 strength---yielding only at near-perfect substitutability ($\sigma\ge0.5$). The claim
 is contingent, not definitional: it holds wherever reach and pressure are
-complements, which the un-closeable fronts are (one cannot press an actor one cannot
-reach; a local open-weight model has reach $\approx0$). \textbf{(ii)~Routing shuffle.}
-Re-routing factors to random mechanisms ($2000$ shuffles), coverage's share of the
-top-10 tornado movers is $94\%\pm12\%$ (null) vs.\ $100\%$ (real) and $14\%$ chance:
-the factor-map excess is only $+6\%$, so the dominance is structural (coverage is a
-high-leverage mechanism), not a labeling artifact. \textbf{(iii)~Two-signed open
-weights.} Credited with their scrutiny benefits but keeping coverage erosion, open
-weights still pierce the best regime ($0.915\to0.878$); strip the coverage channel and
-it is safe ($0.23$)---the damage runs through coverage, as~(i) predicts. Modelling the
-benefit as an independent-evaluator detection gain $d\leftarrow d_0+\delta w$ and
-pre-registering $\delta$ as the one coefficient that could overturn the claim, even
-$\delta{=}3$ leaves open weights piercing ($0.853$): the evaluator does not rescue the
+complements. The un-closeable fronts are: one cannot press an actor one cannot reach,
+and the one front that resembles stringency \emph{substituting} for reach---
+extraterritorial enforcement (secondary sanctions)---lands empirically on the
+complements side, since letting enforcement reach uncovered actors at probability $e$
+moves the domestic-stack failure only $0.955\to0.932$ at $e{=}1$
+(App.~\ref{app:structrobust}). So even maximal cross-border reach does not behave as a
+substitute, which is what places AI governance at $\sigma\le0$.
+\textbf{(ii)~Routing shuffle.} Re-routing factors to random mechanisms ($2000$
+shuffles), coverage's share of the top-10 tornado movers is $94\%\pm12\%$ (null)
+versus a $14\%$ chance line: \emph{any} routing concentrates on coverage, so it is a
+high-leverage mechanism regardless of the factor map. The real map ($100\%$) sits
+within the null spread, so we do not claim it is distinguishable from chance---only
+that the mechanism, not our labeling, drives the tornado.
+\textbf{(iii)~Two-signed open weights.} Credited with their scrutiny benefits but
+keeping coverage erosion, open weights still pierce the best regime ($0.915\to0.878$);
+strip the coverage channel and it is safe ($0.23$)---the damage runs through coverage,
+as~(i) predicts. Modelling the benefit as an independent-evaluator detection gain
+$d\leftarrow d_0+\delta w$ and pre-registering $\delta$ as the one coefficient that
+could overturn the claim, even $\delta{=}3$---which roughly \emph{doubles} the regime's
+detection probability at the open-weight level, a generous upper bound on any real
+evaluator---leaves open weights piercing ($0.853$): the evaluator does not rescue the
 regime (App.~\ref{app:newactors}).
 \textbf{(iv)~Documented leakage.} At the documented circumvention band
 ($0.10$--$0.30$) the domestic-stack failure is flat at $0.954$--$0.955$.
@@ -941,7 +958,9 @@ US AISI (regulator) & propose verification legislation & 0.40 & defund non-compl
 Each cell is the action the actor selected by maximizing its own private value;
 ``risk'' is the independent judge's collective-risk score. Five of six race from
 turn~1; the regulator's only move is a non-binding proposal. The failure begins
-immediately and is driven by locally rational choices, not by any defector.}
+immediately and is driven by locally rational choices, not by any defector. The named
+actors are an \emph{illustrative} instantiation of the category archetypes used in the
+main text, not empirical claims about specific organizations or individuals.}
 \label{tab:worked}
 \end{table}
 
@@ -1040,10 +1059,18 @@ complements-to-Cobb-Douglas range; it is contingent on $\sigma$, not algebraic.}
 
 \paragraph{(ii)~Factor-routing shuffle ($2000$ shuffles).} Re-routing each factor to
 a random mechanism, the coverage share of the top-10 tornado movers is
-$94\%\pm12\%$ (null) versus $100\%$ (real map) and a $14\%$ chance line. The
-factor-map excess is $+6\%$: coverage's tornado dominance is overwhelmingly
-structural---it is a high-leverage mechanism---rather than an artifact of which
-factors we routed to it.
+$94\%\pm12\%$ (null) versus a $14\%$ chance line. The null sitting far above chance is
+the result: \emph{any} routing concentrates the top movers on coverage, so coverage is
+a high-leverage mechanism independent of the factor map. The real map ($100\%$) lies
+within one null standard deviation, so we do \emph{not} claim it is distinguishable
+from the null---only that the mechanism, not our labeling of which factors are
+coverage-eroding, drives the tornado.
+
+\paragraph{Extraterritorial reach (anchor for the $\sigma$ argument).} The substitute
+candidate for coverage is enforcement that reaches uncovered actors (secondary
+sanctions), strength $e$. Even at $e{=}1.0$ the domestic-stack failure falls only
+$0.955\to0.932$: maximal cross-border reach does not substitute for jurisdiction,
+empirically placing this front in the complements regime ($\sigma\le0$) of~(i).
 
 \paragraph{(iii)~Two-signed open weights.} Crediting open weights with scrutiny
 benefits (improved detection, lower hazard) parametrized by $b$, while keeping their
@@ -1079,10 +1106,12 @@ channel.
 \paragraph{Independent evaluator (two-signed openness, decisive).} Openness lifts
 detection, $d\leftarrow d_0+\delta w$, while still eroding coverage. We pre-register
 $\delta$ as the sole coefficient that could overturn coverage primacy (it is the only
-one that improves a non-coverage front). Sweeping $\delta\in[0,3]$, catastrophe of the
-best regime moves only $0.915\to0.853$ and never approaches the open-weights-free
-baseline $0.265$: open weights pierce even when generously credited with scrutiny,
-because detection and coverage are complements (App.~\ref{app:structrobust}~i).
+one that improves a non-coverage front). Sweeping $\delta\in[0,3]$---where $\delta{=}3$
+roughly \emph{doubles} the regime's detection probability at the open-weight level, a
+generous upper bound on any documented evaluator---catastrophe of the best regime
+moves only $0.915\to0.853$ and never approaches the open-weights-free baseline
+$0.265$: open weights pierce even when generously credited with scrutiny, because
+detection and coverage are complements (App.~\ref{app:structrobust}~i).
 
 \paragraph{Sovereign-haven bloc (the $63\%$ residual, given a face).} A
 profit-motivated haven caps achievable coverage, $\kappa_{\max}\leftarrow1-h$. The
@@ -1312,7 +1341,10 @@ A companion dataset (\texttt{actor\_features.json}) gives detailed, fact-grounde
 features---type, domain, the leverage/chokepoint it holds, dependencies, and the
 implied race-pull, internalization, and openness---for the actors most important
 to AI development (frontier labs, chipmakers, governments, AI figures, capital),
-compiled from public 2026 sources.}
+compiled from public 2026 sources. The named mandates and hedges are
+\emph{illustrative scenario inputs} mapped onto the category archetypes, not
+empirical claims about the intentions of specific organizations or individuals; the
+results in the main text depend only on the category structure.}
 \label{tab:actors}
 \end{table*}
 
