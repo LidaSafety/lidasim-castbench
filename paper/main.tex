@@ -56,12 +56,14 @@ therefore a measured signal rather than an assumption. Across 10{,}000 trajector
 per condition, no single intervention prevents catastrophe, and a comprehensive
 domestic stack of six strong interventions still fails 95\% of the time. A mechanism
 decomposition attributes 63\% of that residual to foreign free-riding and 35\% to
-capability leakage, with almost none to domestic non-compliance. A 100-factor
-sensitivity analysis then shows that the factors which most degrade the best
-achievable regime are precisely those that erode coverage, and that open-weight
-proliferation is the only factor able to break even the perfect regime. Finally,
-we couple the model so that factors drive other factors and named actors react to
-one another. Catastrophe now emerges from good-faith behavior alone: in a scenario
+capability leakage, with almost none to domestic non-compliance. Because coverage
+gates the reward, we stress this claim structurally rather than assume it: a
+coverage/stringency substitutability sweep shows coverage stays binding wherever the
+two are complements (which the un-closeable fronts are), a factor-routing shuffle
+shows the tornado's coverage dominance is $94\%$ structural rather than definitional,
+and open weights still pierce a perfect regime even when credited with their
+scrutiny benefits. Finally, we couple the model so that factors drive other factors
+and named actors react to one another. Catastrophe now emerges from good-faith behavior alone: in a scenario
 where every actor follows its stated public mandate and private incentive,
 coordination still collapses. Throughout, each decision follows from one
 per-agent reward function, realized both analytically and as a reinforcement-learning
@@ -167,12 +169,17 @@ misrepresentation during governance negotiation.
 
 \paragraph{Models of the AI race.} The canonical analytic model
 \citep{armstrong2016racing} shows that more competitors and more mutual
-information \emph{increase} disaster risk; evolutionary-game treatments
-\citep{han2022races} formalize how punishment and voluntary commitments shift the
-equilibrium. These collapse ``regulation'' into a single parameter. We instead
-decompose governance into four fronts and show \emph{which} front leaks, and
-we replace closed-form equilibria with a Monte-Carlo stress test that admits a
-falsifiability boundary.
+information \emph{increase} disaster risk; the evolutionary-game lineage
+\citep{han2020regulate,han2022races} formalizes how punishment and voluntary
+commitments shift the equilibrium and finds that the \emph{binding mechanism}, not
+the sanction's severity, governs outcomes---a result that prefigures our coverage
+thesis in a different vocabulary. We inherit that insight but argue the binding
+constraint is jurisdictional \emph{reach}: we decompose governance into four fronts,
+show \emph{which} leaks, and replace topology-averaged equilibria with a Monte-Carlo
+stress test that admits a falsifiability boundary and a substitutability sweep
+(Sec.~\ref{sec:robustness}). The same lineage notes that AI risk, unlike a shared
+climate externality, may fall first on developers themselves; our self-preservation
+term (Eq.~\ref{eq:survival}) is a contribution to exactly that debate.
 
 \paragraph{AI governance in practice.} A growing body of applied proposals
 operationalizes frontier-AI oversight: frontier-AI regulation and licensing
@@ -181,7 +188,11 @@ operationalizes frontier-AI oversight: frontier-AI regulation and licensing
 targets a specific front and is typically assessed on its own. We stress-test such
 measures jointly under one regime and ask which front they collectively fail to
 close, which is what isolates coverage, rather than stringency, as the binding
-constraint.
+constraint. The open-weight question in particular is genuinely two-sided---open
+release erodes coverage but also enables decentralized scrutiny
+\citep{kapoor2024societal}---so rather than treat it as a pure coverage-destroyer we
+model openness as a \emph{signed} factor and test whether it still pierces the
+boundary when credited with its scrutiny benefits (Sec.~\ref{sec:robustness}).
 
 \paragraph{Strategic and escalation simulations.} LLM wargames find consistent
 escalation among anonymized nation-agents \citep{rivera2024escalation}, and
@@ -814,36 +825,47 @@ shared failure variable: coverage.}
 \label{tab:scenarios}
 \end{table*}
 
-\subsection{Robustness}\label{sec:robustness}
-The central claim survives structural perturbation, not just parameter sweeps.
-(i)~\emph{Extraterritorial enforcement.} Allowing enforcement to reach an uncovered
-defector with probability $e$, even at $e{=}1.0$ the domestic-stack catastrophe
-rate falls only from $0.955$ to $0.932$: making foreign actors detectable does
-\emph{not} rescue the regime, so the result is not an artifact of undetectability.
-(ii)~\emph{Coverage$\times$stringency surface.} Over the $5\times4$ grid,
-catastrophe varies by $0.97$ across coverage (at maximum stringency) but by only
-$0.03$ across stringency (at minimum coverage); stringency drives catastrophe to
-zero only once coverage is near one (penalty~$12$ at coverage~$1.0\rightarrow0.00$
-vs.\ the same penalty at coverage~$0.3\rightarrow0.97$). The model genuinely lets
-stringency matter; coverage gates it. (iii)~\emph{What does not survive.} We are
-candid that the 100-factor tornado is partly definitional: all ten top movers were
-routed to the coverage mechanism, so we rest the coverage claim on (i)--(ii) and
-treat the tornado as descriptive of \emph{our} factor map.
+\subsection{Robustness: is coverage primacy a finding or a definition?}\label{sec:robustness}
+The reward gates stringency by coverage (Eq.~\ref{eq:reward}), so a fair objection is
+that coverage primacy is algebra, not result. Four tests, each built so the claim
+could fail, say otherwise (App.~\ref{app:structrobust}). \textbf{(i)~Substitutability
+sweep (decisive).} Nesting coverage and stringency in a CES aggregator and sweeping
+the substitutability $\sigma$ (calibrated so a perfect regime $\approx0$ for every
+$\sigma$), coverage stays binding across the whole complements-to-Cobb-Douglas range
+($\sigma\le0$)---stringency cannot rescue low coverage even at double
+strength---yielding only at near-perfect substitutability ($\sigma\ge0.5$). The claim
+is contingent, not definitional: it holds wherever reach and pressure are
+complements, which the un-closeable fronts are (one cannot press an actor one cannot
+reach; a local open-weight model has reach $\approx0$). \textbf{(ii)~Routing shuffle.}
+Re-routing factors to random mechanisms ($2000$ shuffles), coverage's share of the
+top-10 tornado movers is $94\%\pm12\%$ (null) vs.\ $100\%$ (real) and $14\%$ chance:
+the factor-map excess is only $+6\%$, so the dominance is structural (coverage is a
+high-leverage mechanism), not a labeling artifact. \textbf{(iii)~Two-signed open
+weights.} Credited with their scrutiny benefits but keeping coverage erosion, open
+weights still pierce the best regime ($0.915\to0.878$); strip the coverage channel and
+it is safe ($0.23$)---the damage runs through coverage, as~(i) predicts.
+\textbf{(iv)~Documented leakage.} At the documented circumvention band
+($0.10$--$0.30$) the domestic-stack failure is flat at $0.954$--$0.955$.
 
 \subsection{Coverage as the master variable}
-Across every scenario in Table~\ref{tab:scenarios} the same variable is decisive.
-In the four-front model it is the dominant residual mechanism (free-riding); in
-the 100-factor surface every top tornado mover is coverage-eroding and open weights
-alone pierce the boundary; in the coupled network the coverage-collapsing phases are
-the ones that make catastrophe inevitable. Stringency is a second-order knob once
+The twelve scenarios of Table~\ref{tab:scenarios} are not independent
+replications---they share authorship and priors---so we read their convergence as
+evidence that the mechanism is \emph{internally consistent} across instantiations and
+rest the evidential weight on the structural tests of Sec.~\ref{sec:robustness}. With
+that caveat the same variable is decisive throughout: in the four-front model it is
+the dominant residual (free-riding); in the 100-factor surface the top movers are
+coverage-eroding ($94\%$ structural by the shuffle); in the coupled network the
+coverage-collapsing phases drive the collapse. Stringency is second-order once
 coverage is below one.
-\paragraph{What would change it.} Per the model, the cure is not more sincerity or
-more stringency; both are present in the good-faith scenario and neither
-suffices. The two things that close the gap are exactly the two the good-faith
-path never delivers: compliance that is \emph{not} conditioned on rivals
-(unilateral binding) and a hold on open-weight release of frontier-grade
-capability. Both keep capability \emph{inside} coverage. Absent them, the loops
-win.
+\paragraph{What would change it, and a caveat.} Within the model the cure is
+unilateral binding (compliance not conditioned on rivals) plus keeping frontier-grade
+capability inside coverage. The corollary that open weights uniquely break a perfect
+regime follows in part from the coverage framing itself---proliferation is \emph{defined}
+as what caps $\kappa_{\max}<1$---so we state the open-weight implication as
+\emph{conditional}: \emph{if} the coverage framing holds (as the structural tests
+support), then uncapping $\kappa$ dominates. It survives crediting open weights with
+their scrutiny benefits (Sec.~\ref{sec:robustness}~iii), but the open-weight debate
+is genuinely two-sided and we illustrate rather than adjudicate it.
 
 \section{Limitations}
 
@@ -853,24 +875,31 @@ parameter-dependent. The agents are stylized, not calibrated to real
 organizations, and the actor roster's mandate/incentive annotations are
 analyst-assigned. \emph{Convergence is not corroboration}: the models share
 authorship and priors, so their agreement is not independent replication; each is a
-different \emph{lens} on the same mechanism, and only the structural tests of
-Sec.~\ref{sec:robustness} are evidential. The LLM-deliberation experiment is
-small-$n$ ($4$ trajectories, one model) and is reported as a qualitative existence
-check, not a measurement. We therefore present all rates as relative comparisons,
-and the named-actor roster as \emph{role archetypes} with analyst-assigned
-mandates, not as empirical claims about specific individuals. Calibrating one
-front to a documented historical case is the most important next step. We release
-the simulation, factor catalog, actor roster, and figure-generation code to support
-scrutiny and reuse.
+different \emph{lens} on the same mechanism; the evidential weight rests on the
+structural tests of Sec.~\ref{sec:robustness} (the substitutability sweep, the
+routing-shuffle null, the two-signed open-weight test, and the leakage calibration),
+which are designed so the coverage claim could have failed. The LLM
+generator/judge/RL pillar is a \emph{sanity check} that the scalar mechanism survives
+an open-ended, externally judged action space, not independent corroboration: it uses
+a single model pair and re-derives the analytic best response, so we do not count it
+as separate evidence. We present all rates as relative comparisons, and the
+named-actor roster as \emph{role archetypes} with analyst-assigned, illustrative
+mandates---scenario inputs, not empirical claims about specific individuals; the
+good-faith result depends only on the \emph{structure} (good faith $+$ a defecting
+hedge $+$ one un-closeable front), which holds under the anonymized agents of
+Sec.~\ref{sec:results}. We release the simulation, factor catalog, actor roster, and
+figure-generation code to support scrutiny and reuse.
 
 \section{Conclusion}
 
 Evaluating AI governance by stringency mistakes the problem. \sysname{}, a stress
 test built to let governance succeed, shows that the policies achievable today fail
 primarily because they cannot reach the actors who decide the outcome. Coverage, not
-stringency, is the binding constraint. A hundred-factor sensitivity analysis
-confirms that the most damaging factors are coverage-eroding, with open-weight
-proliferation uniquely able to break even a perfect regime. And once factors and
+stringency, is the binding constraint. A structural-robustness suite---a
+substitutability sweep, a routing-shuffle null, and a two-signed open-weight
+test---shows this is a contingent finding rather than an artifact of the model's
+form: coverage binds wherever reach and pressure are complements, as the
+un-closeable fronts are. And once factors and
 actors are coupled, catastrophe emerges from good-faith behavior alone: every
 actor pursuing its real mandate, hedging as it must, feeds a loop no one can stop.
 The failure is the system's, not any agent's.
@@ -975,6 +1004,54 @@ stays high for all $\kappa<1$ when $\theta\phi_i\le\rho_i-c_iG_i$; the coverage 
 (Sec.~\ref{sec:results}) and the flat-below-full-coverage cooperation curve
 reproduce exactly this, so the simulation realizes the analytic equilibrium rather
 than adding unexplained behavior.
+
+\section{Structural Robustness: Is Coverage Primacy a Finding?}\label{app:structrobust}
+Four tests, each constructed so the coverage claim \emph{could} have failed
+(\texttt{ces\_substitution.py}, \texttt{factor\_shuffle.py},
+\texttt{revision\_experiments.py}).
+
+\paragraph{(i)~CES substitutability sweep.} We replace the multiplicative gate with
+$P=[\alpha\,\text{reach}^{\sigma}+(1{-}\alpha)\,\text{stringency}^{\sigma}]^{1/\sigma}$
+($\alpha{=}0.5$), calibrated so a perfect regime gives catastrophe $0.002$ for every
+$\sigma$. Table~\ref{tab:ces} reports, at low coverage ($\kappa{=}0.25$), whether
+heavy stringency ($s{=}2$) can rescue the regime, and which input is binding at a
+central point. Coverage binds across $\sigma\le0$ (complements to Cobb-Douglas) and
+only yields to stringency at $\sigma\ge0.5$ (near-substitutes).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}r c c l@{}}
+\toprule
+$\sigma$ & regime type & cat.\ at $\kappa{=}.25,s{=}2$ & binding \\
+\midrule
+$-8,-4,-2,-1$ & complements & $1.00$ & coverage \\
+$-0.5,\ 0.0$ & $\to$ Cobb-Douglas & $1.00$/$0.999$ & coverage \\
+$0.5$ & near-substitutes & $0.075$ & stringency \\
+$1.0$ & substitutes & $0.001$ & stringency \\
+\bottomrule
+\end{tabular}
+\caption{Substitutability sweep: coverage primacy holds across the whole
+complements-to-Cobb-Douglas range; it is contingent on $\sigma$, not algebraic.}
+\label{tab:ces}
+\end{table}
+
+\paragraph{(ii)~Factor-routing shuffle ($2000$ shuffles).} Re-routing each factor to
+a random mechanism, the coverage share of the top-10 tornado movers is
+$94\%\pm12\%$ (null) versus $100\%$ (real map) and a $14\%$ chance line. The
+factor-map excess is $+6\%$: coverage's tornado dominance is overwhelmingly
+structural---it is a high-leverage mechanism---rather than an artifact of which
+factors we routed to it.
+
+\paragraph{(iii)~Two-signed open weights.} Crediting open weights with scrutiny
+benefits (improved detection, lower hazard) parametrized by $b$, while keeping their
+coverage erosion: catastrophe in the best regime is $0.915$ ($b{=}0$), $0.899$
+($b{=}0.5$), $0.878$ ($b{=}1$)---they still pierce. The counterfactual with the same
+benefits but \emph{no} coverage erosion is safe ($0.230$). Open weights damage via
+the coverage channel, which detection cannot substitute for, consistent with~(i).
+
+\paragraph{(iv)~Leakage calibration.} Setting the capability-brake leakage across the
+documented circumvention band (semiconductor export-control evasion, carbon leakage,
+$\sim$$0.10$--$0.30$), the domestic-stack failure rate is flat at $0.954$--$0.955$
+and free-riding stays $0.61$--$0.68$: the headline is robust to the leakage rate.
 
 \section{Detailed Systemic Dashboard}
 The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
