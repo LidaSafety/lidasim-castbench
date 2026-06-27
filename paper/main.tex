@@ -57,8 +57,10 @@ per condition, no single intervention prevents catastrophe, and a comprehensive
 domestic stack of six strong interventions remains vulnerable in a median $95\%$ of
 stress-test trajectories (a wide prior over the analyst-chosen parameters gives a
 $91$--$97\%$ band; the rates are stress-test diagnostics, not forecasts). A mechanism
-decomposition attributes $63\%$ of that residual to foreign free-riding and $35\%$ to
-capability leakage, with almost none to domestic non-compliance. Because coverage
+\emph{knockout} decomposition---closing each governance link and measuring the causal
+reduction in catastrophe (Shapley shares, reproducible from one command)---attributes
+$68\%$ of the reducible failure to coverage (foreign free-riding) and $30\%$ to the
+enforcement gap, with leakage and domestic non-compliance near zero. Because coverage
 gates the reward, we stress this claim structurally rather than assume it: a
 coverage/stringency substitutability sweep shows coverage stays binding wherever the
 two are complements (which the un-closeable fronts are), a factor-routing shuffle
@@ -106,8 +108,9 @@ coverage, and capability. The model is built so that a universal, fully verified
 regime drives catastrophe to near zero, while no governance reaches $100\%$.
 Because the model can succeed, a failure under realistic policy is meaningful
 rather than rigged. Our headline result is that a full domestic stack of six strong
-interventions still fails $95\%$ of the time, and $63\%$ of that residual is foreign
-free-riding. The binding constraint is coverage, not stringency.
+interventions still fails $\approx95\%$ of the time, and a knockout decomposition
+attributes $68\%$ of the reducible failure to coverage (free-riding). The binding
+constraint is coverage, not stringency.
 
 \textbf{(2) A hundred-factor stress surface.} Real catastrophic risk involves far
 more than four governance fronts. We operationalize 100 exogenous factors across
@@ -556,13 +559,19 @@ makes a real dent.}
 \label{tab:interventions}
 \end{table}
 
-The mechanism decomposition of the domestic-stack residual is the key finding:
-\emph{free-riding} $63\%$, \emph{evasion} (leakage) $35\%$, \emph{enforcement
-gap} $2\%$, \emph{racing} $\approx0\%$. Almost none of the residual is domestic
-non-compliance. Domestic regulation is structurally defeated by the international
-free-rider problem and by leakage that grows over time. A race-intensity sweep
-confirms the policy is fixed while the incentive it must counter is not:
-catastrophe rises from $78\%$ to $99\%$ as the race heats up.
+The decomposition of the domestic-stack residual is the key finding, and we make it
+\emph{causal} rather than asserted: we close each governance link in turn and measure
+the reduction in catastrophe, reporting the interaction-free Shapley share of each
+(App.~\ref{app:knockout}, \texttt{run\_knockouts.py}). Closing coverage removes $68\%$
+of the reducible catastrophe, closing the enforcement gap (detection) $30\%$, and
+closing leakage only $2\%$; domestic non-compliance is $\approx0$. The causal picture
+keeps coverage first but corrects a per-trajectory \emph{argmax} attribution that
+overweights leakage ($63\%$ free-riding / $35\%$ evasion at the firing turn): closing
+leakage alone barely moves catastrophe (single-knockout $\Delta{+}0.011$), consistent
+with the leakage-calibration sweep being flat (\S\ref{sec:robustness}). Domestic
+regulation is structurally defeated by the free-rider and enforcement gaps, not by
+leakage. A race-intensity sweep confirms the policy is fixed while the incentive it
+must counter is not: catastrophe rises from $78\%$ to $99\%$ as the race heats up.
 
 \begin{figure*}[t]
 \centering
@@ -588,22 +597,25 @@ capability outruns it, and rivalry loops regenerate the race that widens the gap
 \begin{table*}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}p{2.5cm} p{3.6cm} p{2.5cm} p{3.2cm} p{2.7cm}@{}}
+\begin{tabular}{@{}p{2.1cm} p{2.9cm} p{1.8cm} p{2.6cm} p{2.0cm} p{1.9cm}@{}}
 \toprule
-Failure pathway & Real-world mechanism & Model variable & Observable proxy & Result contribution \\
+Failure pathway & Real-world mechanism & Model variable & Observable proxy & Causal contribution & Falsifier (knockout) \\
 \midrule
-Foreign free-riding & non-participating jurisdictions keep racing & coverage mask $c_i$ & treaty / regulation participation & $63\%$ of domestic residual \\
-Capability leakage & chip routing, cloud resale, distillation & leakage / evasion & export-control evasion, model downloads (calibrated, \S\ref{sec:robustness}) & $35\%$ of domestic residual \\
-Governance lag & rules react after capability shifts & reach lag vs.\ capability & release-to-regulation time & two-speed race (gap $0.7\!\to\!4$) \\
-Open proliferation & local / foreign models outside monitoring & coverage cap $\kappa_{\max}$ & open-weight availability & pierces boundary $0\!\to\!94\%$ \\
-Rivalry loop & one racer induces others & actor reaction edges & release / compute race & coupled-network collapse \\
+Foreign free-riding & non-participating jurisdictions race & coverage mask $c_i$ & treaty participation & $68\%$ of reducible (Shapley) & close coverage \\
+Enforcement gap & undetected covered defection & detection $d,p$ & audit/eval pass rates & $30\%$ of reducible & close detection \\
+Capability leakage & chip routing, distillation, resale & leakage / evasion & export-control evasion (calibrated, \S\ref{sec:robustness}) & $2\%$ of reducible & close leakage \\
+Governance lag & rules react after capability shifts & reach lag & release-to-rule time & two-speed race (gap $0.7\!\to\!4$) & remove lag \\
+Open proliferation & models outside monitoring & cap $\kappa_{\max}$ & open-weight availability & pierces $0\!\to\!94\%$ & cap $\kappa$ sweep \\
+Rivalry loop & one racer induces others & reaction edges & release/compute race & network collapse & edges off \\
 \bottomrule
 \end{tabular}
-\caption{The five causal pathways from a governance gap to catastrophe, each mapped
-to its real-world mechanism, the model variable that carries it, an observable proxy,
-and its contribution to the results. Aggregate hazard is the sum of these pathways;
-only the leakage rate is calibrated to documented data, the other proxies are
-observable analogues that motivate the mechanism, not fitted values.}
+\caption{The causal pathways from a governance gap to catastrophe, each mapped to its
+real-world mechanism, the model variable that carries it, an observable proxy, the
+\emph{causal} contribution (Shapley share of reducible catastrophe for the
+domestic-stack links; effect size for the dynamic pathways), and the knockout
+experiment that falsifies it. Shares are measured by closing each link
+(App.~\ref{app:knockout}), not asserted; only leakage is calibrated to documented
+data, the other proxies are observable analogues that motivate the mechanism.}
 \label{tab:pathways}
 \end{table*}
 
@@ -885,6 +897,32 @@ stays high for all $\kappa<1$ when $\theta\phi_i\le\rho_i-c_iG_i$; the coverage 
 reproduce exactly this, so the simulation realizes the analytic equilibrium rather
 than adding unexplained behavior.
 
+\section{Knockout Decomposition of the Residual}\label{app:knockout}
+We make the residual decomposition \emph{causal} (\texttt{run\_knockouts.py}). For the
+domestic stack (catastrophe $0.955$) we close each governance link and measure the
+reduction; closing all three drives catastrophe to $0.000$, so the reducible
+catastrophe is $0.955$.
+
+\paragraph{Partition rule.} Each unit of coverage-weighted defection mass is assigned
+to the \emph{first} broken link in the chain regime$\to$agent: uncovered ($c_i{=}0$,
+coverage), else evading the brake (leakage), else covered-but-undetected (detection).
+The residual---covered, reachable, detected, not evading---is domestic non-compliance,
+a built-in check that is $\approx0$. Shares thus sum to the total with no
+double-counting; each channel is a named broken link, not a statistical artifact.
+
+\paragraph{Measured contributions.} Single knockouts (causal $\Delta$): close coverage
+$\to0.558$ ($\Delta{+}0.40$), close detection $\to0.879$ ($\Delta{+}0.08$), close
+leakage $\to0.944$ ($\Delta{+}0.01$). The interaction-free Shapley shares
+(order-averaged marginal reductions, summing exactly to the reducible $0.955$) are
+coverage $68\%$, detection $30\%$, leakage $2\%$. The per-trajectory \emph{argmax}
+attribution (dominant broken link at the firing turn) gives free-riding $63\%$,
+evasion $35\%$, enforcement-gap $2\%$; it overweights leakage because that link often
+co-fires without being decisive---closing it alone barely moves catastrophe, matching
+the flat leakage-calibration sweep. Where the additive and argmax views disagree
+(leakage) the gap is the interaction, reported as such. The terminal
+capability$\to$catastrophe node is the one imported, unvalidated assumption (sourced
+to the dangerous-capability-evaluation literature); links 1--3 are instrumented here.
+
 \section{Structural Robustness: Is Coverage Primacy a Finding?}\label{app:structrobust}
 Four tests, each constructed so the coverage claim \emph{could} have failed
 (\texttt{ces\_substitution.py}, \texttt{factor\_shuffle.py},
@@ -1089,7 +1127,7 @@ sensitivity tornado (C) and the four-front / residual-failure decomposition (D).
 \caption{Detailed systemic dashboard. (A)~failure funnel; (B)~open
 weights pierce the boundary; (C)~the 100-factor tornado against the best
 achievable regime (top movers are uniformly coverage-eroding); (D)~the four
-fronts and the residual-failure decomposition (free-riding $63\%$).}
+fronts and the residual decomposition (coverage 68\% by knockout).}
 \label{fig:systemicfull}
 \end{figure*}
 
