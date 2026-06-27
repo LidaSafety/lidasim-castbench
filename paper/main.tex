@@ -103,7 +103,7 @@ catastrophe results. Domestic regulation can fail because foreign actors
 remain uncovered, because capability leaks through compute or model diffusion, or
 because capability advances faster than rules can update. These pathways matter because
 they connect a governance gap to a concrete catastrophe endpoint---misuse or governance
-collapse (Table~\ref{tab:pathwaymap}; Figure~\ref{fig:pathfig}). The causal chain is
+collapse (Table~\ref{tab:pathwaymap}). The causal chain is
 simply: \emph{governance gap $\to$ capability outside enforceable control $\to$
 terminal harm}. The recurring finding is that the dominant residual failure is not
 domestic non-compliance but unreachable capability, with coverage its largest
@@ -643,19 +643,18 @@ must counter is not: catastrophe rises from $78\%$ to $99\%$ as the race heats u
 
 \subsection{Failure pathways: from governance gap to realized harm}\label{sec:pathways}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{fig_pathways.png}
-\caption{The pathway result. (A)~the measured causal decomposition of the
-$\approx95\%$ domestic-stack failure: closing each governance link and taking the
-interaction-free Shapley share of the reducible catastrophe gives coverage
-(free-riding) $68\%$, the enforcement gap $30\%$, and leakage $2\%$, with domestic
-non-compliance $\approx0$ (\texttt{run\_knockouts.py}). (B)~which failure pathway
-feeds which concrete catastrophe endpoint (Tables~\ref{tab:pathwaymap},
-\ref{tab:endpoints}); every endpoint is fed by at least one coverage-eroding pathway, so coverage
-is the common lever.}
+\includegraphics[width=0.92\columnwidth]{fig_pathways.png}
+\caption{The pathway contribution: the measured causal decomposition of the
+$\approx95\%$ domestic-stack failure. Closing each governance link and taking its
+interaction-free Shapley share of the reducible catastrophe gives foreign free-riding
+(coverage) $68\%$, the enforcement gap (detection) $30\%$, and capability leakage
+$2\%$, with domestic non-compliance $\approx0$ (the built-in falsifier). The dominant
+residual failure is unreachable capability, not domestic non-compliance
+(\texttt{run\_knockouts.py}; App.~\ref{app:knockout}).}
 \label{fig:pathfig}
-\end{figure*}
+\end{figure}
 
 Which real-life pathway explains the simulated failure? Each failure runs through a
 concrete causal chain from a governance gap to harm (Table~\ref{tab:pathwaymap}), and
@@ -766,9 +765,9 @@ deployment; weights are released, leaked, or distilled; once locally runnable,
 monitoring, rate limits, revocation, and audits fail; downstream actors fine-tune for
 cyber/bio misuse. \emph{Operationalization:} open release caps achievable coverage at
 $\kappa_{\max}<1$. \emph{Result:} sweeping open proliferation drives the
-otherwise-$0\%$ global-binding boundary to $94\%$ (Table~\ref{tab:knockout-dynamic};
-Figure~\ref{fig:systemicfull}B)---the one factor that breaks a perfect regime, because
-it makes coverage un-closeable. \emph{Falsifier:} if independent-evaluator scrutiny
+otherwise-$0\%$ global-binding boundary to $94\%$
+(Table~\ref{tab:knockout-dynamic})---the one factor that breaks a perfect regime,
+because it makes coverage un-closeable. \emph{Falsifier:} if independent-evaluator scrutiny
 offset the coverage loss it should not pierce---but crediting a detection gain to
 $\delta{=}3$ still leaves it piercing at $0.853$ (\S\ref{sec:robustness}).
 
@@ -779,9 +778,21 @@ cycle; current evals miss it; a model passes compliance with untested dangerous
 abilities. \emph{Operationalization:} the two-speed race---governance reach reacts to
 the previous turn while capability self-accelerates. \emph{Result:} the ungoverned gap
 widens $0.7\to{>}4$, coverage erodes $0.90\to0.38$, and hazard crosses threshold at the
-bio-uplift turn (Figure~\ref{fig:racefull}). \emph{Falsifier:} make reach track current
-capability (remove lag) and the wedge closes; the threshold is never crossed
+bio-uplift turn (Figure~\ref{fig:twospeed}; per-turn detail in
+App.~\ref{app:racefull}). \emph{Falsifier:} make reach track current capability (remove
+lag) and the wedge closes; the threshold is never crossed
 (Table~\ref{tab:knockout-dynamic}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{fig_twospeed.png}
+\caption{The two-speed race (governance-lag pathway): AI capability self-accelerates
+while governance reach lags and is capped by eroding coverage. The shaded wedge is
+ungoverned capability; it widens each turn until the hazard crosses threshold at the
+bio-uplift milestone. Removing the lag (reach tracks current capability) closes the
+wedge.}
+\label{fig:twospeed}
+\end{figure}
 
 \subsection{Pathway 5: Rivalry acceleration (amplifier)}
 \emph{Chain} (Table~\ref{tab:pathwaymap}, row~5): under strategic distrust, actors
@@ -789,9 +800,10 @@ scale faster to avoid falling behind; safety delay and treaty compliance become
 unstable; a system ships before safety matures. \emph{Operationalization:} actor
 reaction edges in the coupled network. \emph{Result:} turning edges on lifts the
 international regime $0.27\to0.43$ (a $+0.16$ amplifier) and the domestic stack
-$0.95\to1.00$, via the funding flywheel and lab--lab rivalry
-(Figure~\ref{fig:network}). \emph{Falsifier:} remove the reaction edges (mean-field)
-and the amplification vanishes.
+$0.95\to1.00$, via the funding flywheel and lab--lab rivalry (the loop: rival scaling
+$\to$ domestic acceleration $\to$ funding flywheel $\to$ compute/capability growth
+$\to$ rival scaling). \emph{Falsifier:} remove the reaction edges (mean-field) and the
+amplification vanishes.
 
 \subsection{Supporting results}\label{sec:eventvalid}
 Three results corroborate the pathways. \emph{Heterogeneity}: a heterogeneous category
@@ -1240,21 +1252,7 @@ shared failure variable: coverage.}
 \label{tab:scenarios}
 \end{table*}
 
-\section{Detailed Systemic Dashboard}
-The full four-panel systemic dashboard, including the 100-factor
-sensitivity tornado (C) and the four-front / residual-failure decomposition (D).
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=\textwidth]{governance_failure.png}
-\caption{Detailed systemic dashboard. (A)~failure funnel; (B)~open
-weights pierce the boundary; (C)~the 100-factor tornado against the best
-achievable regime (top movers are uniformly coverage-eroding); (D)~the four
-fronts and the residual decomposition (coverage 68\% by knockout).}
-\label{fig:systemicfull}
-\end{figure*}
-
-\section{Two-Speed Race --- Per-Turn Detail}
+\section{Two-Speed Race --- Per-Turn Detail}\label{app:racefull}
 The two-speed race in full: each turn's AI-development milestone,
 the event it creates, the named actor's good-faith response, and why it fails.
 
@@ -1266,20 +1264,6 @@ $\rightarrow$ it creates an event $\rightarrow$ a named actor responds in good
 faith $\rightarrow$ why the response fails. The ungoverned gap widens until hazard
 fires at turn~5.}
 \label{fig:racefull}
-\end{figure*}
-
-\section{The Coupled Causal Network}
-Visualization of the coupled network: factor$\rightarrow$factor edges (with
-feedback loops) and actor mutual responses.
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=\textwidth]{causal_network.png}
-\caption{The coupled causal network. Factors drive factors (grey edges,
-width $\propto$ flux; red edges are feedback loops); the gold path is the dominant
-reconstructed causal chain. The top panel shows actor mutual responses (red
-escalatory, green restraining). Catastrophe emerges from chains and loops.}
-\label{fig:network}
 \end{figure*}
 
 \section{Self-Preservation: Benefit vs.\ the Actor's Own Destruction}\label{app:survival}
