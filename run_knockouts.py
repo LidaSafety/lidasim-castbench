@@ -100,6 +100,12 @@ def main():
           f"free_riding {mech.get('free_riding',0):.2f}, evasion {mech.get('evasion',0):.2f}, "
           f"enforcement_gap {mech.get('enforcement_gap',0):.2f}")
 
+    # reproducibility gates: the residual channel (all links closed) must be ~0, and
+    # the Shapley shares must sum to the reducible catastrophe.
+    assert allclosed < 0.05, f"residual channel not ~0 (allclosed={allclosed:.3f}); a link is missing"
+    assert abs(sum(shap.values()) - reducible) < 1e-6, "Shapley shares do not sum to reducible"
+    print("\n[asserts passed] residual channel ~0; Shapley sums to reducible.")
+
     out = {"baseline": round(baseline, 3), "all_closed": round(allclosed, 3),
            "reducible": round(reducible, 3),
            "single_knockout_delta": single,
