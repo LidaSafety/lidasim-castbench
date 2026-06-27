@@ -1,0 +1,103 @@
+{
+  "E1_evaluator_delta": {
+    "base_no_open_weights": 0.265,
+    "sweep": [
+      {
+        "delta": 0.0,
+        "catastrophe": 0.915
+      },
+      {
+        "delta": 0.5,
+        "catastrophe": 0.908
+      },
+      {
+        "delta": 1.0,
+        "catastrophe": 0.899
+      },
+      {
+        "delta": 1.5,
+        "catastrophe": 0.889
+      },
+      {
+        "delta": 2.0,
+        "catastrophe": 0.878
+      },
+      {
+        "delta": 3.0,
+        "catastrophe": 0.853
+      }
+    ],
+    "delta_star_saves_below_0.5": null
+  },
+  "E2_insurer": {
+    "phi_nominal": 0.6,
+    "sweep": [
+      {
+        "tail_correlation": 0.0,
+        "Pr_solvent": 1.0,
+        "phi_eff": 0.6,
+        "underwrites": true
+      },
+      {
+        "tail_correlation": 0.25,
+        "Pr_solvent": 0.562,
+        "phi_eff": 0.337,
+        "underwrites": true
+      },
+      {
+        "tail_correlation": 0.5,
+        "Pr_solvent": 0.25,
+        "phi_eff": 0.15,
+        "underwrites": true
+      },
+      {
+        "tail_correlation": 0.75,
+        "Pr_solvent": 0.062,
+        "phi_eff": 0.037,
+        "underwrites": false
+      },
+      {
+        "tail_correlation": 1.0,
+        "Pr_solvent": 0.0,
+        "phi_eff": 0.0,
+        "underwrites": false
+      }
+    ],
+    "mandatory_insurance_on_tail_catastrophe": 0.955,
+    "domestic_stack_baseline": 0.955
+  },
+  "E3_haven": {
+    "sweep": [
+      {
+        "h": 0.0,
+        "kappa_max": 1.0,
+        "catastrophe": 0.0
+      },
+      {
+        "h": 0.05,
+        "kappa_max": 0.95,
+        "catastrophe": 0.137
+      },
+      {
+        "h": 0.1,
+        "kappa_max": 0.9,
+        "catastrophe": 0.265
+      },
+      {
+        "h": 0.2,
+        "kappa_max": 0.8,
+        "catastrophe": 0.477
+      },
+      {
+        "h": 0.3,
+        "kappa_max": 0.7,
+        "catastrophe": 0.653
+      }
+    ]
+  },
+  "sensitivity_reading": {
+    "E1_evaluator": "qualitative-robust: open weights pierce for all delta<=3 (sign of result fixed); magnitude of residual depends on delta",
+    "E2_insurer": "qualitative-robust: phi_eff->0 on the tail for any Pr[solvent] decreasing in correlation",
+    "E3_haven": "qualitative-robust: catastrophe rises monotonically in h; level depends on h"
+  }
+}
