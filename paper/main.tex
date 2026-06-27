@@ -587,7 +587,9 @@ the front decomposition, is in the appendix (Figure~\ref{fig:systemicfull}).}
 \subsection{Failure pathways: from governance gap to realized harm}\label{sec:pathways}
 The catastrophe is not an abstract hazard draw: each failure runs through a concrete
 causal pathway from a governance gap to realized harm, and the headline rates above
-are these pathways' contributions (Table~\ref{tab:pathways}). The unifying statement
+are these pathways' contributions, each measured by a knockout, not asserted
+(Table~\ref{tab:pathways}; the concrete catastrophic endpoint each pathway imports is
+named in Table~\ref{tab:endpoints}). The unifying statement
 is dynamic, not static: \emph{catastrophe occurs when frontier capability exits
 enforceable governance faster than institutions can recover coverage}. Coverage is
 then not merely the dominant variable but the hinge of every pathway---free-riders sit
@@ -606,7 +608,7 @@ Enforcement gap & undetected covered defection & detection $d,p$ & audit/eval pa
 Capability leakage & chip routing, distillation, resale & leakage / evasion & export-control evasion (calibrated, \S\ref{sec:robustness}) & $2\%$ of reducible & close leakage \\
 Governance lag & rules react after capability shifts & reach lag & release-to-rule time & two-speed race (gap $0.7\!\to\!4$) & remove lag \\
 Open proliferation & models outside monitoring & cap $\kappa_{\max}$ & open-weight availability & pierces $0\!\to\!94\%$ & cap $\kappa$ sweep \\
-Rivalry loop & one racer induces others & reaction edges & release/compute race & network collapse & edges off \\
+Rivalry loop & one racer induces others & reaction edges & release/compute race & $+0.16$ (intl, edges on vs.\ off) & edges off \\
 \bottomrule
 \end{tabular}
 \caption{The causal pathways from a governance gap to catastrophe, each mapped to its
@@ -919,9 +921,41 @@ attribution (dominant broken link at the firing turn) gives free-riding $63\%$,
 evasion $35\%$, enforcement-gap $2\%$; it overweights leakage because that link often
 co-fires without being decisive---closing it alone barely moves catastrophe, matching
 the flat leakage-calibration sweep. Where the additive and argmax views disagree
-(leakage) the gap is the interaction, reported as such. The terminal
-capability$\to$catastrophe node is the one imported, unvalidated assumption (sourced
-to the dangerous-capability-evaluation literature); links 1--3 are instrumented here.
+(leakage) the gap is the interaction, reported as such.
+
+\paragraph{Dynamic pathways.} The lag and rivalry pathways live in the dynamic
+models, so we knock them out there. \emph{Rivalry} (P5): the coupled network with
+reaction edges \emph{off} is the mean-field model; turning edges on lifts the
+international regime $0.27\to0.43$, a measured $+0.16$ loop contribution (and
+$0.95\to1.00$ domestically). \emph{Lag} (P3): in the two-speed race, setting
+governance reach to track current rather than previous capability closes the
+ungoverned wedge (gap $\to0$), so the threshold is never crossed---lag is necessary
+for that scenario's catastrophe. The terminal capability$\to$catastrophe node is the
+one imported, unvalidated assumption (sourced to the dangerous-capability-evaluation
+literature; the endpoints it imports are made concrete in Table~\ref{tab:endpoints});
+every link before it is instrumented.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.2cm} p{5.2cm}@{}}
+\toprule
+Pathway & Concrete catastrophic endpoint imported \\
+\midrule
+Free-riding & frontier capability matured outside any binding regime; uncontrolled deployment \\
+Enforcement gap & a covered actor deploys past evaluations undetected \\
+Leakage & restricted capability reaches unbound actors (distillation, smuggling) \\
+Governance lag & cyber/bio-uplift ships before any rule binds it \\
+Open proliferation & locally-runnable frontier weights $\Rightarrow$ misuse outside licensed channels; loss of control via stripped guardrails \\
+Rivalry loop & mutual escalation races past safety margins (loss of control / military escalation) \\
+\bottomrule
+\end{tabular}
+\caption{What ``catastrophe'' concretely denotes per pathway: the endpoint the model
+imports from the dangerous-capability-evaluation literature at the terminal
+capability$\to$harm node. Naming them makes the one unvalidated assumption explicit
+rather than hiding it in an abstract hazard.}
+\label{tab:endpoints}
+\end{table}
 
 \section{Structural Robustness: Is Coverage Primacy a Finding?}\label{app:structrobust}
 Four tests, each constructed so the coverage claim \emph{could} have failed
