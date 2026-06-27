@@ -54,8 +54,10 @@ preventable: a universal, fully verified regime drives the catastrophe rate to
 zero, while no governance yields 100\%. A failure under a realistic policy is
 therefore a measured signal rather than an assumption. Across 10{,}000 trajectories
 per condition, no single intervention prevents catastrophe, and a comprehensive
-domestic stack of six strong interventions still fails 95\% of the time. A mechanism
-decomposition attributes 63\% of that residual to foreign free-riding and 35\% to
+domestic stack of six strong interventions remains vulnerable in a median $95\%$ of
+stress-test trajectories (a wide prior over the analyst-chosen parameters gives a
+$91$--$97\%$ band; the rates are stress-test diagnostics, not forecasts). A mechanism
+decomposition attributes $63\%$ of that residual to foreign free-riding and $35\%$ to
 capability leakage, with almost none to domestic non-compliance. Because coverage
 gates the reward, we stress this claim structurally rather than assume it: a
 coverage/stringency substitutability sweep shows coverage stays binding wherever the
@@ -136,6 +138,15 @@ Together these models yield twelve scenarios in which AI governance fails and
 catastrophe follows, ranging from single interventions and a full domestic stack to
 the multi-turn good-faith and two-speed-race collapses (Table~\ref{tab:scenarios}).
 In every one, the same variable decides the outcome: coverage.
+
+\paragraph{What is new, and what is not.} We do not claim novelty for the proposition
+that an uninternalized externality under incomplete jurisdiction defeats unilateral
+regulation---that is the classic collective-action result. Our contribution is
+\emph{methodological}: an executable, falsifiable stress test that decomposes a regime
+into four fronts, \emph{isolates} which front remains binding under realistic
+intervention bundles, and---via a substitutability sweep---shows the answer is
+coverage in a way that could have come out otherwise. We claim the tool and the
+isolation method, not the discovery that coverage matters.
 
 We favor honesty over advocacy. The qualitative conclusions are robust to the
 model's constants, while the exact magnitudes are parameter-dependent, and we say
@@ -618,12 +629,17 @@ measure how much of the 100-factor tornado is definitional.
 \section{Results and Discussion}\label{sec:results}
 
 \subsection{Single interventions and bundles}
-Table~\ref{tab:interventions} reports catastrophe rates. No single realistic
-intervention prevents catastrophe. A comprehensive \emph{domestic} stack of six
-interventions (reporting, KYC, export controls, mandatory evaluations, strict
-liability, and a compute tax) still fails $95.4\%$ of the time. Only a broadly
-adopted, internationally verified bundle that closes all four fronts reaches
-$26.8\%$, and only the perfect boundary reaches zero.
+Table~\ref{tab:interventions} reports stress-test catastrophe rates (diagnostics of
+a regime's residual failure mode, not forecasts). No single realistic intervention
+prevents catastrophe. A comprehensive \emph{domestic} stack of six interventions
+(reporting, KYC, export controls, mandatory evaluations, strict liability, and a
+compute tax) remains vulnerable in $95.4\%$ of trajectories at the reference
+configuration, and in $91$--$97\%$ across a wide prior over the analyst-chosen
+parameters (coverage, leakage, detection, penalty, race intensity, hazard scale;
+$200$ draws, App.~\ref{app:structrobust}). Only a broadly adopted, internationally
+verified bundle that closes all four fronts reaches $26.8\%$ (prior band
+$7$--$44\%$), and only the perfect boundary reaches zero. The point estimates are
+not forecasts; the qualitative ordering is what is robust.
 
 \begin{table}[t]
 \centering
@@ -1083,6 +1099,14 @@ the coverage channel, which detection cannot substitute for, consistent with~(i)
 documented circumvention band (semiconductor export-control evasion, carbon leakage,
 $\sim$$0.10$--$0.30$), the domestic-stack failure rate is flat at $0.954$--$0.955$
 and free-riding stays $0.61$--$0.68$: the headline is robust to the leakage rate.
+
+\paragraph{(v)~Prior-range over the headline numbers (\texttt{prior\_range.py}).} To
+avoid false precision, we sample the analyst-chosen parameters from wide priors
+(coverage $\pm0.1$, leakage $U[0.1,0.4]$, detection $U[0.5,0.9]$, penalty
+$U[3,8]$, race intensity $U[1.8,2.6]$, hazard scale $U[0.12,0.20]$; $200$ draws). The
+domestic stack fails in $91$--$97\%$ of trajectories (median $95\%$) and the
+international bundle in $7$--$44\%$ (median $30\%$). The point estimates are not
+forecasts; the regime ordering is what survives the prior.
 
 \section{Extended Roster: Insurer, Evaluator, Haven}\label{app:newactors}
 Three further actors, each addressing a distinct objection, implemented as
