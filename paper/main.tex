@@ -843,7 +843,11 @@ the factor-map excess is only $+6\%$, so the dominance is structural (coverage i
 high-leverage mechanism), not a labeling artifact. \textbf{(iii)~Two-signed open
 weights.} Credited with their scrutiny benefits but keeping coverage erosion, open
 weights still pierce the best regime ($0.915\to0.878$); strip the coverage channel and
-it is safe ($0.23$)---the damage runs through coverage, as~(i) predicts.
+it is safe ($0.23$)---the damage runs through coverage, as~(i) predicts. Modelling the
+benefit as an independent-evaluator detection gain $d\leftarrow d_0+\delta w$ and
+pre-registering $\delta$ as the one coefficient that could overturn the claim, even
+$\delta{=}3$ leaves open weights piercing ($0.853$): the evaluator does not rescue the
+regime (App.~\ref{app:newactors}).
 \textbf{(iv)~Documented leakage.} At the documented circumvention band
 ($0.10$--$0.30$) the domestic-stack failure is flat at $0.954$--$0.955$.
 
@@ -1052,6 +1056,39 @@ the coverage channel, which detection cannot substitute for, consistent with~(i)
 documented circumvention band (semiconductor export-control evasion, carbon leakage,
 $\sim$$0.10$--$0.30$), the domestic-stack failure rate is flat at $0.954$--$0.955$
 and free-riding stays $0.61$--$0.68$: the headline is robust to the leakage rate.
+
+\section{Extended Roster: Insurer, Evaluator, Haven}\label{app:newactors}
+Three further actors, each addressing a distinct objection, implemented as
+\emph{mechanisms} rather than new race-level agents to avoid widening the
+analyst-assigned surface (\texttt{new\_actors.py}). Every new coefficient is swept,
+not asserted, and reported as qualitative-robust (sign fixed across the range) vs.\
+magnitude-dependent. This sweep sits \emph{on top of} the substitutability fix
+(App.~\ref{app:structrobust}~i): without it, sweeping coefficients inside a
+coverage-gating form would only restate the assumption.
+
+\paragraph{Insurer / reinsurer (judgment-proof completeness).} The one private actor
+with high nominal $\phi$ on the tail, but its payout is uncollectable when no
+counterparty survives. With $\phi^{\text{eff}}=\phi^{\text{nom}}\Pr[\text{solvent}]$,
+$\Pr[\text{solvent}]\to0$ as catastrophe correlation rises, so the insurer
+\emph{withdraws} on the tail (it stops underwriting by correlation $0.75$). A
+mandatory-insurance regime priced for the tail adds liability $0.006$ and leaves the
+domestic-stack failure at $0.955$: the market route to internalization fails for the
+same judgment-proof reason as liability, confirming the incentive front by a second
+channel.
+
+\paragraph{Independent evaluator (two-signed openness, decisive).} Openness lifts
+detection, $d\leftarrow d_0+\delta w$, while still eroding coverage. We pre-register
+$\delta$ as the sole coefficient that could overturn coverage primacy (it is the only
+one that improves a non-coverage front). Sweeping $\delta\in[0,3]$, catastrophe of the
+best regime moves only $0.915\to0.853$ and never approaches the open-weights-free
+baseline $0.265$: open weights pierce even when generously credited with scrutiny,
+because detection and coverage are complements (App.~\ref{app:structrobust}~i).
+
+\paragraph{Sovereign-haven bloc (the $63\%$ residual, given a face).} A
+profit-motivated haven caps achievable coverage, $\kappa_{\max}\leftarrow1-h$. The
+perfect regime's catastrophe rises $0.00\to0.14\to0.27\to0.48\to0.65$ as $h$ goes
+$0\to0.30$: a human-actor channel for the open-weights corollary---an actor that
+profits from being outside any regime structurally pins $\kappa_{\max}<1$.
 
 \section{Detailed Systemic Dashboard}
 The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
