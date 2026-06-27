@@ -72,7 +72,9 @@ where every actor follows its stated public mandate and private incentive,
 coordination still collapses. Throughout, each decision follows from one
 per-agent reward function, realized both analytically and as a reinforcement-learning
 policy over LLM-generated actions scored by a separate LLM judge. The conclusion is
-structural: coverage, not stringency, is the binding constraint on AI governance.
+structural: the binding constraint is \emph{enforceable reach}---whether policy can
+actually touch the actors and capabilities that drive risk---and in the tested regimes
+its largest missing component is coverage.
 \end{abstract}
 
 % \begin{links}
@@ -86,23 +88,22 @@ individually reasonable: responsible scaling policies, compute-threshold reporti
 know-your-customer rules for compute, export controls, mandatory evaluations, and
 strict liability. Yet whether additional policy actually prevents catastrophe is
 seldom tested as a dynamical question, and competing proposals are typically ranked
-by stringency. We argue that the decisive axis is instead coverage---which actors a
-regime can actually bind---and that the difference becomes visible only in a model
-that can both succeed and fail.
+by stringency. We argue that the binding constraint is instead \emph{enforceable
+reach}---whether policy can actually touch the actors and capabilities that drive
+risk---and that the difference becomes visible only in a model that can both succeed
+and fail.
 
-\paragraph{The pathway lens.} We analyze governance failure as a set of causal
-\emph{pathways}: a pathway is a broken link in the chain from a regime to an agent to
-a concrete catastrophe (Table~\ref{tab:pathwaymap}; Figure~\ref{fig:pathfig}). An agent defects, and so feeds
-hazard, only when some governance link fails to bind it---it is uncovered
-(\emph{free-riding}), or evades the brake (\emph{leakage}), or is covered but
-undetected (\emph{enforcement gap}), or its capability has outrun the last rule
-(\emph{lag}), or it sits past the proliferation ceiling (\emph{open proliferation}),
-or it is dragged by a rival (\emph{rivalry loop}). Every formula below is introduced
-to \emph{reason about these pathways}: the reward says which link a given agent can
-break, the hazard says how broken links sum into catastrophe, and the knockout says
-how much each link causally contributes. The recurring finding is that coverage is the
-largest single pathway and feeds every catastrophe endpoint, which is why it, not
-stringency, is the binding constraint.
+\paragraph{The pathway lens.} We analyze governance failure through causal
+\emph{pathways}. A pathway is a mechanism by which dangerous frontier capability moves
+\emph{outside enforceable control}: domestic regulation can fail because foreign actors
+remain uncovered, because capability leaks through compute or model diffusion, or
+because capability advances faster than rules can update. These pathways matter because
+they connect a governance gap to a concrete catastrophe endpoint---misuse or governance
+collapse (Table~\ref{tab:pathwaymap}; Figure~\ref{fig:pathfig}). The causal chain is
+simply: \emph{governance gap $\to$ capability outside enforceable control $\to$
+terminal harm}. The recurring finding is that the dominant residual failure is not
+domestic non-compliance but unreachable capability, with coverage its largest
+component.
 
 A note on framing. The adversary in this work is the \emph{catastrophe} itself: a
 structural failure of coordination under an externality. AI, AGI, and
@@ -123,8 +124,9 @@ regime drives catastrophe to near zero, while no governance reaches $100\%$.
 Because the model can succeed, a failure under realistic policy is meaningful
 rather than rigged. Our headline result is that a full domestic stack of six strong
 interventions still fails $\approx95\%$ of the time, and a knockout decomposition
-attributes $68\%$ of the reducible failure to coverage (free-riding). The binding
-constraint is coverage, not stringency.
+attributes $68\%$ of the reducible failure to coverage (free-riding) and $30\%$ to the
+enforcement gap. The binding constraint is \emph{enforceable reach}, whose largest
+missing component is coverage---not stringency for the actors already inside.
 
 \textbf{(2) A hundred-factor stress surface.} Real catastrophic risk involves far
 more than four governance fronts. We operationalize 100 exogenous factors across
@@ -292,36 +294,35 @@ dangerous build. The first three enter the per-agent reward
 (Eq.~\ref{eq:reward}); the capability brake acts on the transition (capability
 growth). The whole paper turns on the third front.
 
-\paragraph{The pathways, up front.} The fronts can each break, and each broken front
-is a \emph{pathway}---a specific way an agent's defection escapes governance and feeds
-hazard. Table~\ref{tab:pathwaymap} names the six and, for each, the broken link and
-the part of the model that governs it. Every formula in this section is introduced
-\emph{against this table}: it exists to make one or more pathways precise---to say when
-that link breaks and how its defection turns into catastrophe. The reader can hold the
-table as the spine and read each equation as ``this is how pathway $X$ works.''
+\paragraph{The pathways, up front.} Each front can fail, and each failure is a
+\emph{pathway} by which dangerous capability escapes enforceable control. We state them
+first as real-world mechanisms (Table~\ref{tab:pathwaymap}); the model variable that
+carries each, and its measured contribution, come later (Tables~\ref{tab:knockout-static},
+\ref{tab:knockout-dynamic}). The reader can hold this table as the spine: each formula
+below makes one pathway precise---when that link breaks---and the hazard turns the
+resulting defection into a terminal harm.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}l p{3.0cm} p{3.0cm}@{}}
+\begin{tabular}{@{}l p{4.0cm} p{4.0cm} p{3.4cm}@{}}
 \toprule
-Pathway & Broken link & Governed by \\
+Pathway & Real-world mechanism & What exits enforceable control & Catastrophe endpoint \\
 \midrule
-Free-riding & coverage never reaches the agent ($c_i{=}0$) & reward Eq.~\ref{eq:reward}, the $c_i$ gate \\
-Enforcement gap & covered but undetected defection & reward Eq.~\ref{eq:reward}, the $dp$ term \\
-Leakage & covered but evades the capability brake & transition (brake evasion) \\
-Governance lag & rule binds last turn's capability, not this turn's & reach-lag in the dynamics \\
-Open proliferation & coverage ceiling $\kappa_{\max}<1$ & cap on $\kappa$ \\
-Rivalry loop & defection induced by another's defection & actor reaction edges \\
+Foreign free-riding & non-participating jurisdictions keep scaling & frontier capability held by uncovered actors & misuse \\
+Capability leakage & compute routing, distillation, resale, open derivatives & capability moves from covered to uncovered users & misuse, governance collapse \\
+Governance lag & rules update after capability changes & new capability not covered by current evals/rules & governance collapse \\
+Open proliferation & locally-runnable models bypass API/licensing & model capability becomes widely deployable & misuse, governance collapse \\
+Enforcement gap & covered actors defect undetected & deployment past evaluations & governance collapse \\
 \bottomrule
 \end{tabular}
-\caption{The six failure pathways as the paper's spine: each is a broken governance
-link, and each formula below makes one precise (when it breaks) while the hazard
-$H=\eta\,\bar r\,(\mathrm{cap}-1+\epsilon)$ turns the resulting defection $\bar r$ into
-catastrophe. Measured causal contributions are in Table~\ref{tab:pathways}; concrete
-endpoints in Table~\ref{tab:endpoints}.}
+\caption{The failure pathways as real-world mechanisms (the paper's spine): how
+dangerous capability exits enforceable control, and the catastrophe endpoint each
+feeds. The rivalry loop is treated separately as an \emph{amplifier} that raises the
+race pressure behind several of these (Sec.~\ref{sec:robustness}). Model variables and
+measured contributions: Tables~\ref{tab:knockout-static}, \ref{tab:knockout-dynamic}.}
 \label{tab:pathwaymap}
-\end{table}
+\end{table*}
 
 Each turn has a \emph{deliberation} phase (a safety pact everyone publicly commits
 to) and an \emph{act} phase in which each agent privately chooses its race level.
@@ -642,7 +643,7 @@ $\approx95\%$ domestic-stack failure: closing each governance link and taking th
 interaction-free Shapley share of the reducible catastrophe gives coverage
 (free-riding) $68\%$, the enforcement gap $30\%$, and leakage $2\%$, with domestic
 non-compliance $\approx0$ (\texttt{run\_knockouts.py}). (B)~which failure pathway
-feeds which concrete catastrophe endpoint (Tables~\ref{tab:pathways},
+feeds which concrete catastrophe endpoint (Tables~\ref{tab:pathwaymap},
 \ref{tab:endpoints}); every endpoint is fed by at least one coverage-eroding pathway, so coverage
 is the common lever.}
 \label{fig:pathfig}
@@ -651,7 +652,7 @@ is the common lever.}
 The catastrophe is not an abstract hazard draw: each failure runs through a concrete
 causal pathway from a governance gap to realized harm, and the headline rates above
 are these pathways' contributions, each measured by a knockout, not asserted
-(Table~\ref{tab:pathways}); each pathway feeds one or more concrete catastrophe
+(Tables~\ref{tab:knockout-static},~\ref{tab:knockout-dynamic}); each pathway feeds one or more concrete catastrophe
 endpoints (Table~\ref{tab:endpoints}). The unifying statement
 is dynamic, not static: \emph{catastrophe occurs when frontier capability exits
 enforceable governance faster than institutions can recover coverage}. Coverage is
@@ -659,14 +660,14 @@ then not merely the dominant variable but the hinge of every pathway---free-ride
 outside it, leakage and open weights erode it, governance lag is the rate at which
 capability outruns it, and rivalry loops regenerate the race that widens the gap.
 
-\paragraph{How a pathway is generated, and why it is one.} The hazard is
-$H=\eta\,\bar r\,(\mathrm{cap}-1+\epsilon)$, so catastrophe is driven entirely by
-$\bar r$, the coverage-weighted mean defection---nothing in the hazard function
-``decides'' the outcome on its own. The conversion of $\bar r$ into catastrophe rides
-on the hazard scale $\eta$ and the capability term, which no pathway touches; we sweep
-$\eta$ over a wide prior and find the pathway ordering invariant
-(App.~\ref{app:structrobust}.v), so the decomposition is not an artifact of the
-hazard's free parameters. A \emph{pathway} is defined mechanistically, as a
+\paragraph{How a pathway is generated, and why it is one.} The hazard
+$H=\eta\,\bar r\,(\mathrm{cap}-1+\epsilon)$ is \emph{not} an estimate of the real
+probability of catastrophe; it is a stress-test \emph{trigger} that converts ungoverned
+capability ($\bar r$, the coverage-weighted mean defection) into a terminal event. Our
+empirical claim is therefore not the absolute rate but the \emph{relative} contribution
+of pathways under the same trigger---we report pathway rankings, not forecasts. (The
+trigger's free scale $\eta$ is swept over a wide prior with the ranking invariant,
+App.~\ref{app:structrobust}.v.) A \emph{pathway} is defined mechanistically, as a
 broken link in the chain from regime to agent: we attribute each unit of defection
 mass to the \emph{first} link that failed to bind it---uncovered (coverage), else
 evading the brake (leakage), else covered-but-undetected (detection)---and read the
@@ -675,69 +676,80 @@ make this a generated decomposition rather than a relabeled narrative. (i)~\emph
 partitions the actual cause}: the shares sum to $\bar r$ by construction, no overlap,
 no double-counting. (ii)~\emph{Each share is an intervention}: it names a governance
 link a policymaker could close, and closing it---the knockout---measures its causal
-contribution (Table~\ref{tab:pathways}; App.~\ref{app:knockout}). (iii)~\emph{It has a
+contribution (Table~\ref{tab:knockout-static}; App.~\ref{app:knockout}). (iii)~\emph{It has a
 built-in falsifier}: the residual channel (covered, reachable, detected, not
 evading---domestic non-compliance) must be $\approx0$; if it were not, a link would be
 missing. The reasoning is that a pathway must be \emph{a thing one can intervene on};
 a contribution that no link-closure removes is an artifact, not a pathway, which is
 exactly why we report knockout $\Delta$s rather than asserting shares.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}p{2.1cm} p{2.9cm} p{1.8cm} p{2.6cm} p{2.0cm} p{1.9cm}@{}}
+\begin{tabular}{@{}l c c@{}}
 \toprule
-Failure pathway & Real-world mechanism & Model variable & Observable proxy & Causal contribution & Falsifier (knockout) \\
+Governance link closed & Model variable & Share of reducible failure \\
 \midrule
-Foreign free-riding & non-participating jurisdictions race & coverage mask $c_i$ & treaty participation & $68\%$ of reducible (Shapley) & close coverage \\
-Enforcement gap & undetected covered defection & detection $d,p$ & audit/eval pass rates & $30\%$ of reducible & close detection \\
-Capability leakage & chip routing, distillation, resale & leakage / evasion & export-control evasion (calibrated, \S\ref{sec:robustness}) & $2\%$ of reducible & close leakage \\
-Governance lag & rules react after capability shifts & reach lag & release-to-rule time & two-speed race (gap $0.7\!\to\!4$) & remove lag \\
-Open proliferation & models outside monitoring & cap $\kappa_{\max}$ & open-weight availability & pierces $0\!\to\!94\%$ & cap $\kappa$ sweep \\
-Rivalry loop & one racer induces others & reaction edges & release/compute race & $+0.16$ (intl, edges on vs.\ off) & edges off \\
+Coverage / free-riding & $c_i$ & $68\%$ \\
+Detection / enforcement & $d,p$ & $30\%$ \\
+Leakage / brake evasion & leakage & $2\%$ \\
+Domestic non-compliance & (residual) & $\approx0\%$ \\
 \bottomrule
 \end{tabular}
-\caption{The causal pathways from a governance gap to catastrophe, each mapped to its
-real-world mechanism, the model variable that carries it, an observable proxy, the
-\emph{causal} contribution, and the knockout that falsifies it. The contribution is of
-two kinds \emph{by necessity}: a Shapley share of the reducible catastrophe for the
-three static-regime links (coverage, enforcement, leakage), and an effect size for the
-two dynamic pathways (lag, rivalry), which live in the dynamic models and cannot be
-Shapley-combined with the static ones---some pathways are static gaps, others temporal.
-Shares are measured by closing each link (App.~\ref{app:knockout}), not asserted; only
-leakage is calibrated to documented data, the other proxies are observable analogues.}
-\label{tab:pathways}
-\end{table*}
+\caption{\textbf{Static governance-link knockouts.} Closing each link on the domestic
+stack and taking the interaction-free Shapley share of the reducible catastrophe
+(sums to $100\%$; the residual is the built-in falsifier and is $\approx0$). All three
+are tested in one framework, so the shares are comparable
+(\texttt{run\_knockouts.py}, App.~\ref{app:knockout}).}
+\label{tab:knockout-static}
+\end{table}
 
-\paragraph{What the pathways feed into.} The pathways are not ends in themselves; each
-delivers capability into one or more concrete catastrophic endpoints at the terminal
-capability$\to$harm node (Table~\ref{tab:endpoints}). The model's abstract
-``catastrophe'' stands for these named endpoints, imported from the
-dangerous-capability-evaluation literature; the same six pathways feed all five, which
-is why coverage---which feeds every endpoint---is the common point of leverage across
-otherwise distinct catastrophes.
-
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}p{3.0cm} p{6.2cm} p{5.4cm}@{}}
+\begin{tabular}{@{}l p{3.0cm} p{2.6cm}@{}}
 \toprule
-Catastrophe endpoint & Definition & Main pathways feeding it \\
+Dynamic pathway & Stress test & Effect \\
 \midrule
-Loss of control & AI systems act beyond reliable human/operator control & governance lag, rivalry loop, capability leakage \\
-Misuse catastrophe & dangerous capability enables large-scale cyber/bio/autonomous harm & open proliferation, leakage, foreign free-riding \\
-Geopolitical escalation & AI race dynamics trigger a severe interstate crisis or conflict & rivalry loop, foreign free-riding (treaty breakdown) \\
-Governance collapse & capability diffuses beyond realistic monitoring or enforcement & open proliferation, leakage, enforcement gap \\
-Socioeconomic destabilization & AI-driven disruption overwhelms institutions & governance lag, rivalry loop (deployment race / feedback loops) \\
+Governance lag & remove lag (reach tracks current capability) & ungoverned wedge $\to0$; threshold not crossed \\
+Open proliferation & sweep / lift the coverage cap $\kappa_{\max}$ & boundary $0\!\to\!94\%$ \\
+Rivalry loop (amplifier) & remove actor-reaction edges & intl.\ regime $0.43\!\to\!0.27$ \\
 \bottomrule
 \end{tabular}
-\caption{The catastrophe endpoints the model imports at the terminal
-capability$\to$harm node, and the failure pathways (Table~\ref{tab:pathways}) that
-feed each. Every endpoint is fed by at least one coverage-eroding pathway, so closing coverage is
-the common lever; the endpoint set makes the one unvalidated assumption (that matured
-ungoverned capability is dangerous) explicit rather than hiding it in the hazard.}
+\caption{\textbf{Dynamic pathway stress tests.} These pathways live in the dynamic
+models, not the static knockout, so they are reported as separate effect sizes (not
+Shapley shares)---some pathways are static gaps, others temporal. The rivalry loop is
+an amplifier of race pressure rather than a coverage link.}
+\label{tab:knockout-dynamic}
+\end{table}
+
+\paragraph{What the pathways feed into.} The pathways deliver capability into a
+concrete catastrophe endpoint at the terminal capability$\to$harm node. We make two
+endpoints primary, because they are the two the model can actually speak to
+(Table~\ref{tab:endpoints}); loss of control, geopolitical escalation, and
+socioeconomic destabilization are secondary endpoints we leave to future work. Each
+primary endpoint is fed by at least one coverage-eroding pathway, which is why
+enforceable reach---coverage above all---is the common point of leverage.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.3cm} p{2.7cm} p{2.2cm}@{}}
+\toprule
+Endpoint & Operational definition & Why the model speaks to it \\
+\midrule
+Misuse catastrophe & dangerous capability reaches actors outside licensing/evaluation/monitoring & tracks coverage, leakage, open proliferation, downstream reach \\
+Governance collapse & frontier capability so widely distributed that enforcement cannot recover coverage & tracks coverage erosion, $\kappa_{\max}$, governance lag \\
+\bottomrule
+\end{tabular}
+\caption{The two \emph{primary} catastrophe endpoints, each with an operational
+definition and the model variables that bear on it. The model imports the terminal
+capability$\to$harm step as its one unvalidated assumption (sourced to the
+dangerous-capability-evaluation literature); naming the endpoints makes it explicit
+rather than hiding it in the hazard. Secondary endpoints (loss of control,
+geopolitical escalation, socioeconomic destabilization) are future work.}
 \label{tab:endpoints}
-\end{table*}
+\end{table}
 
 \subsection{Which pathway each top factor feeds}
 The 100-factor tornado is not a parallel claim but \emph{evidence for the pathway
@@ -907,8 +919,9 @@ figure-generation code to support scrutiny and reuse.
 
 Evaluating AI governance by stringency mistakes the problem. \sysname{}, a stress
 test built to let governance succeed, shows that the policies achievable today fail
-primarily because they cannot reach the actors who decide the outcome. Coverage, not
-stringency, is the binding constraint. A structural-robustness suite---a
+primarily because they cannot reach the actors who decide the outcome. The binding
+constraint is \emph{enforceable reach}---with coverage its largest measured
+component---not stringency for the actors already inside. A structural-robustness suite---a
 substitutability sweep, a routing-shuffle null, and a two-signed open-weight
 test---shows this is a contingent finding rather than an artifact of the model's
 form: coverage binds wherever reach and pressure are complements, as the
