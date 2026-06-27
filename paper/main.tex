@@ -437,8 +437,7 @@ i.e.\ above $T^\star_i=(\rho_i+D_i)/(\phi^{\text{self}}_i\pi_i L)$. The competit
 $D_i$ raises $T^\star_i$ ($+0.22$ on average), so the profit-from-the-race categories
 (suppliers, investors, the treadmill-bound developer) have $T^\star_i>1$ and race even
 at maximal self-threat; only actors whose own survival \emph{is} the catastrophe (the
-regulator, then government) restrain (App.~\ref{app:survival},
-Fig.~\ref{fig:survival}).
+regulator, then government) restrain (App.~\ref{app:survival}).
 
 \subsection{Generative actions, an LLM judge, and reinforcement learning}\label{sec:genjudge}
 To check the mechanism is not an artifact of the scalar race level, we also
@@ -493,7 +492,7 @@ racing. The cooperation study (Sec.~\ref{sec:coop}) sweeps the threat salience
 $\theta$ against coverage. Reported agent-based rates are stable across the three
 seeds: the catastrophe-rate spread is below $0.05$ (gate V1), so we report means. The
 LLM generator/judge pair is single (those results are relative/qualitative), while
-the RL curves are averaged over $12$ random seeds (bands in Figure~\ref{fig:rl}).
+the RL curves are averaged over $12$ random seeds (App.~\ref{app:rl}).
 
 \subsection{Validity gates}
 The design is falsifiable by construction. We require: (V1) key-invariance, with
@@ -596,6 +595,25 @@ then not merely the dominant variable but the hinge of every pathway---free-ride
 outside it, leakage and open weights erode it, governance lag is the rate at which
 capability outruns it, and rivalry loops regenerate the race that widens the gap.
 
+\paragraph{How a pathway is generated, and why it is one.} The hazard is
+$H=\eta\,\bar r\,(\mathrm{cap}-1+\epsilon)$, so catastrophe is driven entirely by
+$\bar r$, the coverage-weighted mean defection---nothing in the hazard function
+``decides'' the outcome on its own. A \emph{pathway} is defined mechanistically, as a
+broken link in the chain from regime to agent: we attribute each unit of defection
+mass to the \emph{first} link that failed to bind it---uncovered (coverage), else
+evading the brake (leakage), else covered-but-undetected (detection)---and read the
+dynamic links (lag, rivalry) from the time and coupling structure. Three properties
+make this a generated decomposition rather than a relabeled narrative. (i)~\emph{It
+partitions the actual cause}: the shares sum to $\bar r$ by construction, no overlap,
+no double-counting. (ii)~\emph{Each share is an intervention}: it names a governance
+link a policymaker could close, and closing it---the knockout---measures its causal
+contribution (Table~\ref{tab:pathways}; App.~\ref{app:knockout}). (iii)~\emph{It has a
+built-in falsifier}: the residual channel (covered, reachable, detected, not
+evading---domestic non-compliance) must be $\approx0$; if it were not, a link would be
+missing. The reasoning is that a pathway must be \emph{a thing one can intervene on};
+a contribution that no link-closure removes is an artifact, not a pathway, which is
+exactly why we report knockout $\Delta$s rather than asserting shares.
+
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -644,17 +662,17 @@ dominant chain is the funding flywheel; the strongest reactions are the lab--lab
 rivalry pair.
 
 \subsection{Further results (heterogeneity, the real record, cooperation)}\label{sec:eventvalid}
-Three further results reinforce the thesis; each has its figure in the appendix.
-\emph{Category heterogeneity} (Figure~\ref{fig:categories}): a heterogeneous mix is
+Three further results reinforce the thesis.
+\emph{Category heterogeneity}: a heterogeneous mix is
 \emph{worse} than homogeneous developers ($0.95$ vs.\ $0.76$ at coverage $0.5$),
 because the regulator alone restrains while every other category pushes, and its
-restraint stays futile ($>0.89$) across the coverage sweep. \emph{External validity}
-(Figure~\ref{fig:eventvalid}): on a $43{,}324$-event news record ($2006$--$2026$),
+restraint stays futile ($>0.89$) across the coverage sweep. \emph{External validity}:
+on a $43{,}324$-event news record ($2006$--$2026$),
 every accelerator category is acceleration-dominant (supplier $24.5$:$1$, open-source
 $4.0$:$1$, developer $3.1$:$1$, government $1.7$:$1$) while the dedicated restraining
 bodies generate essentially \emph{zero} events---the coverage gap visible as an
 asymmetry of activity (the lexicon recovers direction, not intent).
-\emph{Cooperation under a shared threat} (Figure~\ref{fig:coop}): credible fear cuts
+\emph{Cooperation under a shared threat}: credible fear cuts
 catastrophe $0.19\!\to\!0.02$ only at full coverage and is flat ($\approx0.57$--$0.76$)
 below it---cooperation fails from futility, not missing fear.
 
@@ -670,8 +688,8 @@ capability that already shipped}---the catalyst made precise: AI does not cause 
 coordination failure but sets the rate at which the ungoverned gap outruns governance.
 
 
-\paragraph{The good-faith chain.} A data-driven chain (App.~\ref{app:goodfaith},
-Figure~\ref{fig:goodfaith}) reaches the same collapse with every actor sincere: a
+\paragraph{The good-faith chain.} A data-driven chain reaches the same collapse with
+every actor sincere: a
 binding framework signed with a competitiveness carve-out (coverage never reaches
 one), a safety-leading lab that must still buy the largest cluster, a rival's
 non-interoperable parallel regime, chipmakers routing around controls, and an
@@ -1193,108 +1211,23 @@ escalatory, green restraining). Catastrophe emerges from chains and loops.}
 \label{fig:network}
 \end{figure*}
 
-\section{Good-Faith Failure Chain (Supplementary Figure)}\label{app:goodfaith}
-
-Figure~\ref{fig:goodfaith} gives the full eleven-phase good-faith chain discussed
-in the multi-turn failure scenarios (Results), rendered data-driven from the actor
-roster.
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=\textwidth]{good_faith_chain.png}
-\caption{A good-faith failure chain (data-driven from the actor roster). Each
-phase names real actors; the green box is that actor's public mandate, the amber
-box its private incentive, the red box the causal loop the move feeds. The bottom
-panel shows coverage falling as capability and hazard rise to catastrophe---all
-driven by good-faith moves.}
-\label{fig:goodfaith}
-\end{figure*}
-
-\section{Cooperation Under a Shared Threat (Supplementary Figure)}
-
-Figure~\ref{fig:coop} accompanies the cooperation analysis (Sec.~\ref{sec:coop}):
-raising the shared-catastrophe salience $\theta$ prevents catastrophe only at full
-coverage; below it, pivotality is zero and the threat term has no effect.
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=\textwidth]{cooperation_under_threat.png}
-\caption{Cooperation against the shared catastrophe. (A)~Catastrophe vs.\ threat
-salience $\theta$ by coverage: full coverage falls toward zero as the threat
-becomes credible, but coverage $\le0.7$ is flat because pivotality is zero.
-(B)~Covered agents reduce defection under threat only when they are pivotal (high
-coverage). Governance fails though every agent would cooperate.}
-\label{fig:coop}
-\end{figure*}
-
-\section{Category-Specific Rewards (Supplementary Figure)}
-
-Figure~\ref{fig:categories} accompanies the category-rewards result: each of the
-six categories best-responds with its own $B_c$ (Table~\ref{tab:categories}).
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=0.9\textwidth]{category_rewards.png}
-\caption{Category-specific rewards (each category best-responds with its own
-$B_c$). (A)~learned race level by category: only the regulator restrains, while
-every other category pushes. (B)~catastrophe vs.\ coverage for the heterogeneous
-mix against the homogeneous-developer baseline: the mix is worse, and the
-regulator's restraint never binds the field because the open-source bloc keeps
-eroding coverage.}
-\label{fig:categories}
-\end{figure*}
-
 \section{Self-Preservation: Benefit vs.\ the Actor's Own Destruction}\label{app:survival}
 
-Figure~\ref{fig:survival} accompanies Eq.~\ref{eq:survival}
-(\texttt{actor\_survival.py}): each actor balances benefit and competitive survival
-(race) against self-destruction from the catastrophe (restrain). It restrains only
-above the threat-to-self $T^\star_i=(\rho_i+D_i)/(\phi^{\text{self}}_i\pi_i L)$; the
-competitive-survival term $D_i$ pushes $T^\star_i$ up, for the profit-from-the-race
-categories past the maximum reachable threat.
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=0.92\textwidth]{actor_survival.png}
-\caption{The actor's policy as a self-preservation balance. (A)~race level vs.\ the
-threat to the actor's \emph{own} survival: the regulator, government, and open-source
-bloc flip to restraint once self-destruction bites, but suppliers, investors, and the
-treadmill-bound developer race even at maximal self-threat. (B)~the flip threshold
-$T^\star$ with and without the competitive-survival (financing-treadmill) term; that
-term raises the bar for restraint, for several categories beyond the reachable
-$T{=}1$. Parameters grounded in the actor features (race\_pull$\to\rho$,
-internalization$\to\phi^{\text{self}}$).}
-\label{fig:survival}
-\end{figure*}
-
-\section{External Validity Against the Event Record (Supplementary Figure)}
-
-Figure~\ref{fig:eventvalid} accompanies Section~\ref{sec:eventvalid}. We take the
-AI-relevant slice of a $43{,}324$-event news database ($2006$--$2026$;
-\texttt{event\_validation.py}), match each event to an actor by word-boundary alias,
-near-duplicate-deduplicate, and label it as acceleration or restraint with a fixed
-lexicon. Bars are event counts per category; ratios are acceleration:restraint among
-directional events. The accelerating categories are accel-dominant and the
-restraining institutions are absent from the stream.
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=0.78\textwidth]{event_validation.png}
-\caption{Revealed behavior in the real event record matches the direction the model
-assigns each category. Acceleration (red) dominates restraint (green) for every
-racing category---supplier $24.5$:$1$, open-source $4.0$:$1$, developer $3.1$:$1$,
-government $1.7$:$1$---while the dedicated restraining bodies (AI Safety Institutes,
-EU AI Office, Frontier Model Forum) generate essentially no events. The investor row
-is too thin ($n{=}6$) to read. The lexicon recovers direction, not intent.}
-\label{fig:eventvalid}
-\end{figure*}
+The self-preservation extension (Eq.~\ref{eq:survival}, \texttt{actor\_survival.py}):
+each actor balances benefit and competitive survival (race) against self-destruction
+from the catastrophe (restrain), restraining only above the threat-to-self
+$T^\star_i=(\rho_i+D_i)/(\phi^{\text{self}}_i\pi_i L)$. The competitive-survival term
+$D_i$ pushes $T^\star_i$ up---for the profit-from-the-race categories (suppliers,
+investors, the treadmill-bound developer) past the maximum reachable threat, so they
+race even at maximal self-threat, while the regulator, government, and open-source
+bloc flip to restraint once self-destruction bites.
 
 \section{Reinforcement-Learning Curves (Generative Actions + LLM Judge)}\label{app:rl}
 
-Figure~\ref{fig:rl} accompanies Section~\ref{sec:genjudge}: with the generator-LLM
-policy, the separate judge LLM as reward model, and a \textsc{reinforce} update,
-agents learn their regime's outcome---defection (rising catastrophe) under
-non-binding, cooperation under binding.
+The generator-LLM policy, the separate judge LLM as reward model, and a
+\textsc{reinforce} update: agents learn their regime's outcome---defection (rising
+catastrophe) under non-binding, cooperation under binding (chosen-action risk
+$0.57\pm0.01$ vs.\ $0.22\pm0.01$ over $12$ seeds; consistency held at $\approx0.83$).
 
 \paragraph{Are the generated actions consistent?} A method that lets an LLM invent
 actions is trustworthy only if those actions follow from each agent's features and
@@ -1336,18 +1269,6 @@ highest-risk one, reproducing the defection mechanic with an open-ended, externa
 judged action space.}
 \label{tab:genjudge}
 \end{table}
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=0.86\textwidth]{rl_learning.png}
-\caption{RL over LLM-generated, LLM-judged actions (mean$\pm$std over $12$ seeds).
-(A)~defection level (mean chosen-action risk): non-binding learns to defect,
-binding to cooperate; (B)~consistency of the chosen action stays $\approx0.83$
-throughout (the consistency-gated reward keeps actions in-character); (C)~the
-learned policy parameter $\theta$. Actor = the generator's action policy; reward
-model = the separate judge LLM; update = \textsc{reinforce} on the private return.}
-\label{fig:rl}
-\end{figure*}
 
 \section{Actors and Agent Roster}
 
