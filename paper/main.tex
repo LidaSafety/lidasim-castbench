@@ -90,6 +90,20 @@ by stringency. We argue that the decisive axis is instead coverage---which actor
 regime can actually bind---and that the difference becomes visible only in a model
 that can both succeed and fail.
 
+\paragraph{The pathway lens.} We analyze governance failure as a set of causal
+\emph{pathways}: a pathway is a broken link in the chain from a regime to an agent to
+a concrete catastrophe (Figure~\ref{fig:pathfig}). An agent defects, and so feeds
+hazard, only when some governance link fails to bind it---it is uncovered
+(\emph{free-riding}), or evades the brake (\emph{leakage}), or is covered but
+undetected (\emph{enforcement gap}), or its capability has outrun the last rule
+(\emph{lag}), or it sits past the proliferation ceiling (\emph{open proliferation}),
+or it is dragged by a rival (\emph{rivalry loop}). Every formula below is introduced
+to \emph{reason about these pathways}: the reward says which link a given agent can
+break, the hazard says how broken links sum into catastrophe, and the knockout says
+how much each link causally contributes. The recurring finding is that coverage is the
+link common to every pathway, which is why it, not stringency, is the binding
+constraint.
+
 A note on framing. The adversary in this work is the \emph{catastrophe} itself: a
 structural failure of coordination under an externality. AI, AGI, and
 superintelligence are not the enemy but the \emph{catalyst}. They do not create the
@@ -293,7 +307,14 @@ cost of capital that finances the build, $c_i\!\in\!\{0,1\}$ marks coverage, $d,
 are detection probability and penalty, and $\tau,\lambda,\nu$ the tax, liability,
 and treaty norm. The agent is a logit best-responder: it races with probability
 $\sigma(\beta R_i)$, racing when the rent exceeds the cost of capital plus the
-governance pressure it actually faces.
+governance pressure it actually faces. \emph{Reading the formula as pathways:} the
+factor $c_i$ multiplying the whole policy bundle is the coverage link---when $c_i{=}0$
+the bundle vanishes and the agent's defection is the \emph{free-riding} pathway; the
+$dp$ term is the enforcement link (defection that survives it is the
+\emph{enforcement-gap} pathway); and the brake-evasion that Eq.~\ref{eq:reward} omits
+but the transition includes is the \emph{leakage} pathway. The reward thus does not
+merely set a race level---it determines \emph{which governance link a given agent can
+break}, i.e.\ which pathway its defection enters.
 
 \paragraph{Economic grounding.} The race is a winner-take-most R\&D race, so firms
 over-invest in speed \citep{loury1979market,dasgupta1980uncertainty}; the dominant
@@ -408,7 +429,10 @@ equality for $\kappa$ yields a closed-form \emph{critical coverage}
 \begin{equation}\label{eq:kstar}
 \kappa^\star_i \;=\; 1-\gamma\!\left(1-\frac{\rho_i-c_iG_i}{\theta\,\phi_i}\right),
 \end{equation}
-above which agent $i$ restrains and below which it races. Two results follow
+above which agent $i$ restrains and below which it races. This is the formula that
+\emph{reasons about the coverage pathway}: $\kappa^\star_i$ is exactly the coverage at
+which the free-riding link closes for agent $i$, so it tells us when the dominant
+pathway can be shut. Two results follow
 (proofs in App.~\ref{app:proofs}). \textbf{Proposition 1 (why governance fails).}
 If $\theta\phi_i\le\rho_i-c_iG_i$ then $\kappa^\star_i\ge1$: racing is a dominant
 action at every coverage $\kappa<1$, \emph{however large} the threat $\theta$ or the
@@ -572,18 +596,23 @@ regulation is structurally defeated by the free-rider and enforcement gaps, not 
 leakage. A race-intensity sweep confirms the policy is fixed while the incentive it
 must counter is not: catastrophe rises from $78\%$ to $99\%$ as the race heats up.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_systemic.png}
-\caption{The systemic result. (A)~The failure funnel: only near-perfect global
-coverage reaches zero. (B)~Open-weight proliferation is the one factor that pierces
-the falsifiability boundary, dragging even the perfect-binding regime from $0\%$
-toward $94\%$. The full four-panel dashboard, including the 100-factor tornado and
-the front decomposition, is in the appendix (Figure~\ref{fig:systemicfull}).}
-\label{fig:systemic}
-\end{figure*}
 
 \subsection{Failure pathways: from governance gap to realized harm}\label{sec:pathways}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_pathways.png}
+\caption{The pathway result. (A)~the measured causal decomposition of the
+$\approx95\%$ domestic-stack failure: closing each governance link and taking the
+interaction-free Shapley share of the reducible catastrophe gives coverage
+(free-riding) $68\%$, the enforcement gap $30\%$, and leakage $2\%$, with domestic
+non-compliance $\approx0$ (\texttt{run\_knockouts.py}). (B)~which failure pathway
+feeds which concrete catastrophe endpoint (Tables~\ref{tab:pathways},
+\ref{tab:endpoints}); every endpoint is fed by a coverage-eroding pathway, so coverage
+is the common lever.}
+\label{fig:pathfig}
+\end{figure*}
+
 The catastrophe is not an abstract hazard draw: each failure runs through a concrete
 causal pathway from a governance gap to realized harm, and the headline rates above
 are these pathways' contributions, each measured by a knockout, not asserted
@@ -678,7 +707,7 @@ factors that put capability \emph{outside coverage}; capability/hazard factors
 (alignment gap, recursive self-improvement, autonomy) degrade the best regime far
 less alone, because a bound regime still catches them. Sweeping open-weight
 proliferation drives the otherwise-$0\%$ global-binding boundary to $94\%$
-(Figure~\ref{fig:systemic}B)---the one factor that breaks perfect governance, because
+(Figure~\ref{fig:systemicfull}B, appendix)---the one factor that breaks perfect governance, because
 it makes coverage un-closeable.
 
 \subsection{Coupled network: emergent catastrophe}
@@ -1179,7 +1208,7 @@ shared failure variable: coverage.}
 \end{table*}
 
 \section{Detailed Systemic Dashboard}
-The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
+The full four-panel systemic dashboard, including the 100-factor
 sensitivity tornado (C) and the four-front / residual-failure decomposition (D).
 
 \begin{figure*}[h]
