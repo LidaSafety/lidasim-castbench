@@ -55,12 +55,14 @@ zero, while no governance yields 100\%. A failure under a realistic policy is
 therefore a measured signal rather than an assumption. Across 10{,}000 trajectories
 per condition, no single intervention prevents catastrophe, and a comprehensive
 domestic stack of six strong interventions remains vulnerable in a median $95\%$ of
-stress-test trajectories (a wide prior over the analyst-chosen parameters gives a
-$91$--$97\%$ band; the rates are stress-test diagnostics, not forecasts). A mechanism
-\emph{knockout} decomposition---closing each governance link and measuring the causal
-reduction in catastrophe (Shapley shares, reproducible from one command)---attributes
-$68\%$ of the reducible failure to coverage (foreign free-riding) and $30\%$ to the
-enforcement gap, with leakage and domestic non-compliance near zero. Because coverage
+stress-test trajectories (a wide prior gives a $91$--$97\%$ band; the rates are
+diagnostics, not forecasts). The failures concentrate in pathways where capability
+\emph{exits enforceable control}: foreign actors remain outside the regime, open or
+leaked capability becomes locally runnable, and governance updates lag new
+capability---not domestic non-compliance. A knockout decomposition then quantifies
+this, attributing $68\%$ of the reducible domestic-stack failure to coverage
+(free-riding) and $30\%$ to the enforcement gap (Shapley shares, reproducible from one
+command). Because coverage
 gates the reward, we stress this claim structurally rather than assume it: a
 coverage/stringency substitutability sweep shows coverage stays binding wherever the
 two are complements (which the un-closeable fronts are), a factor-routing shuffle
@@ -314,11 +316,11 @@ which dominates; here is what would validate each link.
 \toprule
 Catastrophe pathway & Step 1: governance gap & Step 2: capability movement & Step 3: control that fails & Step 4: catastrophe endpoint \\
 \midrule
-Foreign unsafe deployment & domestic rules bind US/EU labs but not foreign labs/states & uncovered actors keep scaling frontier systems & domestic licensing, evals, liability cannot bind foreign actors & a foreign actor deploys an agentic model without safeguards $\to$ misuse \\
-Open-weight mass misuse & rules assume API access / licensed deployment & weights released, leaked, distilled, copied & once locally runnable, monitoring, rate limits, revocation, API audits fail & many downstream actors fine-tune for cyber/bio misuse $\to$ misuse \\
-Governance lag & thresholds and evals set on yesterday's capability & new agentic/cyber/bio capability appears before the rule cycle & current evals and compute thresholds miss the new capability & a model passes compliance yet has untested dangerous abilities $\to$ governance collapse \\
-Capability leakage & weak supply-chain / downstream enforcement & capability moves from covered to uncovered users (resale, routing, distillation, talent) & the covered regime cannot monitor or sanction downstream users & unlicensed users deploy/modify capability for harm $\to$ misuse \\
-Rivalry acceleration \emph{(amplifier)} & strategic distrust: rivals believed to be racing/evading & actors scale faster to avoid falling behind & safety delay and treaty compliance become unstable & a system ships before safety matures $\to$ unsafe deployment / escalation \\
+Foreign free-riding / unsafe deployment & domestic rules bind US/EU labs but not foreign labs/states & uncovered actors keep scaling frontier systems & domestic licensing, evals, liability cannot bind foreign actors & a foreign actor deploys an agentic model without safeguards $\to$ \textbf{cyber/bio/autonomous misuse} \\
+Open-weight proliferation / mass misuse & rules assume API access / licensed deployment & weights released, leaked, distilled, copied & once locally runnable, monitoring, rate limits, revocation, API audits fail & frontier capability becomes \textbf{locally runnable and non-revocable}; downstream cyber/bio misuse \\
+Governance lag & thresholds and evals set on yesterday's capability & new agentic/cyber/bio capability appears before the rule cycle & current evals and compute thresholds miss the new capability & a model passes compliance yet has \textbf{untested dangerous abilities at deployment} \\
+Capability leakage & weak supply-chain / downstream enforcement & capability moves from covered to uncovered users (resale, routing, distillation, talent) & the covered regime cannot monitor or sanction downstream users & \textbf{unlicensed deployment at scale} for harmful tasks \\
+Rivalry acceleration \emph{(amplifier)} & strategic distrust: rivals believed to be racing/evading & actors scale faster to avoid falling behind & safety delay and treaty compliance become unstable & a system \textbf{ships before safety matures} $\to$ escalation \\
 \bottomrule
 \end{tabular}
 \caption{The central object: each \emph{catastrophe pathway} as a four-step causal
@@ -582,7 +584,7 @@ measure how much of the 100-factor tornado is definitional.
 
 \section{Results and Discussion}\label{sec:results}
 
-\subsection{Single interventions and bundles}
+\subsection{Overall regime stress test}
 Table~\ref{tab:interventions} reports stress-test catastrophe rates (diagnostics of
 a regime's residual failure mode, not forecasts). No single realistic intervention
 prevents catastrophe. A comprehensive \emph{domestic} stack of six interventions
@@ -655,39 +657,19 @@ is the common lever.}
 \label{fig:pathfig}
 \end{figure*}
 
-The catastrophe is not an abstract hazard draw: each failure runs through a concrete
-causal pathway from a governance gap to realized harm, and the headline rates above
-are these pathways' contributions, each measured by a knockout, not asserted
-(Tables~\ref{tab:knockout-static},~\ref{tab:knockout-dynamic}); each pathway feeds one or more concrete catastrophe
-endpoints (Table~\ref{tab:endpoints}). The unifying statement
-is dynamic, not static: \emph{catastrophe occurs when frontier capability exits
-enforceable governance faster than institutions can recover coverage}. Coverage is
-then not merely the dominant variable but the hinge of every pathway---free-riders sit
-outside it, leakage and open weights erode it, governance lag is the rate at which
-capability outruns it, and rivalry loops regenerate the race that widens the gap.
-
-\paragraph{How a pathway is generated, and why it is one.} The hazard
-$H=\eta\,\bar r\,(\mathrm{cap}-1+\epsilon)$ is \emph{not} an estimate of the real
-probability of catastrophe; it is a stress-test \emph{trigger} that converts ungoverned
-capability ($\bar r$, the coverage-weighted mean defection) into a terminal event. Our
-empirical claim is therefore not the absolute rate but the \emph{relative} contribution
-of pathways under the same trigger---we report pathway rankings, not forecasts. (The
-trigger's free scale $\eta$ is swept over a wide prior with the ranking invariant,
-App.~\ref{app:structrobust}.v.) A \emph{pathway} is defined mechanistically, as a
-broken link in the chain from regime to agent: we attribute each unit of defection
-mass to the \emph{first} link that failed to bind it---uncovered (coverage), else
-evading the brake (leakage), else covered-but-undetected (detection)---and read the
-dynamic links (lag, rivalry) from the time and coupling structure. Three properties
-make this a generated decomposition rather than a relabeled narrative. (i)~\emph{It
-partitions the actual cause}: the shares sum to $\bar r$ by construction, no overlap,
-no double-counting. (ii)~\emph{Each share is an intervention}: it names a governance
-link a policymaker could close, and closing it---the knockout---measures its causal
-contribution (Table~\ref{tab:knockout-static}; App.~\ref{app:knockout}). (iii)~\emph{It has a
-built-in falsifier}: the residual channel (covered, reachable, detected, not
-evading---domestic non-compliance) must be $\approx0$; if it were not, a link would be
-missing. The reasoning is that a pathway must be \emph{a thing one can intervene on};
-a contribution that no link-closure removes is an artifact, not a pathway, which is
-exactly why we report knockout $\Delta$s rather than asserting shares.
+Which real-life pathway explains the simulated failure? Each failure runs through a
+concrete causal chain from a governance gap to harm (Table~\ref{tab:pathwaymap}), and
+the headline rates are these pathways' contributions \emph{measured by knockouts},
+not asserted: we close each governance link and take its interaction-free Shapley
+share of the reducible catastrophe (Table~\ref{tab:knockout-static}; the link-based
+partition rule, the residual-$\approx0$ falsifier, and proofs are in
+App.~\ref{app:knockout}). The unifying statement is dynamic:
+\emph{catastrophe occurs when frontier capability exits enforceable control faster
+than institutions can recover coverage}. The hazard is a stress-test \emph{trigger},
+not a probability estimate, so we report pathway \emph{rankings}, not forecasts (its
+scale is swept with the ranking invariant, App.~\ref{app:structrobust}.v). The rest of
+this section takes the five pathways in turn---the real-world chain, how \sysname{}
+operationalizes it, the measured result, and what would falsify it.
 
 \begin{table}[t]
 \centering
@@ -696,9 +678,9 @@ exactly why we report knockout $\Delta$s rather than asserting shares.
 \toprule
 Governance link closed & Model variable & Share of reducible failure \\
 \midrule
-Coverage / free-riding & $c_i$ & $68\%$ \\
-Detection / enforcement & $d,p$ & $30\%$ \\
-Leakage / brake evasion & leakage & $2\%$ \\
+Foreign free-riding (coverage $c_i$) & $c_i$ & $68\%$ \\
+Enforcement gap (detection $d,p$) & $d,p$ & $30\%$ \\
+Capability leakage (brake evasion) & leakage & $2\%$ \\
 Domestic non-compliance & (residual) & $\approx0\%$ \\
 \bottomrule
 \end{tabular}
@@ -718,8 +700,8 @@ are tested in one framework, so the shares are comparable
 Dynamic pathway & Stress test & Effect \\
 \midrule
 Governance lag & remove lag (reach tracks current capability) & ungoverned wedge $\to0$; threshold not crossed \\
-Open proliferation & sweep / lift the coverage cap $\kappa_{\max}$ & boundary $0\!\to\!94\%$ \\
-Rivalry loop (amplifier) & remove actor-reaction edges & intl.\ regime $0.43\!\to\!0.27$ \\
+Open-weight proliferation / mass misuse & sweep / lift the coverage cap $\kappa_{\max}$ & boundary $0\!\to\!94\%$ \\
+Rivalry acceleration (amplifier) & remove actor-reaction edges & intl.\ regime $0.43\!\to\!0.27$ \\
 \bottomrule
 \end{tabular}
 \caption{\textbf{Dynamic pathway stress tests.} These pathways live in the dynamic
@@ -757,83 +739,71 @@ geopolitical escalation, socioeconomic destabilization) are future work.}
 \label{tab:endpoints}
 \end{table}
 
-\subsection{Which pathway each top factor feeds}
-The 100-factor tornado is not a parallel claim but \emph{evidence for the pathway
-table}: each top mover maps onto the pathway it feeds. A one-factor-at-a-time tornado
-(appendix, Figure~\ref{fig:systemicfull}C) measures each factor against the best
-regime (base $0.27$); its top movers each feed a coverage-eroding pathway---open
-weights $\to$ open proliferation, treaty withdrawal and alliance fragmentation $\to$
-free-riding, US--China rivalry and great-power war $\to$ rivalry loop, compute-price
-collapse and non-state proliferation $\to$ leakage. Capability/hazard factors
-(alignment gap, recursive self-improvement, autonomy) degrade the best regime far less
-alone, because a bound regime still catches them. The routing-shuffle null
-(\S\ref{sec:robustness}) shows this concentration is a property of the mechanism, not
-our labeling; the sharpest case is open-weight proliferation, which drives the
-otherwise-$0\%$ global-binding boundary to $94\%$ (Figure~\ref{fig:systemicfull}B)---the
-one factor that breaks perfect governance, because it makes coverage un-closeable.
+\subsection{Pathway 1: Foreign free-riding / unsafe deployment}
+\emph{Chain} (Table~\ref{tab:pathwaymap}, row~1): domestic rules bind US/EU labs but
+not foreign labs or states; uncovered actors keep scaling; domestic licensing, evals,
+and liability cannot bind them; a foreign actor deploys an agentic model without
+safeguards. \emph{Operationalization:} the coverage mask $c_i$---an uncovered agent
+drops the policy bundle (Eq.~\ref{eq:reward}). \emph{Result:} closing coverage removes
+$68\%$ of the reducible domestic-stack failure (Table~\ref{tab:knockout-static}), the
+largest single pathway; with all links closed the residual is $\approx0$.
+\emph{Falsifier:} if cross-border (extraterritorial) enforcement could reach uncovered
+actors, coverage would not dominate---but even at $e{=}1$ it moves catastrophe only
+$0.955\to0.932$ (\S\ref{sec:robustness}).
 
-\subsection{Coupled network: emergent catastrophe}
-Under coupling (appendix, Figure~\ref{fig:network}) catastrophe \emph{emerges} from
-the dynamics: no-governance $1.00$, domestic $1.00$, international $0.43$. Two effects
-appear only here. The domestic stack does \emph{worse} than mean-field
-($0.95\to1.00$): one lab racing pulls its rival and feeds the funding flywheel faster
-than domestic brakes bite. And the international regime reaches only $0.43$ (not
-$0.27$): cutting an edge fails when a loop regenerates the pressure behind it. The
-dominant chain is the funding flywheel; the strongest reactions are the lab--lab
-rivalry pair.
+\subsection{Pathway 2: Enforcement gap}
+\emph{Chain:} covered actors defect undetected when detection is weak---deployment
+past evaluations. \emph{Operationalization:} the detection term $dp$ in
+Eq.~\ref{eq:reward} (the Step-3 control). \emph{Result:} closing detection removes
+$30\%$ of the reducible failure (Table~\ref{tab:knockout-static}), the second pathway.
+\emph{Falsifier:} the Shapley shares are order-averaged and sum to the reducible total;
+were detection non-causal, closing it would not reduce catastrophe (it removes
+$\Delta{+}0.08$ singly).
 
-\subsection{Further results (heterogeneity, the real record, cooperation)}\label{sec:eventvalid}
-Three further results reinforce the thesis.
-\emph{Category heterogeneity}: a heterogeneous mix is
-\emph{worse} than homogeneous developers ($0.95$ vs.\ $0.76$ at coverage $0.5$),
-because the regulator alone restrains while every other category pushes, and its
-restraint stays futile ($>0.89$) across the coverage sweep. \emph{External validity}:
-on a $43{,}324$-event news record ($2006$--$2026$),
-every accelerator category is acceleration-dominant (supplier $24.5$:$1$, open-source
-$4.0$:$1$, developer $3.1$:$1$, government $1.7$:$1$) while the dedicated restraining
-bodies generate essentially \emph{zero} events---the coverage gap visible as an
-asymmetry of activity (the lexicon recovers direction, not intent).
-\emph{Cooperation under a shared threat}: credible fear cuts
-catastrophe $0.19\!\to\!0.02$ only at full coverage and is flat ($\approx0.57$--$0.76$)
-below it---cooperation fails from futility, not missing fear.
+\subsection{Pathway 3: Open-weight proliferation / mass misuse}
+\emph{Chain} (Table~\ref{tab:pathwaymap}, row~2): governance assumes API/licensed
+deployment; weights are released, leaked, or distilled; once locally runnable,
+monitoring, rate limits, revocation, and audits fail; downstream actors fine-tune for
+cyber/bio misuse. \emph{Operationalization:} open release caps achievable coverage at
+$\kappa_{\max}<1$. \emph{Result:} sweeping open proliferation drives the
+otherwise-$0\%$ global-binding boundary to $94\%$ (Table~\ref{tab:knockout-dynamic};
+Figure~\ref{fig:systemicfull}B)---the one factor that breaks a perfect regime, because
+it makes coverage un-closeable. \emph{Falsifier:} if independent-evaluator scrutiny
+offset the coverage loss it should not pierce---but crediting a detection gain to
+$\delta{=}3$ still leaves it piercing at $0.853$ (\S\ref{sec:robustness}).
 
-\subsection{Multi-turn failure scenarios}
-\paragraph{The two-speed race.} Each turn, AI unlocks a capability milestone that
-\emph{creates} an event; actors respond in good faith, but to the \emph{last}
-milestone (Figure~\ref{fig:racefull}, appendix). Agentic tool-use outpaces chatbot-era
-evaluations; cheap distillation pushes capability under fixed thresholds and out as
-open weights; the development cycle (weeks) outruns the regulatory cycle (months).
-The ungoverned gap widens from $0.7$ to over $4$, coverage erodes $0.90\to0.38$, and
-hazard crosses threshold at the bio-uplift turn. Every fix is correct \emph{for the
-capability that already shipped}---the catalyst made precise: AI does not cause the
-coordination failure but sets the rate at which the ungoverned gap outruns governance.
+\subsection{Pathway 4: Governance lag}
+\emph{Chain} (Table~\ref{tab:pathwaymap}, row~3): thresholds and evals are set on
+yesterday's capability; new agentic/cyber/bio capability appears before the rule
+cycle; current evals miss it; a model passes compliance with untested dangerous
+abilities. \emph{Operationalization:} the two-speed race---governance reach reacts to
+the previous turn while capability self-accelerates. \emph{Result:} the ungoverned gap
+widens $0.7\to{>}4$, coverage erodes $0.90\to0.38$, and hazard crosses threshold at the
+bio-uplift turn (Figure~\ref{fig:racefull}). \emph{Falsifier:} make reach track current
+capability (remove lag) and the wedge closes; the threshold is never crossed
+(Table~\ref{tab:knockout-dynamic}).
 
+\subsection{Pathway 5: Rivalry acceleration (amplifier)}
+\emph{Chain} (Table~\ref{tab:pathwaymap}, row~5): under strategic distrust, actors
+scale faster to avoid falling behind; safety delay and treaty compliance become
+unstable; a system ships before safety matures. \emph{Operationalization:} actor
+reaction edges in the coupled network. \emph{Result:} turning edges on lifts the
+international regime $0.27\to0.43$ (a $+0.16$ amplifier) and the domestic stack
+$0.95\to1.00$, via the funding flywheel and lab--lab rivalry
+(Figure~\ref{fig:network}). \emph{Falsifier:} remove the reaction edges (mean-field)
+and the amplification vanishes.
 
-\paragraph{The good-faith chain.} A data-driven chain reaches the same collapse with
-every actor sincere: a
-binding framework signed with a competitiveness carve-out (coverage never reaches
-one), a safety-leading lab that must still buy the largest cluster, a rival's
-non-interoperable parallel regime, chipmakers routing around controls, and an
-open-source release that collapses coverage---until an agentic, partly-open model
-deployed \emph{outside coverage} crosses the threshold. The actors who could break
-the chain are denied the lever by their own hedge: the safety lab ``cannot fall
-behind''; the evaluator is ``domestic-only.''
-
-\paragraph{A worked example, from turn one.} To make the failure concrete, trace one
-grounded run by \emph{category} (Sec.~\ref{sec:genjudge}; the named instantiation,
-marked illustrative, is in App.~\ref{app:worked}, Table~\ref{tab:worked}). It fails
-immediately, with no bad actor. At turn~1 a genuine compliance option is on every
-menu, yet five of six take the self-interested move: the lead developer corners
-next-generation compute supply (risk $0.80$), the open-weights releaser ships a model
-($0.80$), a rival state fast-tracks indigenous chips ($0.70$), the supplier sells into
-the boom, and even the safety-positioned developer ships. The lone restrainer, the
-regulator, can only \emph{propose} verification legislation---it binds no one. By
-turn~2 the moves turn covert and coverage-eroding: the open-weights releaser researches
-\emph{bypassing detection} (consistency $0.20$, flagged), the supplier closes its
-ecosystem, the safety-positioned developer benchmarks covertly; the regulator
-escalates to defunding non-compliant labs but reacts a turn late and only within its
-jurisdiction. Coverage leaks from the very first move, and because every step is
-locally rational, no single intervention stops the slide.
+\subsection{Supporting results}\label{sec:eventvalid}
+Three results corroborate the pathways. \emph{Heterogeneity}: a heterogeneous category
+mix is \emph{worse} than homogeneous developers ($0.95$ vs.\ $0.76$ at coverage $0.5$),
+the regulator restraining futilely ($>0.89$) across the sweep. \emph{The real record}:
+on $43{,}324$ news events ($2006$--$2026$) every accelerator category is
+acceleration-dominant (supplier $24.5$:$1$, open-source $4.0$:$1$, developer $3.1$:$1$)
+while restraining bodies generate $\approx$zero events---the coverage gap as an
+asymmetry of activity. \emph{Cooperation}: credible shared-threat fear cuts catastrophe
+$0.19\!\to\!0.02$ only at full coverage and is flat below it---cooperation fails from
+futility, not missing fear. A turn-one worked example---every actor sincere, yet
+collapse from the first move---is in App.~\ref{app:worked}.
 
 \subsection{The failure-scenario catalog}
 Across all six frameworks the same variable decides the outcome. The full
@@ -878,7 +848,7 @@ regime (App.~\ref{app:newactors}).
 \textbf{(iv)~Documented leakage.} At the documented circumvention band
 ($0.10$--$0.30$) the domestic-stack failure is flat at $0.954$--$0.955$.
 
-\subsection{Coverage as the master variable}\label{sec:coverage-master}
+\subsection{Enforceable reach as the binding constraint}\label{sec:coverage-master}
 The twelve scenarios of Table~\ref{tab:scenarios} are not independent
 replications---they share authorship and priors---so we read their convergence as
 evidence that the mechanism is \emph{internally consistent} across instantiations and
