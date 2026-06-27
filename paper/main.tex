@@ -94,8 +94,10 @@ risk---and that the difference becomes visible only in a model that can both suc
 and fail.
 
 \paragraph{The pathway lens.} We analyze governance failure through causal
-\emph{pathways}. A pathway is a mechanism by which dangerous frontier capability moves
-\emph{outside enforceable control}: domestic regulation can fail because foreign actors
+\emph{pathways}, and we mean a real causal chain, \emph{not} merely a model variable:
+a sequence in which a governance gap lets frontier capability escape enforceable
+control, existing monitoring/licensing/evaluation then fails, and a concrete
+catastrophe results. Domestic regulation can fail because foreign actors
 remain uncovered, because capability leaks through compute or model diffusion, or
 because capability advances faster than rules can update. These pathways matter because
 they connect a governance gap to a concrete catastrophe endpoint---misuse or governance
@@ -294,33 +296,37 @@ dangerous build. The first three enter the per-agent reward
 (Eq.~\ref{eq:reward}); the capability brake acts on the transition (capability
 growth). The whole paper turns on the third front.
 
-\paragraph{The pathways, up front.} Each front can fail, and each failure is a
-\emph{pathway} by which dangerous capability escapes enforceable control. We state them
-first as real-world mechanisms (Table~\ref{tab:pathwaymap}); the model variable that
-carries each, and its measured contribution, come later (Tables~\ref{tab:knockout-static},
-\ref{tab:knockout-dynamic}). The reader can hold this table as the spine: each formula
-below makes one pathway precise---when that link breaks---and the hazard turns the
-resulting defection into a terminal harm.
+\paragraph{The pathways, up front.} We use ``pathway'' to mean a \emph{real causal
+chain} from governance failure to catastrophe, not merely a model variable: a sequence
+in which a governance gap lets frontier capability escape enforceable control, existing
+monitoring/licensing/evaluation then fails, and a concrete catastrophe endpoint
+results. Table~\ref{tab:pathwaymap} states the five chains step by step; only
+\emph{after} it do we give the model variable that carries each step
+(Eq.~\ref{eq:reward} onward) and the measured contribution
+(Tables~\ref{tab:knockout-static}, \ref{tab:knockout-dynamic}). The logic is: here are
+the real catastrophe pathways; here is how \sysname{} operationalizes each; here is
+which dominates; here is what would validate each link.
 
 \begin{table*}[t]
 \centering
-\footnotesize
-\begin{tabular}{@{}l p{4.0cm} p{4.0cm} p{3.4cm}@{}}
+\scriptsize
+\begin{tabular}{@{}p{2.0cm} p{2.7cm} p{2.8cm} p{2.8cm} p{2.5cm}@{}}
 \toprule
-Pathway & Real-world mechanism & What exits enforceable control & Catastrophe endpoint \\
+Catastrophe pathway & Step 1: governance gap & Step 2: capability movement & Step 3: control that fails & Step 4: catastrophe endpoint \\
 \midrule
-Foreign free-riding & non-participating jurisdictions keep scaling & frontier capability held by uncovered actors & misuse \\
-Capability leakage & compute routing, distillation, resale, open derivatives & capability moves from covered to uncovered users & misuse, governance collapse \\
-Governance lag & rules update after capability changes & new capability not covered by current evals/rules & governance collapse \\
-Open proliferation & locally-runnable models bypass API/licensing & model capability becomes widely deployable & misuse, governance collapse \\
-Enforcement gap & covered actors defect undetected & deployment past evaluations & governance collapse \\
+Foreign unsafe deployment & domestic rules bind US/EU labs but not foreign labs/states & uncovered actors keep scaling frontier systems & domestic licensing, evals, liability cannot bind foreign actors & a foreign actor deploys an agentic model without safeguards $\to$ misuse \\
+Open-weight mass misuse & rules assume API access / licensed deployment & weights released, leaked, distilled, copied & once locally runnable, monitoring, rate limits, revocation, API audits fail & many downstream actors fine-tune for cyber/bio misuse $\to$ misuse \\
+Governance lag & thresholds and evals set on yesterday's capability & new agentic/cyber/bio capability appears before the rule cycle & current evals and compute thresholds miss the new capability & a model passes compliance yet has untested dangerous abilities $\to$ governance collapse \\
+Capability leakage & weak supply-chain / downstream enforcement & capability moves from covered to uncovered users (resale, routing, distillation, talent) & the covered regime cannot monitor or sanction downstream users & unlicensed users deploy/modify capability for harm $\to$ misuse \\
+Rivalry acceleration \emph{(amplifier)} & strategic distrust: rivals believed to be racing/evading & actors scale faster to avoid falling behind & safety delay and treaty compliance become unstable & a system ships before safety matures $\to$ unsafe deployment / escalation \\
 \bottomrule
 \end{tabular}
-\caption{The failure pathways as real-world mechanisms (the paper's spine): how
-dangerous capability exits enforceable control, and the catastrophe endpoint each
-feeds. The rivalry loop is treated separately as an \emph{amplifier} that raises the
-race pressure behind several of these (Sec.~\ref{sec:robustness}). Model variables and
-measured contributions: Tables~\ref{tab:knockout-static}, \ref{tab:knockout-dynamic}.}
+\caption{The central object: each \emph{catastrophe pathway} as a four-step causal
+chain from a governance gap to a real-world endpoint. This is what makes the simulated
+failure correspond to a real route, not just a model-variable attribution; the model
+operationalization (Eq.~\ref{eq:reward} onward) and the measured contributions
+(Tables~\ref{tab:knockout-static}, \ref{tab:knockout-dynamic}) follow. Rivalry is an
+amplifier of the others' race pressure rather than a coverage link.}
 \label{tab:pathwaymap}
 \end{table*}
 
@@ -342,12 +348,12 @@ $\sigma(\beta R_i)$, racing when the rent exceeds the cost of capital plus the
 governance pressure it actually faces. \emph{Reading the formula against
 Table~\ref{tab:pathwaymap}:} the
 factor $c_i$ multiplying the whole policy bundle is the coverage link---when $c_i{=}0$
-the bundle vanishes and the agent's defection is the \emph{free-riding} pathway; the
-$dp$ term is the enforcement link (defection that survives it is the
-\emph{enforcement-gap} pathway); and the brake-evasion that Eq.~\ref{eq:reward} omits
-but the transition includes is the \emph{leakage} pathway. The reward thus does not
-merely set a race level---it determines \emph{which governance link a given agent can
-break}, i.e.\ which pathway its defection enters.
+the bundle vanishes and the agent's defection is the \emph{foreign free-riding} chain
+(Table~\ref{tab:pathwaymap}, row~1); the $dp$ term is the detection/enforcement
+control---the Step-3 ``control that fails'' shared by several chains, so defection that
+survives it is undetected deployment; and the brake-evasion that the transition
+includes is the \emph{capability leakage} chain. The reward thus does not merely set a
+race level---it operationalizes which step of which causal chain a given agent enacts.
 
 \paragraph{Economic grounding.} The race is a winner-take-most R\&D race, so firms
 over-invest in speed \citep{loury1979market,dasgupta1980uncertainty}; the dominant
