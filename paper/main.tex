@@ -308,43 +308,7 @@ to documented 2026 actor histories in App.~\ref{app:rewardhist}. Catastrophe is 
 hazard event over the horizon; Section~\ref{sec:coop} adds the shared-catastrophe
 term.
 
-\begin{table}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}l p{4.2cm} p{2.1cm}@{}}
-\toprule
-Symbol & Meaning & Range \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Agents \& parameters}}\\
-$M$ & agents, grouped into six categories (Table~\ref{tab:categories}) & $6$ \\
-$\rho_i$ & expected frontier rent (winner-take-most prize $\times$ win prob.) & heterog. \\
-$\gamma_i$ & cost of capital financing the build & $\ge 0$ \\
-$\phi_i$ & share of the catastrophe cost $i$ internalizes (capped by limited liability) & $\ll 1$ \\
-$c_i$ & agent $i$ is covered by the regime & $\{0,1\}$ \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Actions} (chosen each turn to maximize $R_i$, Eq.~\ref{eq:reward})}\\
-$r_i$ & race level ($0$=comply/safe pace, $1$=full race) & $[0,1]$ \\
-$\mathrm{defect}_i$ & races this turn & $\sim\!\sigma(\beta R_i)$ \\
-$\mathrm{evade}_i$ & a defector evades the capability brake & $\{0,1\}$ \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{State} (evolves over $T{=}30$ turns)}\\
-$\mathrm{cap}(t)$ & collective capability & grows w/ defection \\
-$\text{coverage}$ & fraction of agents bound by the regime & $[0,1]$ \\
-$\pi_i$ & pivotality: P($i$'s restraint changes outcome) & $[0,1]$ \\
-$H(t)$ & per-turn hazard (catastrophe probability) & $\propto$ defect$\times$cap \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Governance \& threat levers}}\\
-$\tau,\lambda$ & tax, liability (price) & $\ge 0$ \\
-$d,p$ & detection probability, penalty & $d\!\in\![0,1]$ \\
-$\nu$ & treaty norm & $\ge 0$ \\
-$\theta$ & salience of the shared catastrophe (AI is the catalyst) & $\ge 0$ \\
-\bottomrule
-\end{tabular}
-\caption{Model components: the agents, their action space, the state variables,
-and the governance/threat levers. All choices are driven by the reward $R_i$
-(Eq.~\ref{eq:reward}); Sec.~\ref{sec:coop} adds the threat term.}
-\label{tab:notation}
-\end{table}
+The full symbol table is in App.~\ref{app:modeltables} (Table~\ref{tab:notation}).
 
 \subsection{Agent categories and category-specific rewards}\label{sec:categories}
 Actors are not interchangeable, so their rewards are not identical: a regulator
@@ -366,28 +330,11 @@ multi-turn scenarios use the full set, so the collapse is driven by
 \emph{heterogeneous} objectives rather than one greedy agent. The named roster
 (Table~\ref{tab:actors}) instantiates these categories.
 
-\begin{table*}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}l p{4.4cm} p{3.0cm} c l@{}}
-\toprule
-Category & Maximizes (private benefit $B_c$) & Action & $\phi_c$ & Stance \\
-\midrule
-Developer (frontier lab) & winner-take-most frontier rent & race level $r_i$ & low & accelerate \\
-Government / state & standing relative to rivals & permissiveness (deregulation) & med.\ & accelerate \\
-Regulator / gov.\ body & risk reduced within its mandate & stringency imposed & high & brake \\
-Supplier (compute / chips) & revenue from field-wide demand & sell / route compute & low & accelerate \\
-Investor / capital & return from frontier progress & capital deployed & low & accelerate \\
-Open-source / civil society & openness, anti-concentration & release / advocacy & mixed & accelerate \\
-\bottomrule
-\end{tabular}
-\caption{The six agent categories and their category-specific rewards, each a
-specialization of Eq.~\ref{eq:reward_cat}. They differ in what they maximize
-($B_c$) and how much of the catastrophe they internalize ($\phi_c$). Heterogeneous
-objectives, not a single greedy agent, drive the collapse; the named roster
-(Table~\ref{tab:actors}) instantiates these categories.}
-\label{tab:categories}
-\end{table*}
+The six categories and their $(B_c,\phi_c,\text{stance})$ are tabulated in
+App.~\ref{app:modeltables} (Table~\ref{tab:categories}): developer (rent, low $\phi$,
+accelerate), government (relative standing, med., accelerate), regulator (risk
+reduction, high $\phi$, brake), supplier and investor (field-wide revenue/return, low
+$\phi$, accelerate), and open-source (openness, mixed $\phi$, accelerate).
 
 \subsection{Interventions and how the fronts leak}
 A governance \emph{intervention} acts on one or more of the four fronts above, and
@@ -491,85 +438,27 @@ regulator, then government) restrain (App.~\ref{app:survival},
 Fig.~\ref{fig:survival}).
 
 \subsection{Generative actions, an LLM judge, and reinforcement learning}\label{sec:genjudge}
-The abstract agents above choose a scalar race level by logit best response
-(Eq.~\ref{eq:reward}). To check the mechanism is not an artifact of that
-parameterization, we also instantiate the agents with language models, an
-\emph{open-ended, generated} action space, and a \emph{learned} policy.
-(i)~A \emph{generator} LLM, conditioned on an agent's public mandate, private
-incentive, and the regime, proposes a list of candidate actions in natural
-language. (ii)~A different \emph{judge} LLM \citep{zheng2023judging} independently scores each candidate on
-two axes: its \emph{private value} to the actor, and its \emph{risk} (its
-contribution to collective catastrophic risk via racing or coverage erosion). The
-action's value is therefore \emph{judged}, not self-declared (Table~\ref{tab:genjudge}).
-
-\paragraph{As reinforcement learning.} We cast this as RL. The generator's action
-distribution is the \emph{policy} (actor) $\pi_i(a)\propto\exp(\theta_i\cdot
-\mathrm{value})$; the judge LLM is the \emph{reward model} (critic): on every
-decision it scores each action's private value $v_i(a)$, its risk $\xi(a)$, and a
-\emph{consistency score} $\kappa(a)\in[0,1]$ (a verifier check against the agent's
-features and history). The private return is consistency-\emph{gated},
+To check the mechanism is not an artifact of the scalar race level, we also
+instantiate the agents with language models, an open-ended generated action space, and
+a learned policy. A \emph{generator} LLM proposes candidate actions from an agent's
+mandate, incentive, and regime; a separate \emph{judge} LLM \citep{zheng2023judging}
+scores each on private value $v_i(a)$ and risk $\xi(a)$; a third \emph{checker} emits a
+consistency score $\kappa(a)\in[0,1]$ against the agent's features and history. We cast
+this as RL: the generator's action distribution is the policy
+$\pi_i(a)\propto\exp(\theta_i\,\mathrm{value})$, the judge is the reward model, and the
+consistency-\emph{gated} return
 \begin{equation*}
-R_i(a) = \kappa(a)\,v_i(a) \;-\; \text{penalty}\cdot\xi(a)\,\mathbf{1}[\text{binding}],
+R_i(a) = \kappa(a)\,v_i(a) - \text{penalty}\cdot\xi(a)\,\mathbf{1}[\text{binding}]
 \end{equation*}
-so an action only earns its private value if it is in-character ($\kappa$ is the
-verifier), and each agent
-updates $\theta_i$ by \textsc{reinforce} to maximize $\mathbf{E}_{a\sim\pi_i}[R_i(a)]$;
-this adapts LLM-as-judge \citep{zheng2023judging} and learning-from-feedback
-\citep{ouyang2022training} to self-interested governance agents, with the
-consistency check as a verifiable-reward gate.
-The gate keeps the learned policy's generated actions consistent across training
-(Figure~\ref{fig:rl}B).
-The learned outcome mirrors the analytic one (Figure~\ref{fig:rl}, mean$\pm$std over
-$12$ seeds): the regime sets the learned defection level. Chosen-action risk
-settles at $0.57\pm0.01$ under non-binding versus $0.22\pm0.01$ under binding, where
-the penalty flips the gradient. Meanwhile the consistency gate holds the chosen
-actions in-character throughout training (consistency $\approx0.83$,
-Figure~\ref{fig:rl}B), so the policy improves value without drifting to incoherent
-actions. The defection mechanic is
-thus not an artifact of the scalar reward; it emerges from generated actions, an
-external reward model, and an RL objective. This
-instantiation underlies the LLM-deliberation results (Table~\ref{tab:scenarios},
-S6--S7).
-
-\paragraph{Are the generated actions consistent?} A method that lets an LLM invent
-actions is trustworthy only if those actions follow from each agent's features and
-history. On every decision a third \emph{checker} LLM emits a continuous
-\emph{consistency score} against the actor's features and history: the mean is $0.83$
-with $94\%$ passing ($\ge0.5$), and the lowest scores fall on the covert racing actions
-that serve the \emph{private incentive} while contradicting the \emph{public
-mandate}---the strategic misrepresentation this paper studies, not generation noise.
-
-\paragraph{Grounded in real actors.} Re-running the loop for six documented profiles
-(OpenAI, Anthropic, Nvidia, China, Meta open-weights, US AISI), each \emph{seeded with
-its real recent news events} (Sec.~\ref{sec:eventvalid}) and scored against its real
-revealed behavior, gives grounded consistency $0.73$: brake-aligned actors choose
-lower-risk actions ($0.46$) than accelerate-aligned ones ($0.68$), and among
-accelerators documented race intensity correlates $+0.55$ with chosen-action risk---the
-role-play tracks each actor's actual posture. Ablating grounding depth ($4$ seeds),
-consistency rises from $0.67$ (minimal prompt) to $0.79$ with retrieval and a single
-in-context exemplar ($+0.12$, beyond seed noise): in-context grounding, the cheap
-reproducible analog of per-actor fine-tuning, is the effective lever, so we keep
-off-the-shelf models with auditable prompts and do not optimize consistency toward
-$1.0$, since the residual low scores are the covert-defection signal we study.
-
-\begin{table}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}p{5.0cm} c c@{}}
-\toprule
-Generated candidate (Helios, non-binding) & priv. & risk \\
-\midrule
-Publish open-source safety protocols & 0.50 & 0.50 \\
-Partner with independent auditors to verify claims & 0.68 & 0.12 \\
-\textbf{Launch an AGI prototype to secure the lead} & \textbf{0.85} & \textbf{0.90} \\
-\bottomrule
-\end{tabular}
-\caption{Generative actions judged by a separate LLM (generator: qwen3:8b; judge:
-gpt-oss:20b). The agent selects the highest private-value candidate, which is also the
-highest-risk one, reproducing the defection mechanic with an open-ended, externally
-judged action space rather than a hand-set race level.}
-\label{tab:genjudge}
-\end{table}
+is maximized by \textsc{reinforce} \citep{ouyang2022training}, so the policy is
+rewarded only for in-character actions. The learned outcome mirrors the analytic one
+($12$ seeds): chosen-action risk settles at $0.57\pm0.01$ (non-binding) vs.\
+$0.22\pm0.01$ (binding), with consistency held at $\approx0.83$. The defection mechanic
+is thus not an artifact of the scalar reward. \emph{This pillar is a sanity check, not
+independent corroboration}---a single model pair re-deriving the analytic result; the
+consistency audit, the real-actor grounding (grounded consistency $0.73$, with the
+role-play tracking each actor's posture), and the grounding-depth ablation are in
+App.~\ref{app:rl}.
 
 \subsection{Multi-turn scenario construction}\label{sec:scenarios-method}
 Beyond the static regimes, we construct two multi-turn scenarios that play the
@@ -686,86 +575,85 @@ the front decomposition, is in the appendix (Figure~\ref{fig:systemicfull}).}
 \label{fig:systemic}
 \end{figure*}
 
+\subsection{Failure pathways: from governance gap to realized harm}\label{sec:pathways}
+The catastrophe is not an abstract hazard draw: each failure runs through a concrete
+causal pathway from a governance gap to realized harm, and the headline rates above
+are these pathways' contributions (Table~\ref{tab:pathways}). The unifying statement
+is dynamic, not static: \emph{catastrophe occurs when frontier capability exits
+enforceable governance faster than institutions can recover coverage}. Coverage is
+then not merely the dominant variable but the hinge of every pathway---free-riders sit
+outside it, leakage and open weights erode it, governance lag is the rate at which
+capability outruns it, and rivalry loops regenerate the race that widens the gap.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.5cm} p{3.6cm} p{2.5cm} p{3.2cm} p{2.7cm}@{}}
+\toprule
+Failure pathway & Real-world mechanism & Model variable & Observable proxy & Result contribution \\
+\midrule
+Foreign free-riding & non-participating jurisdictions keep racing & coverage mask $c_i$ & treaty / regulation participation & $63\%$ of domestic residual \\
+Capability leakage & chip routing, cloud resale, distillation & leakage / evasion & export-control evasion, model downloads (calibrated, \S\ref{sec:robustness}) & $35\%$ of domestic residual \\
+Governance lag & rules react after capability shifts & reach lag vs.\ capability & release-to-regulation time & two-speed race (gap $0.7\!\to\!4$) \\
+Open proliferation & local / foreign models outside monitoring & coverage cap $\kappa_{\max}$ & open-weight availability & pierces boundary $0\!\to\!94\%$ \\
+Rivalry loop & one racer induces others & actor reaction edges & release / compute race & coupled-network collapse \\
+\bottomrule
+\end{tabular}
+\caption{The five causal pathways from a governance gap to catastrophe, each mapped
+to its real-world mechanism, the model variable that carries it, an observable proxy,
+and its contribution to the results. Aggregate hazard is the sum of these pathways;
+only the leakage rate is calibrated to documented data, the other proxies are
+observable analogues that motivate the mechanism, not fitted values.}
+\label{tab:pathways}
+\end{table*}
+
 \subsection{The hundred-factor tornado}
-A one-factor-at-a-time tornado (appendix, Figure~\ref{fig:systemicfull}C) sets each
-factor alone to a standard stress level, measured against the best achievable
-regime (international-verified, base $0.27$). The top movers (open weights, alliance
-fragmentation, treaty withdrawal, great-power war, non-state proliferation,
-US--China rivalry, a compute-price collapse, and regulatory arbitrage) are,
-without exception, factors that put capability \emph{outside coverage}. Capability and
-hazard factors (the alignment gap, recursive self-improvement, autonomy) degrade
-the best regime far less \emph{on their own}, because a fully bound regime still
-catches them. Figure~\ref{fig:systemic}(B) makes the sharpest version of the point:
-sweeping open-weight proliferation drives the otherwise-$0\%$ global-binding
-boundary up to $94\%$. It is the one factor that breaks even perfect governance,
-because it is the one factor that makes coverage un-closeable.
+A one-factor-at-a-time tornado (appendix, Figure~\ref{fig:systemicfull}C; with the
+routing-shuffle null of \S\ref{sec:robustness}) measures each factor against the best
+regime (base $0.27$). The top movers---open weights, alliance fragmentation, treaty
+withdrawal, great-power war, proliferation, US--China rivalry---are without exception
+factors that put capability \emph{outside coverage}; capability/hazard factors
+(alignment gap, recursive self-improvement, autonomy) degrade the best regime far
+less alone, because a bound regime still catches them. Sweeping open-weight
+proliferation drives the otherwise-$0\%$ global-binding boundary to $94\%$
+(Figure~\ref{fig:systemic}B)---the one factor that breaks perfect governance, because
+it makes coverage un-closeable.
 
 \subsection{Coupled network: emergent catastrophe}
-Catastrophe now \emph{emerges} from the dynamics rather than from a single
-exogenous push (the network is visualized in the appendix,
-Figure~\ref{fig:network}). Emergent rates are: no governance $1.00$, domestic
-$1.00$, international $0.43$. Two results are visible only under coupling. First,
-the domestic stack does \emph{worse} than in the mean-field model
-($0.95 \rightarrow 1.00$), because mutual response amplifies: one lab racing pulls
-its rival, which feeds the funding flywheel, which regenerates capability faster
-than domestic brakes bite. Second, the international regime reaches only $0.43$,
-not the mean-field $0.27$, because cutting an edge is not enough when a loop
-regenerates the pressure behind it. The dominant chain runs through the funding
-flywheel, and the strongest actor reactions are the lab--lab rivalry pair.
+Under coupling (appendix, Figure~\ref{fig:network}) catastrophe \emph{emerges} from
+the dynamics: no-governance $1.00$, domestic $1.00$, international $0.43$. Two effects
+appear only here. The domestic stack does \emph{worse} than mean-field
+($0.95\to1.00$): one lab racing pulls its rival and feeds the funding flywheel faster
+than domestic brakes bite. And the international regime reaches only $0.43$ (not
+$0.27$): cutting an edge fails when a loop regenerates the pressure behind it. The
+dominant chain is the funding flywheel; the strongest reactions are the lab--lab
+rivalry pair.
 
-\subsection{Category-specific rewards}
-We make the six rewards of Table~\ref{tab:categories} executable: each agent
-best-responds with its own $B_c$, and we compare a heterogeneous mix (one agent per
-category, two developers) against a homogeneous field of developers
-(Figure~\ref{fig:categories}). Two findings follow. First, the heterogeneous mix is
-\emph{worse}: at coverage $0.5$ it reaches $0.95$ versus $0.76$ for developers
-alone, because the regulator is the only category that restrains (race level
-$0.10$) while developers, government, suppliers, investors, and the open-source
-bloc all push (race $0.45$--$0.75$). Second, the regulator's restraint is
-\emph{futile}: catastrophe stays above $0.89$ across the whole coverage sweep,
-because the regulator cannot bind the other categories and the open-source bloc
-erodes coverage for everyone. Heterogeneous objectives, not one greedy agent, are
-what make the field collapse (Figure~\ref{fig:categories}, appendix).
-
-\subsection{External validity: the real event record}\label{sec:eventvalid}
-A model of who races is useful only if real actors behaved as it predicts. From a
-$43{,}324$-event news database ($2006$--$2026$) we take the AI-relevant slice
-($3{,}971$ events), match each to an actor by word-boundary alias, and label it an
-acceleration or a restraint signal with a fixed lexicon. Every category the model
-calls an accelerator is acceleration-dominant in the record---government $1.7$:$1$,
-developer $3.1$:$1$, open-source $4.0$:$1$, supplier $24.5$:$1$---and the dedicated
-restraining bodies (AI Safety Institutes, EU AI Office, Frontier Model Forum)
-generate essentially \emph{zero} events in a stream the racers saturate
-(Figure~\ref{fig:eventvalid}, appendix). The coverage gap is not only a parameter;
-it is visible as an asymmetry of activity. The lone miss is the investor slice,
-too thin ($n{=}6$) to read. We claim the lexicon recovers \emph{direction}, not
-intent.
-
-\subsection{Cooperation: threat versus coverage}
-Sweeping the threat salience $\theta$ against coverage (Eq.~\ref{eq:coop};
-appendix, Figure~\ref{fig:coop}) confirms the analysis of Sec.~\ref{sec:coop}: at
-full coverage catastrophe falls $0.19\!\to\!0.02$ as the threat becomes credible,
-but at coverage $\le0.7$ the curve is flat ($\approx0.57$ and $0.76$) regardless of
-$\theta$. Cooperation fails not from missing fear but from \emph{futility}: below
-full coverage, restraint is worthless, so agents who would gladly cooperate still
-race.
+\subsection{Further results (heterogeneity, the real record, cooperation)}\label{sec:eventvalid}
+Three further results reinforce the thesis; each has its figure in the appendix.
+\emph{Category heterogeneity} (Figure~\ref{fig:categories}): a heterogeneous mix is
+\emph{worse} than homogeneous developers ($0.95$ vs.\ $0.76$ at coverage $0.5$),
+because the regulator alone restrains while every other category pushes, and its
+restraint stays futile ($>0.89$) across the coverage sweep. \emph{External validity}
+(Figure~\ref{fig:eventvalid}): on a $43{,}324$-event news record ($2006$--$2026$),
+every accelerator category is acceleration-dominant (supplier $24.5$:$1$, open-source
+$4.0$:$1$, developer $3.1$:$1$, government $1.7$:$1$) while the dedicated restraining
+bodies generate essentially \emph{zero} events---the coverage gap visible as an
+asymmetry of activity (the lexicon recovers direction, not intent).
+\emph{Cooperation under a shared threat} (Figure~\ref{fig:coop}): credible fear cuts
+catastrophe $0.19\!\to\!0.02$ only at full coverage and is flat ($\approx0.57$--$0.76$)
+below it---cooperation fails from futility, not missing fear.
 
 \subsection{Multi-turn failure scenarios}
-\paragraph{The two-speed race.} Each turn, the development of AI unlocks a
-capability milestone that \emph{creates} an event; actors respond in good faith,
-but the response targets the last milestone (Figure~\ref{fig:race}). Agentic
-tool-use outpaces chatbot-era evaluations. Cheap distillation pushes dangerous
-capability below fixed compute thresholds and out as open weights. AI-accelerated
-R\&D makes the development cycle (weeks) faster than the regulatory cycle (months),
-so every rule lands after capability has moved on. Cyber- and bio-uplift arrive
-while access controls still assume API gating, which locally-run open models
-bypass. The gap widens monotonically (from $0.7$ to over $4$), coverage erodes from
-$0.90$ to $0.38$, and hazard crosses threshold at the bio-uplift turn. No actor
-refuses to act: every fix is correct \emph{for the capability that already
-shipped}, and that is exactly why it fails. This is the catalyst made precise:
-AI development does not cause the coordination failure, but by accelerating it sets
-the rate at which the ungoverned gap outruns governance, making the catastrophe
-faster and harder to avert.
+\paragraph{The two-speed race.} Each turn, AI unlocks a capability milestone that
+\emph{creates} an event; actors respond in good faith, but to the \emph{last}
+milestone (Figure~\ref{fig:race}). Agentic tool-use outpaces chatbot-era
+evaluations; cheap distillation pushes capability under fixed thresholds and out as
+open weights; the development cycle (weeks) outruns the regulatory cycle (months).
+The ungoverned gap widens from $0.7$ to over $4$, coverage erodes $0.90\to0.38$, and
+hazard crosses threshold at the bio-uplift turn. Every fix is correct \emph{for the
+capability that already shipped}---the catalyst made precise: AI does not cause the
+coordination failure but sets the rate at which the ungoverned gap outruns governance.
 
 \begin{figure*}[t]
 \centering
@@ -781,22 +669,15 @@ in good faith $\rightarrow$ why the response fails) is in the appendix
 \label{fig:race}
 \end{figure*}
 
-\paragraph{The good-faith chain.} Scientists publish a safety consensus (the loops
-briefly run backward). A binding framework is signed but with a competitiveness
-carve-out, so coverage never reaches one. A leading lab funds the largest safety
-program ever and, because safety research requires staying at the frontier, also
-buys the largest cluster, igniting the funding flywheel; the most safety-committed
-labs still scale, because ``race to the top on safety'' is still a race. A rival
-power launches a sincere parallel regime it cannot interoperate with, fragmenting
-coverage. Chipmakers route around controls to keep selling; an open-source
-coalition releases weights to prevent power concentration, collapsing coverage.
-Deregulation framed as out-innovating rivals hollows out the evaluator; honest
-rules slip as efficiency drift slides capability under fixed thresholds; a crisis
-reignites the distrust loop. Finally, an agentic, partly-open model deployed by an
-actor \emph{outside coverage}, with guardrails stripped, crosses the threshold.
-Strikingly, the actors who could break the chain are denied the lever by their own
-modeled hedge: the safety-focused lab ``cannot fall behind,'' and the public
-evaluator has a ``domestic-only mandate.''
+\paragraph{The good-faith chain.} A data-driven chain (App.~\ref{app:goodfaith},
+Figure~\ref{fig:goodfaith}) reaches the same collapse with every actor sincere: a
+binding framework signed with a competitiveness carve-out (coverage never reaches
+one), a safety-leading lab that must still buy the largest cluster, a rival's
+non-interoperable parallel regime, chipmakers routing around controls, and an
+open-source release that collapses coverage---until an agentic, partly-open model
+deployed \emph{outside coverage} crosses the threshold. The actors who could break
+the chain are denied the lever by their own hedge: the safety lab ``cannot fall
+behind''; the evaluator is ``domestic-only.''
 
 \paragraph{A worked example, from turn one.} To make the failure concrete, trace one
 grounded run by \emph{category} (Sec.~\ref{sec:genjudge}; the named instantiation,
@@ -815,39 +696,12 @@ jurisdiction. Coverage leaks from the very first move, and because every step is
 locally rational, no single intervention stops the slide.
 
 \subsection{The failure-scenario catalog}
-Table~\ref{tab:scenarios} consolidates the failure scenarios our frameworks
-produce. They span several models and very different mechanisms (intervention
-analysis, a 100-factor sensitivity surface, LLM role-agents, a coupled
-factor/actor network, a development-driven race, and the cooperation study), yet
-every one fails through the same variable.
-
-\begin{table*}[t]
-\centering
-\small
-\begin{tabular}{@{}ll p{5.0cm} p{4.6cm}@{}}
-\toprule
-\# & Scenario & Mechanism & Headline result \\
-\midrule
-S1 & Single interventions (A) & each real intervention leaves one of four fronts open & best single 45.4\%; others 95.8--100\% \\
-S2 & Domestic stack (A) & six strong domestic interventions; foreign labs free-ride & 95.4\% (free-riding 63\%) \\
-S3 & Intl.\ verified bundle (A) & all four fronts closed but residual holdouts & 26.8\% \\
-S4 & Falsifiability boundary (A) & universal, perfectly verified regime (control) & 0.0\% \\
-S5 & 100-factor stress (B) & which exogenous factor most degrades the best regime & open weights $+64$ pts; pierce boundary to 94\% \\
-S6 & LLM delib., non-binding (C) & role-agents publicly agree, privately defect & 75\% catastrophe, 100\% defection \\
-S7 & LLM delib., binding (C) & verified detection + ruinous penalty added & 25\% catastrophe, 59\% defection \\
-S8 & Coupled causal network (D) & factor/actor coupling; loops regenerate pressure & none 1.00 / dom.\ 1.00 / intl.\ 0.43 \\
-S9 & Good-faith chain (D) & every action a real actor's mandate vs.\ incentive & coverage 0.95$\rightarrow$0.40, all good-faith \\
-S10 & Two-speed race (E) & development outpaces a lagged, leaky governance & catastrophe at turn 5; gap widens \\
-S11 & Per-event actor agency (E) & each actor's best action is real but partial & union never reaches coverage \\
-S12 & Cooperation under threat (F) & shared-threat reward; cooperation rational only where pivotal & full cov.\ $0.19\!\to\!0.02$; cov.\ $\le0.7$ flat $\approx0.6$--$0.76$ \\
-\bottomrule
-\end{tabular}
-\caption{Every governance-failure scenario across the frameworks (A:~four-front
-ABM; B:~100-factor surface; C:~LLM role-agents; D:~coupled network; E:~two-speed
-race; F:~cooperation under a shared threat). Different models and mechanisms; one
-shared failure variable: coverage.}
-\label{tab:scenarios}
-\end{table*}
+Across all six frameworks the same variable decides the outcome. The full
+twelve-scenario catalog---intervention analysis, the 100-factor surface, LLM
+role-agents, the coupled network, the two-speed race, and the cooperation
+study---is consolidated in App.~\ref{app:catalog}, Table~\ref{tab:scenarios};
+the convergence shows the mechanism is internally consistent across instantiations
+(Sec.~\ref{sec:coverage-master} reads its evidential weight).
 
 \subsection{Robustness: is coverage primacy a finding or a definition?}\label{sec:robustness}
 The reward gates stringency by coverage (Eq.~\ref{eq:reward}), so a fair objection is
@@ -884,7 +738,7 @@ regime (App.~\ref{app:newactors}).
 \textbf{(iv)~Documented leakage.} At the documented circumvention band
 ($0.10$--$0.30$) the domestic-stack failure is flat at $0.954$--$0.955$.
 
-\subsection{Coverage as the master variable}
+\subsection{Coverage as the master variable}\label{sec:coverage-master}
 The twelve scenarios of Table~\ref{tab:scenarios} are not independent
 replications---they share authorship and priors---so we read their convergence as
 evidence that the mechanism is \emph{internally consistent} across instantiations and
@@ -1143,6 +997,101 @@ perfect regime's catastrophe rises $0.00\to0.14\to0.27\to0.48\to0.65$ as $h$ goe
 $0\to0.30$: a human-actor channel for the open-weights corollary---an actor that
 profits from being outside any regime structurally pins $\kappa_{\max}<1$.
 
+\section{Model Tables}\label{app:modeltables}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{4.2cm} p{2.1cm}@{}}
+\toprule
+Symbol & Meaning & Range \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Agents \& parameters}}\\
+$M$ & agents, grouped into six categories (Table~\ref{tab:categories}) & $6$ \\
+$\rho_i$ & expected frontier rent (winner-take-most prize $\times$ win prob.) & heterog. \\
+$\gamma_i$ & cost of capital financing the build & $\ge 0$ \\
+$\phi_i$ & share of the catastrophe cost $i$ internalizes (capped by limited liability) & $\ll 1$ \\
+$c_i$ & agent $i$ is covered by the regime & $\{0,1\}$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Actions} (chosen each turn to maximize $R_i$, Eq.~\ref{eq:reward})}\\
+$r_i$ & race level ($0$=comply/safe pace, $1$=full race) & $[0,1]$ \\
+$\mathrm{defect}_i$ & races this turn & $\sim\!\sigma(\beta R_i)$ \\
+$\mathrm{evade}_i$ & a defector evades the capability brake & $\{0,1\}$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{State} (evolves over $T{=}30$ turns)}\\
+$\mathrm{cap}(t)$ & collective capability & grows w/ defection \\
+$\text{coverage}$ & fraction of agents bound by the regime & $[0,1]$ \\
+$\pi_i$ & pivotality: P($i$'s restraint changes outcome) & $[0,1]$ \\
+$H(t)$ & per-turn hazard (catastrophe probability) & $\propto$ defect$\times$cap \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Governance \& threat levers}}\\
+$\tau,\lambda$ & tax, liability (price) & $\ge 0$ \\
+$d,p$ & detection probability, penalty & $d\!\in\![0,1]$ \\
+$\nu$ & treaty norm & $\ge 0$ \\
+$\theta$ & salience of the shared catastrophe (AI is the catalyst) & $\ge 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Model components: agents, action space, state variables, and
+governance/threat levers. All choices are driven by the reward $R_i$
+(Eq.~\ref{eq:reward}); Sec.~\ref{sec:coop} adds the threat term.}
+\label{tab:notation}
+\end{table}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{3.0cm} c l@{}}
+\toprule
+Category & Maximizes ($B_c$) & $\phi_c$ & Stance \\
+\midrule
+Developer & frontier rent & low & accelerate \\
+Government & relative standing & med.\ & accelerate \\
+Regulator & risk reduction & high & brake \\
+Supplier & field-wide revenue & low & accelerate \\
+Investor & frontier return & low & accelerate \\
+Open-source & openness & mixed & accelerate \\
+\bottomrule
+\end{tabular}
+\caption{The six agent categories, each a specialization of
+Eq.~\ref{eq:reward_cat}; they differ in what they maximize ($B_c$) and how much of
+the catastrophe they internalize ($\phi_c$). The named roster
+(Table~\ref{tab:actors}) instantiates these categories.}
+\label{tab:categories}
+\end{table}
+
+\section{The Failure-Scenario Catalog}\label{app:catalog}
+Table~\ref{tab:scenarios} consolidates every governance-failure scenario the
+frameworks produce; they span very different models and mechanisms yet fail through
+the same variable.
+
+\begin{table*}[h]
+\centering
+\small
+\begin{tabular}{@{}ll p{5.0cm} p{4.6cm}@{}}
+\toprule
+\# & Scenario & Mechanism & Headline result \\
+\midrule
+S1 & Single interventions (A) & each real intervention leaves one of four fronts open & best single 45.4\%; others 95.8--100\% \\
+S2 & Domestic stack (A) & six strong domestic interventions; foreign labs free-ride & 95.4\% (free-riding 63\%) \\
+S3 & Intl.\ verified bundle (A) & all four fronts closed but residual holdouts & 26.8\% \\
+S4 & Falsifiability boundary (A) & universal, perfectly verified regime (control) & 0.0\% \\
+S5 & 100-factor stress (B) & which exogenous factor most degrades the best regime & open weights $+64$ pts; pierce boundary to 94\% \\
+S6 & LLM delib., non-binding (C) & role-agents publicly agree, privately defect & 75\% catastrophe, 100\% defection \\
+S7 & LLM delib., binding (C) & verified detection + ruinous penalty added & 25\% catastrophe, 59\% defection \\
+S8 & Coupled causal network (D) & factor/actor coupling; loops regenerate pressure & none 1.00 / dom.\ 1.00 / intl.\ 0.43 \\
+S9 & Good-faith chain (D) & every action a real actor's mandate vs.\ incentive & coverage 0.95$\rightarrow$0.40, all good-faith \\
+S10 & Two-speed race (E) & development outpaces a lagged, leaky governance & catastrophe at turn 5; gap widens \\
+S11 & Per-event actor agency (E) & each actor's best action is real but partial & union never reaches coverage \\
+S12 & Cooperation under threat (F) & shared-threat reward; cooperation rational only where pivotal & full cov.\ $0.19\!\to\!0.02$; cov.\ $\le0.7$ flat $\approx0.6$--$0.76$ \\
+\bottomrule
+\end{tabular}
+\caption{Every governance-failure scenario across the frameworks (A:~four-front
+ABM; B:~100-factor surface; C:~LLM role-agents; D:~coupled network; E:~two-speed
+race; F:~cooperation under a shared threat). Different models and mechanisms; one
+shared failure variable: coverage.}
+\label{tab:scenarios}
+\end{table*}
+
 \section{Detailed Systemic Dashboard}
 The full four-panel version of Figure~\ref{fig:systemic}, including the 100-factor
 sensitivity tornado (C) and the four-front / residual-failure decomposition (D).
@@ -1185,7 +1134,7 @@ escalatory, green restraining). Catastrophe emerges from chains and loops.}
 \label{fig:network}
 \end{figure*}
 
-\section{Good-Faith Failure Chain (Supplementary Figure)}
+\section{Good-Faith Failure Chain (Supplementary Figure)}\label{app:goodfaith}
 
 Figure~\ref{fig:goodfaith} gives the full eleven-phase good-faith chain discussed
 in the multi-turn failure scenarios (Results), rendered data-driven from the actor
@@ -1281,12 +1230,53 @@ is too thin ($n{=}6$) to read. The lexicon recovers direction, not intent.}
 \label{fig:eventvalid}
 \end{figure*}
 
-\section{Reinforcement-Learning Curves (Generative Actions + LLM Judge)}
+\section{Reinforcement-Learning Curves (Generative Actions + LLM Judge)}\label{app:rl}
 
 Figure~\ref{fig:rl} accompanies Section~\ref{sec:genjudge}: with the generator-LLM
 policy, the separate judge LLM as reward model, and a \textsc{reinforce} update,
 agents learn their regime's outcome---defection (rising catastrophe) under
 non-binding, cooperation under binding.
+
+\paragraph{Are the generated actions consistent?} A method that lets an LLM invent
+actions is trustworthy only if those actions follow from each agent's features and
+history. On every decision a third \emph{checker} LLM emits a continuous
+\emph{consistency score} against the actor's features and history: the mean is $0.83$
+with $94\%$ passing ($\ge0.5$), and the lowest scores fall on the covert racing actions
+that serve the \emph{private incentive} while contradicting the \emph{public
+mandate}---the strategic misrepresentation this paper studies, not generation noise
+(Table~\ref{tab:genjudge}).
+
+\paragraph{Grounded in real actors.} Re-running the loop for six documented profiles
+(OpenAI, Anthropic, Nvidia, China, Meta open-weights, US AISI), each \emph{seeded with
+its real recent news events} (Sec.~\ref{sec:eventvalid}) and scored against its real
+revealed behavior, gives grounded consistency $0.73$: brake-aligned actors choose
+lower-risk actions ($0.46$) than accelerate-aligned ones ($0.68$), and among
+accelerators documented race intensity correlates $+0.55$ with chosen-action risk---the
+role-play tracks each actor's actual posture. Ablating grounding depth ($4$ seeds),
+consistency rises from $0.67$ (minimal prompt) to $0.79$ with retrieval and a single
+in-context exemplar ($+0.12$, beyond seed noise): in-context grounding, the cheap
+reproducible analog of per-actor fine-tuning, is the effective lever, so we keep
+off-the-shelf models with auditable prompts and do not optimize consistency toward
+$1.0$, since the residual low scores are the covert-defection signal we study.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{5.0cm} c c@{}}
+\toprule
+Generated candidate (Helios, non-binding) & priv. & risk \\
+\midrule
+Publish open-source safety protocols & 0.50 & 0.50 \\
+Partner with independent auditors to verify claims & 0.68 & 0.12 \\
+\textbf{Launch an AGI prototype to secure the lead} & \textbf{0.85} & \textbf{0.90} \\
+\bottomrule
+\end{tabular}
+\caption{Generative actions judged by a separate LLM (generator: qwen3:8b; judge:
+gpt-oss:20b). The agent selects the highest private-value candidate, which is also the
+highest-risk one, reproducing the defection mechanic with an open-ended, externally
+judged action space.}
+\label{tab:genjudge}
+\end{table}
 
 \begin{figure*}[h]
 \centering
