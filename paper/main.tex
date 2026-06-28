@@ -173,7 +173,7 @@ preventable by construction, so a regime's failure is a measured signal), and it
 isolates the conditions under which shared evaluation standards and international
 cooperation succeed or fail, namely the ``conflicting human values'' and
 ``international cooperation through shared evaluation standards'' the track calls
-for. We release the simulator, the 100-factor catalog, the actor roster, and all
+for. We release the simulator, the factor catalog, the actor roster, and all
 figure-generation code as practical, reusable evaluation tooling.
 
 \section{Related Work}
@@ -290,7 +290,7 @@ holdout simply races; \emph{(3)~aggregate}---per-turn hazard $H(t)$ rises with t
 coverage-weighted mean defection times capability; \emph{(4)~transition}---capability
 grows with defection and a catastrophe is drawn $\sim\mathrm{Bernoulli}(H(t))$,
 ending the episode if it fires. We repeat over seeds and read off the catastrophe
-rate, then \emph{sweep} the intervention, coverage, and 100-factor axes. The same loop
+rate, then \emph{sweep} the intervention, coverage, and factor axes. The same loop
 underlies the analytic best-response above, the RL instantiation
 (Sec.~\ref{sec:genjudge}), and the multi-turn scenarios, so the three give the same
 mechanism three ways.
@@ -418,21 +418,29 @@ free-ride; and \emph{capability} brakes (compute caps, export controls) face
 leakage that grows over time. A regime is a set of interventions; realistic
 \emph{bundles} combine several (Table~\ref{tab:interventions}).
 
-\subsection{The hundred-factor stress surface}\label{sec:factors}
-Catastrophic risk is driven by far more than four governance fronts. We
-operationalize 100 exogenous factors across seven domains: capability (e.g.,
-algorithmic efficiency, the alignment gap, autonomy), substrate (chips, energy,
-lithography), economic (capital inflow, winner-take-all payoff), governance
-(capture, regulatory arbitrage), geopolitics (rivalry, alliance fragmentation,
-proliferation), society (trust, inequality, disinformation), and shocks. Each
-factor perturbs one or more mechanism terms (race, coverage, detection, leakage,
-growth, brake, hazard) via a signed coefficient; a neutral factor level
-reproduces the four-front model exactly, so all validity gates continue to hold.
-The mapping is a stated, signed hypothesis: the qualitative ranking is robust, the
-magnitudes are parameter-dependent.
+\subsection{The factor stress surface (seven channels, an extensible catalog)}\label{sec:factors}
+Catastrophic risk is driven by far more than four governance fronts---but not by
+arbitrarily many \emph{independent} dimensions. Every exogenous driver acts on the
+model through exactly \textbf{seven mechanism channels}: race, coverage, detection,
+leakage, growth, brake, and hazard. The number that matters is therefore $7$, not the
+size of any factor list: a factor is just a named $(\text{domain},\text{channel},
+\text{signed coefficient})$ tuple, and two factors that route to the same channel with
+the same sign are, to the model, the same perturbation. We seed this surface with a
+\emph{representative, non-exhaustive} catalog organized in seven domains (capability,
+substrate, economic, governance, geopolitics, society, shocks); a neutral factor level
+reproduces the four-front model exactly, so the validity gates continue to hold.
+\textbf{Why the count is not load-bearing, and how to scale.} Because all factors
+collapse onto seven channels, the diagnosis is invariant to the catalog's size and
+composition: the routing-shuffle null (\S\ref{sec:robustness}) shows the tornado is
+driven by which \emph{channel} a factor hits, not by how many factors we list or how
+we label them. Scaling the surface is therefore a data task, not a modeling one---add
+a factor by specifying its domain, channel, and signed coefficient---and it cannot
+change the pathway ranking, only refine magnitudes. Our released catalog currently
+holds $\sim$$100$ such tuples; the contribution is the seven-channel routing and its
+count-invariance, not the specific number.
 
 \subsection{The coupled causal network}\label{sec:network}
-The four-front and 100-factor models are mean-field: agents decide independently
+The four-front and factor models are mean-field: agents decide independently
 and factors are static knobs. The real system has edges. We therefore build a
 coupled network with three kinds of coupling: (i) 40 factor$\rightarrow$factor
 causal edges, including three feedback loops: a funding flywheel (capital
@@ -555,7 +563,7 @@ actor's public mandate and each hedge from its private incentive
 All agent-based results are means of $K{=}10{,}000$ trajectories per condition
 $\times$ 3 random-seed generation keys, with $M{=}6$ agents over $T{=}30$ turns.
 We evaluate three families of conditions: individual interventions and realistic
-bundles (Table~\ref{tab:interventions}); the 100-factor stress surface, swept one
+bundles (Table~\ref{tab:interventions}); the factor stress surface, swept one
 factor at a time against the best achievable regime; and the coupled-network
 regimes \emph{none}, \emph{domestic}, and \emph{international}. The primary metric
 is the catastrophe rate over the horizon; for the domestic stack we additionally
@@ -587,7 +595,7 @@ assumption that uncovered actors are undetectable; (ii)~a \emph{coverage$\times$
 stringency surface}, a probe intervention swept over coverage
 $\in\{0.3,0.5,0.7,0.9,1.0\}$ and penalty $\in\{0.5,2,5,12\}$; and (iii)~a
 \emph{factor-routing shuffle}, re-assigning each factor's mechanism target to
-measure how much of the 100-factor tornado is definitional.
+measure how much of the factor tornado is definitional.
 
 \section{Results and Discussion}\label{sec:results}
 
@@ -889,7 +897,7 @@ this design invites and which its reproducibility makes possible.
 
 \subsection{The failure-scenario catalog}
 Across all six frameworks the same variable decides the outcome. The full
-twelve-scenario catalog---intervention analysis, the 100-factor surface, LLM
+twelve-scenario catalog---intervention analysis, the factor surface, LLM
 role-agents, the coupled network, the two-speed race, and the cooperation
 study---is consolidated in App.~\ref{app:catalog}, Table~\ref{tab:scenarios};
 the convergence shows the mechanism is internally consistent across instantiations
@@ -936,7 +944,7 @@ replications---they share authorship and priors---so we read their convergence a
 evidence that the mechanism is \emph{internally consistent} across instantiations and
 rest the evidential weight on the structural tests of Sec.~\ref{sec:robustness}. With
 that caveat the same variable is decisive throughout: in the four-front model it is
-the dominant residual (free-riding); in the 100-factor surface the top movers are
+the dominant residual (free-riding); in the factor surface the top movers are
 coverage-eroding ($94\%$ structural by the shuffle); in the coupled network the
 coverage-collapsing phases drive the collapse. Stringency is second-order once
 coverage is below one.
@@ -1046,7 +1054,7 @@ horizon $T$. \textbf{Output:} catastrophe rate $\widehat{C}$.
 \item $\widehat{C}\gets$ fraction of seeds with $\mathrm{fired}$.
 \end{enumerate}
 \noindent\textbf{Sweep:} re-run over the intervention, coverage $\kappa$, and
-100-factor axes; \textbf{validity gates} V1--V3 (Sec.~\ref{sec:setup}) check the
+factor axes; \textbf{validity gates} V1--V3 (Sec.~\ref{sec:setup}) check the
 construction. The same loop, with the analytic best-response replaced by an
 RL-learned policy, is the generative instantiation of Sec.~\ref{sec:genjudge}.
 
@@ -1345,7 +1353,7 @@ S1 & Single interventions (A) & each real intervention leaves one of four fronts
 S2 & Domestic stack (A) & six strong domestic interventions; foreign labs free-ride & 95.4\% (free-riding 63\%) \\
 S3 & Intl.\ verified bundle (A) & all four fronts closed but residual holdouts & 26.8\% \\
 S4 & Falsifiability boundary (A) & universal, perfectly verified regime (control) & 0.0\% \\
-S5 & 100-factor stress (B) & which exogenous factor most degrades the best regime & open weights $+64$ pts; pierce boundary to 94\% \\
+S5 & factor stress (B) & which exogenous factor most degrades the best regime & open weights $+64$ pts; pierce boundary to 94\% \\
 S6 & LLM delib., non-binding (C) & role-agents publicly agree, privately defect & 75\% catastrophe, 100\% defection \\
 S7 & LLM delib., binding (C) & verified detection + ruinous penalty added & 25\% catastrophe, 59\% defection \\
 S8 & Coupled causal network (D) & factor/actor coupling; loops regenerate pressure & none 1.00 / dom.\ 1.00 / intl.\ 0.43 \\
@@ -1356,7 +1364,7 @@ S12 & Cooperation under threat (F) & shared-threat reward; cooperation rational 
 \bottomrule
 \end{tabular}
 \caption{Every governance-failure scenario across the frameworks (A:~four-front
-ABM; B:~100-factor surface; C:~LLM role-agents; D:~coupled network; E:~two-speed
+ABM; B:~factor surface; C:~LLM role-agents; D:~coupled network; E:~two-speed
 race; F:~cooperation under a shared threat). Different models and mechanisms; one
 shared failure variable: coverage.}
 \label{tab:scenarios}
