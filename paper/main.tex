@@ -246,6 +246,14 @@ is coverage in a way that could have come out otherwise. We claim the tool and t
 isolation method, not the discovery that coverage matters.
 
 \section{Method}
+The method follows one spine: \textbf{dataset $\to$ pathway mapping $\to$ actor links
+$\to$ failure diagnosis}. We (3.1) collect and normalize existing governance measures;
+(3.2) map each to the catastrophe pathway it intends to close; (3.3) place the actors
+whose links a measure must bind; and (3.4) run \sysname{}, whose multi-actor scoring
+engine returns, for any bundle, which pathway closes and which actor/enforcement link
+is missing. The game-theoretic machinery (reward, hazard, fronts, factor surface) is
+the diagnostic's \emph{engine}, described in 3.4 and the appendices, not the
+contribution.
 
 \subsection{The governance-measure dataset}\label{sec:dataset}
 Governance measures are scattered, heterogeneous, and rarely labeled by the pathway
@@ -264,7 +272,59 @@ the intended-pathway and variable mappings, which a released codebook is built t
 double-code. This is the data-modeling contribution: it turns a list of measures into
 a structure that can be stress-tested for \emph{which pathway each measure closes}.
 
-\subsection{Problem formulation}
+\subsection{Pathway taxonomy and measure-to-pathway mapping}\label{sec:pathwaytax}
+Each measure in the dataset is annotated with the catastrophe pathway it is
+\emph{intended} to close. A pathway is a \emph{real causal chain} from a governance gap
+to catastrophe, not a model variable: a governance gap lets frontier capability escape
+enforceable control, existing monitoring/licensing/evaluation then fails, and a
+concrete endpoint results. Table~\ref{tab:pathwaymap} states the five chains step by
+step. The mapping is the link between the dataset and the diagnostic: a measure's
+\texttt{intended\_pathway} field names the chain it targets, and \sysname{}
+(\S\ref{sec:diagnostic}) then tests whether that chain actually closes or which step
+leaks.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{2.0cm} p{2.7cm} p{2.8cm} p{2.8cm} p{2.5cm}@{}}
+\toprule
+Catastrophe pathway & Step 1: governance gap & Step 2: capability movement & Step 3: control that fails & Step 4: catastrophe endpoint \\
+\midrule
+Foreign free-riding / unsafe deployment & domestic rules bind US/EU labs but not foreign labs/states & uncovered actors keep scaling frontier systems & domestic licensing, evals, liability cannot bind foreign actors & a foreign actor deploys an agentic model without safeguards $\to$ \textbf{cyber/bio/autonomous misuse} \\
+Open-weight proliferation / mass misuse & rules assume API access / licensed deployment & weights released, leaked, distilled, copied & once locally runnable, monitoring, rate limits, revocation, API audits fail & frontier capability becomes \textbf{locally runnable and non-revocable}; downstream cyber/bio misuse \\
+Governance lag & thresholds and evals set on yesterday's capability & new agentic/cyber/bio capability appears before the rule cycle & current evals and compute thresholds miss the new capability & a model passes compliance yet has \textbf{untested dangerous abilities at deployment} \\
+Capability leakage & weak supply-chain / downstream enforcement & capability moves from covered to uncovered users (resale, routing, distillation, talent) & the covered regime cannot monitor or sanction downstream users & \textbf{unlicensed deployment at scale} for harmful tasks \\
+Rivalry acceleration \emph{(amplifier)} & strategic distrust: rivals believed to be racing/evading & actors scale faster to avoid falling behind & safety delay and treaty compliance become unstable & a system \textbf{ships before safety matures} $\to$ escalation \\
+\bottomrule
+\end{tabular}
+\caption{The central object: each \emph{catastrophe pathway} as a four-step causal
+chain from a governance gap to a real-world endpoint, and the spine each dataset
+measure is mapped onto. This is what makes the simulated failure correspond to a real
+route, not just a model-variable attribution; the model operationalization and the
+measured contributions (Tables~\ref{tab:knockout-static}, \ref{tab:knockout-dynamic})
+follow. Rivalry is an amplifier of the others' race pressure rather than a coverage
+link.}
+\label{tab:pathwaymap}
+\end{table*}
+
+\subsection{Actor network and links}\label{sec:actornet}
+A measure binds reality only through actors. \sysname{} models the frontier-AI
+ecosystem as a network of actor roles---frontier lab, rival lab, regulator, compute
+provider, safety evaluator, model hub/platform, foreign state/lab, open-source actor,
+and downstream deployer---connected by \emph{implementation} links (who must adopt a
+measure) and \emph{enforcement} links (who can detect and penalize violations). A
+measure succeeds only if the required actors are covered, the relevant capability stays
+in reach, violations are detectable, and enforcement can change incentives; a missing
+link is exactly the failure diagnosis. The full $87$-actor roster, declared by type
+with each actor's lever, mandate, and incentive, is in App.~\ref{app:roster}; the
+diagnostic uses the role-level network.
+
+\subsection{The Cast diagnostic: scoring whether a measure closes its pathway}\label{sec:diagnostic}
+The dataset (\S\ref{sec:dataset}), pathways (\S\ref{sec:pathwaytax}), and actor network
+(\S\ref{sec:actornet}) feed a stress test whose \emph{scoring engine} is a multi-actor
+game: given a governance bundle, \sysname{} returns whether each pathway closes. The
+engine is standard---we describe it here and defer derivations to the appendices---and
+exists to produce the failure diagnosis, not as the contribution in itself.
 We model AI governance as a finite-horizon stochastic game
 \begin{equation*}
 \mathcal{G} = \langle\, N,\; S,\; \{A_i\}_{i\in N},\; P,\; \{R_i\}_{i\in N},\; T \,\rangle,
@@ -304,40 +364,6 @@ the mask $c_i\in\{0,1\}$. \emph{Capability} is a compute brake that slows the
 dangerous build. The first three enter the per-agent reward
 (Eq.~\ref{eq:reward}); the capability brake acts on the transition (capability
 growth). The whole paper turns on the third front.
-
-\paragraph{The pathways, up front.} We use ``pathway'' to mean a \emph{real causal
-chain} from governance failure to catastrophe, not merely a model variable: a sequence
-in which a governance gap lets frontier capability escape enforceable control, existing
-monitoring/licensing/evaluation then fails, and a concrete catastrophe endpoint
-results. Table~\ref{tab:pathwaymap} states the five chains step by step; only
-\emph{after} it do we give the model variable that carries each step
-(Eq.~\ref{eq:reward} onward) and the measured contribution
-(Tables~\ref{tab:knockout-static}, \ref{tab:knockout-dynamic}). The logic is: here are
-the real catastrophe pathways; here is how \sysname{} operationalizes each; here is
-which dominates; here is what would validate each link.
-
-\begin{table*}[t]
-\centering
-\scriptsize
-\begin{tabular}{@{}p{2.0cm} p{2.7cm} p{2.8cm} p{2.8cm} p{2.5cm}@{}}
-\toprule
-Catastrophe pathway & Step 1: governance gap & Step 2: capability movement & Step 3: control that fails & Step 4: catastrophe endpoint \\
-\midrule
-Foreign free-riding / unsafe deployment & domestic rules bind US/EU labs but not foreign labs/states & uncovered actors keep scaling frontier systems & domestic licensing, evals, liability cannot bind foreign actors & a foreign actor deploys an agentic model without safeguards $\to$ \textbf{cyber/bio/autonomous misuse} \\
-Open-weight proliferation / mass misuse & rules assume API access / licensed deployment & weights released, leaked, distilled, copied & once locally runnable, monitoring, rate limits, revocation, API audits fail & frontier capability becomes \textbf{locally runnable and non-revocable}; downstream cyber/bio misuse \\
-Governance lag & thresholds and evals set on yesterday's capability & new agentic/cyber/bio capability appears before the rule cycle & current evals and compute thresholds miss the new capability & a model passes compliance yet has \textbf{untested dangerous abilities at deployment} \\
-Capability leakage & weak supply-chain / downstream enforcement & capability moves from covered to uncovered users (resale, routing, distillation, talent) & the covered regime cannot monitor or sanction downstream users & \textbf{unlicensed deployment at scale} for harmful tasks \\
-Rivalry acceleration \emph{(amplifier)} & strategic distrust: rivals believed to be racing/evading & actors scale faster to avoid falling behind & safety delay and treaty compliance become unstable & a system \textbf{ships before safety matures} $\to$ escalation \\
-\bottomrule
-\end{tabular}
-\caption{The central object: each \emph{catastrophe pathway} as a four-step causal
-chain from a governance gap to a real-world endpoint. This is what makes the simulated
-failure correspond to a real route, not just a model-variable attribution; the model
-operationalization (Eq.~\ref{eq:reward} onward) and the measured contributions
-(Tables~\ref{tab:knockout-static}, \ref{tab:knockout-dynamic}) follow. Rivalry is an
-amplifier of the others' race pressure rather than a coverage link.}
-\label{tab:pathwaymap}
-\end{table*}
 
 Each turn has a \emph{deliberation} phase (a safety pact everyone publicly commits
 to) and an \emph{act} phase in which each agent privately chooses its race level.
@@ -616,6 +642,48 @@ measure how much of the factor tornado is definitional.
 
 \section{Results and Discussion}\label{sec:results}
 
+\subsection{Failure diagnosis: the primary output}\label{sec:diagnosis}
+\sysname{}'s output, for any governance bundle drawn from the measure dataset
+(\S\ref{sec:dataset}), is a \emph{failure diagnosis} rather than a policy
+recommendation: for each measure, whether the pathway it intends to close actually
+closes, or which actor/enforcement link remains missing. Table~\ref{tab:diagnosis}
+gives representative measures, the pathway each targets, the actors it requires, and
+the diagnosis when it leaks. The recurring pattern is that a measure can look strong in
+isolation yet fail in the multi-actor setting because one required actor link is
+absent: capability evals and licensing reduce risk only for actors inside the regime;
+compute and release controls reduce leakage only when they bind infrastructure and
+distribution channels; incident reporting reduces governance lag only with escalation
+authority. Non-binding measures (voluntary commitments) are modeled as low-enforcement,
+so detection stays near zero and the pathway stays open. The dominant diagnosis in the
+domestic-stack condition is therefore not domestic non-compliance but missing
+enforceable reach---which the rest of this section quantifies and stress-tests. An
+LLM-mediated deliberation variant (actors propose measures, a \emph{separate} validator
+scores pathway closure) is deferred to App.~\ref{app:repair}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.0cm} p{1.7cm} p{1.5cm} p{1.8cm}@{}}
+\toprule
+Measure & Intended closure & Required actors & Diagnosis if it leaks \\
+\midrule
+Dangerous-capability evals & enforcement gap, lag & lab, evaluator, regulator & stale evals; self-report; no foreign coverage \\
+Compute-provider certification & coverage, enforcement & compute provider, lab, regulator & unmanaged / foreign compute out of reach \\
+Frontier-weight containment & open proliferation & lab, model hub, cloud & leaked / distilled / local copies defeat revocation \\
+Incident reporting & governance lag & lab, regulator, safety institute & late report; no escalation authority \\
+Intl.\ verified agreement & free-riding, rivalry & states, labs, compute providers & non-participants keep scaling; weak verification \\
+Liability / penalties & enforcement gap & regulator, courts, covered labs & judgment-proof; does not bind uncovered \\
+Human fallback / resilience & systemic & deployers, regulators, infra & fallback not maintained; dependence \(>\) audits \\
+\bottomrule
+\end{tabular}
+\caption{Failure-diagnosis schema over existing governance measures (from the
+dataset, \S\ref{sec:dataset}). For each measure \sysname{} reports the pathway it is
+meant to close, the actor links it requires, and---if a required link is absent---the
+diagnosis of how it leaks in a multi-actor setting. The output is a diagnosis, not a
+recommendation that the measure will prevent catastrophe.}
+\label{tab:diagnosis}
+\end{table}
+
 \subsection{Overall regime stress test}
 Table~\ref{tab:interventions} reports stress-test catastrophe rates (diagnostics of
 a regime's residual failure mode, not forecasts). No single realistic intervention
@@ -849,48 +917,6 @@ $0.19\!\to\!0.02$ only at full coverage and is flat below it---cooperation fails
 futility, not missing fear. A turn-one worked example---every actor sincere, yet
 collapse from the first move---is in App.~\ref{app:worked}.
 
-\subsection{Pathway failure diagnosis over existing measures}\label{sec:diagnosis}
-Given a governance bundle drawn from the measure dataset (\S\ref{sec:dataset}),
-\sysname{} returns a \emph{failure diagnosis} rather than a policy recommendation: for
-each measure, whether the pathway it intends to close actually closes, or which
-actor/enforcement link remains missing. Table~\ref{tab:diagnosis} gives representative
-measures, the pathway each targets, the actors it requires, and the diagnosis when it
-leaks. The recurring pattern is that a measure can look strong in isolation yet fail
-in the multi-actor setting because one required actor link is absent: capability evals
-and licensing reduce risk only for actors inside the regime; compute and release
-controls reduce leakage only when they bind infrastructure and distribution channels;
-incident reporting reduces governance lag only with escalation authority. Non-binding
-measures (voluntary commitments) are modeled as low-enforcement, so detection stays
-near zero and the pathway stays open. The dominant diagnosis in the domestic-stack
-condition is therefore not domestic non-compliance but missing enforceable reach. An
-LLM-mediated deliberation variant---actors propose measures and a \emph{separate}
-validator scores pathway closure---is illustrative of how a measure is judged to close
-a pathway only when it is binding and verifiable; it is deferred to
-App.~\ref{app:repair}.
-
-\begin{table}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}p{2.0cm} p{1.7cm} p{1.5cm} p{1.8cm}@{}}
-\toprule
-Measure & Intended closure & Required actors & Diagnosis if it leaks \\
-\midrule
-Dangerous-capability evals & enforcement gap, lag & lab, evaluator, regulator & stale evals; self-report; no foreign coverage \\
-Compute-provider certification & coverage, enforcement & compute provider, lab, regulator & unmanaged / foreign compute out of reach \\
-Frontier-weight containment & open proliferation & lab, model hub, cloud & leaked / distilled / local copies defeat revocation \\
-Incident reporting & governance lag & lab, regulator, safety institute & late report; no escalation authority \\
-Intl.\ verified agreement & free-riding, rivalry & states, labs, compute providers & non-participants keep scaling; weak verification \\
-Liability / penalties & enforcement gap & regulator, courts, covered labs & judgment-proof; does not bind uncovered \\
-Human fallback / resilience & systemic & deployers, regulators, infra & fallback not maintained; dependence \(>\) audits \\
-\bottomrule
-\end{tabular}
-\caption{Failure-diagnosis schema over existing governance measures (from the
-dataset, \S\ref{sec:dataset}). For each measure \sysname{} reports the pathway it is
-meant to close, the actor links it requires, and---if a required link is absent---the
-diagnosis of how it leaks in a multi-actor setting. The output is a diagnosis, not a
-recommendation that the measure will prevent catastrophe.}
-\label{tab:diagnosis}
-\end{table}
 
 \subsection{Validation}\label{sec:validation}
 We validate the framework as a \emph{diagnostic}, not a forecaster, at three levels we
@@ -1460,7 +1486,7 @@ judged action space.}
 \label{tab:genjudge}
 \end{table}
 
-\section{Actors and Agent Roster}
+\section{Actors and Agent Roster}\label{app:roster}
 
 \textbf{Actor types.} The 87-actor roster is organized into six declared types,
 each acting through a characteristic governance lever:
