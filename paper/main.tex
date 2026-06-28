@@ -28,7 +28,7 @@
 \setcounter{secnumdepth}{2}
 
 \title{Diagnosing Failure Pathways in AI Governance:\\
-A Governance-Measure Dataset and Multi-Actor Stress Test}
+A Social-Impact Dataset and Multi-Actor Stress Test}
 
 \author{
     Anonymous Submission
@@ -43,10 +43,14 @@ A Governance-Measure Dataset and Multi-Actor Stress Test}
 \maketitle
 
 \begin{abstract}
-Frontier-AI governance proposals increasingly rely on measures such as capability
-evaluations, licensing, compute reporting, model-release controls, incident reporting,
-audits, liability, and international coordination. Yet these measures are hard to
-compare: they target different actors, capabilities, and catastrophe pathways. We
+Frontier-AI governance is a social-impact problem: failures in evaluation, release
+control, compute governance, incident response, and international coordination can
+affect public safety, economic stability, and geopolitical security. Governance
+proposals increasingly rely on measures such as capability evaluations, licensing,
+compute reporting, model-release controls, incident reporting, audits, liability, and
+international coordination. Yet these measures are hard to compare: they are scattered
+across laws, standards, company policies, and academic proposals, and they rarely state
+which failure pathway they are meant to close. We
 introduce \sysname{} (\sysfull), a diagnostic framework for identifying which pathway
 remains open when existing governance measures are deployed in a multi-actor AI
 ecosystem. Our first contribution is a governance-measure dataset ($26$ measures
@@ -111,6 +115,35 @@ failure; they accelerate it, compressing the timeline faster than governance can
 respond and so making the failure more likely and harder to avert. Our models
 therefore treat capability growth as this accelerant and ask what governance must
 do to keep it within reach.
+
+\paragraph{Fit to the AI-for-Social-Impact track.} We frame this as a social-impact
+data and problem-modeling paper, not an algorithm-only one. The domain is frontier-AI
+governance, where decisions balance public safety, innovation, competitiveness, and
+institutional capacity; the ``data'' are heterogeneous governance measures embedded in
+legal text, standards, and proposals; and the modeling challenge is social---a measure
+fails when the wrong actor is bound, the actor is out of jurisdiction, verification is
+weak, enforcement is non-binding, or capability diffuses faster than institutions
+update. Table~\ref{tab:aisi-fit} maps the track's foci to our contributions; field
+evaluation of catastrophic outcomes is impossible, so we validate diagnostically.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.4cm} p{5.2cm} p{5.4cm}@{}}
+\toprule
+Track focus & Challenge in this domain & What this paper contributes \\
+\midrule
+Data collection & Measures are scattered across laws, standards, trackers, and proposals; target actor, pathway, verification, and enforcement are usually implicit. & A governance-measure dataset, schema, annotation codebook, and double-annotation protocol (Sec.~\ref{sec:dataset}). \\
+Problem modeling & The problem is not whether a rule is strict but whether it reaches the actors and capabilities needed to close a pathway. & A pathway taxonomy, actor-link model, closure condition, and multi-actor stress test (Secs.~\ref{sec:pathwaytax}--\ref{sec:diagnostic}). \\
+Evaluation / field test & Frontier-risk field tests are infeasible: harms are rare, fast, and politically sensitive. & Diagnostic validation via knockouts, ablations, sensitivity, historical analogues, and a practitioner tabletop protocol (Sec.~\ref{sec:validation}). \\
+Social benefit & Practitioners need to know \emph{why} a bundle fails before deployment, not after harm. & A reusable failure-diagnosis workflow naming the pathway, actor link, and mechanism to repair (Sec.~\ref{sec:socialimpact}). \\
+\bottomrule
+\end{tabular}
+\caption{How the paper is shaped for the AI-for-Social-Impact track: a social-impact
+data and problem-modeling framework, with evaluation designed for a setting where
+direct field trials of catastrophic outcomes are impossible.}
+\label{tab:aisi-fit}
+\end{table*}
 
 We introduce \sysname{} (\sysfull), an agent-based framework for evaluating
 AI-governance regimes, and make four contributions.
@@ -245,17 +278,14 @@ front carries the failure---and shows, via the substitutability sweep, that the 
 is coverage in a way that could have come out otherwise. We claim the tool and the
 isolation method, not the discovery that coverage matters.
 
-\section{Method}
-The method follows one spine: \textbf{dataset $\to$ pathway mapping $\to$ actor links
-$\to$ failure diagnosis}. We (3.1) collect and normalize existing governance measures;
-(3.2) map each to the catastrophe pathway it intends to close; (3.3) place the actors
-whose links a measure must bind; and (3.4) run \sysname{}, whose multi-actor scoring
-engine returns, for any bundle, which pathway closes and which actor/enforcement link
-is missing. The game-theoretic machinery (reward, hazard, fronts, factor surface) is
-the diagnostic's \emph{engine}, described in 3.4 and the appendices, not the
-contribution.
-
-\subsection{The governance-measure dataset}\label{sec:dataset}
+\section{Governance-Measure Dataset}\label{sec:dataset}
+The method follows one spine---\textbf{dataset $\to$ pathway mapping $\to$ actor links
+$\to$ failure diagnosis}---across the next three sections: we collect and normalize
+existing governance measures (this section), map each to the pathway it intends to
+close and the actors it must bind (Sec.~\ref{sec:pathwaytax}), and run \sysname{},
+whose multi-actor scoring engine returns which pathway closes and which link is missing
+(Sec.~\ref{sec:diagnostic}). The game-theoretic machinery is the diagnostic's
+\emph{engine}, not the contribution.
 Governance measures are scattered, heterogeneous, and rarely labeled by the pathway
 they target, which is why they are hard to compare. We collect existing frontier-AI
 measures from public governance frameworks, safety standards, and frontier-model
@@ -272,6 +302,78 @@ the intended-pathway and variable mappings, which a released codebook is built t
 double-code. This is the data-modeling contribution: it turns a list of measures into
 a structure that can be stress-tested for \emph{which pathway each measure closes}.
 
+\paragraph{Why the dataset is hard to build.} Construction is hard for five reasons:
+the sources are heterogeneous (laws, voluntary commitments, standards, company
+policies, trackers, proposals); the unit of analysis is inconsistent (concrete
+measures vs.\ broad principles); the target actors differ (labs, regulators, compute
+providers, model hubs, evaluators, foreign states, downstream deployers); the
+\emph{causal target}---which pathway a measure closes---is usually implicit; and the
+sources are geographically biased toward English-language US/EU/OECD documents even
+though uncovered jurisdictions are central to the coverage problem. Each entry
+therefore records not just what a measure is but how it is meant to work, which actor
+it depends on, where it can fail, and our confidence, with provenance and a
+primary-vs-secondary-source flag. Table~\ref{tab:schema} gives the schema and
+Table~\ref{tab:examples} representative entries.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{5.0cm}@{}}
+\toprule
+Field & Example values \\
+\midrule
+source\_type & law, standard, company framework, proposal, tracker \\
+measure\_category & one of $12$ (evaluation, licensing, compute governance, release control, $\ldots$) \\
+target\_actor & lab, regulator, compute provider, model hub, evaluator, foreign state, deployer \\
+binding\_level & voluntary, standard, regulation, treaty \\
+verification & audit, third-party eval, reporting, inspection, monitoring \\
+enforcement & fine, license removal, compute denial, liability, sanctions \\
+catastrophe\_family & misuse, loss of control, systemic, geopolitical \\
+intended\_pathway & free-riding, enforcement gap, leakage, open proliferation, lag, rivalry \\
+scope & company, domestic, bloc, international, supply chain \\
+cast\_variable & $\kappa$, $d$, $p$, $\ell$, leakage $q$, $\kappa_{\max}$ \\
+failure\_mode & uncovered actors, stale evals, weak penalties, non-revocable release \\
+\bottomrule
+\end{tabular}
+\caption{Governance-measure dataset schema. The load-bearing fields are
+\texttt{intended\_pathway}, the required actor links, verification, enforcement, and
+\texttt{cast\_variable}---they make a measure testable in \sysname{}.}
+\label{tab:schema}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.0cm} p{1.7cm} p{1.6cm} p{1.4cm}@{}}
+\toprule
+Measure & Category & Intended pathway & Cast var. \\
+\midrule
+Dangerous-capability evals & evaluation & enforcement gap; lag & $d,\ell$ \\
+Compute-provider certification & compute gov.\ & free-riding; enforcement & $\kappa,d$ \\
+Frontier-weight containment & release control & open proliferation & $\kappa_{\max}$ \\
+Mandatory incident reporting & incident report & governance lag & $\ell,d$ \\
+Verified intl.\ agreement & intl.\ coordination & free-riding; rivalry & $\kappa$, rivalry \\
+Liability for negligent deploy.\ & liability & enforcement gap & $\lambda,p$ \\
+Human-fallback requirement & resilience & systemic & hazard,$\ell$ \\
+\bottomrule
+\end{tabular}
+\caption{Representative entries from the $26$-measure, $12$-category dataset
+(\texttt{governance\_measures.json}). A measure may target more than one pathway, but
+each entry specifies the actor links and mechanism by which it is meant to work.}
+\label{tab:examples}
+\end{table}
+
+\paragraph{Stakeholder and fairness considerations.} Because the dataset is for
+governance analysis, we separate \emph{target} actors from source \emph{authors} and
+track binding level rather than treating voluntary principles and enforceable rules as
+equivalent. This matters for institutional equity: a measure that looks effective for
+well-resourced jurisdictions may shift risk to jurisdictions with less regulatory
+capacity, to downstream users with fewer compliance resources, or to communities
+exposed to misuse externalities. \sysname{} does not resolve these distributional
+questions, but it makes them explicit by naming which actor links are missing and
+which groups remain outside enforceable protection.
+
+\section{Pathways and Actor Network}
 \subsection{Pathway taxonomy and measure-to-pathway mapping}\label{sec:pathwaytax}
 Each measure in the dataset is annotated with the catastrophe pathway it is
 \emph{intended} to close. A pathway is a \emph{real causal chain} from a governance gap
@@ -350,7 +452,8 @@ link is exactly the failure diagnosis. The full $87$-actor roster, declared by t
 with each actor's lever, mandate, and incentive, is in App.~\ref{app:roster}; the
 diagnostic uses the role-level network.
 
-\subsection{The Cast diagnostic: scoring whether a measure closes its pathway}\label{sec:diagnostic}
+\section{\sysname{}: Diagnostic Stress Test}\label{sec:diagnostic}
+\subsection{Inputs, outputs, and scoring engine}
 The dataset (\S\ref{sec:dataset}), pathways (\S\ref{sec:pathwaytax}), and actor network
 (\S\ref{sec:actornet}) feed a stress test whose \emph{scoring engine} is a multi-actor
 game: given a governance bundle, \sysname{} returns whether each pathway closes. The
@@ -952,25 +1055,6 @@ futility, not missing fear. A turn-one worked example---every actor sincere, yet
 collapse from the first move---is in App.~\ref{app:worked}.
 
 
-\subsection{Validation}\label{sec:validation}
-We validate the framework as a \emph{diagnostic}, not a forecaster, at three levels we
-can execute and a fourth we provide a protocol for. \textbf{(1)~Model robustness:} the
-pathway \emph{rankings} survive the substitutability sweep, the routing-shuffle null,
-the hazard-scale and wide-prior sweeps, the leakage calibration, and the knockout
-residual-$\approx0$ check (\S\ref{sec:robustness}, App.~\ref{app:knockout},
-\ref{app:structrobust})---designed so the coverage claim could have failed.
-\textbf{(2)~Policy-to-pathway mapping:} each pathway carries a mechanism rationale
-(Table~\ref{tab:pathwaymap}) and is gated by an \emph{independent} validator LLM
-(App.~\ref{app:repair}), separate from the actor model, so a policy counts only if it
-passes closure/coverage/enforceability checks. \textbf{(3)~Real-world plausibility:}
-the pathways reproduce documented governance-failure modes in adjacent domains
-(App.~\ref{app:analogues}, Table~\ref{tab:analogues})---export controls, biosecurity
-screening, vulnerability disclosure, nuclear nonproliferation. \textbf{(4)~Dataset and
-expert validation (protocol).} We do \emph{not} claim a human study here; we release
-the simulator, factor catalog, actor roster, policy library, and an annotation
-codebook so the policy entries can be double-coded (inter-annotator agreement), the
-mappings expert-audited, and the tool's usefulness practitioner-tested---the validation
-this design invites and which its reproducibility makes possible.
 
 \subsection{The failure-scenario catalog}
 Across all six frameworks the same variable decides the outcome. The full
@@ -1034,6 +1118,76 @@ as what caps $\kappa_{\max}<1$---so we state the open-weight implication as
 support), then uncapping $\kappa$ dominates. It survives crediting open weights with
 their scrutiny benefits (Sec.~\ref{sec:robustness}~iii), but the open-weight debate
 is genuinely two-sided and we illustrate rather than adjudicate it.
+
+\section{Evaluation and Validation}\label{sec:validation}
+We validate the framework as a \emph{diagnostic}, not a forecaster, at three levels we
+execute and a fourth we provide a protocol for. \textbf{(1)~Model robustness:} the
+pathway \emph{rankings} survive the substitutability sweep, the routing-shuffle null,
+the hazard-scale and wide-prior sweeps, the leakage calibration, and the knockout
+residual-$\approx0$ check (\S\ref{sec:robustness}, App.~\ref{app:knockout},
+\ref{app:structrobust})---designed so the coverage claim could have failed.
+\textbf{(2)~Policy-to-pathway mapping:} each pathway carries a mechanism rationale
+(Table~\ref{tab:pathwaymap}) and is gated by an \emph{independent} validator LLM
+(App.~\ref{app:repair}), separate from the actor model, so a policy counts only if it
+passes closure/coverage/enforceability checks. \textbf{(3)~Real-world plausibility:}
+the pathways reproduce documented governance-failure modes in adjacent domains
+(App.~\ref{app:analogues}, Table~\ref{tab:analogues})---export controls, biosecurity
+screening, vulnerability disclosure, nuclear nonproliferation. \textbf{(4)~Dataset and
+expert validation (protocol).} We do \emph{not} claim a human study here; we release
+the simulator, factor catalog, actor roster, policy library, and an annotation
+codebook so the policy entries can be double-coded (inter-annotator agreement), the
+mappings expert-audited, and the tool's usefulness practitioner-tested.
+
+\paragraph{Practitioner tabletop (protocol).} To connect the tool to practice without
+claiming it forecasts catastrophe, we specify a lightweight field test: policy
+analysts and technical evaluators receive two governance bundles and a scenario,
+identify the likely failed pathways and missing actors \emph{before} seeing
+\sysname{}, then inspect its diagnosis and rate whether it surfaced a missing actor
+link, clarified a trade-off, or changed their recommended repair. Usefulness is
+measured by pathway-identification agreement and whether the tool helps distinguish
+stringency from enforceable reach. Table~\ref{tab:validation} lists each validation
+claim with its method and the failure condition that would refute it.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.1cm} p{2.7cm} p{2.2cm}@{}}
+\toprule
+Claim & Validation method & Refuted if \\
+\midrule
+Dataset is reusable / auditable & provenance, codebook, double annotation & low agreement; many unmappable measures \\
+Pathway mapping is plausible & mechanism rationales + expert audit & experts find missing or overclaimed links \\
+\sysname{} diagnoses, not forecasts & knockouts, ablations, sensitivity & ranking collapses under perturbation \\
+Useful for practice & practitioner tabletop & users find no missing links / can't interpret \\
+\bottomrule
+\end{tabular}
+\caption{Validation plan aligned to the social-impact track: data reliability,
+problem-modeling soundness, diagnostic robustness, and practical usefulness, each with
+a stated refutation condition. Levels 1--3 are executed; the tabletop and human
+annotation are released protocols.}
+\label{tab:validation}
+\end{table}
+
+\section{Social Impact, Deployment Pathway, and Follow-Up}\label{sec:socialimpact}
+The intended beneficiaries are not only AI researchers but governance practitioners
+who compare proposed measures under uncertainty. The deployment workflow is concrete:
+add a proposed measure to the dataset; label its target actors, verification,
+enforcement, and intended pathway; run \sysname{} on the relevant bundle; inspect the
+failed pathway and missing actor link; and revise the governance design or the
+data-collection plan. The social benefit is \emph{anticipatory diagnosis}---surfacing
+likely leaks (foreign actors outside the regime, uncovered compute or distribution
+channels, non-binding reporting, stale evaluations, non-revocable open weights)
+\emph{before} deployment rather than after harm. \sysname{} is thus a structured
+deliberation aid for policy design, safety-institute analysis, and tabletop exercises,
+not a policy oracle. To support follow-up, we release the dataset, schema, annotation
+codebook, simulator, configurations, and table-reproduction scripts; the schema is
+built to extend beyond frontier-AI governance to biosecurity screening, cyber
+vulnerability disclosure, and platform governance---a reusable way to represent
+governance measures as actor--pathway--enforcement objects rather than one-dimensional
+policy strings. \emph{Risks of the tool itself:} a diagnosis is only as good as its
+analyst-assigned labels and thresholds, so it should inform deliberation, not
+substitute for it; we mark all rates as relative diagnostics and release the inputs so
+a user can audit and override any mapping.
 
 \section{Limitations}
 
