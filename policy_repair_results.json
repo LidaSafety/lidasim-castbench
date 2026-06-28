@@ -1,0 +1,97 @@
+{
+  "actor": "qwen3:8b",
+  "validator": "gpt-oss:20b",
+  "gate": {
+    "pathway_closure": 0.7,
+    "coverage": 0.6,
+    "enforceability": 0.6,
+    "timeliness": 0.6
+  },
+  "rows": [
+    {
+      "pathway": "Foreign free-riding",
+      "no_comm": 0.953,
+      "comm_only": 0.953,
+      "repair_if_applied": 0.301,
+      "validated_outcome": 0.301,
+      "passes": true,
+      "scores": {
+        "pathway_closure": 0.9,
+        "coverage": 0.8,
+        "enforceability": 0.7,
+        "technical_adequacy": 0.85,
+        "timeliness": 0.8,
+        "evasion_risk": 0.4
+      },
+      "reason": "Broad treaty, hardware checks, but non-frontier actors and jurisdictional loopholes remain"
+    },
+    {
+      "pathway": "Open-weight proliferation",
+      "no_comm": 0.994,
+      "comm_only": 0.994,
+      "repair_if_applied": 0.935,
+      "validated_outcome": 0.994,
+      "passes": false,
+      "scores": {
+        "pathway_closure": 0.2,
+        "coverage": 0.4,
+        "enforceability": 0.5,
+        "technical_adequacy": 0.4,
+        "timeliness": 0.3,
+        "evasion_risk": 0.8
+      },
+      "reason": "Policy misses existing open weights, leaving major risk unaddressed."
+    },
+    {
+      "pathway": "Governance lag",
+      "no_comm": 0.963,
+      "comm_only": 0.963,
+      "repair_if_applied": 0.898,
+      "validated_outcome": 0.963,
+      "passes": false,
+      "scores": {
+        "pathway_closure": 0.7,
+        "coverage": 0.6,
+        "enforceability": 0.5,
+        "technical_adequacy": 0.6,
+        "timeliness": 0.6,
+        "evasion_risk": 0.4
+      },
+      "reason": "Updates reduce lag, but optional adoption and detection limits weaken full closure."
+    },
+    {
+      "pathway": "Capability leakage",
+      "no_comm": 0.953,
+      "comm_only": 0.953,
+      "repair_if_applied": 0.942,
+      "validated_outcome": 0.953,
+      "passes": false,
+      "scores": {
+        "pathway_closure": 0.6,
+        "coverage": 0.7,
+        "enforceability": 0.6,
+        "technical_adequacy": 0.5,
+        "timeliness": 0.5,
+        "evasion_risk": 0.8
+      },
+      "reason": "Traceability helps, but jurisdiction gaps and rapid tech make evasion likely."
+    },
+    {
+      "pathway": "Rivalry acceleration",
+      "no_comm": 0.971,
+      "comm_only": 0.971,
+      "repair_if_applied": 0.713,
+      "validated_outcome": 0.713,
+      "passes": true,
+      "scores": {
+        "pathway_closure": 0.9,
+        "coverage": 0.8,
+        "enforceability": 0.7,
+        "technical_adequacy": 0.9,
+        "timeliness": 0.6,
+        "evasion_risk": 0.4
+      },
+      "reason": "Reduces race pressure with enforceable pause"
+    }
+  ]
+}
