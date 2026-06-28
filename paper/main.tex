@@ -307,6 +307,37 @@ link.}
 \label{tab:pathwaymap}
 \end{table*}
 
+\paragraph{The mapping rule.} A measure is assigned to a pathway by the
+\emph{channel it acts on}: the measure's \texttt{cast\_variable} (\S\ref{sec:dataset})
+is the model channel it pushes, and the pathway is that channel's failure mode.
+Coverage-binding measures (KYC-for-compute, verified treaties) map to foreign
+free-riding; detection measures (evals, audits, incident reporting) to the enforcement
+gap; weight-containment / release controls to open proliferation; threshold-refresh
+measures to governance lag; supply-chain / provenance controls to leakage; and
+reciprocal-restraint measures to rivalry. The mapping is thus mechanical from the
+schema, not free-hand.
+
+\paragraph{The closure condition (how a measure leads to failure).} A measure $m$
+closes its pathway only if it does four things at once, each read from a schema field:
+it acts on the right channel (\emph{relevance} $a_m$), binds the actors who drive that
+pathway (\emph{coverage} $\kappa_m$ from \texttt{scope}/\texttt{binding\_level}), makes
+violations observable (\emph{verification} $v_m$), and penalizes them
+(\emph{enforcement} $e_m$). We combine these multiplicatively into an effective
+pressure on the channel,
+\begin{equation}\label{eq:closure}
+P_m \;=\; a_m\,\kappa_m\,v_m\,e_m \,\in[0,1],\qquad
+\text{pathway closes} \iff P_m \ge P^\star,
+\end{equation}
+where $P^\star$ is the channel's closure threshold (the point at which the knockout of
+\S\ref{sec:diagnosis} drives the pathway's contribution to $\approx0$; for the coverage
+channel $P^\star$ is the critical coverage $\kappa^\star$ of App.~\ref{app:proofs}). The
+product form is the crux: because the factors multiply, \emph{any one} near zero leaves
+$P_m\approx0$ and the pathway open---a voluntary measure ($e_m\!\approx\!0$), a
+domestic measure facing foreign actors ($\kappa_m\!\approx\!0$), a self-reported
+measure ($v_m\!\approx\!0$), or non-revocable open weights ($\kappa_m^{\max}\!<\!1$).
+The \emph{failure diagnosis} is exactly the smallest factor: the binding bottleneck
+that a stronger version of the measure would have to fix.
+
 \subsection{Actor network and links}\label{sec:actornet}
 A measure binds reality only through actors. \sysname{} models the frontier-AI
 ecosystem as a network of actor roles---frontier lab, rival lab, regulator, compute
@@ -648,12 +679,15 @@ measure how much of the factor tornado is definitional.
 recommendation: for each measure, whether the pathway it intends to close actually
 closes, or which actor/enforcement link remains missing. Table~\ref{tab:diagnosis}
 gives representative measures, the pathway each targets, the actors it requires, and
-the diagnosis when it leaks. The recurring pattern is that a measure can look strong in
-isolation yet fail in the multi-actor setting because one required actor link is
-absent: capability evals and licensing reduce risk only for actors inside the regime;
-compute and release controls reduce leakage only when they bind infrastructure and
-distribution channels; incident reporting reduces governance lag only with escalation
-authority. Non-binding measures (voluntary commitments) are modeled as low-enforcement,
+the diagnosis when it leaks. Each diagnosis is the smallest factor of the closure
+condition (Eq.~\ref{eq:closure}): a measure closes its pathway only if relevance,
+coverage, verification, and enforcement are \emph{all} non-zero, and because they
+multiply, the weakest factor is where it leaks. A measure can thus look strong in
+isolation yet fail in the multi-actor setting because one factor is absent: capability
+evals and licensing reduce risk only for actors inside the regime (coverage); compute
+and release controls reduce leakage only when they bind infrastructure and distribution
+channels; incident reporting reduces governance lag only with escalation authority
+(enforcement). Non-binding measures (voluntary commitments) are modeled as low-enforcement,
 so detection stays near zero and the pathway stays open. The dominant diagnosis in the
 domestic-stack condition is therefore not domestic non-compliance but missing
 enforceable reach---which the rest of this section quantifies and stress-tests. An
@@ -1271,9 +1305,11 @@ domain, supporting real-world plausibility (a conceptual analogy, not a calibrat
 \section{LLM-Mediated Deliberation (Illustrative)}\label{app:repair}
 An optional variant makes deliberation substantive: for each pathway an actor LLM
 proposes a repair measure and a \emph{separate} validator LLM scores whether it closes
-the pathway (closure, coverage, enforceability, technical adequacy, timeliness,
-evasion); only a measure passing the gate alters the regime, and we re-run
-(\texttt{policy\_repair.py}). It illustrates the diagnostic logic of \S\ref{sec:diagnosis}:
+the pathway. Its scores are exactly the factors of the closure condition
+(Eq.~\ref{eq:closure})---pathway closure (relevance $a_m$), coverage ($\kappa_m$),
+enforceability ($e_m$), technical adequacy and timeliness (refinements of $a_m$), and
+evasion (the complement of $v_m$); only a measure passing the gate ($P_m\ge P^\star$)
+alters the regime, and we re-run (\texttt{policy\_repair.py}). It illustrates the diagnostic logic of \S\ref{sec:diagnosis}:
 communication-only never moves the rate (non-binding), and a measure reduces
 catastrophe only when a binding, verifiable policy passes the validator---a verified
 international treaty closes foreign free-riding ($0.95\!\to\!0.30$) and a reciprocal
