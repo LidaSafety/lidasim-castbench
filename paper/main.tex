@@ -27,8 +27,8 @@
 
 \setcounter{secnumdepth}{2}
 
-\title{Why AI Governance Fails When Everyone Means Well:\\
-A Coupled Causal-Network Stress Test of Coordination Failure}
+\title{Diagnosing Failure Pathways in AI Governance:\\
+A Governance-Measure Dataset and Multi-Actor Stress Test}
 
 \author{
     Anonymous Submission
@@ -43,40 +43,35 @@ A Coupled Causal-Network Stress Test of Coordination Failure}
 \maketitle
 
 \begin{abstract}
-Proposals to govern frontier AI are usually judged by their stringency: the size
-of the compute caps, the liability, the strictness of the evaluations. We argue
-that the decisive axis is instead coverage, meaning which actors a regime can
-actually bind. We also reframe the threat: the adversary is the coordination
-failure itself, and AI, AGI, and superintelligence are the catalyst that
-accelerates it. We study this with \sysname{} (\sysfull), an agent-based stress
-test for governance regimes. The model is constructed so that catastrophe is
-preventable: a universal, fully verified regime drives the catastrophe rate to
-zero, while no governance yields 100\%. A failure under a realistic policy is
-therefore a measured signal rather than an assumption. Across 10{,}000 trajectories
-per condition, no single intervention prevents catastrophe, and a comprehensive
-domestic stack of six strong interventions remains vulnerable in a median $95\%$ of
-stress-test trajectories (a wide prior gives a $91$--$97\%$ band; the rates are
-diagnostics, not forecasts). The failures concentrate in pathways where capability
-\emph{exits enforceable control}: foreign actors remain outside the regime, open or
-leaked capability becomes locally runnable, and governance updates lag new
-capability---not domestic non-compliance. A knockout decomposition then quantifies
-this, attributing $68\%$ of the reducible domestic-stack failure to coverage
-(free-riding) and $30\%$ to the enforcement gap (Shapley shares, reproducible from one
-command). Because coverage
-gates the reward, we stress this claim structurally rather than assume it: a
-coverage/stringency substitutability sweep shows coverage stays binding wherever the
-two are complements (which the un-closeable fronts are), a factor-routing shuffle
-shows the tornado's coverage dominance is $94\%$ structural rather than definitional,
-and open weights still pierce a perfect regime even when credited with their
-scrutiny benefits. Finally, we couple the model so that factors drive other factors
-and named actors react to one another. Catastrophe now emerges from good-faith behavior alone: in a scenario
-where every actor follows its stated public mandate and private incentive,
-coordination still collapses. Throughout, each decision follows from one
-per-agent reward function, realized both analytically and as a reinforcement-learning
-policy over LLM-generated actions scored by a separate LLM judge. The conclusion is
-structural: the binding constraint is \emph{enforceable reach}---whether policy can
-actually touch the actors and capabilities that drive risk---and in the tested regimes
-its largest missing component is coverage.
+Frontier-AI governance proposals increasingly rely on measures such as capability
+evaluations, licensing, compute reporting, model-release controls, incident reporting,
+audits, liability, and international coordination. Yet these measures are hard to
+compare: they target different actors, capabilities, and catastrophe pathways. We
+introduce \sysname{} (\sysfull), a diagnostic framework for identifying which pathway
+remains open when existing governance measures are deployed in a multi-actor AI
+ecosystem. Our first contribution is a governance-measure dataset ($26$ measures
+spanning $12$ categories) that normalizes existing measures by category, target actor,
+catastrophe family, intended pathway, verification mechanism, enforcement mechanism,
+binding level, and model-variable mapping. Our second is a pathway-based stress test
+that asks whether each measure closes the pathway it intends to, or instead fails
+through incomplete coverage, weak enforcement, capability leakage, open-weight
+proliferation, governance lag, or rivalry acceleration. We consider four catastrophe
+families from prior AI-risk work: misuse, loss of control, systemic destabilization,
+and geopolitical conflict. Across stress-test regimes, failures concentrate less in
+the nominal stringency of measures applied to covered actors than in whether those
+measures have enforceable \emph{reach} over the actors and capabilities that drive
+risk: a domestic bundle of strong measures remains vulnerable when foreign actors,
+downstream users, open-weight releases, or fast-moving capabilities stay outside
+enforceable control. Pathway knockouts identify coverage/free-riding ($68\%$) and
+enforcement gaps ($30\%$) as the largest residual failure modes in the tested
+configuration, while dynamic tests show open-weight proliferation and governance lag
+can reopen risk even when static rules are strong. We do not present \sysname{} as a
+forecast or a policy oracle; we validate it as a diagnostic through robustness and
+ablation tests, mechanism rationales for the policy-to-pathway mappings, and
+historical analogues, releasing the dataset, simulator, and an annotation codebook.
+Given a set of real governance measures, \sysname{} identifies which pathway fails,
+which actor link is missing, and which verification or enforcement link must be
+strengthened.
 \end{abstract}
 
 % \begin{links}
@@ -120,42 +115,37 @@ do to keep it within reach.
 We introduce \sysname{} (\sysfull), an agent-based framework for evaluating
 AI-governance regimes, and make four contributions.
 
-\textbf{(1) A four-front stress test with a falsifiability boundary.} We model
-$M$ developer agents (labs or nation-states) that race to build capability under a
-governance regime. A regime acts through four fronts: incentive, detection,
-coverage, and capability. The model is built so that a universal, fully verified
-regime drives catastrophe to near zero, while no governance reaches $100\%$.
-Because the model can succeed, a failure under realistic policy is meaningful
-rather than rigged. Our headline result is that a full domestic stack of six strong
-interventions still fails $\approx95\%$ of the time, and a knockout decomposition
-attributes $68\%$ of the reducible failure to coverage (free-riding) and $30\%$ to the
-enforcement gap. The binding constraint is \emph{enforceable reach}, whose largest
-missing component is coverage---not stringency for the actors already inside.
+\textbf{(1) A governance-measure dataset.} We collect existing frontier-AI
+governance measures from public frameworks, policy trackers, safety standards, and
+frontier-model governance proposals, and normalize each ($26$ measures, all $12$
+taxonomy categories) by category, target actor, binding level, verification mechanism,
+enforcement mechanism, catastrophe family, intended pathway, and implementation scope.
+This addresses a data-modeling gap: policy sources list measures but rarely specify
+\emph{which catastrophe pathway each measure is meant to close}.
 
-\textbf{(2) A hundred-factor stress surface.} Real catastrophic risk involves far
-more than four governance fronts. We operationalize 100 exogenous factors across
-seven domains (capability, substrate, economic, governance, geopolitics, society,
-and shocks), each perturbing the model through a signed coefficient. A one-factor
-sensitivity analysis against the best achievable regime shows that the most
-damaging factors are uniformly coverage-eroding, and that open-weight proliferation
-alone breaks even the perfect regime.
+\textbf{(2) A pathway taxonomy.} We link measures to four catastrophe families
+(misuse, loss of control, systemic destabilization, geopolitical conflict) through six
+recurring failure pathways: foreign free-riding, enforcement gap, capability leakage,
+open-weight proliferation, governance lag, and rivalry acceleration. This lets us ask
+not only whether a bundle is strong but which pathway remains open.
 
-\textbf{(3) A coupled causal network.} The first two models are mean-field: agents
-decide independently and factors are static. We add the missing coupling, with
-factor-to-factor edges (including feedback loops) and actor-to-actor reactions, so
-that catastrophe emerges from chains and loops rather than a single input. A worked
-scenario, grounded in a roster of real named actors, then shows coordination
-collapsing even though no actor defects. The structural ingredients are sufficient
-on their own: good-faith local optimization, feedback loops, and one un-closeable
-front.
+\textbf{(3) \sysname{}, a multi-actor diagnostic stress test.} \sysname{} models
+frontier labs, regulators, compute providers, model hubs, states, safety evaluators,
+open-source actors, and downstream deployers as actors connected by implementation and
+enforcement links. A measure succeeds only if the required actors are covered, the
+relevant capability stays in reach, violations are detectable, and enforcement can
+change incentives. The model is built so a universal, fully verified regime drives
+catastrophe to near zero and no governance reaches $100\%$, so a realistic-policy
+failure is a measured diagnosis, not a rigged one.
 
-\textbf{(4) A reward-grounded, learnable instantiation.} Every decision in
-\sysname{} follows from one per-agent reward function (Eq.~\ref{eq:reward}). We
-realize it two ways: a logit best response, and a reinforcement-learning policy
-over actions generated by one LLM and scored by a separate LLM judge, with a
-consistency check as a verifiable reward. We further show that the shared
-catastrophe makes cooperation rational only where an agent is pivotal. Below full
-coverage that condition fails, and willing, frightened agents still race.
+\textbf{(4) Validation as a diagnostic, not a forecaster.} We validate with pathway
+knockouts and leave-one-out ablations (a knockout attributes $68\%$ of the reducible
+domestic-stack failure to coverage/free-riding and $30\%$ to the enforcement gap),
+sensitivity over coverage, enforcement, leakage, governance lag, and terminal-hazard
+assumptions, mechanism rationales and an independent validator for the
+policy-to-pathway mappings, and historical analogues. The output is a failure
+\emph{diagnosis}---which pathway failed, which actor link was missing, which measure
+did not reach its target---not a claim that a given policy prevents catastrophe.
 
 Together these models yield twelve scenarios in which AI governance fails and
 catastrophe follows, ranging from single interventions and a full domestic stack to
@@ -256,6 +246,23 @@ is coverage in a way that could have come out otherwise. We claim the tool and t
 isolation method, not the discovery that coverage matters.
 
 \section{Method}
+
+\subsection{The governance-measure dataset}\label{sec:dataset}
+Governance measures are scattered, heterogeneous, and rarely labeled by the pathway
+they target, which is why they are hard to compare. We collect existing frontier-AI
+measures from public governance frameworks, safety standards, and frontier-model
+governance proposals, and normalize each into a common schema: measure category
+(one of twelve---capability evaluation, licensing/certification, monitoring/auditing,
+incident reporting, compute governance, release/access control, model-weight security,
+containment/tool-use, international coordination, liability/penalties, transparency/
+documentation, resilience/fallback), target actor, binding level
+(voluntary/standard/regulation/treaty), verification mechanism, enforcement mechanism,
+catastrophe family, \emph{intended pathway}, implementation scope, and the
+\sysname{} variable it maps to. The current release has $26$ measures covering all
+twelve categories (\texttt{governance\_measures.json}); the load-bearing labels are
+the intended-pathway and variable mappings, which a released codebook is built to
+double-code. This is the data-modeling contribution: it turns a list of measures into
+a structure that can be stress-tested for \emph{which pathway each measure closes}.
 
 \subsection{Problem formulation}
 We model AI governance as a finite-horizon stochastic game
@@ -817,46 +824,47 @@ $0.19\!\to\!0.02$ only at full coverage and is flat below it---cooperation fails
 futility, not missing fear. A turn-one worked example---every actor sincere, yet
 collapse from the first move---is in App.~\ref{app:worked}.
 
-\subsection{Can communication and policy repair close a pathway?}\label{sec:repair}
-The base model's deliberation is non-binding---actors endorse safety, then
-best-respond. We make it substantive: for each active pathway an actor LLM proposes a
-concrete repair policy and a \emph{separate policy-validator LLM} scores whether it
-closes the pathway (closure, coverage, enforceability, technical adequacy, timeliness,
-evasion risk); only a policy that passes the gate alters the regime, and we re-run
-(\texttt{policy\_repair.py}). Table~\ref{tab:repair} compares no communication,
-communication only, and validated repair. Two findings. \emph{Communication alone
-never moves the rate}---voluntary commitments are non-binding. \emph{Validated repair
-closes a pathway only when an enforceable, verified policy passes the validator}: a
-verified international treaty closes foreign free-riding ($0.95\!\to\!0.30$) and a
-reciprocal verified pause closes rivalry ($0.97\!\to\!0.71$), both passing; but the
-validator rejects the open-weight repair (non-revocable; closure $0.20$), the
-governance-lag repair (optional adoption), and the leakage repair (high evasion), so
-they leave the rate near baseline even though, \emph{if} they held, the simulation
-would improve. Communication is constructive exactly where it can produce binding,
-verifiable coverage---and only there.
+\subsection{Pathway failure diagnosis over existing measures}\label{sec:diagnosis}
+Given a governance bundle drawn from the measure dataset (\S\ref{sec:dataset}),
+\sysname{} returns a \emph{failure diagnosis} rather than a policy recommendation: for
+each measure, whether the pathway it intends to close actually closes, or which
+actor/enforcement link remains missing. Table~\ref{tab:diagnosis} gives representative
+measures, the pathway each targets, the actors it requires, and the diagnosis when it
+leaks. The recurring pattern is that a measure can look strong in isolation yet fail
+in the multi-actor setting because one required actor link is absent: capability evals
+and licensing reduce risk only for actors inside the regime; compute and release
+controls reduce leakage only when they bind infrastructure and distribution channels;
+incident reporting reduces governance lag only with escalation authority. Non-binding
+measures (voluntary commitments) are modeled as low-enforcement, so detection stays
+near zero and the pathway stays open. The dominant diagnosis in the domestic-stack
+condition is therefore not domestic non-compliance but missing enforceable reach. An
+LLM-mediated deliberation variant---actors propose measures and a \emph{separate}
+validator scores pathway closure---is illustrative of how a measure is judged to close
+a pathway only when it is binding and verifiable; it is deferred to
+App.~\ref{app:repair}.
 
 \begin{table}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}l c c c c@{}}
+\begin{tabular}{@{}p{2.0cm} p{1.7cm} p{1.5cm} p{1.8cm}@{}}
 \toprule
-Pathway & comm.\ & repair if & validator & validated \\
- & only & applied & gate & outcome \\
+Measure & Intended closure & Required actors & Diagnosis if it leaks \\
 \midrule
-Foreign free-riding & $0.95$ & $0.30$ & \textbf{pass} & $\mathbf{0.30}$ \\
-Rivalry acceleration & $0.97$ & $0.71$ & \textbf{pass} & $\mathbf{0.71}$ \\
-Governance lag & $0.96$ & $0.90$ & fail & $0.96$ \\
-Capability leakage & $0.95$ & $0.94$ & fail & $0.95$ \\
-Open-weight prolif.\ & $0.99$ & $0.94$ & fail & $0.99$ \\
+Dangerous-capability evals & enforcement gap, lag & lab, evaluator, regulator & stale evals; self-report; no foreign coverage \\
+Compute-provider certification & coverage, enforcement & compute provider, lab, regulator & unmanaged / foreign compute out of reach \\
+Frontier-weight containment & open proliferation & lab, model hub, cloud & leaked / distilled / local copies defeat revocation \\
+Incident reporting & governance lag & lab, regulator, safety institute & late report; no escalation authority \\
+Intl.\ verified agreement & free-riding, rivalry & states, labs, compute providers & non-participants keep scaling; weak verification \\
+Liability / penalties & enforcement gap & regulator, courts, covered labs & judgment-proof; does not bind uncovered \\
+Human fallback / resilience & systemic & deployers, regulators, infra & fallback not maintained; dependence \(>\) audits \\
 \bottomrule
 \end{tabular}
-\caption{Deliberative policy repair (\texttt{policy\_repair.py}). Communication-only
-is non-binding and never moves the rate; ``repair if applied'' is the simulated
-catastrophe were the policy to hold; the validator gate (a separate LLM scoring
-closure/coverage/enforceability/timeliness/evasion) decides whether it does. Validated
-repair closes the two pathways where a verified, enforceable policy is reachable, and
-fails where the proposal is evadable, optional, or targets non-revocable capability.}
-\label{tab:repair}
+\caption{Failure-diagnosis schema over existing governance measures (from the
+dataset, \S\ref{sec:dataset}). For each measure \sysname{} reports the pathway it is
+meant to close, the actor links it requires, and---if a required link is absent---the
+diagnosis of how it leaks in a multi-actor setting. The output is a diagnosis, not a
+recommendation that the measure will prevent catastrophe.}
+\label{tab:diagnosis}
 \end{table}
 
 \subsection{Validation}\label{sec:validation}
@@ -868,7 +876,7 @@ residual-$\approx0$ check (\S\ref{sec:robustness}, App.~\ref{app:knockout},
 \ref{app:structrobust})---designed so the coverage claim could have failed.
 \textbf{(2)~Policy-to-pathway mapping:} each pathway carries a mechanism rationale
 (Table~\ref{tab:pathwaymap}) and is gated by an \emph{independent} validator LLM
-(\S\ref{sec:repair}), separate from the actor model, so a policy counts only if it
+(App.~\ref{app:repair}), separate from the actor model, so a policy counts only if it
 passes closure/coverage/enforceability checks. \textbf{(3)~Real-world plausibility:}
 the pathways reproduce documented governance-failure modes in adjacent domains
 (App.~\ref{app:analogues}, Table~\ref{tab:analogues})---export controls, biosecurity
@@ -1208,6 +1216,21 @@ Platform content governance & moderation lag, open re-hosting, weak enforcement 
 domain, supporting real-world plausibility (a conceptual analogy, not a calibration).}
 \label{tab:analogues}
 \end{table}
+
+\section{LLM-Mediated Deliberation (Illustrative)}\label{app:repair}
+An optional variant makes deliberation substantive: for each pathway an actor LLM
+proposes a repair measure and a \emph{separate} validator LLM scores whether it closes
+the pathway (closure, coverage, enforceability, technical adequacy, timeliness,
+evasion); only a measure passing the gate alters the regime, and we re-run
+(\texttt{policy\_repair.py}). It illustrates the diagnostic logic of \S\ref{sec:diagnosis}:
+communication-only never moves the rate (non-binding), and a measure reduces
+catastrophe only when a binding, verifiable policy passes the validator---a verified
+international treaty closes foreign free-riding ($0.95\!\to\!0.30$) and a reciprocal
+verified pause closes rivalry ($0.97\!\to\!0.71$), while open-weight (non-revocable),
+governance-lag (optional adoption), and leakage (evadable) proposals are rejected.
+We flag this as illustrative, not a policy recommendation: the verdicts come from a
+single LLM pair and stand only as a demonstration of the mechanism (binding $+$
+verifiable closes a pathway; evadable/optional/non-revocable does not).
 
 \section{Extended Roster: Insurer, Evaluator, Haven}\label{app:newactors}
 Three further actors, each addressing a distinct objection, implemented as
