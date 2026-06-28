@@ -817,6 +817,68 @@ $0.19\!\to\!0.02$ only at full coverage and is flat below it---cooperation fails
 futility, not missing fear. A turn-one worked example---every actor sincere, yet
 collapse from the first move---is in App.~\ref{app:worked}.
 
+\subsection{Can communication and policy repair close a pathway?}\label{sec:repair}
+The base model's deliberation is non-binding---actors endorse safety, then
+best-respond. We make it substantive: for each active pathway an actor LLM proposes a
+concrete repair policy and a \emph{separate policy-validator LLM} scores whether it
+closes the pathway (closure, coverage, enforceability, technical adequacy, timeliness,
+evasion risk); only a policy that passes the gate alters the regime, and we re-run
+(\texttt{policy\_repair.py}). Table~\ref{tab:repair} compares no communication,
+communication only, and validated repair. Two findings. \emph{Communication alone
+never moves the rate}---voluntary commitments are non-binding. \emph{Validated repair
+closes a pathway only when an enforceable, verified policy passes the validator}: a
+verified international treaty closes foreign free-riding ($0.95\!\to\!0.30$) and a
+reciprocal verified pause closes rivalry ($0.97\!\to\!0.71$), both passing; but the
+validator rejects the open-weight repair (non-revocable; closure $0.20$), the
+governance-lag repair (optional adoption), and the leakage repair (high evasion), so
+they leave the rate near baseline even though, \emph{if} they held, the simulation
+would improve. Communication is constructive exactly where it can produce binding,
+verifiable coverage---and only there.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Pathway & comm.\ & repair if & validator & validated \\
+ & only & applied & gate & outcome \\
+\midrule
+Foreign free-riding & $0.95$ & $0.30$ & \textbf{pass} & $\mathbf{0.30}$ \\
+Rivalry acceleration & $0.97$ & $0.71$ & \textbf{pass} & $\mathbf{0.71}$ \\
+Governance lag & $0.96$ & $0.90$ & fail & $0.96$ \\
+Capability leakage & $0.95$ & $0.94$ & fail & $0.95$ \\
+Open-weight prolif.\ & $0.99$ & $0.94$ & fail & $0.99$ \\
+\bottomrule
+\end{tabular}
+\caption{Deliberative policy repair (\texttt{policy\_repair.py}). Communication-only
+is non-binding and never moves the rate; ``repair if applied'' is the simulated
+catastrophe were the policy to hold; the validator gate (a separate LLM scoring
+closure/coverage/enforceability/timeliness/evasion) decides whether it does. Validated
+repair closes the two pathways where a verified, enforceable policy is reachable, and
+fails where the proposal is evadable, optional, or targets non-revocable capability.}
+\label{tab:repair}
+\end{table}
+
+\subsection{Validation}\label{sec:validation}
+We validate the framework as a \emph{diagnostic}, not a forecaster, at three levels we
+can execute and a fourth we provide a protocol for. \textbf{(1)~Model robustness:} the
+pathway \emph{rankings} survive the substitutability sweep, the routing-shuffle null,
+the hazard-scale and wide-prior sweeps, the leakage calibration, and the knockout
+residual-$\approx0$ check (\S\ref{sec:robustness}, App.~\ref{app:knockout},
+\ref{app:structrobust})---designed so the coverage claim could have failed.
+\textbf{(2)~Policy-to-pathway mapping:} each pathway carries a mechanism rationale
+(Table~\ref{tab:pathwaymap}) and is gated by an \emph{independent} validator LLM
+(\S\ref{sec:repair}), separate from the actor model, so a policy counts only if it
+passes closure/coverage/enforceability checks. \textbf{(3)~Real-world plausibility:}
+the pathways reproduce documented governance-failure modes in adjacent domains
+(App.~\ref{app:analogues}, Table~\ref{tab:analogues})---export controls, biosecurity
+screening, vulnerability disclosure, nuclear nonproliferation. \textbf{(4)~Dataset and
+expert validation (protocol).} We do \emph{not} claim a human study here; we release
+the simulator, factor catalog, actor roster, policy library, and an annotation
+codebook so the policy entries can be double-coded (inter-annotator agreement), the
+mappings expert-audited, and the tool's usefulness practitioner-tested---the validation
+this design invites and which its reproducibility makes possible.
+
 \subsection{The failure-scenario catalog}
 Across all six frameworks the same variable decides the outcome. The full
 twelve-scenario catalog---intervention analysis, the 100-factor surface, LLM
@@ -1121,6 +1183,31 @@ $U[3,8]$, race intensity $U[1.8,2.6]$, hazard scale $U[0.12,0.20]$; $200$ draws)
 domestic stack fails in $91$--$97\%$ of trajectories (median $95\%$) and the
 international bundle in $7$--$44\%$ (median $30\%$). The point estimates are not
 forecasts; the regime ordering is what survives the prior.
+
+\section{Historical Analogues}\label{app:analogues}
+The pathways are not bespoke to AI: each reproduces a governance-failure mode that
+historians and policy analysts already recognize in an adjacent domain
+(Table~\ref{tab:analogues}). This is a plausibility check---the model identifies the
+same kind of failure experts name---not a fitted result.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.6cm} p{2.4cm} p{2.4cm}@{}}
+\toprule
+Domain & Recognized failure & \sysname{} pathway \\
+\midrule
+Chip export controls & smuggling, third-country routing, indigenous fabs & foreign free-riding + leakage \\
+Biosecurity / DNA-synthesis screening & unscreened providers, access outside the regime & coverage gap + enforcement gap \\
+Cyber vulnerability disclosure & patch lag, exploit diffusion before fixes & governance lag + leakage \\
+Nuclear nonproliferation & holdouts, unverified states, dual-use spread & free-riding + verification (enforcement) gap \\
+Platform content governance & moderation lag, open re-hosting, weak enforcement & governance lag + open proliferation \\
+\bottomrule
+\end{tabular}
+\caption{Each pathway maps onto a documented governance-failure mode in an adjacent
+domain, supporting real-world plausibility (a conceptual analogy, not a calibration).}
+\label{tab:analogues}
+\end{table}
 
 \section{Extended Roster: Insurer, Evaluator, Haven}\label{app:newactors}
 Three further actors, each addressing a distinct objection, implemented as
