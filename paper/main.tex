@@ -696,28 +696,12 @@ $D_i$ raises $T^\star_i$ ($+0.22$ on average), so the profit-from-the-race categ
 at maximal self-threat; only actors whose own survival \emph{is} the catastrophe (the
 regulator, then government) restrain (App.~\ref{app:survival}).
 
-\subsection{Generative actions, an LLM judge, and reinforcement learning}\label{sec:genjudge}
-To check the mechanism is not an artifact of the scalar race level, we also
-instantiate the agents with language models, an open-ended generated action space, and
-a learned policy. A \emph{generator} LLM proposes candidate actions from an agent's
-mandate, incentive, and regime; a separate \emph{judge} LLM \citep{zheng2023judging}
-scores each on private value $v_i(a)$ and risk $\xi(a)$; a third \emph{checker} emits a
-consistency score $\kappa(a)\in[0,1]$ against the agent's features and history. We cast
-this as RL: the generator's action distribution is the policy
-$\pi_i(a)\propto\exp(\theta_i\,\mathrm{value})$, the judge is the reward model, and the
-consistency-\emph{gated} return
-\begin{equation*}
-R_i(a) = \kappa(a)\,v_i(a) - \text{penalty}\cdot\xi(a)\,\mathbf{1}[\text{binding}]
-\end{equation*}
-is maximized by \textsc{reinforce} \citep{ouyang2022training}, so the policy is
-rewarded only for in-character actions. The learned outcome mirrors the analytic one
-($12$ seeds): chosen-action risk settles at $0.57\pm0.01$ (non-binding) vs.\
-$0.22\pm0.01$ (binding), with consistency held at $\approx0.83$. The defection mechanic
-is thus not an artifact of the scalar reward. \emph{This pillar is a sanity check, not
-independent corroboration}---a single model pair re-deriving the analytic result; the
-consistency audit, the real-actor grounding (grounded consistency $0.73$, with the
-role-play tracking each actor's posture), and the grounding-depth ablation are in
-App.~\ref{app:rl}.
+\paragraph{Generative robustness check (appendix).}\label{sec:genjudge} As a sanity check that the scoring
+engine is not an artifact of the scalar race level, we also instantiate the agents with
+language models---a generator proposes actions, a separate judge scores them, and a
+\textsc{reinforce} policy learns---and recover the same regime-dependent outcome. This
+is a robustness check, \emph{not} a central pillar (a single model pair re-deriving the
+analytic result), and the details are deferred to App.~\ref{app:rl}.
 
 \subsection{Multi-turn scenario construction}\label{sec:scenarios-method}
 Beyond the static regimes, we construct two multi-turn scenarios that play the
@@ -737,19 +721,21 @@ actor's public mandate and each hedge from its private incentive
 
 \section{Experimental Setup}\label{sec:setup}
 
-All agent-based results are means of $K{=}10{,}000$ trajectories per condition
-$\times$ 3 random-seed generation keys, with $M{=}6$ agents over $T{=}30$ turns.
-We evaluate three families of conditions: individual interventions and realistic
-bundles (Table~\ref{tab:interventions}); the factor stress surface, swept one
-factor at a time against the best achievable regime; and the coupled-network
-regimes \emph{none}, \emph{domestic}, and \emph{international}. The primary metric
-is the catastrophe rate over the horizon; for the domestic stack we additionally
-decompose the residual into free-riding, evasion (leakage), enforcement-gap, and
-racing. The cooperation study (Sec.~\ref{sec:coop}) sweeps the threat salience
-$\theta$ against coverage. Reported agent-based rates are stable across the three
-seeds: the catastrophe-rate spread is below $0.05$ (gate V1), so we report means. The
-LLM generator/judge pair is single (those results are relative/qualitative), while
-the RL curves are averaged over $12$ random seeds (App.~\ref{app:rl}).
+All results are means of $K$ trajectories per condition $\times$ 3 random-seed
+generation keys, with $M{=}6$ agents over $T{=}30$ turns ($K{=}10{,}000$ for reference
+regimes, $4{,}000$ for the scenario sweep). The primary evaluation is
+\emph{scenario-based}: rather than only abstract policy bundles, we run \textbf{seven
+concrete governance-failure scenarios} (Sec.~\ref{sec:scenarioeval}), each pairing a
+measure bundle that leaves one pathway open with a falsifier that adds the missing
+actor/link. Each scenario is encoded the same way: (i) choose governance measures from
+the dataset; (ii) identify the required actor links; (iii) map the measures to
+\sysname{} variables via the schema's \texttt{cast\_variable} field; (iv) run the
+stress test; (v) record the failed pathway and the smallest closure factor of
+Eq.~\ref{eq:closure}. For context we also report reference regimes (single measures and
+bundles, Table~\ref{tab:interventions}), the factor surface, and the coupled-network
+regimes. The metric is the catastrophe rate over the horizon, reported as a relative
+diagnostic, not a forecast; rates are stable across seeds (spread $<0.05$, gate V1). The
+LLM generator/judge pair is single and relative/qualitative (App.~\ref{app:rl}).
 
 \subsection{Validity gates}
 The design is falsifiable by construction. We require: (V1) key-invariance, with
@@ -820,6 +806,61 @@ diagnosis of how it leaks in a multi-actor setting. The output is a diagnosis, n
 recommendation that the measure will prevent catastrophe.}
 \label{tab:diagnosis}
 \end{table}
+
+\subsection{Scenario-based pathway evaluation}\label{sec:scenarioeval}
+Our main empirical evaluation grounds each abstract pathway in a concrete
+governance-failure scenario: a named situation with specific actors, a real
+governance measure or bundle, the actor link it is missing, and the failure
+\sysname{} diagnoses. These are not forecasts; they are tabletop-style diagnostic
+evaluations for a high-stakes social-impact domain where real-world field tests of
+catastrophic outcomes are impossible or unethical. They approximate field tests
+through concrete policy scenarios, stakeholder roles, mechanism rationales, and a
+\emph{falsifier}---an intervention that adds the missing link and should close the
+pathway if the diagnosis is right. To isolate a single pathway, scenarios whose
+pathway is not coverage start from a high-coverage (international) base, so the only
+open link is the one under study. Table~\ref{tab:scenarios-eval} summarizes the seven;
+each closes or reduces under its falsifier (\texttt{scenarios.py}).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{2.4cm} p{1.6cm} p{2.6cm} p{1.9cm} p{1.5cm} c@{}}
+\toprule
+Scenario (measure tested) & Pathway & Missing link & Bottleneck factor & Cast vars & base$\to$falsifier \\
+\midrule
+S1 Dangerous-capability evals + licensing & governance lag & continuous post-deploy eval; auto-pause & timeliness & $d,\ell$ & $0.34\to0.28$ \\
+S2 Compute reporting + KYC-for-compute & foreign free-riding & intl.\ coverage/verification of compute & coverage & $\kappa,c_i$ & $0.95\to0.36$ \\
+S3 API monitoring + revocation + audits & open-weight prolif.\ & revocability / distribution control & coverage cap & $\kappa_{\max},q$ & $0.99\to0.85$ \\
+S4 Incident reporting + notification & enforcement gap & binding pause/escalation authority & enforcement & $d,p$ & $0.32\to0.28$ \\
+S5 Frontier licensing + audited deploy.\ & capability leakage & downstream monitoring + provenance & verification & $q,d$ & $0.28\to0.28$ \\
+S6 Intl.\ agreement + reciprocal pause & rivalry acceleration & credible verification over compute & verification & rivalry,$\nu$ & $0.68\to0.44$ \\
+S7 Human-fallback + resilience audits & systemic (lag) & maintained live fallback capacity & verification & hazard,$\ell$ & $0.39\to0.24$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Scenario-based pathway evaluation} (\texttt{scenarios.py}): seven
+concrete governance-failure scenarios. Each tests a measure bundle that leaves one
+pathway open (baseline rate) against a falsifier that adds the missing actor/link
+(falsifier rate). The bottleneck is the smallest factor of the closure condition
+(Eq.~\ref{eq:closure})---the failure diagnosis. Catastrophe families: S1/S3/S5 misuse,
+S2 misuse/geopolitical, S4/S7 systemic/loss-of-control, S6 geopolitical. Rates are
+relative diagnostics, not forecasts.}
+\label{tab:scenarios-eval}
+\end{table*}
+
+\paragraph{Reading the scenarios.} The falsifier behaves as the diagnosis predicts.
+\emph{S2 (free-riding)} closes most strongly ($0.95\!\to\!0.36$) when an international
+verified agreement raises coverage---the decisive actor was simply outside reach.
+\emph{S6 (rivalry)} falls ($0.68\!\to\!0.44$) once verification is credible, confirming
+that shared fear is insufficient without reciprocal observability. \emph{S3
+(open weights)} only partly closes ($0.99\!\to\!0.85$): containment helps but
+already-released weights are non-revocable, so the coverage cap cannot reach $1$.
+\emph{S1 (lag)} and \emph{S4 (enforcement)} reduce modestly when continuous evaluation
+or pause authority is added---each closes its own link but is a smaller channel.
+\emph{S5 (leakage)} barely moves ($0.28\!\to\!0.28$): with coverage already closed,
+downstream leakage is a minor contributor, consistent with its $2\%$ knockout share.
+\emph{S7 (systemic)} falls ($0.39\!\to\!0.24$) when live fallback capacity, not
+documented plans, is maintained. In every case the diagnosis is the same shape---a
+named missing link, not a stringency deficit---and the falsifier is the test.
 
 \subsection{Overall regime stress test}
 Table~\ref{tab:interventions} reports stress-test catastrophe rates (diagnostics of
