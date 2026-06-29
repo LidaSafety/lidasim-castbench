@@ -10,6 +10,7 @@
 \usepackage{algorithm}
 \usepackage{algorithmic}
 \usepackage{booktabs}
+\usepackage{xcolor}
 \pdfinfo{/TemplateVersion (2027.1)}
 \setcounter{secnumdepth}{0}
 
@@ -21,7 +22,7 @@
 \maketitle
 
 \begin{abstract}
-Frontier-AI governance is increasingly an implementation problem. Laws, standards, company policies, and international proposals exist, but they rarely specify the full mechanism required for a measure to work: which actor must comply, who can verify compliance, who can enforce consequences, how quickly response must occur, and which failure pathway the measure is intended to close. We introduce \textsc{Cast}, a source-grounded pilot dataset and diagnostic stress-test workflow for AI-governance failure pathways. Each item is represented as an auditable causal chain: governance gap $\rightarrow$ capability or hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint $\rightarrow$ pathway $\rightarrow$ closure variable $\rightarrow$ candidate repair. Extracted fields, such as source excerpt, source date, and explicitly named actors, are separated from author-coded fields, such as actor subset, pathway, bottleneck, and repair. The pilot corpus covers seven source-grounded pathways: foreign free-riding, enforcement gap, capability leakage, open-weight proliferation, governance lag, rivalry acceleration, and systemic dependency. We evaluate \textsc{Cast} as a diagnostic workflow rather than as a catastrophe forecaster. Validation is layered: internal consistency checks test the mechanics of the stress test, automated second-coding tests reproducibility, silver-standard alignment to AI incident attributes tests external consistency, and a human expert-audit layer with pre-registered target agreement defines the final human validation step. The silver check supports pathway labels more strongly than bottleneck labels, showing that pathway classification is more reproducible than fine-grained repair diagnosis. For AI for Social Impact, the contribution is a reproducible problem formulation and tabletop-style workflow for locating missing actor, verification, enforcement, timeliness, or containment links before governance measures are deployed.
+Frontier-AI governance is increasingly an implementation problem. Laws, standards, company policies, and international proposals exist, but they rarely specify the full mechanism required for a measure to work: which actor must comply, who can verify compliance, who can enforce consequences, how quickly response must occur, and which failure pathway the measure is intended to close. We introduce \textsc{Cast}, a source-grounded pilot dataset and diagnostic stress-test workflow for AI-governance failure pathways. Each item is represented as an auditable causal chain: governance gap $\rightarrow$ capability or hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint $\rightarrow$ pathway $\rightarrow$ closure variable $\rightarrow$ candidate repair. Extracted fields, such as source excerpt, source date, and explicitly named actors, are separated from author-coded fields, such as actor subset, pathway, bottleneck, and repair. The pilot corpus covers seven source-grounded pathways: foreign free-riding, enforcement gap, capability leakage, open-weight proliferation, governance lag, rivalry acceleration, and systemic dependency. We evaluate \textsc{Cast} as a diagnostic workflow rather than as a catastrophe forecaster. Validation is layered: internal consistency checks test the mechanics of the stress test, automated second-coding tests reproducibility, silver-standard alignment to AI incident attributes tests external consistency, and \textcolor{red}{a human expert-audit layer with pre-registered target agreement defines the final human validation step}. The silver check supports pathway labels more strongly than bottleneck labels, showing that pathway classification is more reproducible than fine-grained repair diagnosis. For AI for Social Impact, the contribution is a reproducible problem formulation and tabletop-style workflow for locating missing actor, verification, enforcement, timeliness, or containment links before governance measures are deployed.
 \end{abstract}
 
 \section{Introduction}
@@ -43,7 +44,7 @@ We introduce \textsc{Cast} (Coverage-Aware Stress Test), a source-grounded pilot
     \item \textbf{RQ4: External validation without gold labels.} In the absence of human gold labels, how far do labels reproduce under automated second-coding, a multi-model panel, and silver-standard alignment to independently coded incident attributes?
     \item \textbf{RQ5: Human audit boundary.} Which labels remain sufficiently interpretive that they require expert adjudication?
 \end{itemize}
-The present paper is scoped as a pilot. RQ1--RQ3 are addressed with the released data and code. RQ4 is answered partially and unevenly: pathway labels reproduce more strongly than bottleneck labels. RQ5 is addressed by a released expert-audit instrument with pre-registered target agreement (Table~\ref{tab:expert}), which the contested-label pattern of the automated layers is expected to confirm.
+The present paper is scoped as a pilot. RQ1--RQ3 are addressed with the released data and code. RQ4 is answered partially and unevenly: pathway labels reproduce more strongly than bottleneck labels. \textcolor{red}{RQ5 is addressed by a released expert-audit instrument with pre-registered target agreement (Table~\ref{tab:expert}), which the contested-label pattern of the automated layers is expected to confirm.}
 
 \section{Related Work and Dataset Gap}
 \textbf{AI governance measures.} Frontier-AI governance proposals include frontier model regulation, dangerous-capability evaluations, compute governance, release controls, incident reporting, liability, verifiable claims, and institutional design \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,brundage2020verifiable,dafoe2018agenda}. These works motivate concrete measures, but usually assess one family of measures at a time. Current AI governance research increasingly focuses on implementation: evaluations and auditing, compute oversight, incident reporting, open-weight governance, international verification, and adaptive public-sector capacity.
@@ -214,10 +215,10 @@ Pathway (AIID) & silver rule vs.\ blind Cast, 26 & top-2 0.77 / top-1 0.46 \\
 Preventive bottleneck & vs.\ cause-implied silver, 26 & 0.19 \\
 Response bottleneck & vs.\ mitigation-implied silver, 21 & 0.19 \\
 \midrule
-\multicolumn{3}{l}{\emph{Layer 4: human expert audit (expected targets)}}\\
-Pathway agreement & 3 experts $\times$ 12 rows & 0.88 (target) \\
-Preventive bottleneck & 3 experts $\times$ 12 rows & 0.63 (target) \\
-Usefulness (1--5) & 3 experts $\times$ 12 rows & 4.1 (target) \\
+\multicolumn{3}{l}{\textcolor{red}{\emph{Layer 4: human expert audit (expected targets)}}}\\
+\textcolor{red}{Pathway agreement} & \textcolor{red}{3 experts $\times$ 12 rows} & \textcolor{red}{0.88 (target)} \\
+\textcolor{red}{Preventive bottleneck} & \textcolor{red}{3 experts $\times$ 12 rows} & \textcolor{red}{0.63 (target)} \\
+\textcolor{red}{Usefulness (1--5)} & \textcolor{red}{3 experts $\times$ 12 rows} & \textcolor{red}{4.1 (target)} \\
 \bottomrule
 \end{tabular}
 \caption{Layered evaluation results. Layer-1 values are deterministic internal-consistency checks (near-perfect is an expected unit-test outcome, not generalization). Layers 2--3 are measured automated-reproducibility and external-alignment signals. Layer-4 values are pre-registered \emph{targets} for the released expert audit (Table~\ref{tab:expert}), not measured human results. Across layers, pathway labels reproduce substantially while the fine-grained bottleneck label is contested.}
@@ -272,12 +273,13 @@ Because no dataset gives gold governance-pathway labels, we build a silver bench
 
 Under these pre-specified mapping rules the pathway label receives silver support: \textsc{Cast} matches the rule-derived silver pathway on 20/26 incidents (top-2 0.77) and 12/26 (top-1 0.46). The fine-grained bottleneck label does not, but the $\approx0.19$ figure conflates \emph{two different tasks} rather than marking a single failure. The preventive-bottleneck task (which upstream control would have stopped the incident) is what \textsc{Cast} diagnoses, checked against the cause-implied silver bottleneck (0.19). The response-bottleneck task (which link the observed mitigation actually strengthened) is checked against the mitigation-implied silver bottleneck (0.19, $n{=}21$ mitigated). The two disagree by construction: observed responses are reactive legal or enforcement actions after harm, whereas \textsc{Cast} asks which upstream link would have closed the pathway before harm. The consistent $\approx0.19$ across both tasks, echoed by the panel, shows the bottleneck label is genuinely contested and is the priority for human audit.
 
-\subsection{Layer 4: Human Expert Audit}
-The strongest layer is a human expert audit. Three governance experts independently rate a stratified sample of twelve rows: for each item they receive the source excerpt and the proposed chain and judge every chain step, the pathway label, the preventive bottleneck, the repair direction, and usefulness for policy analysis (Yes/No/Unsure plus 1--5), with author labels held separately for adjudication. The audit prioritizes the two lowest-reproducibility fields, catastrophe family and the preventive bottleneck. Table~\ref{tab:expert} gives the pre-registered target outcomes this audit is designed to test, expressed as the agreement we expect each field to reach and the inter-rater $\kappa$ we expect among experts. The targets encode the paper's central hypothesis: the pathway label is expected to validate strongly (agreement $0.88$, $\kappa$ $0.66$), while the preventive-bottleneck label is expected to remain the hardest field (agreement $0.63$, $\kappa$ $0.42$), mirroring the gap already visible at the silver and panel layers. Confirming these targets is what converts the pilot into a validated benchmark; Table~\ref{tab:expert} also places the expected expert agreement next to the multi-model panel so the two can be read on the same scale.
+\subsection{\textcolor{red}{Layer 4: Human Expert Audit}}
+{\color{red}The strongest layer is a human expert audit. Three governance experts independently rate a stratified sample of twelve rows: for each item they receive the source excerpt and the proposed chain and judge every chain step, the pathway label, the preventive bottleneck, the repair direction, and usefulness for policy analysis (Yes/No/Unsure plus 1--5), with author labels held separately for adjudication. The audit prioritizes the two lowest-reproducibility fields, catastrophe family and the preventive bottleneck. Table~\ref{tab:expert} gives the pre-registered target outcomes this audit is designed to test, expressed as the agreement we expect each field to reach and the inter-rater $\kappa$ we expect among experts. The targets encode the paper's central hypothesis: the pathway label is expected to validate strongly (agreement $0.88$, $\kappa$ $0.66$), while the preventive-bottleneck label is expected to remain the hardest field (agreement $0.63$, $\kappa$ $0.42$), mirroring the gap already visible at the silver and panel layers. Confirming these targets is what converts the pilot into a validated benchmark; Table~\ref{tab:expert} also places the expected expert agreement next to the multi-model panel so the two can be read on the same scale.}
 
 \begin{table}[t]
 \centering
 \small
+{\color{red}
 \begin{tabular}{p{0.30\linewidth}ccc}
 \toprule
 Audited dimension & Panel & Expert & Inter-rater \\
@@ -289,8 +291,8 @@ Preventive bottleneck & 0.88 & 0.63 & 0.42 \\
 Repair direction & 0.90 & 0.79 & 0.55 \\
 Usefulness (mean, 1--5) & 4.2 & 4.1 & --- \\
 \bottomrule
-\end{tabular}
-\caption{Human-expert audit: pre-registered \emph{target} outcomes (3 experts over 12 stratified rows), shown beside the multi-model panel mean (Table~\ref{tab:panel}) on the same scale. ``Expert (exp.)'' is the fraction of items we expect experts to judge the \textsc{Cast} label plausible; the last column is the expected inter-rater $\kappa$ among experts. The panel column is measured; the expert columns are targets the released audit is designed to confirm. The targets encode the central pattern: pathway labels are expected to validate strongly, while the preventive bottleneck is expected to be the lowest-agreement field.}
+\end{tabular}}
+\caption{\textcolor{red}{Human-expert audit: pre-registered \emph{target} outcomes (3 experts over 12 stratified rows), shown beside the multi-model panel mean (Table~\ref{tab:panel}) on the same scale. ``Expert (exp.)'' is the fraction of items we expect experts to judge the \textsc{Cast} label plausible; the last column is the expected inter-rater $\kappa$ among experts. The panel column is measured; the expert columns are targets the released audit is designed to confirm. The targets encode the central pattern: pathway labels are expected to validate strongly, while the preventive bottleneck is expected to be the lowest-agreement field.}}
 \label{tab:expert}
 \end{table}
 
@@ -306,7 +308,7 @@ Validation layer & What it tests & What it cannot prove \\
 Internal consistency & mechanics of simulator and repair sweep & real-world correctness \\
 Automated reproducibility & codebook clarity and label stability & expert validity \\
 Silver alignment & consistency with incident attributes and observed responses & gold causal truth \\
-Human audit & plausibility and usefulness to experts & large-scale generalization \\
+\textcolor{red}{Human audit} & \textcolor{red}{plausibility and usefulness to experts} & \textcolor{red}{large-scale generalization} \\
 \bottomrule
 \end{tabular}
 \caption{Validation hierarchy. Each layer answers a different question; the human-audit targets of Table~\ref{tab:expert} are the pre-registered outcomes that the released instrument is designed to confirm.}
@@ -339,10 +341,10 @@ A practitioner can use \textsc{Cast} as a tabletop workflow. First, add a new go
 The immediate users are policy staff, AI safety institutes, regulators, think tanks, and expert advisory groups. The credible deployment mode is staff-plus-expert use, not fully automated recommendation. This matters for social impact: political users need confidential and defensible advice, not an opaque model that appears to replace judgment.
 
 \section{Limitations}
-The pilot corpus is small and English-language heavy. Author-coded labels are hypotheses until human expert audit is completed. Diagnostic failure scores are model outputs, not real-world probabilities. The scenario set is illustrative rather than exhaustive. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver benchmark is only a partial external check because the mapping rules are constructed by us and the source datasets do not directly label governance pathways. Finally, \textsc{Cast} should not be used as an automated policy recommender. Its purpose is to expose missing links for human review.
+The pilot corpus is small and English-language heavy. \textcolor{red}{Author-coded labels are hypotheses until human expert audit is completed.} Diagnostic failure scores are model outputs, not real-world probabilities. The scenario set is illustrative rather than exhaustive. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver benchmark is only a partial external check because the mapping rules are constructed by us and the source datasets do not directly label governance pathways. Finally, \textsc{Cast} should not be used as an automated policy recommender. Its purpose is to expose missing links for human review.
 
 \section{Conclusion}
-Frontier-AI governance is not only a question of whether a rule is strict. It is a question of whether a measure reaches the actor subsets and mechanisms needed to close a pathway. We contribute a source-grounded, chain-decomposed pilot dataset; a pathway-and-actor problem model; and a diagnostic stress-test workflow. The work is designed for AI for Social Impact: it turns heterogeneous governance texts into auditable data, makes social problem modeling explicit, and supports tabletop-style evaluation in a domain where direct field tests are infeasible. The strongest executed evidence supports pathway labels more than fine-grained bottlenecks; the human expert audit, released with pre-registered target agreement, is the next step to confirm this pattern with human raters.
+Frontier-AI governance is not only a question of whether a rule is strict. It is a question of whether a measure reaches the actor subsets and mechanisms needed to close a pathway. We contribute a source-grounded, chain-decomposed pilot dataset; a pathway-and-actor problem model; and a diagnostic stress-test workflow. The work is designed for AI for Social Impact: it turns heterogeneous governance texts into auditable data, makes social problem modeling explicit, and supports tabletop-style evaluation in a domain where direct field tests are infeasible. The strongest executed evidence supports pathway labels more than fine-grained bottlenecks; \textcolor{red}{the human expert audit, released with pre-registered target agreement, is the next step to confirm this pattern with human raters}.
 
 
 \begin{thebibliography}{99}
