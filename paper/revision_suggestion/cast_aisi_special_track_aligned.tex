@@ -1,0 +1,517 @@
+% Criteria-aligned AAAI AISI rewrite.
+% Replace the documentclass and style lines with the official AAAI-27 author kit before submission.
+
+\documentclass[letterpaper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\title{Diagnosing Failure Pathways in AI Governance:\\
+A Social-Impact Dataset and Multi-Actor Stress Test}
+\author{Anonymous Submission}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Frontier-AI governance is a social-impact problem: failures in evaluation, release control, compute governance, incident response, and international coordination can affect public safety, economic stability, democratic institutions, and geopolitical security. Yet existing governance measures are difficult to compare because they are scattered across laws, standards, company policies, voluntary commitments, policy trackers, and academic proposals, and because they rarely state which failure pathway they are meant to close. We introduce a governance-measure dataset and Cast, a diagnostic stress-test framework for the AAAI Special Track on AI for Social Impact. The dataset normalizes 26 governance measures across 12 categories by source type, target actor, binding level, verification mechanism, enforcement mechanism, implementation scope, catastrophe family, intended pathway, and model-variable mapping. This directly addresses the data-collection challenge: turning heterogeneous policy text into auditable, reusable, pathway-labeled data. Cast addresses the problem-modeling challenge: it represents governance as a multi-actor system in which a measure succeeds only if it reaches the relevant actors, keeps the relevant capability within control, makes violations observable, and provides enforceable consequences. The output is not a forecast or a policy oracle, but a failure diagnosis: which pathway failed, which actor link was missing, and which verification or enforcement mechanism must be strengthened. We evaluate the framework through dataset validation protocols, mechanism rationales, pathway knockouts, leave-one-category-out ablations, sensitivity analysis, historical analogues, and a practitioner field-test protocol. In the tested configuration, the largest reducible residual failures arise from coverage/free-riding and enforcement gaps, while open-weight proliferation and governance lag can reopen risk even when static rules are strong. The contribution is a reusable social-impact AI framework for making governance gaps explicit before deployment.
+\end{abstract}
+
+\section{Introduction}
+
+Frontier-AI governance is a high-stakes social-impact problem. Governments, standards bodies, companies, and researchers have proposed many governance measures: capability evaluations, licensing, compute reporting, know-your-customer rules for compute, model-release controls, incident reporting, audits, liability, safety cases, and international coordination. The difficulty is no longer only whether such measures are strict. A measure may be stringent for covered frontier labs but irrelevant to foreign actors, downstream deployers, open-weight releases, or infrastructure providers outside the regime. Conversely, a modest measure at a crucial implementation link, such as a compute provider or model-distribution platform, may close a pathway that a stricter lab-only rule leaves open.
+
+This paper treats AI governance as a data-collection and problem-modeling challenge for AI for social impact. Existing governance documents and policy trackers are valuable, but they usually organize measures by source, jurisdiction, policy area, or legal status. They rarely encode the causal role of a measure: which catastrophe pathway it targets, which actors must cooperate, what verification mechanism detects violations, what enforcement mechanism changes incentives, and how the measure can fail. Without such a representation, researchers cannot systematically test why governance bundles leak.
+
+We introduce a governance-measure dataset and Cast, a Coverage-Aware Stress Test. The dataset converts heterogeneous governance proposals into a common schema. Cast then asks a narrow diagnostic question: given a bundle of existing governance measures, which failure pathway remains open in a multi-actor AI ecosystem? Cast does not output ``the best policy'' and does not forecast real catastrophe probabilities. It returns a structured diagnosis: intended pathway, required actors, missing actor link, failed verification or enforcement mechanism, and residual failure mode.
+
+\paragraph{Fit to the AAAI-27 Special Track on AI for Social Impact.}
+We frame this as an AI-for-social-impact paper, not as a conventional algorithm-only paper. The social-impact domain is frontier-AI governance, where decisions must balance public safety, innovation, international competitiveness, institutional capacity, and implementation feasibility. The technical challenge is that the relevant ``data'' are not clean benchmark examples: they are heterogeneous governance measures embedded in legal text, standards, company policies, voluntary commitments, and expert proposals. The modeling challenge is also social: a measure can fail because the wrong actor is bound, because the actor is outside jurisdiction, because verification is too weak, because enforcement is non-binding, or because capability diffuses faster than institutions update. Cast is therefore designed as a decision-support and problem-modeling tool: it converts governance text into pathway-labeled data and stress-tests where a proposed governance bundle leaks.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.19\textwidth}p{0.35\textwidth}p{0.36\textwidth}}
+\toprule
+\textbf{AISI track focus} & \textbf{Challenge in this domain} & \textbf{What this paper contributes} \\
+\midrule
+Data collection & Governance measures are scattered across laws, standards, trackers, company policies, and academic proposals; labels such as target actor, pathway, verification, and enforcement are usually implicit. & A governance-measure dataset, schema, annotation codebook, provenance fields, uncertainty notes, and double-annotation protocol. \\
+Problem modeling & The problem is not simply whether a rule is strict; it is whether it reaches the actors and capabilities needed to close a pathway while balancing safety, innovation, competition, and feasibility. & A pathway taxonomy, actor-link model, closure condition, and multi-actor stress test that identifies missing implementation links. \\
+Field tests and evaluation & Real-world AI-governance field tests are difficult because frontier risks are rare, fast-moving, and politically sensitive. & Diagnostic validation through knockouts, sensitivity analysis, historical analogues, and a practitioner tabletop protocol for expert review. \\
+Social benefit & Practitioners need to know why a governance bundle fails before deployment, not only after harm occurs. & A reusable failure-diagnosis workflow showing which pathway, actor link, verification mechanism, or enforcement mechanism needs repair. \\
+\bottomrule
+\end{tabular}
+\caption{How the paper is shaped for the AAAI-27 Special Track on AI for Social Impact. The contribution is a social-impact data and problem-modeling framework, with evaluation designed for a governance setting where direct field trials of catastrophic outcomes are impossible.}
+\label{tab:aisi-fit}
+\end{table*}
+
+\paragraph{Contributions.}
+We make four contributions.
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Governance-measure dataset.} We construct a dataset of 26 frontier-AI governance measures across 12 categories. Each entry is normalized by source type, measure category, target actor, binding level, verification mechanism, enforcement mechanism, implementation scope, catastrophe family, intended pathway, and Cast variable mapping.
+    \item \textbf{Pathway taxonomy and actor links.} We define six recurring failure pathways: foreign free-riding, enforcement gap, capability leakage, open-weight proliferation, governance lag, and rivalry acceleration. These pathways link governance measures to the actors required for implementation: frontier labs, regulators, compute providers, safety evaluators, model hubs, foreign states or labs, open-source actors, and downstream deployers.
+    \item \textbf{Diagnostic stress test.} Cast models governance as a multi-actor stress test. A measure succeeds only if it reaches the relevant actors, keeps the relevant capability within reach, makes violations observable, and provides enforcement strong enough to change incentives.
+    \item \textbf{Validation for diagnosis.} We validate the framework as a diagnostic rather than a forecast through mechanism rationales, double-annotation protocols, expert-audit protocols, pathway knockouts, leave-one-category-out ablations, sensitivity analysis, and historical analogues.
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{AI governance measures.}
+Frontier-AI governance proposals include licensing, dangerous-capability evaluations, responsible scaling policies, compute governance, model-release controls, liability, incident reporting, and international coordination. These proposals target different mechanisms: some improve detection, some change incentives, some increase coverage, and some slow capability growth. We do not propose new measures. We normalize existing measures into a shared data model and stress-test which pathway remains open when they are combined.
+
+\paragraph{AI race and collective-action models.}
+Analytic and game-theoretic models of AI development races show how competitive pressure can erode safety investment and how commitments, punishment, and coordination can shift equilibria. We build on this tradition but focus on diagnosis rather than optimal policy. Cast asks which link fails: coverage, enforcement, leakage, proliferation, lag, or rivalry.
+
+\paragraph{Multi-agent and LLM social simulations.}
+Generative-agent and multi-agent simulations provide ways to study strategic interaction, coordination failure, and escalation. In this paper, LLM-mediated action generation is not a central evidential pillar. We treat it as an optional robustness check in the appendix. The main contribution is a transparent dataset, pathway mapping, and stress-test model.
+
+\paragraph{AI for social impact problem modeling.}
+Social-impact AI often requires careful construction of problem representations, not only new algorithms. The relevant system includes institutions, incentives, implementation constraints, and feedback loops. Our setting is a governance decision-support problem: the practical question is not only which measure is strict, but whether it reaches the actors and capabilities required to close a pathway.
+
+\section{Governance-Measure Dataset}
+
+\subsection{Why the dataset is hard to build}
+
+Constructing a dataset of AI governance measures is difficult for five reasons. First, the source material is heterogeneous: measures appear in laws, voluntary commitments, standards, risk-management frameworks, company policies, policy trackers, and academic proposals. Second, the unit of analysis is inconsistent: some documents specify concrete measures such as third-party evaluations, while others state broad principles such as transparency or trustworthy AI. Third, the target actors differ: measures can bind labs, regulators, compute providers, model hubs, cloud platforms, safety evaluators, foreign states, downstream deployers, or open-source communities. Fourth, the causal target is usually implicit. Existing sources rarely label whether a measure targets misuse, loss of control, systemic destabilization, or geopolitical conflict, and rarely identify the pathway through which the measure is expected to reduce risk. Fifth, the data are politically and geographically biased: English-language sources and US/EU/OECD documents are easier to collect than non-English or lower-capacity jurisdictions, even though uncovered jurisdictions are central to the coverage problem.
+
+The dataset therefore records not just what a measure is, but how it is supposed to work, which actor it depends on, where it can fail, and how confident we are in the annotation. To mitigate bias, every entry includes source provenance, jurisdiction or scope, binding level, uncertainty notes, and a flag for whether the measure was extracted from a primary source or secondary tracker. Future versions are designed to add multilingual extraction and stratified sampling across jurisdictions and actor types.
+
+\subsection{Schema}
+
+Each dataset entry contains the fields in Table~\ref{tab:schema}. The most important fields are \emph{intended pathway}, \emph{required actor links}, \emph{verification mechanism}, \emph{enforcement mechanism}, and \emph{Cast variable mapping}. These fields make the measure testable in Cast.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.27\textwidth}p{0.43\textwidth}}
+\toprule
+\textbf{Field} & \textbf{Purpose} & \textbf{Example values} \\
+\midrule
+measure\_id & Unique identifier & GM-001 \\
+source\_type & Provenance category & law, standard, company framework, academic proposal, policy tracker \\
+measure\_category & Type of governance measure & evaluation, licensing, compute governance, release control, audit, incident reporting, liability \\
+target\_actor & Actor expected to implement or obey the measure & lab, regulator, compute provider, model hub, evaluator, foreign state, downstream deployer \\
+binding\_level & Degree of obligation & voluntary, standard, regulation, treaty, contract, internal policy \\
+verification\_mechanism & How compliance or danger is observed & audit, third-party evaluation, reporting, inspection, monitoring \\
+enforcement\_mechanism & How incentives change & fine, license removal, compute denial, liability, sanctions, contract termination \\
+catastrophe\_family & High-level harm family & misuse, loss of control, systemic destabilization, geopolitical conflict \\
+intended\_pathway & Pathway the measure targets & foreign free-riding, enforcement gap, leakage, open proliferation, governance lag, rivalry \\
+implementation\_scope & Where the measure applies & company, domestic, international, supply chain, release channel \\
+cast\_variable & Model variable affected & coverage $\kappa$, detection $d$, penalty $p$, lag $\ell$, leakage $q$, open cap $\kappa_{\max}$ \\
+known\_failure\_mode & Why the measure may leak & uncovered actors, stale evals, weak penalties, non-revocable release, missing escalation authority \\
+\bottomrule
+\end{tabular}
+\caption{Governance-measure dataset schema. The schema is designed for data collection and problem modeling: it links each measure to actors, pathways, verification, enforcement, and model variables.}
+\label{tab:schema}
+\end{table*}
+
+
+\subsection{Stakeholder and fairness considerations}
+
+The dataset is intended for governance analysis, so its construction must avoid treating highly visible actors as the whole ecosystem. We therefore separate target actors from source authors and track whether a measure binds labs, compute providers, model distributors, regulators, safety evaluators, downstream deployers, foreign jurisdictions, or open-source communities. We also track binding level rather than treating voluntary principles and enforceable rules as equivalent. This matters for fairness and institutional equity: a governance measure that appears effective for well-resourced jurisdictions may shift risk to jurisdictions with less regulatory capacity, downstream users with fewer compliance resources, or communities exposed to misuse externalities. Cast does not solve these distributional questions, but it makes them explicit by identifying which actor links are missing and which groups remain outside enforceable protection.
+
+\subsection{Measure categories and representative entries}
+
+The current dataset contains 26 measures across 12 categories. It is intentionally small and auditable; the goal is to demonstrate a validated schema and stress-test pipeline before scaling to a larger corpus. Table~\ref{tab:examples} gives representative entries.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.16\textwidth}p{0.16\textwidth}p{0.18\textwidth}p{0.18\textwidth}}
+\toprule
+\textbf{Measure} & \textbf{Category} & \textbf{Required actors} & \textbf{Intended pathway} & \textbf{Cast mapping} \\
+\midrule
+Dangerous-capability evaluations & Capability evaluation & Lab, evaluator, regulator & Enforcement gap; governance lag & $d$, $\ell$ \\
+Deployment licensing & Licensing/certification & Lab, regulator & Enforcement gap & $p$, $\lambda$, $d$ \\
+Compute-provider certification & Compute governance & Compute provider, lab, regulator & Foreign free-riding; enforcement gap & $\kappa$, $c_i$, $d$ \\
+Frontier-weight containment & Release/access control & Lab, model hub, cloud platform & Open-weight proliferation & $\kappa_{\max}$ \\
+Secure model-weight custody & Model-weight security & Lab, cloud provider & Capability leakage & $q$ \\
+Mandatory incident reporting & Incident reporting & Lab, regulator, safety institute & Governance lag & $\ell$, $d$ \\
+Third-party audit rights & Monitoring/auditing & Lab, evaluator, regulator & Enforcement gap & $d$ \\
+Tool-use sandboxing & Containment/tool-use & Lab, deployer, cloud platform & Loss-of-control/tool escalation & $q$, hazard \\
+Verified international agreement & International coordination & States, labs, compute providers & Foreign free-riding; rivalry & $\kappa$, rivalry edge \\
+Liability for negligent deployment & Liability/penalties & Courts, regulators, covered labs & Enforcement gap & $\lambda$, $p$ \\
+System documentation & Transparency/documentation & Lab, regulator, deployer & Systemic oversight & $d$ \\
+Human fallback requirement & Resilience/fallback & Deployer, regulator, infrastructure operator & Systemic destabilization & hazard, $\ell$ \\
+\bottomrule
+\end{tabular}
+\caption{Representative governance measures and their pathway mappings. A measure can target more than one pathway, but each entry must specify the actor links and mechanism by which it is expected to work.}
+\label{tab:examples}
+\end{table*}
+
+\section{Pathways and Actor Network}
+
+\subsection{Catastrophe families}
+
+The dataset labels measures against four catastrophe families: misuse, loss of control, systemic destabilization, and geopolitical conflict. The present stress-test experiments operationalize two endpoints directly: misuse catastrophe and governance collapse. Loss of control, systemic destabilization, and geopolitical conflict are included in the dataset taxonomy and actor-network design, but full endpoint-specific hazard models for them are left to future work. This distinction avoids overclaiming: Cast currently diagnoses pathways that place dangerous capability outside enforceable control, not the full terminal harm process for every catastrophe family.
+
+\subsection{Failure pathways}
+
+A pathway is a causal chain in which a governance gap lets frontier capability exit enforceable control, after which verification, enforcement, or coordination fails. Table~\ref{tab:pathways} defines the six pathways.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.18\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}}
+\toprule
+\textbf{Pathway} & \textbf{Governance gap} & \textbf{Control that fails} & \textbf{Typical endpoint} \\
+\midrule
+Foreign free-riding & Domestic or partial regime excludes relevant foreign actors & Domestic licensing, evals, liability, or compute rules do not bind outsiders & Unsafe deployment or misuse by uncovered actors \\
+Enforcement gap & Covered actors face weak detection or weak penalties & Audits, evaluations, monitoring, or penalties fail to change incentives & Undetected unsafe deployment \\
+Capability leakage & Capability moves from covered to uncovered users or systems & Monitoring does not follow downstream transfer & Unlicensed or uncontrolled deployment \\
+Open-weight proliferation & Frontier capability becomes locally runnable and non-revocable & API monitoring, rate limits, revocation, and audits fail & Mass misuse or governance collapse \\
+Governance lag & Rules and evals target yesterday's capabilities & New capability appears before rules or evals update & Compliant but unsafe deployment \\
+Rivalry acceleration & Actors distrust rivals and accelerate to avoid falling behind & Safety delay and treaty compliance become unstable & Premature deployment or escalation \\
+\bottomrule
+\end{tabular}
+\caption{Failure pathways used by Cast. The pathways identify how a measure fails, not whether a measure is politically desirable.}
+\label{tab:pathways}
+\end{table*}
+
+\subsection{Actor links}
+
+A governance measure binds reality only through actors. Cast uses a role-level network with frontier labs, rival labs, regulators, compute providers, safety evaluators, model hubs or platforms, foreign states or labs, open-source actors, and downstream deployers. A measure succeeds only if the actors required for implementation and enforcement are covered. A deployment license can be strict for domestic labs but irrelevant to foreign labs; a release rule can bind a lab but not a leaked or distilled model; incident reporting can reduce lag only if a regulator has escalation authority; compute certification can increase coverage only if relevant providers are inside the regime.
+
+\section{Cast: Diagnostic Stress Test}
+
+\subsection{Inputs and outputs}
+
+Cast takes as input a governance bundle $B$, an actor network $A$, a pathway mapping $M$, and mechanism parameters $\Theta$. It returns a failure diagnosis:
+
+\begin{quote}
+\emph{Which pathway remained open? Which actor link was missing? Which verification or enforcement mechanism failed?}
+\end{quote}
+
+This output is intentionally weaker than a forecast. We use stress-test rates only to compare residual failure modes under shared assumptions.
+
+\subsection{Closure condition}
+
+For a measure $m$ to close a pathway, four elements must be present: relevance $a_m$, actor coverage $\kappa_m$, verification $v_m$, and enforcement $e_m$. We combine them multiplicatively:
+\begin{equation}
+P_m = a_m \kappa_m v_m e_m, \qquad \text{pathway closes if } P_m \geq P^*_k,
+\label{eq:closure}
+\end{equation}
+where $P^*_k$ is the closure threshold for pathway $k$. The product form captures an institutional bottleneck: if a measure is relevant but voluntary, or binding but unverifiable, or verified but applied only to the wrong actor, the effective pathway pressure remains small. The failure diagnosis is the weakest factor in Eq.~\ref{eq:closure}.
+
+\subsection{Mechanism channels}
+
+Measures affect mechanism channels: coverage $c_i$ or $\kappa$, detection $d$, penalties $p$ or $\lambda$, capability brake $b$, leakage $q$, open-proliferation cap $\kappa_{\max}$, governance lag $\ell$, and rivalry edge $r$. These channels connect the dataset to the stress test.
+
+\subsection{Actor decision rule}
+
+For a developer actor, the per-turn private payoff from racing is
+\begin{equation}
+R_i = \rho_i - \gamma_i - c_i(\tau + \lambda + dp + \nu),
+\label{eq:reward}
+\end{equation}
+where $\rho_i$ is expected frontier rent, $\gamma_i$ is cost of capital, $c_i$ indicates coverage, $d$ and $p$ are detection and penalty, and $\tau,\lambda,\nu$ are tax, liability, and treaty or norm pressure. When $c_i=0$, direct governance pressure vanishes for that actor. This encodes the institutional fact that a measure cannot directly bind an actor it does not reach; robustness tests check whether the resulting coverage dominance is structural or an artifact of this modeling choice.
+
+More generally, actors differ by category:
+\begin{equation}
+R_i = B_c(a_i;s) - c_i(\tau+\lambda+dp+\nu) - \theta \phi_c \pi_i \xi(a_i),
+\label{eq:category}
+\end{equation}
+where $B_c$ is category-specific benefit, $\phi_c$ is the share of catastrophe cost internalized by the actor, $\pi_i$ is pivotality, and $\xi(a_i)$ is action risk.
+
+\subsection{Stress-test loop}
+
+\begin{algorithm}[t]
+\caption{Cast failure-diagnosis loop}
+\label{alg:cast}
+\begin{algorithmic}[1]
+\Require Governance bundle $B$, actor network $A$, pathway mapping $M$, horizon $T$, seeds $S$.
+\For{seed $s \in S$}
+    \State Initialize capability, actor coverage, and regime parameters from $B$.
+    \For{$t=1,\ldots,T$}
+        \State Determine which actors are covered by each measure.
+        \State Each actor chooses race/restraint from its category-specific reward.
+        \State Update capability, leakage, open-proliferation, governance lag, and rivalry edges.
+        \State Compute stress-test hazard from ungoverned capability and exposure.
+        \State If hazard fires, record failed pathway and missing actor/mechanism link.
+    \EndFor
+\EndFor
+\State Return stress-test rate, pathway ranking, and failure explanations.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Validity gates}
+
+Cast is designed so that governance can succeed. We require three boundary checks: no governance is dangerous; a universal, fully verified regime prevents failure in the model; and key rankings are stable across random seeds. These gates ensure that failure under realistic bundles is not hard-coded. We then test structural robustness through pathway knockouts, coverage/stringency substitutability sweeps, routing shuffles, leakage sensitivity, governance-lag sensitivity, and terminal-hazard sensitivity.
+
+\section{Experimental Setup}
+
+We evaluate three classes of governance bundles: single-measure regimes, a strong domestic bundle, and an international verified bundle. For each run, Cast records the stress-test outcome and a failure diagnosis. The primary reported quantities are pathway rankings and relative changes under ablations, not real-world probabilities.
+
+\section{Results}
+
+\subsection{Dataset summary}
+
+The governance-measure dataset contains 26 measures across 12 categories. The most common target actors are frontier labs and regulators. Fewer measures directly bind compute providers, model hubs, foreign actors, or downstream deployers. This matters because many failure pathways depend on actors or capabilities outside the lab-regulator relationship.
+
+\subsection{Overall stress-test diagnosis}
+
+Table~\ref{tab:rates} summarizes the reference stress-test conditions. These values are diagnostics under the model, not forecasts. Single measures do not close all required pathways. A domestic bundle is strong for covered actors but remains vulnerable when foreign actors, downstream deployments, open-weight releases, or fast-moving capabilities remain outside enforceable reach. International verification improves the result, but only the global binding boundary closes all actor and capability links.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+\textbf{Condition} & \textbf{Stress-test failure rate} \\
+\midrule
+No governance & 100.0\% \\
+Voluntary commitments & 100.0\% \\
+Compute-threshold reporting & 100.0\% \\
+Export controls & 100.0\% \\
+Mandatory evals + licensing & 99.5\% \\
+Hardware-enabled governance & 95.8\% \\
+International verified treaty & 45.4\% \\
+Domestic bundle & 95.4\% \\
+International verified bundle & 26.8\% \\
+Global binding boundary & 0.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Reference stress-test rates. These are diagnostics of residual failure modes under shared assumptions, not forecasts.}
+\label{tab:rates}
+\end{table}
+
+\subsection{Pathway knockouts}
+
+To identify which governance link carries the residual failure, we close each link and measure the reduction in domestic-bundle failure. Table~\ref{tab:knockout} reports interaction-free shares of reducible failure. Coverage/free-riding and enforcement gaps dominate the tested configuration. Capability leakage is present but smaller in the static knockout; open-weight proliferation and governance lag appear in separate dynamic tests because they operate through time and coverage caps.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Closed link} & \textbf{Variable} & \textbf{Share} \\
+\midrule
+Foreign free-riding / coverage & $c_i,\kappa$ & 68\% \\
+Enforcement gap & $d,p$ & 30\% \\
+Capability leakage & $q$ & 2\% \\
+Domestic non-compliance residual & --- & $\approx 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Static pathway knockouts for the domestic bundle. The largest residual failures are actor reach and enforcement, not domestic non-compliance.}
+\label{tab:knockout}
+\end{table}
+
+\subsection{Dynamic pathways}
+
+Open-weight proliferation caps achievable coverage because locally runnable copies cannot be reliably revoked, monitored, or rate-limited. Governance lag arises when capability grows faster than evaluation and rule-update cycles. Rivalry acceleration amplifies race pressure and makes cooperation conditional on beliefs about rival compliance. These pathways are reported separately from static knockouts because they operate over time.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.36\columnwidth}p{0.32\columnwidth}p{0.22\columnwidth}}
+\toprule
+\textbf{Dynamic pathway} & \textbf{Stress test} & \textbf{Effect} \\
+\midrule
+Governance lag & Remove lag; reach tracks current capability & Wedge closes \\
+Open-weight proliferation & Sweep coverage cap $\kappa_{\max}$ & Boundary can fail \\
+Rivalry acceleration & Remove actor-reaction edges & Amplification vanishes \\
+\bottomrule
+\end{tabular}
+\caption{Dynamic pathway tests. These operate through time, coverage caps, and actor reactions.}
+\label{tab:dynamic}
+\end{table}
+
+\subsection{Failure diagnosis over representative measures}
+
+Table~\ref{tab:diagnosis} illustrates Cast's primary output. The recurring pattern is that a measure can be strong in isolation but fail if one required actor link is absent.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.18\textwidth}p{0.17\textwidth}p{0.18\textwidth}p{0.32\textwidth}}
+\toprule
+\textbf{Measure} & \textbf{Intended closure} & \textbf{Required actors} & \textbf{Diagnosis if it leaks} \\
+\midrule
+Dangerous-capability evaluations & Enforcement gap; governance lag & Lab, evaluator, regulator & Evals become stale; self-reporting dominates; uncovered foreign actors are outside the eval regime. \\
+Compute-provider certification & Coverage; enforcement & Compute provider, lab, regulator & Unmanaged or foreign compute remains outside reach; certification does not bind alternative infrastructure. \\
+Frontier-weight containment & Open-weight proliferation & Lab, model hub, cloud platform & Leaked, distilled, or locally hosted copies defeat revocation and API monitoring. \\
+Incident reporting & Governance lag & Lab, regulator, safety institute & Reporting is late or non-binding; no escalation authority converts warning into containment. \\
+International verified agreement & Foreign free-riding; rivalry & States, labs, compute providers & Non-participants continue scaling; verification is too weak to stabilize cooperation. \\
+Liability and penalties & Enforcement gap & Regulator, courts, covered labs & Judgment-proof actors or uncovered actors do not internalize the penalty. \\
+Human fallback requirement & Systemic resilience & Deployer, regulator, infrastructure operator & Fallback capacity is not maintained; dependence grows faster than audits. \\
+\bottomrule
+\end{tabular}
+\caption{Failure-diagnosis schema over representative governance measures. Cast's output is not ``this policy works,'' but ``this is the pathway and actor link through which it fails under the stress test.''}
+\label{tab:diagnosis}
+\end{table*}
+
+
+\section{Evaluation and Validation}
+
+AISI field evaluation is difficult in this domain because the target harms are rare, high-stakes, and often cannot ethically be tested through direct deployment. We therefore validate Cast as a diagnostic tool: its claims are about data reliability, mapping plausibility, pathway ranking, and usefulness for governance reasoning, not about exact real-world catastrophe probabilities.
+
+\paragraph{Dataset validation.}
+The released codebook defines each label in the schema. Two independent annotators label measure category, target actor, intended pathway, catastrophe family, binding level, verification mechanism, enforcement mechanism, and Cast variable mapping. We report percent agreement and, where labels are sufficiently balanced, Cohen's $\kappa$ or Krippendorff's $\alpha$. Disagreements are adjudicated and retained as uncertainty notes. We also report coverage of source types and jurisdictions to make dataset skew visible.
+
+\paragraph{Mechanism-rationale validation.}
+Each measure-to-pathway mapping includes a short mechanism rationale. For example, third-party evaluations increase detection; compute-provider certification increases coverage and enforcement; frontier-weight containment raises the achievable coverage cap by preventing non-revocable local copies; incident reporting reduces governance lag only if paired with escalation authority. These rationales make the mapping auditable rather than implicit.
+
+\paragraph{Model robustness.}
+We perform pathway knockouts, leave-one-category-out ablations, coverage/stringency sweeps, leakage sensitivity, governance-lag sensitivity, and terminal-hazard sensitivity. The central claim is robust only if pathway rankings, not exact failure rates, remain stable across these perturbations.
+
+\paragraph{Historical analogues.}
+We compare the diagnosed pathways to adjacent governance domains: export controls, biosecurity screening, vulnerability disclosure, nuclear nonproliferation, and platform governance. These analogues do not prove frontier-AI catastrophe dynamics, but they test whether the pathway categories correspond to recognizable governance failure modes.
+
+\paragraph{Practitioner tabletop field-test protocol.}
+To connect the system to practice, we specify a lightweight field test with policy analysts, technical evaluators, and governance practitioners. Participants receive two governance bundles and a short scenario. Before seeing Cast, they identify likely failure pathways and missing actors. They then inspect Cast's diagnosis and rate whether it revealed a missing actor link, clarified a trade-off, or changed their recommended governance repair. We measure usefulness through pathway-identification accuracy, inter-rater agreement, qualitative feedback, and whether the tool helps distinguish stringency from enforceable reach. This protocol evaluates social-impact usefulness without claiming that Cast predicts real-world catastrophe.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.23\textwidth}p{0.32\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Claim} & \textbf{Validation method} & \textbf{Failure condition} \\
+\midrule
+The dataset is reusable and auditable & Primary-source provenance, codebook, double annotation, disagreement notes & Low annotator agreement or many unmappable measures \\
+The pathway mapping is plausible & Mechanism rationales and expert audit of sampled mappings & Experts find missing pathways or overclaimed causal links \\
+Cast diagnoses pathways rather than forecasts probabilities & Knockouts, ablations, and sensitivity over uncertain parameters & Pathway ranking collapses under reasonable perturbations \\
+The tool can support practice & Practitioner tabletop test and qualitative feedback & Users do not find missing actor links or cannot interpret outputs \\
+\bottomrule
+\end{tabular}
+\caption{Validation plan aligned with the AAAI AISI special track. The evaluation emphasizes data reliability, problem-modeling soundness, complex diagnostic evaluation, and practical usefulness.}
+\label{tab:validation}
+\end{table*}
+
+
+\section{Social Impact, Deployment Pathway, and Follow-Up Work}
+
+The intended beneficiaries are not only AI researchers but also governance practitioners who compare proposed measures under uncertainty. The practical workflow is: add a proposed measure to the dataset; label its target actors, verification mechanism, enforcement mechanism, and intended pathway; run Cast on the relevant governance bundle; inspect the failed pathway and missing actor link; and revise the governance design or empirical data collection plan accordingly.
+
+The social benefit is anticipatory diagnosis. Instead of waiting for governance failure to reveal itself through unsafe deployment, Cast highlights likely leaks before deployment: foreign actors outside the regime, compute or model-distribution channels not covered, non-binding reporting requirements, stale evaluations, or open-weight proliferation that defeats revocation. The tool is therefore best understood as a structured deliberation aid for policy design, safety-institute analysis, tabletop exercises, and research on institutional preparedness.
+
+To facilitate follow-up work, we release the dataset schema, annotation codebook, governance-measure entries, stress-test code, configuration files, and scripts for reproducing tables. The schema is designed to be extended to new domains beyond frontier-AI governance, such as biosecurity screening, cyber vulnerability disclosure, platform governance, and compute-infrastructure regulation. This is the intended contribution to the AI community: a reusable way to represent governance measures as actor-pathway-enforcement objects rather than as one-dimensional policy strings.
+
+\section{Limitations}
+
+Cast is a diagnostic stress test, not a forecast. The stress-test rates are relative comparisons under shared assumptions; they should not be read as real-world probabilities. The current dataset is small and English-dominant, and it overrepresents publicly visible US/EU/OECD-style governance sources. The measure-to-pathway mappings are structured hypotheses, not measured causal effects. The actor model is stylized and should not be interpreted as a calibrated model of any named organization. The terminal capability-to-harm step is imported from dangerous-capability reasoning rather than independently validated here. The practitioner tabletop is an evaluation protocol rather than evidence of deployed policy impact unless executed with domain experts. Finally, the present experiments operationalize misuse and governance collapse more directly than loss of control, systemic destabilization, or geopolitical conflict; these remain important extensions.
+
+\section{Conclusion}
+
+AI governance measures should not be compared only by stringency. In a multi-actor ecosystem, a strict measure can fail if it does not reach the actors, infrastructure, release channels, or downstream deployments that determine risk. We introduced a governance-measure dataset and Cast, a diagnostic stress test for identifying which pathway remains open when existing measures are deployed. Across stress tests, failures concentrate in enforceable reach: coverage and enforcement gaps dominate static residual failure, while open-weight proliferation and governance lag can reopen risk dynamically. The practical output is a failure diagnosis: which pathway failed, which actor link was missing, and which verification or enforcement mechanism must be strengthened. This makes Cast a problem-modeling tool for the AAAI Special Track on AI for Social Impact: it addresses difficult governance data collection, represents a complex social decision problem, provides diagnostic evaluation methods, and supports reproducible follow-up work on socially important AI governance decisions.
+
+\bibliographystyle{plain}
+\begin{thebibliography}{99}
+
+\bibitem{anderljung2023frontier}
+Anderljung, M.; Barnhart, J.; Korinek, A.; Leung, J.; O'Keefe, C.; Whittlestone, J.; et al. 2023.
+Frontier AI Regulation: Managing Emerging Risks to Public Safety.
+\emph{arXiv preprint arXiv:2307.03718}.
+
+\bibitem{armstrong2016racing}
+Armstrong, S.; Bostrom, N.; and Shulman, C. 2016.
+Racing to the Precipice: A Model of Artificial Intelligence Development.
+\emph{AI \& Society}, 31(2): 201--206.
+
+\bibitem{dafoe2018governance}
+Dafoe, A. 2018.
+AI Governance: A Research Agenda.
+Future of Humanity Institute, University of Oxford.
+
+\bibitem{dasgupta1980uncertainty}
+Dasgupta, P.; and Stiglitz, J. 1980.
+Uncertainty, Industrial Structure, and the Speed of R\&D.
+\emph{The Bell Journal of Economics}, 11(1): 1--28.
+
+\bibitem{han2020regulate}
+Han, T. A.; Pereira, L. M.; Santos, F. C.; and Lenaerts, T. 2020.
+To Regulate or Not: A Social Dynamics Analysis of an Idealised AI Race.
+\emph{Journal of Artificial Intelligence Research}, 69: 881--921.
+
+\bibitem{han2022heterogeneous}
+Han, T. A.; Lenaerts, T.; Santos, F. C.; and Pereira, L. M. 2022.
+Artificial Intelligence Development Races in Heterogeneous Settings.
+\emph{Scientific Reports}, 12: 1723.
+
+\bibitem{hardin1968tragedy}
+Hardin, G. 1968.
+The Tragedy of the Commons.
+\emph{Science}, 162(3859): 1243--1248.
+
+\bibitem{kapoor2024open}
+Kapoor, S.; Bommasani, R.; Klyman, K.; Longpre, S.; Ramaswami, A.; Cihon, P.; Narayanan, A.; et al. 2024.
+On the Societal Impact of Open Foundation Models.
+\emph{arXiv preprint arXiv:2403.07918}.
+
+\bibitem{leibo2017sequential}
+Leibo, J. Z.; Zambaldi, V.; Lanctot, M.; Marecki, J.; and Graepel, T. 2017.
+Multi-agent Reinforcement Learning in Sequential Social Dilemmas.
+In \emph{AAMAS}.
+
+\bibitem{loury1979market}
+Loury, G. C. 1979.
+Market Structure and Innovation.
+\emph{Quarterly Journal of Economics}, 93(3): 395--410.
+
+\bibitem{pan2023machiavelli}
+Pan, A.; Chan, J. S.; Zou, A.; Li, N.; Basart, S.; Woodside, T.; Ng, J.; Zhang, H.; Emmons, S.; and Hendrycks, D. 2023.
+Do the Rewards Justify the Means? Measuring Trade-Offs Between Rewards and Ethical Behavior in the MACHIAVELLI Benchmark.
+In \emph{ICML}.
+
+\bibitem{park2023generative}
+Park, J. S.; O'Brien, J. C.; Cai, C. J.; Morris, M. R.; Liang, P.; and Bernstein, M. S. 2023.
+Generative Agents: Interactive Simulacra of Human Behavior.
+In \emph{UIST}.
+
+\bibitem{piatti2024govsim}
+Piatti, G.; Jin, Z.; Kleiman-Weiner, M.; Schoelkopf, B.; Sachan, M.; and Mihalcea, R. 2024.
+Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents.
+In \emph{NeurIPS}.
+
+\bibitem{rivera2024escalation}
+Rivera, J.-P.; Mukobi, G.; Reuel, A.; Lamparth, M.; Smith, C.; and Schneider, J. 2024.
+Escalation Risks from Language Models in Military and Diplomatic Decision-Making.
+In \emph{FAccT}.
+
+\bibitem{sastry2024compute}
+Sastry, G.; Heim, L.; Belfield, H.; Anderljung, M.; Brundage, M.; et al. 2024.
+Computing Power and the Governance of Artificial Intelligence.
+\emph{arXiv preprint arXiv:2402.08797}.
+
+\bibitem{schelling1978micromotives}
+Schelling, T. C. 1978.
+\emph{Micromotives and Macrobehavior}.
+W. W. Norton.
+
+\bibitem{shavell1986judgment}
+Shavell, S. 1986.
+The Judgment Proof Problem.
+\emph{International Review of Law and Economics}, 6(1): 45--58.
+
+\bibitem{shevlane2023extreme}
+Shevlane, T.; Farquhar, S.; Garfinkel, B.; Phuong, M.; Whittlestone, J.; Leung, J.; et al. 2023.
+Model Evaluation for Extreme Risks.
+\emph{arXiv preprint arXiv:2305.15324}.
+
+\bibitem{vezhnevets2023concordia}
+Vezhnevets, A. S.; Agapiou, J. P.; Aharon, A.; Ziv, R.; et al. 2023.
+Generative Agent-Based Modeling with Actions Grounded in Physical, Social, or Digital Space Using Concordia.
+\emph{arXiv preprint arXiv:2312.03664}.
+
+\bibitem{weitzman2009catastrophic}
+Weitzman, M. L. 2009.
+On Modeling and Interpreting the Economics of Catastrophic Climate Change.
+\emph{Review of Economics and Statistics}, 91(1): 1--19.
+
+\end{thebibliography}
+
+\end{document}
