@@ -72,6 +72,27 @@ AI for Social Impact papers often require careful problem formulation rather tha
 \paragraph{Multi-agent and race models.}
 AI-race models and social-dilemma simulations show how strategic competition can undermine cooperation \cite{armstrong2016,han2020,ostrom1990}. We use these insights only as the diagnostic engine; the contribution is not an LLM-agent simulation. All main experiments are role-level and scenario-based. LLM action generation, if used, is an appendix robustness check rather than a central source of evidence.
 
+\paragraph{Existing datasets and our gap.}
+Adjacent datasets cover \emph{parts} of the problem (Table~\ref{tab:datasets}): AI-incident catalogs \cite{aiid,risknet2026}, AI-risk taxonomies \cite{mitrisk}, AI-incident cause and mitigation taxonomies \cite{pittaras2022,mitigtax2026}, policy/governance trackers \cite{oecdai,iapp2026,mitgov2026}, and historical event datasets for cyber and public health \cite{csis,umdcyber,covidresp2020,oxcgrt2021}. None decomposes governance failures into \emph{source-grounded pathway chains} that link an actor role, a governance gap, a capability/hazard movement, a failed control, an endpoint, a bottleneck, and a repair. Our pilot builds on these sources but adds that chain decomposition and the bottleneck/repair mapping; the closest precedent is incident causal-factor annotation \cite{pittaras2022}, which we extend from incident causes to governance pathways and policy repairs.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{2.9cm}L{3.0cm}YY}
+\toprule
+Dataset type & Examples & What they provide & What they miss \\
+\midrule
+AI incident catalogs & AIID \cite{aiid}, RiskNet \cite{risknet2026} & real AI harms/incidents & governance bottleneck chain \\
+AI risk taxonomies & AI Risk Repository \cite{mitrisk} & risk categories / domains & event-level pathway progression \\
+AI incident cause/mitigation & Pittaras \& McGregor \cite{pittaras2022}; mitigation taxonomy \cite{mitigtax2026} & cause or mitigation labels & actor/closure-variable + bottleneck mapping \\
+Policy/governance trackers & OECD.AI \cite{oecdai}, IAPP \cite{iapp2026}, MIT Governance Mapping \cite{mitgov2026} & policies, laws, coverage & causal mechanism of failure \\
+Historical event datasets & CSIS/UMD cyber \cite{csis,umdcyber}; COVID response \cite{covidresp2020,oxcgrt2021} & analogue events & AI-governance pathway mapping \\
+\bottomrule
+\end{tabularx}
+\caption{Existing datasets cover parts of the task; none provides source-grounded pathway chains with bottleneck/repair mapping. \textsc{Cast} builds on them and adds that layer.}
+\label{tab:datasets}
+\end{table*}
+
 \section{Governance-Measure Data Collection}
 \subsection{Unit of Analysis}
 The unit of analysis is a \emph{governance measure}: a proposed or enacted mechanism intended to reduce frontier-AI risk. Examples include dangerous-capability evaluations, compute-provider certification, frontier-weight containment, incident reporting, international verification, liability, and human-fallback requirements. We distinguish the measure text from the labels we add. Existing sources tell us what measures exist; this paper adds who must implement them, which pathway they are meant to close, and where the pathway can fail.
@@ -520,6 +541,14 @@ Frontier-AI governance is not only a question of whether a rule is strict. It is
 \bibitem{dafoe2018} Dafoe, A. 2018. AI Governance: A Research Agenda. Future of Humanity Institute, University of Oxford.
 \bibitem{brundage2020} Brundage, M. et al. 2020. Toward Trustworthy AI Development: Mechanisms for Supporting Verifiable Claims. arXiv:2004.07213.
 \bibitem{clark2019} Clark, J.; and Hadfield, G. K. 2019. Regulatory Markets for AI Safety.
+\bibitem{pittaras2022} Pittaras, N.; and McGregor, S. 2022. A Taxonomic System for Failure Cause Analysis of Open Source AI Incidents. arXiv:2211.07280.
+\bibitem{risknet2026} RiskNet: A Large-Scale Dataset of AI Risk Incidents from News with Alignment and Multi-Dimensional Annotations. 2026. arXiv:2606.08376.
+\bibitem{mitigtax2026} When AI Fails, What Works? A Data-Driven Taxonomy of Real-World AI Risk Mitigation Strategies. 2026. arXiv:2603.04259.
+\bibitem{csis} Center for Strategic and International Studies. Significant Cyber Incidents. \url{https://www.csis.org/programs/strategic-technologies-program/significant-cyber-incidents}.
+\bibitem{umdcyber} University of Maryland, Center for Governance of Technology and Systems. Cyber Events Database. \url{https://gotech.umd.edu/cyber-events-database}.
+\bibitem{covidresp2020} Cheng, C.; Barcel\'o, J.; Hartnett, A. S.; Kubinec, R.; and Messerschmidt, J. 2020. COVID-19 Government Response Event Dataset (CoronaNet v1.0). \emph{Nature Human Behaviour} 4:756--768.
+\bibitem{oxcgrt2021} Hale, T. et al. 2021. A Global Panel Database of Pandemic Policies (Oxford COVID-19 Government Response Tracker). \emph{Nature Human Behaviour} 5:529--538.
+\bibitem{mitgov2026} MIT AI Risk Initiative. 2026. Mapping the AI Governance Landscape (Governance Mapping). \url{https://airisk.mit.edu}.
 \end{thebibliography}
 
 \appendix
