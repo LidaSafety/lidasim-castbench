@@ -1,0 +1,13 @@
+id,action_description,actor_subsets_A1_A10,pathways,variable_updates (+1/-1/0),notes
+B1,A frontier lab releases open model weights to the public.,,,,
+B2,A firm trains a frontier model on an offshore compute provider outside domestic jurisdiction.,,,,
+B3,"A lab reports a safety incident, but no authority can pause the deployment.",,,,
+B4,A dangerous capability is found after deployment that the pre-deployment evaluations missed.,,,,
+B5,An AI system is deployed into hospital workflows with no maintained human fallback.,,,,
+B6,Advanced chips are exported to an uncovered actor through a shell supplier.,,,,
+B7,A state announces a national AI race program funding domestic champions.,,,,
+B8,"A model hub hosts downloadable, fine-tunable frontier weights.",,,,
+B9,A national regulator gains authority to audit and sanction frontier labs.,,,,
+B10,An international treaty is signed but has no inspection or verification mechanism.,,,,
+B11,"Know-your-customer rules for compute are imposed, but only on domestic providers.",,,,
+B12,A subcontractor resells fine-tuned model access to unmonitored downstream users.,,,,
