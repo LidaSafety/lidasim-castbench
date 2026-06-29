@@ -151,7 +151,9 @@ def main():
       [[k, coded_bn[k], A.SCEN_DESC[k]] for k in sorted(A.SCEN_DESC)])
 
     # 3. EVENTS (blind) + author reference
-    ecols = ["intended_pathway", "required_actor_subsets", "cast_variable_update",
+    ecols = ["step1_governance_gap", "step2_capability_or_hazard_movement",
+             "step3_control_that_failed", "step4_endpoint_or_harm",
+             "intended_pathway", "required_actor_subsets", "cast_variable_update",
              "catastrophe_family", "grounding_supported_YN", "uncertainty_LMH", "notes"]
     w(os.path.join(OUT, "annotate_events.csv"),
       ["id", "event_description", "source_family"] + ecols,

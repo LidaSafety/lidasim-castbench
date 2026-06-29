@@ -1084,13 +1084,17 @@ def main():
             if it not in picks: picks.append(it)
         sample.extend(picks)
     write_csv(os.path.join(HERE, "expert_audit_sample.csv"),
-        ["item_id","item_type","source_excerpt","short_description","our_actor_subsets",
-         "our_pathway","our_bottleneck","our_reasoning","expert_actor_mapping_plausible_YNU",
+        ["item_id","item_type","source_excerpt",
+         "our_step1_governance_gap","our_step2_capability_or_hazard_movement",
+         "our_step3_control_that_failed","our_step4_endpoint_or_harm",
+         "our_pathway","our_cast_variable","our_actor_subsets","our_bottleneck",
+         "expert_chain_plausible_YNU","expert_actor_mapping_plausible_YNU",
          "expert_pathway_plausible_YNU","expert_bottleneck_plausible_YNU",
          "expert_repair_plausible_YNU","usefulness_1_to_5","expert_notes"],
-        [[it["id"],it["domain"],it["excerpt"],it["summary"],
-          " ".join(a["actor_subset"] for a in it["actors"]),it["pathway"],it["bottleneck"],
-          it["why"],"","","","","",""] for it in sample])
+        [[it["id"],it["domain"],it["excerpt"],
+          it["gap"],it["movement"],it["control_failed"],it["endpoint"],
+          it["pathway"],it["cast"]," ".join(a["actor_subset"] for a in it["actors"]),
+          it["bottleneck"],"","","","","","",""] for it in sample])
 
     # report
     from collections import Counter
