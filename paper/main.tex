@@ -150,12 +150,12 @@ Each item is decomposed into a \emph{causal chain} rather than only a pathway la
 \toprule
 Property & Value \\
 \midrule
-Items / actor-role rows & 39 / 91 \\
-Domains & 13 (AI policy/release/incident/capability + 9 analogue domains) \\
-Pathways covered & all 8 (incl.\ candidate-new) \\
-Historical analogues (Layer 2) & 17 across 8 domains, each with limit-of-analogy \\
-Temporal split (train/dev/test) & 11 / 11 / 17 \\
-Domain-transfer split (train/dev/test) & 17 / 15 / 7 \\
+Items / actor-role rows & 57 / 136 \\
+Domains & 14 (AI policy/release/incident/capability + analogue domains) \\
+Pathways covered & all 8 (incl.\ candidate-new); 6--10 items each \\
+Historical analogues (Layer 2) & 30 across 9 domains, each with limit-of-analogy \\
+Temporal split (train/dev/test) & 22 / 17 / 18 \\
+Domain-transfer split (train/dev/test) & 30 / 15 / 12 \\
 Source grounding & 100\% of rows carry a verbatim excerpt + URL \\
 \bottomrule
 \end{tabularx}
@@ -164,7 +164,7 @@ Source grounding & 100\% of rows carry a verbatim excerpt + URL \\
 \end{table}
 
 \paragraph{Validation: a chain-reasoning benchmark.}
-We probe the dataset as a \emph{pilot} benchmark, not a full one (\texttt{datasets/evaluate\_chains.py}). An independent LLM, blind to the labels, reads each source excerpt and predicts the pathway, Cast variable, and bottleneck. Zero-shot pathway classification is \emph{hard}---accuracy $0.33$ (primary), $0.49$ crediting the secondary label, Cohen's $\kappa=0.18$; Cast $0.26$; bottleneck $0.21$---which is itself informative: pathway assignment is non-trivial and motivates both the chain decomposition and the human audit. We also run a \emph{small pilot transfer test}: on the held-out recent-AI items ($n{=}7$), supplying non-AI historical-analogue exemplars in context raises pathway accuracy from $0.57$ to $0.86$. We present this as suggestive, not conclusive---it is seven items and sensitive to exemplar choice---but it is consistent with the pathways being recurring mechanisms rather than AI-specific stories. All scores use an automated coder and are a lower bound versus the expert audit (Sec.~\ref{sec:validation}); we read only their direction, not exact values.
+We probe the dataset as a \emph{pilot} benchmark, not a full one (\texttt{datasets/evaluate\_chains.py}). An independent LLM, blind to the labels, reads each source excerpt and predicts the pathway, Cast variable, and bottleneck. Zero-shot pathway classification is \emph{hard}---accuracy $0.42$ (primary), $0.56$ crediting the secondary label, Cohen's $\kappa=0.32$; Cast $0.35$; bottleneck $0.23$---which is itself informative: pathway assignment is non-trivial and motivates both the chain decomposition and the human audit. We also run a \emph{small pilot transfer test}: on the held-out recent-AI items ($n{=}12$), supplying non-AI historical-analogue exemplars in context raises pathway accuracy from $0.75$ to $0.83$. We present this as suggestive, not conclusive---it is twelve items and sensitive to exemplar choice---but it is consistent with the pathways being recurring mechanisms rather than AI-specific stories. All scores use an automated coder and are a lower bound versus the expert audit (Sec.~\ref{sec:validation}); we read only their direction, not exact values.
 
 \section{Problem Model: Actors, Pathways, and Closure}
 \subsection{Actor Subsets}
@@ -397,8 +397,8 @@ Bottleneck diagnosis & simulation vs.\ coded link (17 cases) & accuracy / Cohen'
 Repair generation & correct vs.\ wrong repair (11 cases) & win rate / margin & \textbf{1.00 / 0.24} & $>$0.80 \\
 New-pathway flag & 5 known / 5 novel cases & false / true positives & \textbf{0/5 / 5/5} & low FP, high TP \\
 Source grounding & event-field audit (10 events) & support rate & \textbf{1.00} & $>$0.90 \\
-Chain benchmark (zero-shot) & LLM vs.\ chain labels (39 items) & pathway acc / $\kappa$ & 0.49 / 0.18 & hard; lower bound \\
-Domain transfer & analogue exemplars $\to$ AI test (7) & pathway accuracy & \textbf{0.57$\to$0.86} & gain from analogues \\
+Chain benchmark (zero-shot) & LLM vs.\ chain labels (57 items) & pathway acc / $\kappa$ & 0.56 / 0.32 & hard; lower bound \\
+Domain transfer & analogue exemplars $\to$ AI test (12) & pathway accuracy & 0.75$\to$0.83 & modest gain from analogues \\
 Expert audit & 3--5 governance experts & plausibility / usefulness & released protocol & --- \\
 \bottomrule
 \end{tabularx}

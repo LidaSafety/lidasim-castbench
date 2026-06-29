@@ -56,16 +56,20 @@ miss the final pathway yet identify the right failed control):
 T1 fact extraction; T2 actor mapping; T3 chain construction; T4 pathway+Cast
 classification; T5 repair diagnosis. (See the paper's evaluation section.)
 
-## Contents (installments 1-5)
-39 items / 91 actor rows across 13 domains; all 8 pathway labels present.
+## Contents
+57 items / 136 actor rows across 14 domains; all 8 pathway labels present (6-10 each).
 - **Governance measures (15):** Anderljung 2023, Shevlane 2023, Sastry 2024, EU AI Act,
   EO 14110 (rescission), NIST RMF, Bletchley Declaration.
-- **Recent AI events (7):** Llama weight leak, DeepSeek, Stable Diffusion, Epoch compute
-  trend, AI arms race, AI Agent Index, AIID incidents 1557/1558.
-- **Historical analogues (17):** CSIS cyber incidents (Salt Typhoon, SharePoint, UK MoD,
-  Australia, Poland grid, Singapore, Stuxnet); Ebola; 2008 financial crisis; 2010 flash
-  crash; A.Q. Khan; Huawei export controls; INF Treaty; Boeing 737 MAX; Fukushima;
-  Chernobyl; 2003 Northeast blackout.
+- **Recent AI events (12):** Llama 2 open release (Meta) + Llama weight leak, DeepSeek,
+  Stable Diffusion, Mistral/Mixtral, BLOOM, GPT-2 staged release, Epoch compute trend,
+  AI arms race, AI Agent Index, AIID incidents 1557/1558, Ding AI trade-secret theft.
+- **Historical analogues (30):** cyber (Salt Typhoon, SharePoint, UK MoD, Australia,
+  Poland grid, Singapore, Stuxnet, WannaCry, Snowden, Operation Aurora, SolarWinds);
+  financial (2008 crisis, 2010 flash crash, Knight Capital); export/arbitrage (A.Q.
+  Khan, Huawei, flag of convenience); rivalry (INF, nuclear arms race, naval race, Space
+  Race, Cuban Missile Crisis, Kyoto); infrastructure/disaster (Fukushima, Chernobyl,
+  2003 blackout, Colonial Pipeline, 2021 Texas grid); aviation (Boeing 737 MAX);
+  public health (Ebola).
 
 ## Honest limits (extensible pilot)
 - Per-domain depth is uneven (cyber/AI-policy are deepest; public-health, nuclear,
