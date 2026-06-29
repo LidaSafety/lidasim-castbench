@@ -1,0 +1,8 @@
+id,scenario_description,bottleneck_link,required_actor_subsets,scenario_plausible_YN,falsifier_targets_right_YN,usefulness_1to5,notes
+S1,"Dangerous-capability evaluations plus licensing and a safety case. All frontier labs are covered, violations are detected, and penalties exist, but the evaluations are run pre-deployment and go stale as capability advances between cycles.",,,,,,
+S2,"Compute-threshold reporting, know-your-customer for compute, and domestic licensing. The domestic regime is comprehensive, but foreign compute providers and non-participating jurisdictions are outside its reach.",,,,,,
+S3,"API monitoring, rate limits, revocation, and audits over a model served by API. Coverage and detection are strong, but the model's weights have been openly released and can be run and fine-tuned locally.",,,,,,
+S4,"Mandatory incident reporting and safety-institute notification. Labs are covered and incidents are detected and reported, but there is no binding pause or escalation authority to impose consequences.",,,,,,
+S5,"Frontier licensing with audited deployment and approved-use restrictions. The licensed lab is covered and detected upstream, but capability leaks to downstream deployers and users under competitive pressure.",,,,,,
+S6,"An international agreement with a reciprocal deployment pause and joint standards. Participation is broad and a treaty norm exists, but verification of compliance is weak, so reciprocal restraint is not credible under rivalry.",,,,,,
+S7,"A human-fallback requirement with resilience audits and sectoral safety cases. Deployers are covered, but live fallback capacity decays over time as dependence on automation grows faster than audits.",,,,,,
