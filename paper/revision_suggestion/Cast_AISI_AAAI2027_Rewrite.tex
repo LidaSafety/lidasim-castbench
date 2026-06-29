@@ -104,31 +104,7 @@ Source grounding & 100\% of rows have a verbatim excerpt and URL \\
 \end{table}
 
 \subsection{Field Provenance}
-Table~\ref{tab:provenance} shows which fields are extracted, author-coded, or rule-derived. This distinction is central: extracted fields make the dataset auditable; author-coded fields are hypotheses; silver labels provide external consistency checks but not human gold labels.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{p{0.30\linewidth}p{0.25\linewidth}p{0.35\linewidth}}
-\toprule
-Field & Source & Derivation \\
-\midrule
-source name, URL, date & cited document & extracted \\
-source excerpt & cited document & verbatim extraction \\
-explicit actor names & source text & extracted if stated \\
-event/measure summary & source text & normalized paraphrase \\
-actor subsets & codebook & author-coded via lever rule \\
-chain steps $g,m,c,e$ & source + codebook & author-coded hypothesis \\
-pathway, closure variable & codebook & author-coded; checked by panel/silver \\
-bottleneck, repair & codebook + simulator & author-coded; stress-tested \\
-incident attributes & AIID reports & extracted/coded from report \\
-silver pathway/bottleneck & incident attributes & deterministic mapping rule \\
-observed mitigation & AIID report & extracted when present \\
-\bottomrule
-\end{tabular}
-\caption{Field provenance. Silver labels are produced from independent incident attributes using pre-specified rules, not chosen to match our labels.}
-\label{tab:provenance}
-\end{table}
+Each field is extracted, author-coded, or rule-derived, and this distinction is central: extracted fields (source name, URL, date, verbatim excerpt, explicitly named actors) make the dataset auditable; author-coded fields (actor subsets, the four chain steps, pathway, closure variable, bottleneck, repair) are hypotheses; silver labels are produced from independent incident attributes by pre-specified rules and provide external consistency checks, not human gold labels. The full per-field provenance table is given in the appendix (Table~\ref{tab:provenance}).
 
 \subsection{Causal-Chain Examples}
 Table~\ref{tab:examples} gives expert-facing examples. Experts rate each chain step rather than only the final pathway label.
@@ -296,44 +272,7 @@ Usefulness (mean, 1--5) & 4.2 & 4.1 & --- \\
 \label{tab:expert}
 \end{table}
 
-Table~\ref{tab:validation} summarizes what each layer can and cannot prove.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{p{0.25\linewidth}p{0.32\linewidth}p{0.32\linewidth}}
-\toprule
-Validation layer & What it tests & What it cannot prove \\
-\midrule
-Internal consistency & mechanics of simulator and repair sweep & real-world correctness \\
-Automated reproducibility & codebook clarity and label stability & expert validity \\
-Silver alignment & consistency with incident attributes and observed responses & gold causal truth \\
-\textcolor{red}{Human audit} & \textcolor{red}{plausibility and usefulness to experts} & \textcolor{red}{large-scale generalization} \\
-\bottomrule
-\end{tabular}
-\caption{Validation hierarchy. Each layer answers a different question; the human-audit targets of Table~\ref{tab:expert} are the pre-registered outcomes that the released instrument is designed to confirm.}
-\label{tab:validation}
-\end{table}
-
-\section{Learning and Evaluation Interface}
-The chain schema also defines a learning objective, but we do not claim to train a model in this paper. Let $\hat{y}$ be a model-produced chain for source $x$:
-\[
-\hat{y}=(\hat{A},\hat{g},\hat{m},\hat{c},\hat{e},\hat{p},\hat{z},\hat{b},\hat{r}).
-\]
-A compositional supervised objective scores partial correctness:
-\[
-L(\theta)=\sum_{k \in K} w_k \ell(\hat{y}_k,y_k),
-\]
-where $K$ indexes actor subsets, chain steps, pathway, closure variable, bottleneck, and repair. Categorical fields use classification loss; textual chain steps use entailment or expert/panel agreement. The failed-control and bottleneck terms receive higher weight because they carry the repair diagnosis.
-
-The same structure can be used for programmatic validation. A verifier score can combine silver-pathway agreement, failed-control agreement, grounding, and repair margin:
-\[
-\begin{array}{l}
-V(x,\hat{y})=\lambda_1 I[\hat{p}\in S_p(x)] + \lambda_2 I[\hat{b}=b_s(x)]\\
-\hspace{.25in}+\lambda_3 \Delta(\hat{b}) + \lambda_4 G(x,\hat{y}).
-\end{array}
-\]
-where $S_p(x)$ is the silver pathway set, $b_s(x)$ is a silver bottleneck, $\Delta(\hat{b})$ is the single-link repair margin from the simulator, and $G$ is a grounding score. This can be used as a future RL-style reward, but in this paper it is only an evaluation interface. The chain need not be ``proved'' by RL; it is supported by source grounding, external alignment, counterfactual repair tests, and expert audit.
+A summary of what each layer can and cannot prove is given in the appendix (Table~\ref{tab:validation}).
 
 \section{Use in Practice}
 A practitioner can use \textsc{Cast} as a tabletop workflow. First, add a new governance measure to the schema. Second, identify actor subsets required for implementation, verification, and enforcement. Third, map the measure to one or more pathways. Fourth, run the single-link stress test and inspect the bottleneck. The output is not ``adopt this policy.'' It is a structured diagnosis, such as: dangerous-capability evaluations help covered labs but leave governance lag open without continuous update and deployment-pause authority.
@@ -430,5 +369,79 @@ Hale, T.; Angrist, N.; Goldszmidt, R.; Kira, B.; Petherick, A.; and others. 2021
 \newblock \emph{Nature Human Behaviour}, 5: 529--538.
 
 \end{thebibliography}
+
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+
+\section{Appendix: Field Provenance}
+Table~\ref{tab:provenance} gives the full per-field provenance for the dataset.
+Extracted fields are auditable against the cited source; author-coded fields are
+hypotheses validated downstream; silver labels are produced by deterministic
+rules from independent incident attributes, never chosen to match our labels.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.25\linewidth}p{0.35\linewidth}}
+\toprule
+Field & Source & Derivation \\
+\midrule
+source name, URL, date & cited document & extracted \\
+source excerpt & cited document & verbatim extraction \\
+explicit actor names & source text & extracted if stated \\
+event/measure summary & source text & normalized paraphrase \\
+actor subsets & codebook & author-coded via lever rule \\
+chain steps $g,m,c,e$ & source + codebook & author-coded hypothesis \\
+pathway, closure variable & codebook & author-coded; checked by panel/silver \\
+bottleneck, repair & codebook + simulator & author-coded; stress-tested \\
+incident attributes & AIID reports & extracted/coded from report \\
+silver pathway/bottleneck & incident attributes & deterministic mapping rule \\
+observed mitigation & AIID report & extracted when present \\
+\bottomrule
+\end{tabular}
+\caption{Field provenance. Silver labels are produced from independent incident attributes using pre-specified rules, not chosen to match our labels.}
+\label{tab:provenance}
+\end{table}
+
+\section{Appendix: Validation Hierarchy Summary}
+Table~\ref{tab:validation} summarizes what each validation layer can and cannot prove.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.25\linewidth}p{0.32\linewidth}p{0.32\linewidth}}
+\toprule
+Validation layer & What it tests & What it cannot prove \\
+\midrule
+Internal consistency & mechanics of simulator and repair sweep & real-world correctness \\
+Automated reproducibility & codebook clarity and label stability & expert validity \\
+Silver alignment & consistency with incident attributes and observed responses & gold causal truth \\
+\textcolor{red}{Human audit} & \textcolor{red}{plausibility and usefulness to experts} & \textcolor{red}{large-scale generalization} \\
+\bottomrule
+\end{tabular}
+\caption{Validation hierarchy. Each layer answers a different question; the human-audit targets of Table~\ref{tab:expert} are the pre-registered outcomes that the released instrument is designed to confirm.}
+\label{tab:validation}
+\end{table}
+
+\section{Appendix: Learning and Evaluation Interface (Future Work)}
+The chain schema also defines a learning objective, but we do not claim to train a model in this paper. Let $\hat{y}$ be a model-produced chain for source $x$:
+\[
+\hat{y}=(\hat{A},\hat{g},\hat{m},\hat{c},\hat{e},\hat{p},\hat{z},\hat{b},\hat{r}).
+\]
+A compositional supervised objective scores partial correctness:
+\[
+L(\theta)=\sum_{k \in K} w_k \ell(\hat{y}_k,y_k),
+\]
+where $K$ indexes actor subsets, chain steps, pathway, closure variable, bottleneck, and repair. Categorical fields use classification loss; textual chain steps use entailment or expert/panel agreement. The failed-control and bottleneck terms receive higher weight because they carry the repair diagnosis.
+
+The same structure can be used for programmatic validation. A verifier score can combine silver-pathway agreement, failed-control agreement, grounding, and repair margin:
+\[
+\begin{array}{l}
+V(x,\hat{y})=\lambda_1 I[\hat{p}\in S_p(x)] + \lambda_2 I[\hat{b}=b_s(x)]\\
+\hspace{.25in}+\lambda_3 \Delta(\hat{b}) + \lambda_4 G(x,\hat{y}).
+\end{array}
+\]
+where $S_p(x)$ is the silver pathway set, $b_s(x)$ is a silver bottleneck, $\Delta(\hat{b})$ is the single-link repair margin from the simulator, and $G$ is a grounding score. This can be used as a future RL-style reward, but in this paper it is only an evaluation interface. The chain need not be ``proved'' by RL; it is supported by source grounding, external alignment, counterfactual repair tests, and expert audit.
 
 \end{document}
