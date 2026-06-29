@@ -346,7 +346,30 @@ An action can also create risk that \emph{no} existing pathway variable represen
 
 We work a concrete case: firms deploy autonomous AI agents that negotiate and coordinate across organizations, where the harm arises among covered, compliant, detected, non-leaking deployers and so does not flow through any existing channel (\texttt{pathway\_extension.py}). The action raises the score from $0.28$ to $0.79$; \emph{every} existing single-link repair leaves residual $\ge0.75$, and even the global-binding boundary leaves $0.71$; only a new lever---mandatory agent-interaction logging plus a cross-sector oversight authority---closes it (to $0.32$). \textsc{Cast} therefore returns an \emph{authority-gap} diagnosis: the actor who can observe the joint behavior (the deployer) is not the actor who can pause it, and no existing measure connects them. This is the trigger for a new pathway (autonomous inter-agent coordination), a new measure (interaction logging), and a new regulator (an autonomous-agent oversight body)---and shows the taxonomy can grow under an explicit, falsifiable test rather than by assertion.
 
-\section{Validation}
+\section{Evaluation and Validation}
+The framework should be judged on whether it can do four things: identify the relevant actors, map an action to pathways, diagnose the missing link, and propose the right repair rather than a generic policy. We evaluate each with a \emph{specific test} against an author-coded reference, summarized in Table~\ref{tab:eval}. Two kinds of metric appear. \emph{Simulation} metrics are deterministic: bottleneck diagnosis (simulation vs.\ coded link over the seven scenarios and ten events), repair discrimination (does the diagnosed/correct repair beat the best wrong repair?), new-pathway detection (false/true positives over five known and five novel cases), and source grounding. These are the framework's strongest results. \emph{Rule-reproducibility} metrics ask whether an independent LLM coder, applying the released Cast rules to event text and blind to the reference, recovers the actor-role, pathway, and variable-direction labels; these are moderate---a lower bound that an automated coder achieves and that motivates the human audit below, consistent with the interpretive-label ambiguity in Table~\ref{tab:kappa}.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{2.7cm}YL{3.0cm}L{2.3cm}L{2.0cm}}
+\toprule
+Component & Test & Metric & Result & Target \\
+\midrule
+Actor expansion & LLM applies rules vs.\ gold (12 events) & actor-role F1 & 0.61 & $>$0.70 \\
+Pathway mapping & vs.\ gold pathways & top-1 / multi-label F1 & 0.67 / 0.43 & $>$0.70 \\
+Variable update & vs.\ gold directions & direction accuracy & 0.71 & $>$0.75 \\
+Bottleneck diagnosis & simulation vs.\ coded link (17 cases) & accuracy / Cohen's $\kappa$ & \textbf{0.94 / 0.93} & $>$0.70 \\
+Repair generation & correct vs.\ wrong repair (11 cases) & win rate / margin & \textbf{1.00 / 0.24} & $>$0.80 \\
+New-pathway flag & 5 known / 5 novel cases & false / true positives & \textbf{0/5 / 5/5} & low FP, high TP \\
+Source grounding & event-field audit (10 events) & support rate & \textbf{1.00} & $>$0.90 \\
+Expert audit & 3--5 governance experts & plausibility / usefulness & released protocol & --- \\
+\bottomrule
+\end{tabularx}
+\caption{Per-component evaluation (\texttt{evaluation.py}). The simulation-grounded components (bottleneck, repair, new-pathway, grounding) meet their targets; the rule-reproducibility components (actor, pathway, variable), scored by an independent automated coder, are moderate and serve as a lower bound versus human coding. Expert plausibility/usefulness ratings are released as protocol, not fabricated here.}
+\label{tab:eval}
+\end{table*}
+
 The strongest claims in this paper are not claims about real catastrophe probability. They are claims about data structure and diagnostic usefulness. We therefore validate four objects.
 
 \paragraph{Dataset-label validation (executed).}

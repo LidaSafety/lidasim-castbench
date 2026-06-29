@@ -1,0 +1,286 @@
+{
+  "K": 4000,
+  "system_model": "qwen3:8b",
+  "bottleneck": {
+    "n": 17,
+    "accuracy": 0.941,
+    "cohen_kappa": 0.925
+  },
+  "repair": {
+    "n": 11,
+    "correct_wins": 11,
+    "win_rate": 1.0,
+    "mean_margin": 0.236
+  },
+  "new_pathway": {
+    "known": 5,
+    "novel": 5,
+    "false_positives": 0,
+    "true_positives": 5,
+    "fp_rate": 0.0,
+    "tp_rate": 1.0
+  },
+  "grounding": {
+    "n": 10,
+    "support_rate": 1.0
+  },
+  "rules": {
+    "actor_role_f1": 0.61,
+    "pathway_f1": 0.432,
+    "pathway_top1": 0.667,
+    "variable_direction_acc": 0.706,
+    "detail": [
+      {
+        "event": "A frontier lab releases open model weigh",
+        "pred_actors": [
+          "A1",
+          "A10",
+          "A5",
+          "A7"
+        ],
+        "gold_actors": [
+          "A1",
+          "A10",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A9"
+        ],
+        "pred_pathways": [
+          "governance_lag",
+          "open_proliferation"
+        ],
+        "gold_pathways": [
+          "open_proliferation"
+        ]
+      },
+      {
+        "event": "A firm trains a frontier model on an off",
+        "pred_actors": [
+          "A1",
+          "A2",
+          "A4",
+          "A8"
+        ],
+        "gold_actors": [
+          "A2",
+          "A3",
+          "A4",
+          "A8"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "foreign_free_riding"
+        ],
+        "gold_pathways": [
+          "foreign_free_riding"
+        ]
+      },
+      {
+        "event": "A lab reports a safety incident, but no ",
+        "pred_actors": [
+          "A1",
+          "A4",
+          "A5",
+          "A9"
+        ],
+        "gold_actors": [
+          "A1",
+          "A4",
+          "A5"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "governance_lag"
+        ],
+        "gold_pathways": [
+          "enforcement_gap"
+        ]
+      },
+      {
+        "event": "A dangerous capability is found after de",
+        "pred_actors": [
+          "A10",
+          "A5",
+          "A9"
+        ],
+        "gold_actors": [
+          "A1",
+          "A4",
+          "A5"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "governance_lag"
+        ],
+        "gold_pathways": [
+          "governance_lag"
+        ]
+      },
+      {
+        "event": "An AI system is deployed into hospital w",
+        "pred_actors": [
+          "A1",
+          "A10",
+          "A4",
+          "A9"
+        ],
+        "gold_actors": [
+          "A10",
+          "A4",
+          "A9"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "governance_lag"
+        ],
+        "gold_pathways": [
+          "governance_lag"
+        ]
+      },
+      {
+        "event": "Advanced chips are exported to an uncove",
+        "pred_actors": [
+          "A10",
+          "A3",
+          "A4",
+          "A9"
+        ],
+        "gold_actors": [
+          "A2",
+          "A3",
+          "A8"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "open_proliferation"
+        ],
+        "gold_pathways": [
+          "capability_leakage"
+        ]
+      },
+      {
+        "event": "A state announces a national AI race pro",
+        "pred_actors": [
+          "A4",
+          "A6",
+          "A9"
+        ],
+        "gold_actors": [
+          "A4",
+          "A8"
+        ],
+        "pred_pathways": [
+          "governance_lag",
+          "rivalry_acceleration"
+        ],
+        "gold_pathways": [
+          "rivalry_acceleration"
+        ]
+      },
+      {
+        "event": "A model hub hosts downloadable, fine-tun",
+        "pred_actors": [
+          "A1",
+          "A6",
+          "A7"
+        ],
+        "gold_actors": [
+          "A1",
+          "A6",
+          "A7",
+          "A9"
+        ],
+        "pred_pathways": [
+          "governance_lag",
+          "open_proliferation"
+        ],
+        "gold_pathways": [
+          "open_proliferation"
+        ]
+      },
+      {
+        "event": "A national regulator gains authority to ",
+        "pred_actors": [
+          "A1",
+          "A4"
+        ],
+        "gold_actors": [
+          "A1",
+          "A4",
+          "A5"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "governance_lag"
+        ],
+        "gold_pathways": [
+          "enforcement_gap"
+        ]
+      },
+      {
+        "event": "An international treaty is signed but ha",
+        "pred_actors": [
+          "A10",
+          "A4",
+          "A5"
+        ],
+        "gold_actors": [
+          "A1",
+          "A2",
+          "A4",
+          "A8"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "governance_lag"
+        ],
+        "gold_pathways": [
+          "foreign_free_riding",
+          "rivalry_acceleration"
+        ]
+      },
+      {
+        "event": "Know-your-customer rules for compute are",
+        "pred_actors": [
+          "A4",
+          "A6",
+          "A9"
+        ],
+        "gold_actors": [
+          "A2",
+          "A4",
+          "A8"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "governance_lag"
+        ],
+        "gold_pathways": [
+          "foreign_free_riding"
+        ]
+      },
+      {
+        "event": "A subcontractor resells fine-tuned model",
+        "pred_actors": [
+          "A1",
+          "A5",
+          "A9"
+        ],
+        "gold_actors": [
+          "A1",
+          "A6",
+          "A9"
+        ],
+        "pred_pathways": [
+          "enforcement_gap",
+          "open_proliferation"
+        ],
+        "gold_pathways": [
+          "capability_leakage"
+        ]
+      }
+    ]
+  }
+}
