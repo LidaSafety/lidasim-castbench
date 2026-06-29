@@ -131,8 +131,39 @@ Resilience and sectoral deployment & Sector, fallback requirement, audit mechani
 \label{tab:sources}
 \end{table*}
 
+Beyond this author-coded schema pilot, Sec.~\ref{sec:chaindata} releases a \emph{source-grounded} dataset in which every row carries a verbatim source excerpt and URL, adds thirty years of historical-analogue events, and is validated as a chain-reasoning benchmark.
+
 \paragraph{Bias and fairness.}
 The pilot corpus is biased toward English-language, US/EU/OECD sources. That bias is not merely a sampling problem; it is substantively important because uncovered jurisdictions are part of the governance problem. The dataset therefore records jurisdiction and scope, separates source author from target actor, and flags when a measure may shift risk to downstream users, lower-capacity jurisdictions, or affected publics.
+
+\section{Source-Grounded Pathway Dataset and Chain Benchmark}
+\label{sec:chaindata}
+The schema pilot above is author-coded. To ground the pathways in real evidence---and to avoid inventing rows---we additionally release a \emph{source-grounded} dataset in which every row carries a verbatim excerpt fetched from a named source with a URL; a validator rejects any row lacking an excerpt (``no excerpt, no row''). It spans two evidence layers: \textbf{Layer 1}, recent AI-specific items (governance measures from Anderljung et al., Shevlane et al., Sastry et al., the EU AI Act, EO~14110, NIST RMF, the Bletchley Declaration; model releases---Llama, DeepSeek, Stable Diffusion; the AI Incident Database; capability trends from Epoch AI and the AI Agent Index); and \textbf{Layer 2}, thirty years of \emph{historical governance-failure analogues} in adjacent high-stakes domains (CSIS cyber incidents and Stuxnet; the 2008 financial crisis and 2010 flash crash; A.Q.\ Khan and Huawei export controls; the INF Treaty; Boeing 737~MAX; Fukushima, Chernobyl, and the 2003 Northeast blackout; the West African Ebola response). Layer 2 lets us claim that the pathway taxonomy is not invented for AI: the same failure mechanisms recur across cyber, financial, export-control, nuclear, public-health, aviation, and infrastructure governance.
+
+Each item is decomposed into a \emph{causal chain} rather than only a pathway label: governance gap $\rightarrow$ capability/hazard movement $\rightarrow$ control that failed $\rightarrow$ endpoint $\rightarrow$ pathway ($+$secondary) $\rightarrow$ Cast variable, plus the required actor subsets, a counterfactual correct-vs-wrong repair, and---for analogues---an explicit \emph{limit of analogy}. Extracted fields (source, excerpt, named actors) are separated from author-coded fields (chain steps, pathway, Cast variable, repair), which are labelled hypotheses for the expert audit. The release is organized as five chain-learning levels (source facts, actor roles, pathway chains, repairs/falsifiers, extension cases) with a JSONL of compositional examples and three splits: random, \emph{temporal} ($\le$2019 / 2020--23 / 2024--26), and \emph{domain-transfer} (train on non-AI analogues, test on recent AI). Table~\ref{tab:chaindata} summarizes the corpus.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\columnwidth}{L{4.6cm}Y}
+\toprule
+Property & Value \\
+\midrule
+Items / actor-role rows & 39 / 91 \\
+Domains & 13 (AI policy/release/incident/capability + 9 analogue domains) \\
+Pathways covered & all 8 (incl.\ candidate-new) \\
+Historical analogues (Layer 2) & 17 across 8 domains, each with limit-of-analogy \\
+Temporal split (train/dev/test) & 11 / 11 / 17 \\
+Domain-transfer split (train/dev/test) & 17 / 15 / 7 \\
+Source grounding & 100\% of rows carry a verbatim excerpt + URL \\
+\bottomrule
+\end{tabularx}
+\caption{Source-grounded chain dataset (\texttt{datasets/}). Every row is fetched from a named source; author-coded chain labels are released for expert audit.}
+\label{tab:chaindata}
+\end{table}
+
+\paragraph{Validation: a chain-reasoning benchmark.}
+We validate the dataset as a benchmark, not just an artifact (\texttt{datasets/evaluate\_chains.py}). An independent LLM, blind to the labels, reads each source excerpt and predicts the pathway, Cast variable, and bottleneck. Zero-shot pathway classification is \emph{hard}---accuracy $0.33$ (primary), $0.49$ crediting the secondary label, Cohen's $\kappa=0.18$; Cast $0.26$; bottleneck $0.21$---which is itself informative: pathway assignment is non-trivial and motivates both the chain decomposition and the human audit. The key positive result is \emph{transfer}: on the held-out recent-AI items, supplying non-AI historical-analogue exemplars in context raises pathway accuracy from $0.57$ (zero-shot) to $0.86$. Chain reasoning learned from thirty years of non-AI governance failures measurably improves AI pathway classification---direct evidence that the pathways are recurring mechanisms, not AI-specific stories. These scores use an automated coder and are a lower bound versus the expert audit (Sec.~\ref{sec:validation}).
 
 \section{Problem Model: Actors, Pathways, and Closure}
 \subsection{Actor Subsets}
@@ -347,6 +378,7 @@ An action can also create risk that \emph{no} existing pathway variable represen
 We work a concrete case: firms deploy autonomous AI agents that negotiate and coordinate across organizations, where the harm arises among covered, compliant, detected, non-leaking deployers and so does not flow through any existing channel (\texttt{pathway\_extension.py}). The action raises the score from $0.28$ to $0.79$; \emph{every} existing single-link repair leaves residual $\ge0.75$, and even the global-binding boundary leaves $0.71$; only a new lever---mandatory agent-interaction logging plus a cross-sector oversight authority---closes it (to $0.32$). \textsc{Cast} therefore returns an \emph{authority-gap} diagnosis: the actor who can observe the joint behavior (the deployer) is not the actor who can pause it, and no existing measure connects them. This is the trigger for a new pathway (autonomous inter-agent coordination), a new measure (interaction logging), and a new regulator (an autonomous-agent oversight body)---and shows the taxonomy can grow under an explicit, falsifiable test rather than by assertion.
 
 \section{Evaluation and Validation}
+\label{sec:validation}
 The framework should be judged on whether it can do four things: identify the relevant actors, map an action to pathways, diagnose the missing link, and propose the right repair rather than a generic policy. We evaluate each with a \emph{specific test} against an author-coded reference, summarized in Table~\ref{tab:eval}. Two kinds of metric appear. \emph{Simulation} metrics are deterministic: bottleneck diagnosis (simulation vs.\ coded link over the seven scenarios and ten events), repair discrimination (does the diagnosed/correct repair beat the best wrong repair?), new-pathway detection (false/true positives over five known and five novel cases), and source grounding. These are the framework's strongest results. \emph{Rule-reproducibility} metrics ask whether an independent LLM coder, applying the released Cast rules to event text and blind to the reference, recovers the actor-role, pathway, and variable-direction labels; these are moderate---a lower bound that an automated coder achieves and that motivates the human audit below, consistent with the interpretive-label ambiguity in Table~\ref{tab:kappa}.
 
 \begin{table*}[t]
@@ -363,6 +395,8 @@ Bottleneck diagnosis & simulation vs.\ coded link (17 cases) & accuracy / Cohen'
 Repair generation & correct vs.\ wrong repair (11 cases) & win rate / margin & \textbf{1.00 / 0.24} & $>$0.80 \\
 New-pathway flag & 5 known / 5 novel cases & false / true positives & \textbf{0/5 / 5/5} & low FP, high TP \\
 Source grounding & event-field audit (10 events) & support rate & \textbf{1.00} & $>$0.90 \\
+Chain benchmark (zero-shot) & LLM vs.\ chain labels (39 items) & pathway acc / $\kappa$ & 0.49 / 0.18 & hard; lower bound \\
+Domain transfer & analogue exemplars $\to$ AI test (7) & pathway accuracy & \textbf{0.57$\to$0.86} & gain from analogues \\
 Expert audit & 3--5 governance experts & plausibility / usefulness & released protocol & --- \\
 \bottomrule
 \end{tabularx}

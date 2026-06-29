@@ -1,0 +1,18 @@
+{
+  "system": "qwen3:8b",
+  "n": 39,
+  "pathway_accuracy_primary": 0.333,
+  "pathway_accuracy_incl_secondary": 0.487,
+  "pathway_kappa": 0.183,
+  "cast_accuracy": 0.256,
+  "bottleneck_accuracy": 0.205,
+  "pathway_acc_train": 0.353,
+  "pathway_acc_dev": 0.2,
+  "pathway_acc_test": 0.571,
+  "domain_transfer": {
+    "n_ai_test": 7,
+    "n_exemplars": 5,
+    "zero_shot_acc": 0.571,
+    "fewshot_with_analogues_acc": 0.857
+  }
+}
