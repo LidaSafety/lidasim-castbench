@@ -421,6 +421,7 @@ Source grounding & event-field audit (10 events) & support rate & \textbf{1.00} 
 Chain benchmark (zero-shot) & LLM vs.\ chain labels (57 items) & pathway acc / $\kappa$ & 0.56 / 0.32 & hard; lower bound \\
 Domain transfer & analogue exemplars $\to$ AI test (12) & pathway accuracy & 0.75$\to$0.83 & modest gain from analogues \\
 Multi-LLM panel (automated) & 4 LLMs incl.\ Opus/Sonnet rate chain steps (21 items) & pathway \%-Yes / cross-model agree & 0.86--1.00 / 0.60 & reproducibility, not correctness; Opus most skeptical \\
+Silver external check (AIID) & deterministic-rule silver vs blind Cast (8) & pathway top-2 / bottleneck-vs-mitigation & 0.62 / 0.00 & small silver pilot; preventive vs reactive gap \\
 Expert audit (human) & 3--5 governance experts & plausibility / usefulness & released protocol & --- \\
 \bottomrule
 \end{tabularx}
@@ -475,6 +476,9 @@ Qwen3 8B & 0.95 & 1.00 & 1.00 & 5.0 \\
 \caption{Multi-LLM panel on the audit sample (21 items; \texttt{llm\_panel\_frontier.py}). Columns are each model's fraction-Yes that the chain steps / pathway / bottleneck are plausible, and mean usefulness (1--5). \textbf{Not a human expert audit.} The frontier model (Opus) is markedly more skeptical than the small model (Qwen), so this is a reproducibility signal across models---strong for the pathway label, weaker for chain-step/bottleneck---not a correctness claim.}
 \label{tab:panel}
 \end{table}
+
+\paragraph{Silver-standard external check (AIID).}
+Because no dataset labels governance pathways, we built a small silver benchmark from real AI Incident Database incidents (\texttt{datasets/silver\_benchmark.py}; $n{=}8$): we code \emph{independent} attributes from each report (intentional misuse vs.\ system failure, cross-border actor, mitigation type) and map them to a silver pathway and bottleneck with \emph{deterministic rules}, then have a strong LLM apply the Cast codebook \emph{blind} to the silver label. Cast's pathway matches the rule-derived silver pathway on $5/8$ (top-2; $3/8$ top-1)---modest external consistency for a contested task. The diagnosed bottleneck, however, rarely matches the bottleneck implied by the mitigation actors actually adopted ($0/8$): observed responses were predominantly \emph{reactive} legal/enforcement actions, whereas Cast more often diagnoses a \emph{preventive} verification/timeliness link. We read this gap as consistent with the paper's thesis---reactive enforcement targets a different link than the preventive fix---but it means the mitigation-matching test does \emph{not} independently confirm the bottleneck. This is a small silver pilot (partial evidence, medium strength in the hierarchy: internal consistency $<$ LLM second-coder $<$ taxonomy/mitigation alignment $<$ human audit); scaling to 50--100 incidents and the human audit remain future work.
 
 \paragraph{Model robustness.}
 Robustness checks test whether the diagnosis changes under variations in coverage, enforcement, verification, timeliness, containment, rivalry, and hazard assumptions. We report diagnostic stability, not forecast calibration.
