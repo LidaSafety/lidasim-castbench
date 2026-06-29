@@ -71,8 +71,11 @@ classification; T5 repair diagnosis. (See the paper's evaluation section.)
 - Per-domain depth is uneven (cyber/AI-policy are deepest; public-health, nuclear,
   aviation have 1-2 rows). The pipeline is built to grow: append fetched items to
   `ITEMS` in `build_dataset.py` and re-run.
-- Several measures are quoted from encyclopedic summaries of the primary instrument
-  (e.g. the EU AI Act) rather than the legal text; `source_url` records exactly what was
-  quoted. Replace with primary-text excerpts where stronger grounding is needed.
+- Source quality is mixed and recorded per row in `source_url`. Many rows use primary
+  or institutional sources (arXiv governance papers; CSIS; NIST; Epoch AI; the AI
+  Incident Database; Meta's Llama 2 announcement; the WHO Ebola Interim Assessment Panel
+  report; US/EU policy). Several historical analogues and the EU AI Act still use
+  encyclopedic summaries as a fallback; replace with primary text where stronger
+  grounding is needed.
 - Author-coded labels are unvalidated until the expert audit (`expert_audit_sample.csv`).
 - `candidate_new_pathway` is deliberately rare (1 item) to avoid over-inventing pathways.
