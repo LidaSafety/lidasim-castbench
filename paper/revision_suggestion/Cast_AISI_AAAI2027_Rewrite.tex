@@ -1,0 +1,409 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+\pdfinfo{/TemplateVersion (2027.1)}
+\setcounter{secnumdepth}{0}
+
+\title{Diagnosing AI Governance Failure Pathways: A Source-Grounded Pilot Dataset and Stress-Test Workflow}
+\author{Anonymous Submission}
+\affiliations{Anonymous Institution}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Frontier-AI governance is increasingly an implementation problem. Laws, standards, company policies, and international proposals exist, but they rarely specify the full mechanism required for a measure to work: which actor must comply, who can verify compliance, who can enforce consequences, how quickly response must occur, and which failure pathway the measure is intended to close. We introduce \textsc{Cast}, a source-grounded pilot dataset and diagnostic stress-test workflow for AI-governance failure pathways. Each item is represented as an auditable causal chain: governance gap $\rightarrow$ capability or hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint $\rightarrow$ pathway $\rightarrow$ closure variable $\rightarrow$ candidate repair. Extracted fields, such as source excerpt, source date, and explicitly named actors, are separated from author-coded fields, such as actor subset, pathway, bottleneck, and repair. The pilot corpus covers seven source-grounded pathways: foreign free-riding, enforcement gap, capability leakage, open-weight proliferation, governance lag, rivalry acceleration, and systemic dependency. We evaluate \textsc{Cast} as a diagnostic workflow rather than as a catastrophe forecaster. Validation is layered: internal consistency checks test the mechanics of the stress test, automated second-coding tests reproducibility, silver-standard alignment to AI incident attributes tests external consistency, and a released expert-audit protocol identifies the remaining human validation step. The silver check supports pathway labels more strongly than bottleneck labels, showing that pathway classification is more reproducible than fine-grained repair diagnosis. For AI for Social Impact, the contribution is a reproducible problem formulation and tabletop-style workflow for locating missing actor, verification, enforcement, timeliness, or containment links before governance measures are deployed.
+\end{abstract}
+
+\section{Introduction}
+Governments, companies, standards bodies, and researchers have proposed many measures for governing frontier AI: dangerous-capability evaluations, licensing, compute reporting, know-your-customer requirements for compute, model-release controls, incident reporting, audits, liability, and international coordination \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,nist2023rmf}. These proposals are individually plausible, but they are difficult to compare. Some bind frontier developers, some depend on compute providers, some require third-party evaluators, some affect model hubs, and some require international participation. A measure that is strict for one actor can still fail if the decisive actor is outside jurisdiction, if verification is weak, if enforcement is non-binding, or if capabilities diffuse faster than institutions update.
+
+This is a natural setting for AI for Social Impact (AISI). The social-impact problem is frontier-AI governance: failures can distribute risk to the public, downstream users, critical-infrastructure operators, and jurisdictions with lower regulatory capacity. The data-collection problem is that governance measures are embedded in heterogeneous legal, technical, corporate, and policy texts. The problem-modeling challenge is that the relevant unit is not a single policy text, but a chain of actors and mechanisms: who must comply, who can observe violations, who can enforce consequences, how fast response must be, and which failure pathway the measure is meant to close. Direct field tests of catastrophic governance failure are infeasible and unethical, so evaluation must be diagnostic and scenario-based rather than a conventional deployment trial.
+
+We introduce \textsc{Cast} (Coverage-Aware Stress Test), a source-grounded pilot dataset and diagnostic stress-test workflow. \textsc{Cast} is not a forecast and not a policy oracle. Given a governance measure or bundle, it returns a failure diagnosis: which pathway remains open, which actor subset is missing or weakly bound, and which verification, enforcement, timeliness, containment, or resilience link is the bottleneck.
+
+\textbf{Running example.} Consider an open-weight model release. A developer publishes downloadable weights; a safety policy may require pre-release evaluation, but no actor can retract or contain the weights once they are mirrored. \textsc{Cast} records this as a causal chain: release control does not bind redistribution $\rightarrow$ weights and fine-tuning recipes diffuse to downstream actors $\rightarrow$ post-hoc takedown cannot reach local copies $\rightarrow$ dual-use capability becomes non-revocable $\rightarrow$ open-weight proliferation $\rightarrow$ containment bottleneck $\rightarrow$ upstream pre-release containment as the candidate repair. The contribution is not the assertion that this pathway is always decisive; it is the auditable representation that lets experts, automated coders, and stress tests inspect each link.
+
+\textbf{Contributions.} We make four contributions. First, we construct a source-grounded pathway-chain pilot dataset for AI-governance measures, AI incidents, model-release cases, capability updates, and historical analogues. Second, we define a role-level actor and pathway model: ten actor subsets, seven source-grounded pathways, and closure variables that make the required governance links explicit. Third, we provide a diagnostic stress-test workflow that perturbs one closure link at a time and reports the bottleneck repair. Fourth, we provide a layered validation strategy: internal consistency, automated reproducibility, silver-standard alignment to incident attributes, and a released human-expert audit protocol.
+
+\textbf{Research questions.} The paper answers five questions.
+\begin{itemize}
+    \item \textbf{RQ1: Representation.} Can heterogeneous AI-governance measures and incidents be represented as source-grounded causal chains?
+    \item \textbf{RQ2: Pathway decomposition.} Can a small set of governance-failure pathways and closure variables cover the observed cases while making bottlenecks and repairs inspectable?
+    \item \textbf{RQ3: Diagnostic stress testing.} Does single-link perturbation recover the coded bottleneck, and is the result robust to different closure aggregators?
+    \item \textbf{RQ4: External validation without gold labels.} In the absence of human gold labels, how far do labels reproduce under automated second-coding, a multi-model panel, and silver-standard alignment to independently coded incident attributes?
+    \item \textbf{RQ5: Human audit boundary.} Which labels remain sufficiently interpretive that they require expert adjudication?
+\end{itemize}
+The present paper is scoped as a pilot. RQ1--RQ3 are addressed with the released data and code. RQ4 is answered partially and unevenly: pathway labels reproduce more strongly than bottleneck labels. RQ5 is left as an explicit, released audit protocol rather than a claimed result.
+
+\section{Related Work and Dataset Gap}
+\textbf{AI governance measures.} Frontier-AI governance proposals include frontier model regulation, dangerous-capability evaluations, compute governance, release controls, incident reporting, liability, verifiable claims, and institutional design \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,brundage2020verifiable,dafoe2018agenda}. These works motivate concrete measures, but usually assess one family of measures at a time. Current AI governance research increasingly focuses on implementation: evaluations and auditing, compute oversight, incident reporting, open-weight governance, international verification, and adaptive public-sector capacity.
+
+\textbf{Problem modeling for social-impact AI.} AISI papers often require careful problem formulation rather than a new algorithm alone. Our framing draws on risk governance, sociotechnical accident theory, high-reliability organization research, collective-action theory, and regulatory capture \citep{perrow1984normal,ostrom1990governing,renn2008risk,weick2007managing,stigler1971regulation}. In this setting, a measure can fail because the wrong actor is bound, the required actor is outside jurisdiction, a violation is unobservable, response is too slow, or enforcement is non-binding.
+
+\textbf{Existing datasets.} Adjacent datasets cover pieces of the task: AI incident databases, AI risk taxonomies, incident cause and mitigation taxonomies, policy trackers, and historical event datasets. They do not provide source-grounded governance pathway chains with bottleneck and repair labels. Table~\ref{tab:datasetgap} summarizes the gap.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.23\linewidth}p{0.29\linewidth}p{0.20\linewidth}p{0.20\linewidth}}
+\toprule
+Dataset type & Examples & Provides & Missing \\
+\midrule
+AI incident catalogs & AIID, RiskNet & real incidents & governance chain \\
+AI risk taxonomies & AI Risk Repository & risk categories & event progression \\
+Cause/mitigation taxonomies & Pittaras--McGregor; mitigation taxonomies & cause or response labels & actor and bottleneck mapping \\
+Policy trackers & OECD.AI, IAPP, MIT mapping & policies, scope & causal failure mechanism \\
+Historical events & cyber, public-health, financial, nuclear cases & analogues & AI-governance mapping \\
+\bottomrule
+\end{tabular}
+\caption{Existing resources cover incidents, risks, policies, or mitigations, but not source-grounded governance pathway chains with bottleneck and repair labels.}
+\label{tab:datasetgap}
+\end{table}
+
+\section{Source-Grounded Pathway-Chain Dataset}
+\subsection{Unit of Analysis}
+The unit of analysis is a governance measure, event, or incident represented as a chain rather than as a flat label. For each row, we store extracted fields and author-coded fields separately. Extracted fields include source name, URL, date, verbatim excerpt, and explicitly named actors. Author-coded fields include actor subset, governance gap, capability or hazard movement, failed control, endpoint, pathway, closure variable, bottleneck, and candidate repair.
+
+The chain schema is:
+\[
+ x \mapsto (A, g, m, c, e, p, z, b, r),
+\]
+where $x$ is the source excerpt, $A$ is the required actor subset set, $g$ is the governance gap, $m$ is capability or hazard movement, $c$ is the failed control, $e$ is the endpoint, $p$ is the pathway, $z$ is the closure variable, $b$ is the bottleneck, and $r$ is the repair.
+
+\subsection{Corpus and Sources}
+The pilot dataset contains 57 source-grounded items and 136 actor-role rows across 14 domains. It includes recent AI-specific items (AI governance measures, model releases, incidents, capability updates) and 30 historical analogues across cyber, financial, export-control, nuclear, public-health, aviation, and infrastructure governance. Each analogue is included only when the source supports all four causal steps and when the row records a limit of analogy.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.34\linewidth}p{0.56\linewidth}}
+\toprule
+Property & Value \\
+\midrule
+Items / actor-role rows & 57 / 136 \\
+Domains & 14 AI and analogue domains \\
+Pathways & 7 source-grounded pathways, 6--11 items each \\
+Historical analogues & 30 across 9 domains, each with a limit of analogy \\
+Splits & random, temporal, and domain-transfer \\
+Source grounding & 100\% of rows have a verbatim excerpt and URL \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the source-grounded pilot dataset. The corpus is intentionally small and audit-focused rather than a large benchmark.}
+\label{tab:corpus}
+\end{table}
+
+\subsection{Field Provenance}
+Table~\ref{tab:provenance} shows which fields are extracted, author-coded, or rule-derived. This distinction is central: extracted fields make the dataset auditable; author-coded fields are hypotheses; silver labels provide external consistency checks but not human gold labels.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.25\linewidth}p{0.35\linewidth}}
+\toprule
+Field & Source & Derivation \\
+\midrule
+source name, URL, date & cited document & extracted \\
+source excerpt & cited document & verbatim extraction \\
+explicit actor names & source text & extracted if stated \\
+event/measure summary & source text & normalized paraphrase \\
+actor subsets & codebook & author-coded via lever rule \\
+chain steps $g,m,c,e$ & source + codebook & author-coded hypothesis \\
+pathway, closure variable & codebook & author-coded; checked by panel/silver \\
+bottleneck, repair & codebook + simulator & author-coded; stress-tested \\
+incident attributes & AIID reports & extracted/coded from report \\
+silver pathway/bottleneck & incident attributes & deterministic mapping rule \\
+observed mitigation & AIID report & extracted when present \\
+\bottomrule
+\end{tabular}
+\caption{Field provenance. Silver labels are produced from independent incident attributes using pre-specified rules, not chosen to match our labels.}
+\label{tab:provenance}
+\end{table}
+
+\subsection{Causal-Chain Examples}
+Table~\ref{tab:examples} gives expert-facing examples. Experts rate each chain step rather than only the final pathway label.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.14\linewidth}p{0.18\linewidth}p{0.48\linewidth}p{0.13\linewidth}}
+\toprule
+Case & Source signal & Causal chain & Pathway / variable \\
+\midrule
+Open-weight release & A model provider makes weights available for broad use & release control does not bind redistribution $\rightarrow$ weights diffuse to downstream actors $\rightarrow$ takedown cannot reach local copies $\rightarrow$ non-revocable dual-use capability & open-weight proliferation / containment \\
+Ebola analogue & delayed emergency declaration & early signals not escalated $\rightarrow$ outbreak outruns response $\rightarrow$ emergency authority delayed $\rightarrow$ early control fails & governance lag / timeliness \\
+Compute reporting & domestic compute reporting rule & rule covers domestic providers $\rightarrow$ training can move offshore $\rightarrow$ domestic reporting cannot observe uncovered compute $\rightarrow$ unsafe scaling outside regime & foreign free-riding / coverage \\
+Critical-infrastructure dependency & many deployers rely on shared AI component & single provider/component becomes common dependency $\rightarrow$ failure propagates across users $\rightarrow$ fallback/diversity control absent $\rightarrow$ correlated service failure & systemic dependency / resilience \\
+\bottomrule
+\end{tabular}
+\caption{Examples of the cause-effect chain format. Each row is designed for audit: the expert can agree with the pathway while rejecting a specific step.}
+\label{tab:examples}
+\end{table*}
+
+\section{Problem Model: Actors, Pathways, and Closure}
+\subsection{Actor Subsets}
+A governance measure is complete only if the actor subsets required for implementation, verification, and enforcement are covered. We use ten role-level actor subsets: frontier developers/labs, compute/cloud providers, chip suppliers, regulators/public authorities, third-party evaluators/safety institutes, model hubs/distribution platforms, open-source/open-weight actors, foreign states/labs, downstream deployers, and critical-infrastructure operators/affected publics. Actors can belong to multiple subsets; the mapping is based on the governance lever controlled, not on identity.
+
+\subsection{Failure Pathways}
+We model seven source-grounded pathways: foreign free-riding, enforcement gap, capability leakage, open-weight proliferation, governance lag, rivalry acceleration, and systemic dependency. Each pathway is represented as a generic causal chain from a governance gap to an endpoint. This makes the taxonomy testable: a new row must instantiate the four chain steps, not merely resemble a label.
+
+\subsection{Closure Model}
+For a measure $m$ and pathway $p$, \textsc{Cast} computes a closure score
+\[
+C(m,p)=r(m,p)a(m,p)v(m,p)e(m,p)t(m,p)h(m,p),
+\]
+where $r$ is relevance, $a$ is actor coverage, $v$ is verification, $e$ is enforcement, $t$ is timeliness, and $h$ is containment or revocability when distribution matters. The pathway remains open when a necessary factor is near zero. The diagnosed bottleneck is the factor whose repair produces the largest reduction in diagnostic failure score.
+
+This multiplicative form is a conservative bottleneck model rather than a probability model. We do not interpret its absolute value. We check robustness against min-link and additive-with-threshold aggregators; in the seven scenario factor vectors, the diagnosed bottleneck is invariant across forms.
+
+\section{Diagnostic Stress-Test Workflow}
+Algorithm~\ref{alg:cast} summarizes the workflow. A user selects a governance bundle, converts its source-grounded labels into closure factors, runs a role-level stress test, and repairs one closure link at a time. The output is a ranked bottleneck diagnosis.
+
+\begin{algorithm}[t]
+\caption{\textsc{Cast} diagnostic stress test}
+\label{alg:cast}
+\begin{algorithmic}[1]
+\REQUIRE Governance bundle $B$, pathway $p$, closure factors $F$
+\STATE Map each measure in $B$ to actor subsets and closure variables
+\STATE Initialize baseline regime $R_0$ from the source-grounded labels
+\STATE Run stress test under $R_0$ to estimate diagnostic failure score $D_0$
+\FOR{each repairable link $j \in \{a,v,e,t,h\}$}
+    \STATE Construct $R_j$ by repairing link $j$ only
+    \STATE Run stress test under $R_j$ and compute drop $\Delta_j=D_0-D_j$
+\ENDFOR
+\STATE Return bottleneck $b=\arg\max_j \Delta_j$ and ranked repair list
+\end{algorithmic}
+\end{algorithm}
+
+We report a diagnostic failure score: the fraction of stress-test trajectories in which the scenario endpoint remains open under the scenario assumptions. It is not a forecast of real catastrophe probability. The score is used only for relative diagnosis: which repair has the largest margin over plausible wrong repairs.
+
+\section{Evaluation and Validation}
+The central validation challenge is that no existing dataset directly labels AI-governance failure pathways. We therefore use a hierarchy of evidence (Table~\ref{tab:results}), ordered weakest to strongest. The hierarchy is intentionally conservative: each layer answers a different question and has a different strength. All reported scores come from automated coders or deterministic rules; no human gold labels are used. We read directions and gaps between labels rather than treating any single value as ground truth, and we are explicit about which layer each number belongs to.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.31\linewidth}p{0.33\linewidth}p{0.24\linewidth}}
+\toprule
+Test & Setup & Result \\
+\midrule
+\multicolumn{3}{l}{\emph{Layer 1: internal consistency}}\\
+Bottleneck diagnosis & sim vs.\ coded link, 17 cases & 0.94 / $\kappa$ 0.93 \\
+Repair discrimination & correct vs.\ best wrong, 11 cases & win 1.00 / margin 0.24 \\
+New-pathway flag & 5 known / 5 novel & 0/5 FP, 5/5 TP \\
+Source grounding & field audit, 10 events & 1.00 \\
+Closure-form invariance & 3 aggregators, 7 scenarios & 7/7 identical \\
+\midrule
+\multicolumn{3}{l}{\emph{Layer 2: automated reproducibility}}\\
+Second-coder $\kappa$ & 2 LLM coders, 26 measures & 0.08--0.65 (Tab.~\ref{tab:kappa}) \\
+Zero-shot chain labeling & blind LLM, 57 items & pathway 0.56 / $\kappa$ 0.32 \\
+Domain transfer & analogue $\to$ AI, 12 items & 0.75 $\to$ 0.83 \\
+Multi-model panel & 4 LLMs, 21 items & pathway 0.86--1.00 (Tab.~\ref{tab:panel}) \\
+\midrule
+\multicolumn{3}{l}{\emph{Layer 3: silver-standard alignment}}\\
+Pathway (AIID) & silver rule vs.\ blind Cast, 26 & top-2 0.77 / top-1 0.46 \\
+Preventive bottleneck & vs.\ cause-implied silver, 26 & 0.19 \\
+Response bottleneck & vs.\ mitigation-implied silver, 21 & 0.19 \\
+\midrule
+\multicolumn{3}{l}{\emph{Layer 4: human expert audit}}\\
+Expert plausibility / usefulness & 3 experts $\times$ 12 rows & released protocol \\
+\bottomrule
+\end{tabular}
+\caption{Layered evaluation results. Layer-1 values are deterministic internal-consistency checks (near-perfect is an expected unit-test outcome, not generalization). Layers 2--3 are automated reproducibility and external-alignment signals. Layer 4 is released as a protocol, not reported as a human result. Pathway labels reproduce substantially; the fine-grained bottleneck label is contested.}
+\label{tab:results}
+\end{table}
+
+\subsection{Layer 1: Internal Consistency}
+Internal checks test whether the diagnostic machinery behaves as specified on controlled cases. Over the seven scenarios and ten events, the single-link perturbation sweep recovers the coded bottleneck on 17/17 controlled cases (accuracy 0.94, $\kappa$ 0.93), the diagnosed repair beats the best wrong repair on 11/11 cases (margin 0.24), the new-pathway trigger produces 0 false positives on 5 known cases and 5/5 true positives on 5 constructed novel cases, and source grounding holds for all 10 audited events. The diagnosed bottleneck is invariant across the multiplicative, min-link, and additive-with-threshold aggregators on all 7 scenario factor vectors. These near-perfect values are expected unit-test outcomes, not generalization claims; they verify that the machinery behaves as intended before any external test.
+
+\subsection{Layer 2: Automated Reproducibility}
+Automated second-coding tests whether the codebook can be applied reproducibly. Two independent LLM coders from different model families re-code the 26-measure pilot from measure text alone, blind to the author labels (Table~\ref{tab:kappa}). The pattern is informative: the extractable field (binding level) reproduces substantially ($\kappa$ up to 0.65), the load-bearing interpretive labels---intended pathway and closure link---are fair-to-moderate ($\kappa\approx0.29$--$0.52$), and catastrophe family is poor ($\kappa\le0.15$), reflecting genuine overlap between misuse and loss-of-control framings. This tells us which fields need expert adjudication. A blind zero-shot labeler over the full 57-item chain set reaches pathway accuracy 0.56 ($\kappa$ 0.32), confirming that pathway assignment is non-trivial; supplying non-AI historical-analogue exemplars on the 12 held-out recent-AI items raises pathway accuracy from 0.75 to 0.83, consistent with the pathways being recurring mechanisms rather than AI-specific stories.
+
+We also run a multi-model panel of four LLMs spanning frontier and open models (Table~\ref{tab:panel}). The panel is not a substitute for expertise; it is a reproducibility stress test. The result is informative because the models \emph{disagree}: the strongest model (Opus) is the most skeptical (chain-step 0.70, bottleneck 0.71, usefulness 3.3/5) while a small model (Qwen) rubber-stamps. The pathway label is the most robust element (0.86--1.00 across all four), the finer chain-step and bottleneck labels are where the strong model pushes back, and mean cross-model agreement is moderate (0.60). Pathway assignment is reproducible across models; bottleneck assignment is contested and is prioritized for human audit.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}cccc}
+\toprule
+Field & auth--A1 & auth--A2 & A1--A2 \\
+\midrule
+binding level & 0.75 & 0.53 & 0.65 \\
+measure category & 0.45 & 0.62 & 0.33 \\
+intended pathway & 0.29 & 0.52 & 0.33 \\
+closure link & 0.36 & 0.46 & 0.36 \\
+catastrophe family & 0.02 & 0.15 & 0.08 \\
+\bottomrule
+\end{tabular}
+\caption{Inter-coder Cohen's $\kappa$ on the 26-measure pilot. A1 and A2 are two independent LLM coders, blind to the author labels and to each other. Extractable fields reproduce substantially; interpretive labels reproduce moderately; catastrophe family is ambiguous and is flagged for expert adjudication.}
+\label{tab:kappa}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.34\linewidth}cccc}
+\toprule
+Model & step & path. & bottl. & use \\
+\midrule
+Claude Opus 4.8 & 0.70 & 0.95 & 0.71 & 3.3 \\
+Claude Sonnet 4.6 & 1.00 & 1.00 & 1.00 & 4.5 \\
+GPT-OSS 20B (open) & 0.74 & 0.86 & 0.81 & 4.0 \\
+Qwen3 8B & 0.95 & 1.00 & 1.00 & 5.0 \\
+\bottomrule
+\end{tabular}
+\caption{Multi-LLM panel on the 21-item audit sample (fraction-Yes that chain steps / pathway / bottleneck are plausible; usefulness 1--5). Mean cross-model agreement 0.60. \textbf{Not a human expert audit.} The frontier model is markedly more skeptical than the small model, so this is a cross-model reproducibility signal---strong for pathway, weaker for chain-step and bottleneck---not a correctness claim.}
+\label{tab:panel}
+\end{table}
+
+\subsection{Layer 3: Silver-Standard External Alignment}
+Because no dataset gives gold governance-pathway labels, we build a silver benchmark from 26 AI Incident Database reports spanning a decade. We extract \emph{independent} incident attributes: intentional misuse versus system failure, cross-jurisdiction actor, unauthorized access or capability transfer, over-reliance, and observed mitigation type. Pre-specified deterministic mapping rules then derive a silver pathway and two bottleneck labels: a preventive bottleneck (what would have stopped the incident) and a response bottleneck (what the observed mitigation strengthened). A strong LLM then applies the Cast codebook blind to the silver label.
+
+Under these pre-specified mapping rules the pathway label receives silver support: \textsc{Cast} matches the rule-derived silver pathway on 20/26 incidents (top-2 0.77) and 12/26 (top-1 0.46). The fine-grained bottleneck label does not, but the $\approx0.19$ figure conflates \emph{two different tasks} rather than marking a single failure. The preventive-bottleneck task (which upstream control would have stopped the incident) is what \textsc{Cast} diagnoses, checked against the cause-implied silver bottleneck (0.19). The response-bottleneck task (which link the observed mitigation actually strengthened) is checked against the mitigation-implied silver bottleneck (0.19, $n{=}21$ mitigated). The two disagree by construction: observed responses are reactive legal or enforcement actions after harm, whereas \textsc{Cast} asks which upstream link would have closed the pathway before harm. The consistent $\approx0.19$ across both tasks, echoed by the panel, shows the bottleneck label is genuinely contested and is the priority for human audit.
+
+\subsection{Layer 4: Human Expert Audit}
+The strongest layer is human expert audit. We release the audit instrument but do not report human ratings in this version; doing so honestly requires real domain experts rather than model stand-ins. Experts receive the source excerpt and proposed chain, then rate each chain step, the pathway label, the bottleneck, the repair direction, and usefulness for policy analysis (Yes/No/Unsure plus 1--5), with author labels held separately for adjudication. The minimal audit is three experts over twelve stratified rows, prioritizing the two lowest-reproducibility fields (catastrophe family and the preventive bottleneck); it would yield inter-annotator agreement on exactly the contested labels and is the required next step for converting the pilot into a validated benchmark. Table~\ref{tab:validation} summarizes what each layer can and cannot prove.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.25\linewidth}p{0.32\linewidth}p{0.32\linewidth}}
+\toprule
+Validation layer & What it tests & What it cannot prove \\
+\midrule
+Internal consistency & mechanics of simulator and repair sweep & real-world correctness \\
+Automated reproducibility & codebook clarity and label stability & expert validity \\
+Silver alignment & consistency with incident attributes and observed responses & gold causal truth \\
+Human audit & plausibility and usefulness to experts & large-scale generalization \\
+\bottomrule
+\end{tabular}
+\caption{Validation hierarchy. The paper's claims are scoped to the strongest completed layer; human audit is released as a protocol rather than reported as a result.}
+\label{tab:validation}
+\end{table}
+
+\section{Learning and Evaluation Interface}
+The chain schema also defines a learning objective, but we do not claim to train a model in this paper. Let $\hat{y}$ be a model-produced chain for source $x$:
+\[
+\hat{y}=(\hat{A},\hat{g},\hat{m},\hat{c},\hat{e},\hat{p},\hat{z},\hat{b},\hat{r}).
+\]
+A compositional supervised objective scores partial correctness:
+\[
+L(\theta)=\sum_{k \in K} w_k \ell(\hat{y}_k,y_k),
+\]
+where $K$ indexes actor subsets, chain steps, pathway, closure variable, bottleneck, and repair. Categorical fields use classification loss; textual chain steps use entailment or expert/panel agreement. The failed-control and bottleneck terms receive higher weight because they carry the repair diagnosis.
+
+The same structure can be used for programmatic validation. A verifier score can combine silver-pathway agreement, failed-control agreement, grounding, and repair margin:
+\[
+\begin{array}{l}
+V(x,\hat{y})=\lambda_1 I[\hat{p}\in S_p(x)] + \lambda_2 I[\hat{b}=b_s(x)]\\
+\hspace{.25in}+\lambda_3 \Delta(\hat{b}) + \lambda_4 G(x,\hat{y}).
+\end{array}
+\]
+where $S_p(x)$ is the silver pathway set, $b_s(x)$ is a silver bottleneck, $\Delta(\hat{b})$ is the single-link repair margin from the simulator, and $G$ is a grounding score. This can be used as a future RL-style reward, but in this paper it is only an evaluation interface. The chain need not be ``proved'' by RL; it is supported by source grounding, external alignment, counterfactual repair tests, and expert audit.
+
+\section{Use in Practice}
+A practitioner can use \textsc{Cast} as a tabletop workflow. First, add a new governance measure to the schema. Second, identify actor subsets required for implementation, verification, and enforcement. Third, map the measure to one or more pathways. Fourth, run the single-link stress test and inspect the bottleneck. The output is not ``adopt this policy.'' It is a structured diagnosis, such as: dangerous-capability evaluations help covered labs but leave governance lag open without continuous update and deployment-pause authority.
+
+The immediate users are policy staff, AI safety institutes, regulators, think tanks, and expert advisory groups. The credible deployment mode is staff-plus-expert use, not fully automated recommendation. This matters for social impact: political users need confidential and defensible advice, not an opaque model that appears to replace judgment.
+
+\section{Limitations}
+The pilot corpus is small and English-language heavy. Author-coded labels are hypotheses until human expert audit is completed. Diagnostic failure scores are model outputs, not real-world probabilities. The scenario set is illustrative rather than exhaustive. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver benchmark is only a partial external check because the mapping rules are constructed by us and the source datasets do not directly label governance pathways. Finally, \textsc{Cast} should not be used as an automated policy recommender. Its purpose is to expose missing links for human review.
+
+\section{Conclusion}
+Frontier-AI governance is not only a question of whether a rule is strict. It is a question of whether a measure reaches the actor subsets and mechanisms needed to close a pathway. We contribute a source-grounded, chain-decomposed pilot dataset; a pathway-and-actor problem model; and a diagnostic stress-test workflow. The work is designed for AI for Social Impact: it turns heterogeneous governance texts into auditable data, makes social problem modeling explicit, and supports tabletop-style evaluation in a domain where direct field tests are infeasible. The strongest executed evidence supports pathway labels more than fine-grained bottlenecks; the released human expert audit is the necessary next step.
+
+
+\begin{thebibliography}{99}
+
+\bibitem[Anderljung et~al.(2023)]{anderljung2023frontier}
+Anderljung, M.; Barnhart, J.; Korinek, A.; Leung, J.; O'Keefe, C.; Whittlestone, J.; and others. 2023.
+\newblock Frontier AI Regulation: Managing Emerging Risks to Public Safety.
+\newblock \emph{arXiv preprint arXiv:2307.03718}.
+
+\bibitem[Shevlane et~al.(2023)]{shevlane2023model}
+Shevlane, T.; Farquhar, S.; Garfinkel, B.; Phuong, M.; Whittlestone, J.; Leung, J.; and others. 2023.
+\newblock Model Evaluation for Extreme Risks.
+\newblock \emph{arXiv preprint arXiv:2305.15324}.
+
+\bibitem[Sastry et~al.(2024)]{sastry2024compute}
+Sastry, G.; and others. 2024.
+\newblock Computing Power and the Governance of Artificial Intelligence.
+\newblock \emph{arXiv preprint arXiv:2402.08797}.
+
+\bibitem[NIST(2023)]{nist2023rmf}
+National Institute of Standards and Technology. 2023.
+\newblock Artificial Intelligence Risk Management Framework (AI RMF 1.0).
+\newblock NIST AI 100-1.
+
+\bibitem[Dafoe(2018)]{dafoe2018agenda}
+Dafoe, A. 2018.
+\newblock AI Governance: A Research Agenda.
+\newblock Future of Humanity Institute, University of Oxford.
+
+\bibitem[Brundage et~al.(2020)]{brundage2020verifiable}
+Brundage, M.; Avin, S.; Wang, J.; Belfield, H.; Krueger, G.; and others. 2020.
+\newblock Toward Trustworthy AI Development: Mechanisms for Supporting Verifiable Claims.
+\newblock \emph{arXiv preprint arXiv:2004.07213}.
+
+\bibitem[Perrow(1984)]{perrow1984normal}
+Perrow, C. 1984.
+\newblock \emph{Normal Accidents: Living with High-Risk Technologies}.
+\newblock Basic Books.
+
+\bibitem[Ostrom(1990)]{ostrom1990governing}
+Ostrom, E. 1990.
+\newblock \emph{Governing the Commons: The Evolution of Institutions for Collective Action}.
+\newblock Cambridge University Press.
+
+\bibitem[Renn(2008)]{renn2008risk}
+Renn, O. 2008.
+\newblock \emph{Risk Governance: Coping with Uncertainty in a Complex World}.
+\newblock Earthscan.
+
+\bibitem[Weick and Sutcliffe(2007)]{weick2007managing}
+Weick, K. E.; and Sutcliffe, K. M. 2007.
+\newblock \emph{Managing the Unexpected: Resilient Performance in an Age of Uncertainty}.
+\newblock Jossey-Bass.
+
+\bibitem[Stigler(1971)]{stigler1971regulation}
+Stigler, G. J. 1971.
+\newblock The Theory of Economic Regulation.
+\newblock \emph{Bell Journal of Economics and Management Science}, 2(1): 3--21.
+
+\bibitem[McGregor(2021)]{mcgregor2021aiid}
+McGregor, S. 2021.
+\newblock Preventing Repeated Real World AI Failures by Cataloging Incidents: The AI Incident Database.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}.
+
+\bibitem[Slattery et~al.(2024)]{slattery2024riskrepo}
+Slattery, P.; and others. 2024.
+\newblock The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence.
+\newblock \emph{arXiv preprint arXiv:2408.12622}.
+
+\bibitem[Pittaras and McGregor(2022)]{pittaras2022failure}
+Pittaras, N.; and McGregor, S. 2022.
+\newblock A Taxonomic System for Failure Cause Analysis of Open Source AI Incidents.
+\newblock \emph{arXiv preprint arXiv:2211.07280}.
+
+\bibitem[Cheng et~al.(2020)]{cheng2020coronanet}
+Cheng, C.; Barcelo, J.; Hartnett, A. S.; Kubinec, R.; and Messerschmidt, L. 2020.
+\newblock COVID-19 Government Response Event Dataset (CoronaNet v1.0).
+\newblock \emph{Nature Human Behaviour}, 4: 756--768.
+
+\bibitem[Hale et~al.(2021)]{hale2021oxford}
+Hale, T.; Angrist, N.; Goldszmidt, R.; Kira, B.; Petherick, A.; and others. 2021.
+\newblock A Global Panel Database of Pandemic Policies (Oxford COVID-19 Government Response Tracker).
+\newblock \emph{Nature Human Behaviour}, 5: 529--538.
+
+\end{thebibliography}
+
+\end{document}
