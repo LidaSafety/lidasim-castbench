@@ -187,6 +187,58 @@ Source grounding & 100\% of rows carry a verbatim excerpt + URL \\
 \paragraph{Validation: a chain-reasoning benchmark.}
 We probe the dataset as a \emph{pilot} benchmark, not a full one (\texttt{datasets/evaluate\_chains.py}). An independent LLM, blind to the labels, reads each source excerpt and predicts the pathway, Cast variable, and bottleneck. Zero-shot pathway classification is \emph{hard}---accuracy $0.42$ (primary), $0.56$ crediting the secondary label, Cohen's $\kappa=0.32$; Cast $0.35$; bottleneck $0.23$---which is itself informative: pathway assignment is non-trivial and motivates both the chain decomposition and the human audit. We also run a \emph{small pilot transfer test}: on the held-out recent-AI items ($n{=}12$), supplying non-AI historical-analogue exemplars in context raises pathway accuracy from $0.75$ to $0.83$. We present this as suggestive, not conclusive---it is twelve items and sensitive to exemplar choice---but it is consistent with the pathways being recurring mechanisms rather than AI-specific stories. All scores use an automated coder and are a lower bound versus the expert audit (Sec.~\ref{sec:validation}); we read only their direction, not exact values.
 
+\subsection{Construction and provenance: which field comes from where}
+Every row is assembled by a fixed pipeline with three label tiers, recorded per row so a reviewer can audit each value (Table~\ref{tab:provenance}). \textbf{(1)~Extracted} fields are copied verbatim or lightly normalized from a named source via a recorded fetch: the source name/URL/date, the source excerpt, and any explicitly-named actors. \textbf{(2)~Author-coded} fields are our hypotheses: the actor subsets (via the lever rule of Sec.~\ref{sec:onboard}), the four chain steps, the pathway, and the Cast variable. \textbf{(3)~Rule-derived} (silver benchmark only): the silver pathway and bottleneck are \emph{not} author-chosen but produced by a deterministic rule from independent incident attributes coded from the AIID report (intentional vs.\ failure, cross-border, mitigation type), with the rule id stored in \texttt{mapping\_rule\_id}.
+
+\paragraph{How the chain is checked against reality.} We validate each chain element against an \emph{independent} real-world signal, never against itself, following three routes. \emph{Taxonomy alignment} (the pathway): the rule-derived silver pathway is built from independent AIID incident attributes (cause, intent, jurisdiction), so pathway agreement (Test~A, $0.77$ top-2) tests our pathway against an external causal structure rather than our own label. \emph{Chronological reconstruction} (the chain): each row is ordered governance gap $\rightarrow$ capability/hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint, matching the real incident$\rightarrow$consequence$\rightarrow$response sequence in the source; the failed-control step is load-bearing because it maps to the bottleneck. \emph{Repair matching} (the bottleneck): the diagnosed bottleneck is checked against the mitigation that actors actually adopted later (Test~C), an observed response independent of our coding. A pathway is therefore counted as \emph{supported} only when it is consistent with independent incident, causal, and mitigation structures.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{4.2cm}L{4.6cm}Y}
+\toprule
+Field & Source & How derived \\
+\midrule
+source\_name / url / date & the cited document (arXiv papers, EU AI Act, EO~14110, NIST, CSIS, AIID, WHO, Meta, ISIS, ACA, Epoch, \ldots) & extracted (recorded fetch) \\
+source\_excerpt & same document & extracted \emph{verbatim} \\
+explicit actor names & source text & extracted if explicitly stated \\
+event/measure/incident summary & source text & normalized paraphrase \\
+required actor subsets (A1--A10) & --- & author-coded (lever rule, Sec.~\ref{sec:onboard}) \\
+chain steps 1--4 (gap, movement, failed control, endpoint) & --- & author-coded chain hypothesis \\
+pathway, Cast variable & --- & author-coded; validated (panel, silver) \\
+bottleneck, repair & --- & author-coded; validated (\textsc{Cast} repair margin) \\
+incident attributes (intentional, cross-border, unauthorized, over-reliance, mitigation) & AIID incident report & extracted/coded from the report \\
+existing causal / domain label & AIID report (MIT-style causal/domain vocabulary) & normalized \\
+\textbf{silver pathway / silver bottleneck} & derived from the attributes above & \textbf{deterministic rule} (\texttt{mapping\_rule\_id}) \\
+observed mitigation & AIID report & extracted \\
+\bottomrule
+\end{tabularx}
+\caption{Field provenance. Extracted fields are auditable against the cited source; author-coded fields are hypotheses validated downstream; silver labels are produced by deterministic rules from \emph{independent} incident attributes, never chosen to match our own labels.}
+\label{tab:provenance}
+\end{table*}
+
+\subsection{Learning objective and RL validation of pathways}
+\label{sec:learn}
+The chain decomposition is built to be both learnable and verifiable. Let an item be a source $x$; a model outputs a chain $\hat{y}=(\hat{a},\hat{g},\hat{m},\hat{c},\hat{e},\hat{p},\hat{v},\hat{r})$: actor subsets $\hat a$, the four steps gap/movement/control/endpoint $(\hat g,\hat m,\hat c,\hat e)$, pathway $\hat p$, Cast variable $\hat v$, and repair $\hat r$.
+
+\paragraph{Compositional supervised objective.} Because the chain is decomposed, we score \emph{partial} correctness with a weighted sum over chain elements rather than only final-pathway accuracy:
+\begin{equation}
+\mathcal{L}(\theta)=\sum_{k\in\{a,g,m,c,e,p,v,r\}} w_k\,\ell\!\left(\hat{y}_k, y_k\right),
+\end{equation}
+where $\ell$ is cross-entropy for the categorical heads (pathway $p$, Cast variable $v$, actor subsets $a$) and a textual-entailment/overlap score for the free-text steps $(g,m,c,e)$; the weight $w_c$ on the failed-control step is largest because it carries the bottleneck/repair. A model thus earns credit for the right failed control even when it mislabels the pathway---the partial-correctness property our chain decomposition is designed to expose.
+
+\paragraph{RL with a verifiable reward (RLVR).} Pathway labels can be improved \emph{without} human gold by treating the \textsc{Cast} simulator and the silver/panel signals as a programmatic verifier. A policy $\pi_\theta$ proposes $(\hat p,\hat b,\hat r)$ for $x$, rewarded by
+\begin{equation}
+\begin{aligned}
+R(x,\hat p,\hat b,\hat r)=\;& w_1\,\mathbf{1}[\hat p\in S_{\text{path}}(x)] + w_2\,\mathbf{1}[\hat b=b_{\text{cause}}(x)]\\
+&{}+ w_3\,\Delta(\hat b) + w_4\,g(x,\hat y)\\
+&{}- w_5\,\mathbf{1}[\text{unwarranted extension}],
+\end{aligned}
+\end{equation}
+where $S_{\text{path}}(x)$ is the rule-derived silver pathway set (pathway agreement); $b_{\text{cause}}(x)$ is the cause-implied failed control (failed-control agreement); $\Delta(\hat b)=\mathrm{drop}_{\text{sim}}(\hat b)-\max_{b'\neq\hat b}\mathrm{drop}_{\text{sim}}(b')$ is the \emph{repair margin} from the simulator---how much more repairing the proposed link lowers the diagnostic-failure score than repairing any other link (the single-link sweep of Sec.~\ref{sec:scenarioeval} is the environment); $g(x,\hat y)\in[0,1]$ is a grounding score (does the excerpt entail the chain, e.g.\ the multi-model panel's step-level agreement); and the last term penalizes inventing a candidate-new pathway unless the extension trigger fires (every existing repair, and the global-binding boundary, leave a high residual; Sec.~\ref{sec:extensions}). Every term is computed by the simulator or by independent labels, so the policy can be trained with PPO/GRPO-style updates with no human in the loop; the human audit then refines $S_{\text{path}}$ and $g$.
+
+\paragraph{Worked example (open-weight release).} Let $x=$ ``a lab releases frontier model weights openly.'' Suppose $\pi_\theta$ proposes $\hat p=$ open-weight proliferation, $\hat b=$ containment, $\hat r=$ pre-release containment. The verifier returns: silver pathway $S_{\text{path}}=\{$open-weight proliferation$\}\Rightarrow$ first term $1$; cause-implied control $b_{\text{cause}}=$ containment $\Rightarrow$ second term $1$; simulator repair margin $\Delta(\text{containment})\approx 0.26-0.04=0.22$ (containment closes the pathway; the next-best link $\approx0.04$) $\Rightarrow$ large positive third term; grounding $g\approx0.9\Rightarrow$ high; no extension penalty---so a high reward. A competing proposal $\hat b=$ verification (``more API monitoring after release'') earns $\Delta\approx0.01$ (post-hoc monitoring never reaches the copies) and a low reward. The policy is thus driven toward the link the simulator confirms is binding, matching the counterfactual repair test of Table~\ref{tab:actionimpact}. The same reward, run over the silver incidents, is what the $0.77$ pathway-agreement and the repair-margin tests already measure piecewise; RLVR simply turns those verifiers into a training signal.
+
 \section{Problem Model: Actors, Pathways, and Closure}
 \subsection{Actor Subsets}
 A governance measure is complete only if the actor subsets required for implementation, verification, and enforcement are covered. Table \ref{tab:actors} defines the ten role-level actor subsets used by \textsc{Cast}. We avoid named real actors in the main text; names, if used for scenario construction, are treated only as appendix examples.
@@ -215,6 +267,7 @@ A10 Critical-infrastructure operators / affected public & Bear systemic exposure
 \end{table*}
 
 \subsection{Onboarding New Actors: a Lever-Based Rule}
+\label{sec:onboard}
 The actor set is open-ended---new companies, factories, governments, platforms, and individuals appear constantly. We therefore code an actor not by its name but by the governance \emph{lever} it controls. For each new actor we ask which closure condition a plausible action by that actor can change: actor coverage, verification, enforcement, timeliness, containment/revocability, leakage/diffusion, rivalry pressure, or systemic resilience. The actor is linked to a pathway only when one of its actions changes that pathway's required closure condition; an actor with several roles (a large firm that is at once a lab, a compute provider, a model hub, and a deployer) is linked to several pathways. This makes the mapping generalizable: identity does not matter, the controlled link does.
 
 We make the rule testable rather than asserted (\texttt{actor\_pathways.py}). From a shared, partially governed baseline, each new actor applies its single lever and we measure the signed change in the diagnostic failure score; an opening actor should raise it, a closing actor (a regulator with audit and sanction authority) should lower it, and for an actor whose lever is a repairable link the single-link diagnosis on the post-actor regime should return that same link. Table~\ref{tab:newactors} reports the result. Two structural predictions hold exactly: differently-named actors that control the \emph{same} lever produce an identical effect (the foreign lab, the offshore compute provider, and the out-of-control chip factory all move the score by $+0.16$; the two open-weight hosts both by $+0.18$; the two rivalry actors both by $+0.15$---spread $\approx0$ in each group), and a multi-role actor moves the score more than any single-role actor ($+0.19$). The lone weak case is the leakage-only subcontractor ($+0.02$), consistent with capability leakage being a minor channel once coverage is closed (its $2\%$ knockout share).
@@ -291,6 +344,7 @@ The stress test uses a simple multi-actor game in which actors choose between re
 We report a \emph{diagnostic failure score}: the fraction of stress-test trajectories in which the scenario endpoint remains open under the scenario assumptions. It is not a forecast of real catastrophe probability. We use the score only for relative diagnosis: which single-link repair produces the largest reduction and whether negative-control repairs fail to repair the scenario.
 
 \section{Scenario-Based Evaluation}
+\label{sec:scenarioeval}
 \subsection{Experimental Design}
 Direct field trials of catastrophic AI-governance failure are impossible. We therefore evaluate \textsc{Cast} using seven tabletop-style scenarios, in the tradition of scenario planning for strategic decisions under deep uncertainty \cite{schoemaker1995}. Each scenario specifies a measure bundle, source family, actor subsets, intended pathway, baseline weak link, and a set of single-link perturbations. The perturbations are coverage, verification, enforcement, timeliness, and containment. The diagnosed bottleneck is not assigned by hand: it is the perturbation that produces the largest reduction in diagnostic failure score. Other perturbations serve as negative controls.
 
