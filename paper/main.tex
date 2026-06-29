@@ -37,7 +37,7 @@ Our contributions are:
 \begin{enumerate}
     \item \textbf{A governance-measure schema and pilot corpus.} We normalize 26 measures across 12 categories. For each measure, we separate fields extracted from sources from author-coded labels such as required actor subsets, intended pathway, and model-variable mapping.
     \item \textbf{A pathway-and-actor problem model.} We define ten actor subsets and six governance-failure pathways. This makes explicit why a measure can fail even when its nominal design is strong.
-    \item \textbf{A scenario-based diagnostic stress test.} We evaluate seven concrete governance-failure scenarios. Each scenario starts from a measure bundle, identifies actor links and pathway labels, and runs a single-link perturbation sweep to diagnose the bottleneck.
+    \item \textbf{A scenario-based and event-grounded diagnostic stress test.} We evaluate seven concrete governance-failure scenarios and ten real governance events drawn from policy trackers, an incident database, and capability/evaluation sources. Each starts from a measure bundle or event, identifies actor links and pathway labels, and runs a single-link perturbation sweep to diagnose the bottleneck.
     \item \textbf{Reproducibility and follow-up.} We release the pilot dataset, schema, codebook, simulator, and scenario scripts. The framework is designed so practitioners can add new measures, assign actor/pathway labels, and reproduce a diagnostic failure analysis.
 \end{enumerate}
 
@@ -50,7 +50,7 @@ AISI focus & Challenge in this domain & What this paper contributes & Evidence i
 \midrule
 Data collection & Measures appear in laws, standards, trackers, company policies, and proposals; source texts rarely label actor links or failure pathways. & A governance-measure schema, pilot corpus, source-family mapping, codebook, and reported inter-annotator agreement. & Sec. 3, Tables \ref{tab:schema}--\ref{tab:sources}; Table \ref{tab:kappa}. \\
 Problem modeling & The relevant unit is not a single rule, but a chain linking measure, actor subset, verification, enforcement, timeliness, and pathway. & Ten actor subsets, six failure pathways, and a closure model that identifies the weakest link. & Sec. 4, Tables \ref{tab:actors}--\ref{tab:pathways}. \\
-Evaluation / field-test analogue & Real field tests of catastrophic AI-governance failure are infeasible and unethical. & Scenario-based tabletop stress tests with single-link perturbation and negative-control repairs. & Sec. 6, Table \ref{tab:scenario}. \\
+Evaluation / field-test analogue & Real field tests of catastrophic AI-governance failure are infeasible and unethical. & Scenario-based and event-grounded stress tests with single-link perturbation and negative-control repairs, using policy, incident, and capability sources. & Sec. 6, Tables \ref{tab:scenario}--\ref{tab:events}. \\
 Social benefit & Practitioners need to identify missing governance links before deployment, not after harm. & A reusable workflow for diagnosing missing actor, verification, enforcement, timeliness, or containment links. & Sec. 8. \\
 \bottomrule
 \end{tabularx}
@@ -237,6 +237,32 @@ S7 Human fallback + resilience audits & Systemic lag & Timeliness & .00 & .00 & 
 \paragraph{Interpretation.}
 The scenario sweep gives a stronger test than simply constructing a scenario and adding the missing link. In each case, \textsc{Cast} compares multiple plausible repairs. For S2, stricter domestic enforcement does little compared with international compute coverage. For S3, API monitoring does little after weights are locally runnable; containment is the operative link. For S4, reporting detects incidents but does not close the pathway without escalation authority. For S6, reciprocal restraint fails without verification. The disagreement in S5 is useful: it suggests that once coverage and detection are high, downstream leakage is not primarily a containment problem but an enforcement-reach problem. To check that these diagnoses are not merely internal to the model, two independent annotators, blind to the simulation, named the bottleneck for each scenario from its description alone and matched the simulation on 6/7 and 5/7 (Sec.~7).
 
+\subsection{Event-Grounded Pathway Evaluation}
+The scenarios above are stylized. To ground the pipeline in real data, we encode ten publicly documented governance events of three kinds---governance-measure sources (the OECD.AI Policy Navigator and the IAPP Global AI Law and Policy Tracker \cite{oecdai,iapp2026}), incident sources (the AI Incident Database \cite{aiid}, with risk categories from the MIT AI Risk Repository \cite{mitrisk}), and capability/evaluation sources (the International AI Safety Report \cite{iasr2025}, the FLI AI Safety Index \cite{flisafety2025}, and compute-governance analysis \cite{lawaicompute})---into one event-grounded table: \emph{governance measure $\rightarrow$ actor subset $\rightarrow$ event $\rightarrow$ pathway $\rightarrow$ Cast-variable update $\rightarrow$ diagnosis/falsifier} (Table~\ref{tab:events}). Each row sets the pre-event regime, applies the event's Cast update to get the post-event regime, and runs the same single-link sweep. These rows are author-curated from public sources through early 2026, not a live API pull; the pipeline is built to ingest tracker exports, and the curated set is a pilot, as with the measure corpus.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{cL{3.7cm}L{2.5cm}L{2.3cm}ccL{1.6cm}}
+\toprule
+ID & Event / measure & Source family & Pathway & pre$\rightarrow$post & diag ($\Delta$) & coded \\
+\midrule
+E1 & EU AI Act GPAI duties (1e25 FLOP) & policy tracker & foreign free-riding & 1.00$\rightarrow$0.87 & cov (.56) & cov \\
+E2 & US EO 14110 compute reporting (domestic) & policy tracker & foreign free-riding & 1.00$\rightarrow$0.97 & cov (.23) & cov \\
+E3 & Rescission of EO 14110 (EO 14148, 2025) & policy status change & enforcement (withdrawn) & 0.97$\rightarrow$0.97 & cov (.20) & cov \\
+E4 & Open-weight frontier release (Llama 405B; DeepSeek-R1) & model release / incident & open-weight prolif.\ & 0.74$\rightarrow$0.98 & con (.22) & con \\
+E5 & Frontier model trained outside US/EU (DeepSeek) & compute governance & foreign free-riding & 0.45$\rightarrow$0.97 & cov (.33) & cov \\
+E6 & Deployed-system operational harms & AI Incident DB & enforcement gap & 0.09$\rightarrow$0.15 & enf (.06) & enf \\
+E7 & Self-reported, lenient evals & FLI AI Safety Index & enforcement gap & 0.13$\rightarrow$0.32 & ver (.07) & ver \\
+E8 & Voluntary safety commitments (Seoul) & declaration & enforcement gap & 1.00$\rightarrow$0.99 & enf (.82) & enf \\
+E9 & Agentic/cyber/bio capability outpaces evals & Intl.\ AI Safety Report & governance lag & 0.09$\rightarrow$0.19 & tim (.08) & tim \\
+E10 & Compute-threshold efficiency drift & compute governance & governance lag & 0.40$\rightarrow$0.76 & tim (.37) & tim \\
+\bottomrule
+\end{tabularx}
+\caption{Event-grounded pathway evaluation (\texttt{event\_pathways.py}). Each real event is mapped to a Cast-variable update; \emph{pre$\rightarrow$post} is the diagnostic-failure-score shift the event causes (measures lower it, shocks raise it); \emph{diag} is the emergent single-link diagnosis with its falsifier drop; \emph{coded} is the analyst pathway label. Links: cov, ver, enf, tim, con (as in Table~\ref{tab:scenario}). Two rows are worth reading directly: E3 shows a near-zero event effect---withdrawing a domestic reporting rule barely moves the score because coverage was already the binding constraint---and E7 is a close call between verification (.07) and timeliness (.07), reflecting that self-reported evals fail through entangled verification and lag. Diagnoses recover the documented weak link of each measure on 10/10 events.}
+\label{tab:events}
+\end{table*}
+
 \subsection{Reference Regime Stress Test}
 For context, we also run reference regimes ranging from no governance to global binding. These are diagnostic baselines, not forecasts. The pattern is consistent: a no-governance world fails on essentially every trajectory; the best single domestic measure leaves most trajectories open; a comprehensive US/EU domestic stack still leaves a high diagnostic failure score because foreign actors, downstream users, and open-weight releases stay outside reach; an internationally verified bundle reduces it substantially; and global binding---a universal, fully verified regime---drives it to zero, the boundary condition showing the model can succeed (so a realistic failure is not pre-baked). Under a wide prior over the analyst-chosen parameters, the domestic stack stays high and the international bundle stays well below it, so the \emph{ordering} is robust even though we do not ask reviewers to read the absolute values as empirical risk estimates.
 
@@ -294,7 +320,14 @@ Frontier-AI governance is not only a question of whether a rule is strict. It is
 \bibitem{armstrong2016} Armstrong, S.; Bostrom, N.; and Shulman, C. 2016. Racing to the Precipice: a Model of Artificial Intelligence Development.
 \bibitem{han2020} Han, T. A. et al. 2020. To Regulate or Not: A Social Dynamics Analysis of an Idealised AI Race.
 \bibitem{kapoor2024} Kapoor, S. et al. 2024. On the Societal Impact of Open Foundation Models.
-\bibitem{nist2023} National Institute of Standards and Technology. 2023. AI Risk Management Framework.
+\bibitem{nist2023} National Institute of Standards and Technology. 2023. AI Risk Management Framework (AI RMF 1.0). NIST AI 100-1.
+\bibitem{oecdai} OECD.AI Policy Observatory. OECD.AI Policy Navigator: National AI policies and strategies. \url{https://oecd.ai/en/dashboards/overview}.
+\bibitem{iapp2026} International Association of Privacy Professionals. 2026. Global AI Law and Policy Tracker. \url{https://iapp.org/resources/article/global-ai-legislation-tracker}.
+\bibitem{aiid} McGregor, S. 2021. Preventing Repeated Real World AI Failures by Cataloging Incidents: The AI Incident Database. In \emph{Proc. AAAI}. \url{https://incidentdatabase.ai}.
+\bibitem{mitrisk} Slattery, P. et al. 2024. The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence. arXiv:2408.12622.
+\bibitem{iasr2025} Bengio, Y. et al. 2025. International AI Safety Report. \url{https://internationalaisafetyreport.org}.
+\bibitem{flisafety2025} Future of Life Institute. 2025. AI Safety Index (Summer 2025).
+\bibitem{lawaicompute} Institute for Law \& AI (LawAI). 2024. The Role of Compute Thresholds for AI Governance.
 \end{thebibliography}
 
 \appendix
