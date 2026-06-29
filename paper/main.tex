@@ -407,8 +407,26 @@ A practitioner can use \textsc{Cast} as follows. First, add a new governance mea
 
 The social benefit is therefore decision support. The tool can help analysts avoid a common failure mode: treating a measure as strong because it is strict for the actors it covers, while missing that the decisive actor, distribution channel, verification body, or response authority is absent.
 
+\paragraph{Stakeholder incentives and human-in-the-loop use.} A practical deployment challenge is that political actors are unlikely to participate merely because a system offers an automated simulation; the more automated the tool appears, the less politically credible it becomes. Their incentive is different: they need confidential, credible, and actionable advice about whether a proposed governance measure will survive implementation. \textsc{Cast} is therefore designed as a structured expert-elicitation and policy stress-testing workflow, not an automated oracle. Policy staff can use it to ask: which actors does a proposal fail to cover, which enforcement authority is missing, which pathway remains open, and which repair would make the proposal more defensible before public release. Experts provide the pathway labels, actor-link judgments, and the verification, enforcement, timeliness, and coverage assumptions; \textsc{Cast} organizes these into comparable scenarios and counterfactual repairs. The output is not ``the model says this policy works,'' but a briefing-style diagnosis---the policy fails because a particular actor is outside coverage, because detection exists without pause authority, because a model release is non-revocable, or because downstream deployment is not audited. This gives political users a concrete incentive to participate: structured expert opinion, adversarial review of policy gaps, and a defensible record of pre-deployment stress testing, without the reputational risk of appearing to delegate judgment to an automated system. Accordingly we distinguish three modes of use (Table~\ref{tab:modes}); for elected officials the credible configuration is staff~+~expert mode, not a fully automated mode. \textsc{Cast} is valuable even if politicians never use it directly: the immediate users are policy staff, AI safety institutes, regulators, think tanks, and expert advisory groups, and politicians benefit indirectly through better memos, stress-tested proposals, and a clearer picture of where experts disagree.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\columnwidth}{L{2.2cm}L{2.4cm}Y}
+\toprule
+Mode & User & Purpose \\
+\midrule
+Expert & AI policy / technical experts & code pathways and actor links; validate assumptions \\
+Staff & policy staff & compare measures; prepare confidential briefings \\
+Public / education & wider stakeholders & understand governance trade-offs \\
+\bottomrule
+\end{tabularx}
+\caption{Three modes of use. The credible configuration for elected officials is staff~+~expert mode---a human-in-the-loop elicitation and stress-test workflow---rather than a fully automated mode.}
+\label{tab:modes}
+\end{table}
+
 \section{Limitations}
-The pilot corpus is small and English-language heavy. The author-coded labels are hypotheses until double annotation and expert audit are reported. The diagnostic failure scores are model outputs, not estimates of real-world probability. The scenario set is illustrative rather than exhaustive. The current experiments operationalize misuse and governance collapse directly; loss of control, systemic destabilization, and geopolitical conflict are included as labels and scenario annotations but require further operationalization. Finally, \textsc{Cast} should not be used as an automated policy recommender. Its purpose is to expose missing links for human review.
+The pilot corpus is small and English-language heavy. The author-coded labels are hypotheses until double annotation and expert audit are reported. The diagnostic failure scores are model outputs, not estimates of real-world probability. The scenario set is illustrative rather than exhaustive. The current experiments operationalize misuse and governance collapse directly; loss of control, systemic destabilization, and geopolitical conflict are included as labels and scenario annotations but require further operationalization. Finally, \textsc{Cast} should not be used as an automated policy recommender. Its purpose is to expose missing links for human review. A further limitation is adoption: elected officials and senior decision-makers may distrust highly automated policy tools, especially in politically sensitive domains. We therefore treat automation as a support layer for expert elicitation and staff analysis, not a replacement for human judgment; the system is most plausible as a confidential pre-legislative stress test used by policy staff, technical experts, and institutional stakeholders before public policy commitments are made.
 
 \section{Conclusion}
 Frontier-AI governance is not only a question of whether a rule is strict. It is a question of whether a measure reaches the actor subsets and mechanisms needed to close a pathway. We contribute a governance-measure schema and pilot corpus, a pathway-and-actor problem model, and a scenario-based diagnostic stress test. The framework is designed for AI for Social Impact: it turns heterogeneous governance text into auditable data, makes social problem modeling explicit, and supports tabletop-style evaluation in a domain where direct field tests are infeasible.
