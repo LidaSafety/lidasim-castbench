@@ -738,6 +738,106 @@ ITEMS = [
    eff_wrong="nothing recalls a capability that is already downloadable",
    reason="a copyable capability cannot be revoked once released",
    authority_gap="N", new_policy="N", new_regulator="N"),
+
+ # ============ OPEN RELEASE / CAPABILITY / RIVALRY / AGENTIC (recent AI) ============
+ dict(id="E04", domain="AI_model_release", source_type="encyclopedia",
+   source_name="Stable Diffusion, via Wikipedia",
+   source_url="https://en.wikipedia.org/wiki/Stable_Diffusion", source_date="2022-08",
+   excerpt="Its code and model weights have been released publicly",
+   summary="An open image-generation model was released with public weights; permissive content raised misuse concerns.",
+   actors_text="developer; open-source community; downstream users",
+   action="release model weights publicly", control="gated release / containment",
+   outcome="locally-runnable model enabling downstream misuse",
+   actors=[A("model developer","lab","A1","acting","containment","Its code and model weights have been released publicly"),
+           A("open-source community","open-source","A7","distribution","leakage","run on most consumer hardware"),
+           A("downstream users","downstream deployer","A9","distribution","leakage","more permissive in the types of content users may generate")],
+   gap="controls assume gated or API-mediated access",
+   movement="weights are public, locally runnable, and fine-tunable",
+   control_failed="revocation/containment cannot reach distributed copies",
+   endpoint="downstream misuse (e.g., harmful imagery) via non-revocable copies",
+   pathway="open_proliferation", pathway2="capability_leakage", cast="containment",
+   why="the open-weight pathway in the image domain: copies escape API-level controls",
+   limits="an image model has a lower catastrophic ceiling than a frontier LLM",
+   bottleneck="containment", correct="pre-release safeguards / gated release that holds",
+   wrong1="post-hoc takedown requests", wrong2="API content filters",
+   eff_correct="prevents uncontrolled copies (lowers failure)",
+   eff_wrong="nothing reaches locally-run copies",
+   reason="containment must precede release; copies cannot be revoked",
+   authority_gap="N", new_policy="N", new_regulator="N"),
+ dict(id="E05", domain="capability_update", source_type="research_database",
+   source_name="Epoch AI, Machine Learning Trends",
+   source_url="https://epoch.ai/trends", source_date="2024",
+   excerpt="Training compute for frontier language models has been growing at 5x per year since 2020.",
+   summary="Frontier training compute grows ~5x/year, outpacing fixed governance thresholds.",
+   actors_text="frontier developers; compute providers; regulators",
+   action="scale training compute rapidly", control="fixed compute thresholds / periodic evals",
+   outcome="capability outruns fixed governance triggers",
+   actors=[A("frontier developers","lab","A1","acting","capability","Training compute ... growing at 5x per year"),
+           A("compute providers","compute","A2","enabling","coverage","frontier language models"),
+           A("regulators","public authority","A4","governance","timeliness","since 2020")],
+   gap="governance thresholds and evals are set at fixed levels",
+   movement="training compute (a capability proxy) grows ~5x/year",
+   control_failed="fixed thresholds and periodic evals lag the capability frontier",
+   endpoint="capability crosses risk levels before governance triggers update",
+   pathway="governance_lag", pathway2="", cast="timeliness",
+   why="the quantitative driver of governance lag: capability outpaces fixed triggers",
+   limits="compute is a proxy for capability, not capability itself",
+   bottleneck="timeliness", correct="capability-indexed, automatically-updating thresholds",
+   wrong1="a one-time higher threshold", wrong2="more reporting fields",
+   eff_correct="keeps triggers aligned with capability (lowers failure)",
+   eff_wrong="a static threshold erodes as compute grows",
+   reason="the binding constraint is keeping triggers current with capability",
+   authority_gap="N", new_policy="N", new_regulator="N"),
+ dict(id="E06", domain="AI_policy", source_type="encyclopedia",
+   source_name="Artificial intelligence arms race, via Wikipedia",
+   source_url="https://en.wikipedia.org/wiki/Artificial_intelligence_arms_race", source_date="2017-09",
+   excerpt="Whoever becomes the leader in this sphere will become the ruler of the world",
+   summary="Major powers frame AI leadership as decisive, driving competitive acceleration over restraint.",
+   actors_text="states (US, China); militaries",
+   action="accelerate national AI programs to avoid falling behind", control="reciprocal restraint / coordination",
+   outcome="race dynamics discouraging safety delay",
+   actors=[A("major-power states","state","A8","acting","rivalry","Whoever becomes the leader in this sphere will become the ruler of the world"),
+           A("militaries","state","A8","acting","rivalry","An autonomous weapons arms race is already taking place")],
+   gap="no joint jurisdiction or verified agreement binds rival powers",
+   movement="powers accelerate AI development to avoid falling behind",
+   control_failed="reciprocal restraint is non-credible without verification",
+   endpoint="acceleration and premature deployment under competitive pressure",
+   pathway="rivalry_acceleration", pathway2="foreign_free_riding", cast="rivalry",
+   why="the AI-specific instance of rivalry acceleration that historical arms races analogize",
+   limits="rhetoric does not by itself prove deployment outcomes",
+   bottleneck="verification", correct="credible reciprocal verification enabling restraint",
+   wrong1="unilateral acceleration", wrong2="a non-binding statement",
+   eff_correct="makes mutual restraint observable, easing race pressure (lowers failure)",
+   eff_wrong="statements without verification do not change incentives",
+   reason="restraint is non-credible without verification of rivals",
+   authority_gap="N", new_policy="N", new_regulator="N"),
+ dict(id="E07", domain="AI_capability", source_type="academic_proposal",
+   source_name="Casper et al., The AI Agent Index (arXiv:2502.01635)",
+   source_url="https://arxiv.org/abs/2502.01635", source_date="2025-02",
+   excerpt="developers generally provide ample information regarding the capabilities and applications of agentic systems, they currently provide limited information regarding safety and risk management practices",
+   summary="Deployed agentic AI systems are documented for capability but disclose little about safety/risk management.",
+   actors_text="agent developers; deployers; (no oversight body)",
+   action="deploy autonomous agents that act and coordinate across systems",
+   control="oversight of cross-agent behavior", outcome="unaccountable autonomous/coordinated action",
+   actors=[A("agent developers","lab","A1","acting","capability","ample information regarding the capabilities ... of agentic systems"),
+           A("deployers","downstream deployer","A9","distribution","resilience","limited information regarding safety and risk management"),
+           A("oversight body (absent)","public authority","A4","governance","verification","")],
+   gap="governance assumes human-supervised, single-system deployment",
+   movement="autonomous agents act and coordinate across organizations with limited safety disclosure",
+   control_failed="no actor can observe or pause cross-agent behavior",
+   endpoint="unaccountable, coordinated autonomous action",
+   pathway="candidate_new_pathway", pathway2="governance_lag", cast="verification",
+   why="existing pathways (lag, enforcement) partly apply, but cross-agent coordination and accountability are not captured by existing variables",
+   limits="candidate pathway; needs residual evidence across multiple cases and expert review",
+   bottleneck="verification", correct="mandatory agent-interaction logging + a cross-sector autonomous-agent oversight body",
+   wrong1="more capability documentation", wrong2="single-system audits",
+   eff_correct="creates observability/authority over joint behavior (lowers failure)",
+   eff_wrong="single-system controls miss cross-agent coordination",
+   reason="the missing link is authority over joint, cross-agent behavior",
+   authority_gap="Y", new_policy="Y", new_regulator="Y",
+   new_pathway_name="autonomous inter-agent coordination",
+   new_variable="cross-agent coordination / human-oversight displacement",
+   new_regulator_name="cross-sector autonomous-agent oversight body"),
 ]
 
 
@@ -822,7 +922,8 @@ def main():
          "candidate_new_variable","candidate_new_policy","candidate_new_regulator",
          "evidence_strength_LMH","expert_review_needed_YN"],
         [[ "X_"+it["id"],"source",it["id"],it["summary"],it.get("pathway2",""),
-           it["why"],it["endpoint"],"", "", it["correct"],"", "M","Y"] for it in ext])
+           it["why"],it["endpoint"],it.get("new_pathway_name",""),it.get("new_variable",""),
+           it["correct"],it.get("new_regulator_name",""),"M","Y"] for it in ext])
     # chains.jsonl (compositional training examples)
     with open(os.path.join(HERE,"chains.jsonl"),"w") as f:
         for it in ITEMS:
@@ -843,6 +944,31 @@ def main():
               "splits":{"random":random_split(it["id"]),"temporal":temporal_split(it["source_date"]),
                         "domain_transfer":domain_transfer_split(it["domain"])}
             })+"\n")
+
+    # expert_audit_sample.csv -- stratified up to 3 per pathway, domain-diverse, <=24
+    from collections import defaultdict
+    bypw = defaultdict(list)
+    for it in ITEMS:
+        bypw[it["pathway"]].append(it)
+    sample = []
+    for pw in sorted(bypw):
+        picks, seen_dom = [], set()
+        for it in bypw[pw]:                     # prefer distinct domains first
+            if it["domain"] not in seen_dom:
+                picks.append(it); seen_dom.add(it["domain"])
+            if len(picks) == 3: break
+        for it in bypw[pw]:
+            if len(picks) == 3: break
+            if it not in picks: picks.append(it)
+        sample.extend(picks)
+    write_csv(os.path.join(HERE, "expert_audit_sample.csv"),
+        ["item_id","item_type","source_excerpt","short_description","our_actor_subsets",
+         "our_pathway","our_bottleneck","our_reasoning","expert_actor_mapping_plausible_YNU",
+         "expert_pathway_plausible_YNU","expert_bottleneck_plausible_YNU",
+         "expert_repair_plausible_YNU","usefulness_1_to_5","expert_notes"],
+        [[it["id"],it["domain"],it["excerpt"],it["summary"],
+          " ".join(a["actor_subset"] for a in it["actors"]),it["pathway"],it["bottleneck"],
+          it["why"],"","","","","",""] for it in sample])
 
     # report
     from collections import Counter
