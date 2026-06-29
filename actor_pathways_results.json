@@ -1,0 +1,187 @@
+{
+  "K": 4000,
+  "baseline": 0.804,
+  "actors": [
+    {
+      "actor": "Foreign frontier lab",
+      "subset": "A8 foreign lab",
+      "lever": {
+        "coverage": 0.45
+      },
+      "pathway": "foreign free-riding",
+      "link": "coverage",
+      "direction": "open",
+      "d_score": 0.164,
+      "diagnosed": "coverage",
+      "ok": true
+    },
+    {
+      "actor": "Offshore compute provider",
+      "subset": "A2 compute",
+      "lever": {
+        "coverage": 0.45
+      },
+      "pathway": "foreign free-riding",
+      "link": "coverage",
+      "direction": "open",
+      "d_score": 0.164,
+      "diagnosed": "coverage",
+      "ok": true
+    },
+    {
+      "actor": "Chip factory outside controls",
+      "subset": "A3 supply chain",
+      "lever": {
+        "coverage": 0.45
+      },
+      "pathway": "foreign free-riding",
+      "link": "coverage",
+      "direction": "open",
+      "d_score": 0.164,
+      "diagnosed": "coverage",
+      "ok": true
+    },
+    {
+      "actor": "Model hub hosting weights",
+      "subset": "A6 model hub",
+      "lever": {
+        "open_weights": 0.5
+      },
+      "pathway": "open-weight proliferation",
+      "link": "containment",
+      "direction": "open",
+      "d_score": 0.177,
+      "diagnosed": "containment",
+      "ok": true
+    },
+    {
+      "actor": "Open-source maintainer",
+      "subset": "A7 open-weight",
+      "lever": {
+        "open_weights": 0.5
+      },
+      "pathway": "open-weight proliferation",
+      "link": "containment",
+      "direction": "open",
+      "d_score": 0.177,
+      "diagnosed": "containment",
+      "ok": true
+    },
+    {
+      "actor": "Subcontractor / reseller",
+      "subset": "A9 downstream",
+      "lever": {
+        "leakage": 0.6,
+        "leakage_drift": 0.07
+      },
+      "pathway": "capability leakage",
+      "link": "containment",
+      "direction": "open",
+      "d_score": 0.015,
+      "diagnosed": "timeliness",
+      "ok": false
+    },
+    {
+      "actor": "Investor / funder",
+      "subset": "amplifier",
+      "lever": {
+        "race_intensity": 3.2
+      },
+      "pathway": "rivalry acceleration",
+      "link": "rivalry",
+      "direction": "open",
+      "d_score": 0.151,
+      "diagnosed": "-",
+      "ok": true
+    },
+    {
+      "actor": "Military AI program",
+      "subset": "A8 state",
+      "lever": {
+        "race_intensity": 3.2
+      },
+      "pathway": "rivalry acceleration",
+      "link": "rivalry",
+      "direction": "open",
+      "d_score": 0.151,
+      "diagnosed": "-",
+      "ok": true
+    },
+    {
+      "actor": "Hospital deployer (no fallback)",
+      "subset": "A9+A10",
+      "lever": {
+        "hazard_scale": 0.26
+      },
+      "pathway": "systemic destabilization",
+      "link": "resilience",
+      "direction": "open",
+      "d_score": 0.104,
+      "diagnosed": "-",
+      "ok": true
+    },
+    {
+      "actor": "National AI safety regulator",
+      "subset": "A4 regulator",
+      "lever": {
+        "penalty": 12.0,
+        "detection": 0.9
+      },
+      "pathway": "enforcement gap",
+      "link": "enforcement",
+      "direction": "close",
+      "d_score": -0.105,
+      "diagnosed": "enforcement",
+      "ok": true
+    },
+    {
+      "actor": "Safety institute / evaluator",
+      "subset": "A5 evaluator",
+      "lever": {
+        "detection": 0.9,
+        "capture": 0.05
+      },
+      "pathway": "enforcement gap",
+      "link": "verification",
+      "direction": "close",
+      "d_score": -0.065,
+      "diagnosed": "verification",
+      "ok": true
+    },
+    {
+      "actor": "Big tech (lab+hub+deployer)",
+      "subset": "A1+A6+A9 multi-role",
+      "lever": {
+        "open_weights": 0.5,
+        "leakage": 0.6,
+        "coverage": 0.6
+      },
+      "pathway": "open prolif.\\,+ leakage + free-riding",
+      "link": "multi",
+      "direction": "open",
+      "d_score": 0.187,
+      "diagnosed": "containment",
+      "ok": null
+    }
+  ],
+  "function_not_name": {
+    "coverage": [
+      0.164,
+      0.164,
+      0.164
+    ],
+    "open_weight": [
+      0.177,
+      0.177
+    ],
+    "rivalry": [
+      0.151,
+      0.151
+    ],
+    "coverage_spread": 0.0
+  },
+  "multirole": {
+    "big_tech": 0.187,
+    "single_max": 0.177
+  }
+}

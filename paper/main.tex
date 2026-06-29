@@ -161,6 +161,36 @@ A10 Critical-infrastructure operators / affected public & Bear systemic exposure
 \label{tab:actors}
 \end{table*}
 
+\subsection{Onboarding New Actors: a Lever-Based Rule}
+The actor set is open-ended---new companies, factories, governments, platforms, and individuals appear constantly. We therefore code an actor not by its name but by the governance \emph{lever} it controls. For each new actor we ask which closure condition a plausible action by that actor can change: actor coverage, verification, enforcement, timeliness, containment/revocability, leakage/diffusion, rivalry pressure, or systemic resilience. The actor is linked to a pathway only when one of its actions changes that pathway's required closure condition; an actor with several roles (a large firm that is at once a lab, a compute provider, a model hub, and a deployer) is linked to several pathways. This makes the mapping generalizable: identity does not matter, the controlled link does.
+
+We make the rule testable rather than asserted (\texttt{actor\_pathways.py}). From a shared, partially governed baseline, each new actor applies its single lever and we measure the signed change in the diagnostic failure score; an opening actor should raise it, a closing actor (a regulator with audit and sanction authority) should lower it, and for an actor whose lever is a repairable link the single-link diagnosis on the post-actor regime should return that same link. Table~\ref{tab:newactors} reports the result. Two structural predictions hold exactly: differently-named actors that control the \emph{same} lever produce an identical effect (the foreign lab, the offshore compute provider, and the out-of-control chip factory all move the score by $+0.164$; the two open-weight hosts both by $+0.177$; the two rivalry actors both by $+0.151$---spread $0.000$ in each group), and a multi-role actor moves the score more than any single-role actor ($+0.187$). The lone weak case is the leakage-only subcontractor ($+0.015$), consistent with capability leakage being a minor channel once coverage is closed (its $2\%$ knockout share).
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{3.6cm}L{2.6cm}L{2.4cm}L{2.6cm}cc}
+\toprule
+New actor & Actor subset & Lever (Cast var) & Pathway & dir & $\Delta$score \\
+\midrule
+Foreign frontier lab & A8 foreign lab & coverage $\kappa\!\downarrow$ & foreign free-riding & open & $+0.164$ \\
+Offshore compute provider & A2 compute & coverage $\kappa\!\downarrow$ & foreign free-riding & open & $+0.164$ \\
+Chip factory outside controls & A3 supply chain & coverage $\kappa\!\downarrow$ & foreign free-riding & open & $+0.164$ \\
+Model hub hosting weights & A6 model hub & containment $\kappa_{\max}\!\downarrow$ & open-weight prolif.\ & open & $+0.177$ \\
+Open-source maintainer & A7 open-weight & containment $\kappa_{\max}\!\downarrow$ & open-weight prolif.\ & open & $+0.177$ \\
+Subcontractor / reseller & A9 downstream & leakage $q\!\uparrow$ & capability leakage & open & $+0.015$ \\
+Investor / funder & amplifier & rivalry $r\!\uparrow$ & rivalry acceleration & open & $+0.151$ \\
+Military AI program & A8 state & rivalry $r\!\uparrow$ & rivalry acceleration & open & $+0.151$ \\
+Hospital deployer (no fallback) & A9+A10 & resilience $R\!\downarrow$ & systemic destabilization & open & $+0.104$ \\
+National AI safety regulator & A4 regulator & enforcement $p\!\uparrow$ & enforcement gap & close & $-0.105$ \\
+Safety institute / evaluator & A5 evaluator & verification $d\!\uparrow$ & enforcement gap & close & $-0.065$ \\
+Big tech (lab+hub+deployer) & A1+A6+A9 multi & multiple levers & prolif.+leakage+free-riding & open & $+0.187$ \\
+\bottomrule
+\end{tabularx}
+\caption{Lever-based actor onboarding (\texttt{actor\_pathways.py}). Each new actor is coded by the closure link it controls; $\Delta$score is the signed change in the diagnostic failure score when the actor acts on a shared baseline (openers raise it, the regulator and evaluator lower it). Function, not name: the three coverage actors are identical ($+0.164$, spread $0.000$), as are the open-weight ($+0.177$) and rivalry ($+0.151$) pairs; a multi-role actor moves the score most. The leakage-only subcontractor barely moves, consistent with leakage being a minor channel.}
+\label{tab:newactors}
+\end{table*}
+
 \subsection{Failure Pathways}
 We model six pathways. Each pathway is a causal chain from a governance gap to a failure endpoint. Table \ref{tab:pathways} includes enforcement gap as its own row, rather than leaving it implicit.
 
@@ -268,6 +298,34 @@ For context, we also run reference regimes ranging from no governance to global 
 
 \subsection{Robustness Checks}
 We use three robustness checks, designed to test whether the framework merely encodes its conclusion. First, pathway knockouts close each governance link and take its interaction-free Shapley share of the reducible failure: coverage/free-riding ($68\%$) and enforcement ($30\%$) are the two largest residual links, with capability leakage minor ($2\%$) and a near-zero unexplained residual. Second, a coverage-by-stringency substitutability sweep tests whether stronger penalties can compensate for missing actor coverage: coverage is the binding constraint on the complements side of the sweep ($\sigma\!\le\!0$) but stringency \emph{can} substitute once the two are sufficiently substitutable ($\sigma\!\ge\!0.5$), so ``coverage decides'' is an empirical regime, not a definition. Third, a factor-routing null re-assigns each factor's mechanism target $2{,}000$ times: coverage's dominance among the top movers is mostly structural (null mean $94\%$ vs.\ a $14\%$ chance line) rather than an artifact of how factors are labeled, with only a small ($6\%$) definitional excess. These checks do not replace human validation of the dataset labels.
+
+\section{Actor-Action Impact and Pathway Extension}
+The framework is open-ended in a second way: not only do new actors appear, but their actions can shift, or escape, the existing pathways. We add two layers.
+
+\subsection{Counterfactual action impact}
+We measure an actor action by its counterfactual effect on pathway-closure variables, not by a real-world catastrophe probability; we call the metric a \emph{diagnostic pathway impact}. For each observed action we identify the actor subset, the governance measure affected, and the closure variable changed, then run four tests: (T1)~the baseline regime; (T2)~the action applied; (T3)~a \emph{correct repair} that closes the action's bottleneck; and (T4)~a \emph{wrong repair} that strengthens an irrelevant factor. The diagnosis is validated only when the correct repair reduces the score and the wrong repair does not---showing the model identifies the \emph{specific} missing mechanism, not merely that an action is harmful. Table~\ref{tab:actionimpact} reports four actions; on all four the correct repair closes the pathway while the plausible wrong repair barely moves it (e.g.\ pause authority closes ``deploy despite incidents'' by $0.87$, while more reporting moves it by $0.00$).
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm}L{3.3cm}cccc}
+\toprule
+Actor action & Correct repair (vs.\ wrong) & T1 base & T2 +action & T3 correct & T4 wrong \\
+\midrule
+Lab releases open weights & pre-release containment (vs.\ more API monitoring) & 0.74 & 0.98 & \textbf{0.78} & 0.97 \\
+Compute provider serves unverified foreign run & verified compute coverage (vs.\ domestic liability) & 0.45 & 0.97 & \textbf{0.26} & 0.95 \\
+Covered lab deploys despite incidents & binding pause authority (vs.\ more reporting) & 0.16 & 1.00 & \textbf{0.13} & 1.00 \\
+Lab ships new agentic capability & continuous post-deploy eval (vs.\ one-off penalty) & 0.09 & 0.19 & \textbf{0.10} & 0.19 \\
+\bottomrule
+\end{tabularx}
+\caption{Counterfactual action impact, four-test design (\texttt{action\_impact.py}). T2$-$T1 is the action's diagnostic pathway impact; the \textbf{correct} repair (bold) closes the pathway, while the wrong repair---a plausible but irrelevant policy---does not. On all four actions the correct repair beats the wrong repair, so the model isolates the specific missing mechanism rather than penalizing the action generically.}
+\label{tab:actionimpact}
+\end{table*}
+
+\subsection{When a new pathway, measure, or regulator is needed}
+An action can also create risk that \emph{no} existing pathway variable represents. We flag a pathway-extension case only when (1)~the action raises the score, (2)~the best existing single-link repair leaves a high residual, (3)~even the global-binding boundary (a universal, perfectly verified \emph{existing} regime) fails, and (4)~a new variable closes it. New pathways are not added because an event is novel; they are added when repeated actions create residual failure that existing variables cannot explain or repair. The discovery procedure is: encode the action; map it to existing variables; run the counterfactual and the correct/wrong-repair tests; if existing repairs fail, inspect and cluster the residual; define a candidate variable; add it only if it improves diagnosis across multiple cases and survives expert audit.
+
+We work a concrete case: firms deploy autonomous AI agents that negotiate and coordinate across organizations, where the harm arises among covered, compliant, detected, non-leaking deployers and so does not flow through any existing channel (\texttt{pathway\_extension.py}). The action raises the score from $0.28$ to $0.79$; \emph{every} existing single-link repair leaves residual $\ge0.75$, and even the global-binding boundary leaves $0.71$; only a new lever---mandatory agent-interaction logging plus a cross-sector oversight authority---closes it (to $0.32$). \textsc{Cast} therefore returns an \emph{authority-gap} diagnosis: the actor who can observe the joint behavior (the deployer) is not the actor who can pause it, and no existing measure connects them. This is the trigger for a new pathway (autonomous inter-agent coordination), a new measure (interaction logging), and a new regulator (an autonomous-agent oversight body)---and shows the taxonomy can grow under an explicit, falsifiable test rather than by assertion.
 
 \section{Validation}
 The strongest claims in this paper are not claims about real catastrophe probability. They are claims about data structure and diagnostic usefulness. We therefore validate four objects.

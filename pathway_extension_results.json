@@ -1,0 +1,19 @@
+{
+  "K": 4000,
+  "coordination_hazard": 0.04,
+  "baseline": 0.275,
+  "action": 0.79,
+  "action_impact": 0.515,
+  "existing_repairs": {
+    "coverage": 0.753,
+    "verification": 0.79,
+    "enforcement": 0.79,
+    "timeliness": 0.79,
+    "containment": 0.79,
+    "global_binding_boundary": 0.711
+  },
+  "new_lever": 0.316,
+  "best_existing_residual": 0.711,
+  "new_pathway_triggered": true,
+  "diagnosis": "authority gap: observer (deployer) != enforcer; no existing measure connects them. New pathway = autonomous inter-agent coordination; new measure = mandatory agent-interaction logging; new regulator = cross-sector autonomous-agent oversight body."
+}
