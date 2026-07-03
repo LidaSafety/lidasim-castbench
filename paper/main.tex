@@ -184,7 +184,7 @@ Critical-infrastructure dependency & many deployers rely on shared AI component 
 A governance measure is complete only if the actor subsets required for implementation, verification, and enforcement are covered. We use ten role-level actor subsets: frontier developers/labs, compute/cloud providers, chip suppliers, regulators/public authorities, third-party evaluators/safety institutes, model hubs/distribution platforms, open-source/open-weight actors, foreign states/labs, downstream deployers, and critical-infrastructure operators/affected publics. Actors can belong to multiple subsets; the mapping is based on the governance lever controlled, not on identity.
 
 \subsection{Failure Pathways}
-We model seven source-grounded pathways, each instantiated by a real, cited event (Table~\ref{tab:realevents}): foreign free-riding, enforcement gap, capability leakage (a 2024 AI trade-secret theft from Google), open-weight proliferation (Mixtral's 2023 BitTorrent release), governance lag (frontier training compute growing $5\times$/year since 2020), rivalry acceleration (the 2019 INF Treaty suspension over an unverifiable breach), and systemic dependency (the 2003 Northeast blackout cascade). Each pathway is a generic mechanism chain from a governance gap to an endpoint, so the taxonomy is testable: a new row must instantiate the four chain steps against a source, not merely resemble a label.
+We model seven source-grounded pathways: foreign free-riding, enforcement gap, capability leakage, open-weight proliferation, governance lag, rivalry acceleration, and systemic dependency. A pathway is not a single event but a recurring mechanism: it appears across a \emph{chain of real events} over decades and, left unclosed, escalates toward a catastrophic endpoint. Capability leakage, for instance, runs from the A.Q.\ Khan nuclear black market (2004) through Stuxnet's downloadable source (2010) and the EternalBlue leak behind WannaCry (2017) to a 2024 AI trade-secret theft---the same containment failure recurring on new technology. Table~\ref{tab:realevents} traces all seven pathways as chains of real, cited events ending in their catastrophic endpoints. Each pathway is a generic mechanism chain from a governance gap to an endpoint, so the taxonomy is testable: a new event must instantiate the four chain steps against a source, not merely resemble a label.
 
 \subsection{Closure Model}
 For a measure $m$ and pathway $p$, \textsc{Cast} computes a closure score
@@ -587,26 +587,26 @@ The six questions in full, each with the failure it detects and a plain-language
 
 \paragraph{Question 6: What repair actually targets the missing link? (the diagnosis)} A policy can fail if the fix strengthens the wrong part of the system. \textsc{Cast} compares candidate repairs and reports the one that most closes the open pathway. \emph{Output:} ``the repair is not a generic stronger rule; it is the specific missing link: coverage, verification, enforcement, timeliness, containment, or resilience.''
 
-\section{Appendix: Pathways in Real Events}
-Table~\ref{tab:realevents} grounds each pathway in a real, cited event with its verbatim source excerpt, so the taxonomy is not abstract. The bottleneck is the weakest link coded for that specific case; the same pathway can bind at different links in other cases.
+\section{Appendix: Pathways as Chains of Real Events}
+A pathway is not a single event but a \emph{recurring mechanism} that shows up across many real events and, left unclosed, escalates toward a catastrophic endpoint. Table~\ref{tab:realevents} traces each pathway as a time-ordered chain of real, cited events drawn from the released dataset, ending in the endpoint the pathway produces. These are repeated instances of one mechanism, not a single causal line; the bottleneck is the link whose closure would break the chain, and the recent AI event sits at the end of a long historical series.
 
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{p{0.16\linewidth}p{0.15\linewidth}p{0.44\linewidth}p{0.11\linewidth}}
+\begin{tabular}{p{0.15\linewidth}p{0.62\linewidth}p{0.09\linewidth}}
 \toprule
-Pathway & Real event (year) & Verbatim source excerpt & Bottleneck \\
+Pathway & Chain of real events (year $\rightarrow$ year) $\Rightarrow$ catastrophic endpoint & Bottleneck \\
 \midrule
-Foreign free-riding & US telecom breach (2024) & ``Chinese hackers, dubbed Salt Typhoon, breached at least eight U.S.\ telecommunications providers'' (CSIS) & coverage \\
-Enforcement gap & AI ``hallucinations'' in a court filing (2025) & ``Sullivan \& Cromwell law firm apologizes for AI `hallucinations' in court filing'' (AI Incident Database) & verification \\
-Capability leakage & AI trade-secret theft (2024) & ``pilfered from Google over 500 confidential files containing artificial intelligence (AI) trade secrets'' (US DOJ) & containment \\
-Open-weight proliferation & Mixtral release (2023) & ``Mixtral 8x7B was released via a BitTorrent link posted on Twitter on December 9, 2023'' (Mistral AI) & containment \\
-Governance lag & Frontier compute growth (2024) & ``training compute for frontier language models has been growing at 5x per year since 2020'' (Epoch AI) & timeliness \\
-Rivalry acceleration & INF Treaty suspension (2019) & ``the United States has determined Russia to be in material breach of the treaty, and has \ldots\ suspended our obligations'' (Arms Control Association) & verification \\
-Systemic dependency & Northeast blackout (2003) & ``a manageable local blackout cascaded into the collapse of much of the Northeast regional electricity distribution system'' (Wikipedia) & resilience \\
+Capability leakage & A.Q.\ Khan nuclear black market (2004) $\rightarrow$ Stuxnet source made downloadable (2010) $\rightarrow$ EternalBlue leaked $\rightarrow$ WannaCry (2017) $\rightarrow$ ex-Google AI trade-secret theft (2024) $\Rightarrow$ a transferred capability is unrecallable and recurs across domains & containment \\
+Open-weight proliferation & GPT-2 withheld then released (2019) $\rightarrow$ Stable Diffusion weights public (2022) $\rightarrow$ Llama weights torrented (2023) $\rightarrow$ Mixtral via BitTorrent (2023) $\Rightarrow$ frontier models become permanently, globally non-revocable & containment \\
+Systemic dependency & Northeast blackout (2003) $\rightarrow$ flash crash (2010) $\rightarrow$ Fukushima (2011) $\rightarrow$ Colonial Pipeline (2021) $\rightarrow$ Poland grid attack (2026) $\Rightarrow$ one shared fault cascades sector-wide & resilience \\
+Rivalry acceleration & Anglo-German naval race (1906) $\rightarrow$ nuclear arms race (1949) $\rightarrow$ Cuban Missile Crisis (1962) $\rightarrow$ ``AI arms race'' (2017) $\rightarrow$ INF Treaty collapse (2019) $\Rightarrow$ unverifiable restraint drives acceleration to the brink & verification \\
+Governance lag & Chernobyl acknowledged late (1986) $\rightarrow$ 2008 crisis unattended by regulators $\rightarrow$ WHO Ebola PHEIC delay (2015) $\rightarrow$ frontier compute $+5\times$/yr (2024) $\Rightarrow$ institutions update slower than the hazard moves & timeliness \\
+Foreign free-riding & flags of convenience (1950) $\rightarrow$ Kyoto exempts 80\% of the world (2001) $\rightarrow$ Salt Typhoon foreign breach (2024) $\rightarrow$ training under chip export limits (2025) $\Rightarrow$ the decisive actor sits outside the regime & coverage \\
+Enforcement gap & Boeing 737 MAX delegated oversight (2019) $\rightarrow$ AI reporting/evals without authority (2023--24) $\rightarrow$ EO 14110 rescinded (2025) $\rightarrow$ AI-misuse incidents unsanctioned (2025) $\Rightarrow$ harm is visible but no authority acts & enforcement \\
 \bottomrule
 \end{tabular}
-\caption{Each pathway shown with a real, cited event and its verbatim excerpt (drawn from the released dataset). The set spans recent AI cases (trade-secret theft, Mixtral, compute growth) and historical analogues (INF, blackout), consistent with the finding that recent AI failures recur as older governance mechanisms. Bottlenecks are the coded weakest link for each specific case.}
+\caption{Each pathway as a chain of real, cited events over time, ending in its catastrophic endpoint (all events are rows in the released dataset, each with a verbatim excerpt and URL). The chains span historical analogues and recent AI cases; the AI event is the latest instance of a decades-old mechanism, reinforcing the ``new technology, old governance mechanism'' finding. These are recurrent instances of one mechanism, not a single causal line.}
 \label{tab:realevents}
 \end{table*}
 
