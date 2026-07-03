@@ -170,6 +170,9 @@ Source grounding & 100\% of rows have a verbatim excerpt and URL \\
 \subsection{Field Provenance}
 Each field is extracted, author-coded, or rule-derived, and this distinction is central: extracted fields (source name, URL, date, verbatim excerpt, explicitly named actors) make the dataset auditable; author-coded fields (actor subsets, the four chain steps, pathway, closure variable, bottleneck, repair) are hypotheses; silver labels are produced from independent incident attributes by pre-specified rules and provide external consistency checks, not human gold labels. The full per-field provenance table is given in the appendix (Table~\ref{tab:provenance}).
 
+\subsection{Grounding and Splits: Guarding Against Hallucination and Bias}
+A natural worry is that a dataset about AI could itself be AI-hallucinated, or that its splits could be arranged to flatter the results. We guard against both, and verify it reproducibly (\texttt{datasets/verify\_integrity.py}). \textbf{No model generates the data.} Every row is hand-authored from a named source: it carries a verbatim excerpt, a URL, and a date, and the build script rejects any row lacking an excerpt. All 57 rows have an HTTP source URL (45 distinct sources) and 57/57 have distinct excerpts (no duplication or padding); a reviewer can click any URL to check the quote. Language models enter only \emph{downstream}, as blind coders and evaluators applied to this fixed data---never as its author. \textbf{Splits are deterministic, not hand-picked.} We use three rules: a \emph{random} split (SHA-256 hash of the item id, 70/15/15), a \emph{temporal} split by calendar year ($\le$2019 / $\le$2023 / later), and a \emph{domain-transfer} split by source domain (non-AI analogues / AI policy / AI events). Recomputing the rules reproduces the stored splits exactly (0/57 mismatches on all three), so no split can be cherry-picked per item. \textbf{No leakage.} On the temporal history-to-present matcher split, the pre-2022 training cases and the 2023--2026 test cases share zero source URLs and zero excerpts. We also report the per-split pathway balance (appendix, Table~\ref{tab:balance}); it is uneven---some pathways are rare in the pre-2022 pool---which is one honest reason strict single-label temporal transfer is hard, and we do not hide it.
+
 \subsection{Causal-Chain Examples}
 Table~\ref{tab:examples} gives expert-facing examples. Experts rate each chain step rather than only the final pathway label.
 
@@ -511,6 +514,29 @@ Recent event nearest precedent is $\le$2019 & rate & 0.72 [0.54, 0.85] \\
 \end{tabular}
 \caption{Pathway matching across time (\texttt{datasets/pathway\_matcher.py}). Deployed-tool retrieval is deterministic; the retrieval-augmented LLM uses claude-sonnet-4-6 and is non-deterministic (model version reported). Matching a recent event to the correct pathway family is reliable ($\approx0.8$ at top-2 / either); exact single-label and per-class balance remain hard.}
 \label{tab:match}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.34\linewidth}ccc}
+\toprule
+Pathway & train & dev & test \\
+ & ($\le$2019) & (20--23) & ($\ge$24) \\
+\midrule
+foreign free-riding & 2 & 2 & 5 \\
+enforcement gap & 1 & 3 & 5 \\
+capability leakage & 5 & 1 & 2 \\
+open-weight proliferation & 1 & 5 & 0 \\
+governance lag & 3 & 3 & 5 \\
+rivalry acceleration & 6 & 1 & 0 \\
+systemic dependency & 4 & 2 & 1 \\
+\midrule
+total & 22 & 17 & 18 \\
+\bottomrule
+\end{tabular}
+\caption{Per-split pathway balance for the temporal split (\texttt{verify\_integrity.py}). The distribution is uneven---some pathways (e.g.\ open-weight proliferation, rivalry acceleration) are rare or absent in a given split---which is one honest reason strict single-label temporal transfer is hard. Splits are recomputed from deterministic rules and match the stored splits exactly (0/57 mismatches); the temporal history-to-present matcher split shares zero source URLs and zero excerpts across train/test.}
+\label{tab:balance}
 \end{table}
 
 \section{Appendix: Dataset Milestone Timeline}
