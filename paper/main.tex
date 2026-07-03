@@ -184,7 +184,7 @@ Critical-infrastructure dependency & many deployers rely on shared AI component 
 A governance measure is complete only if the actor subsets required for implementation, verification, and enforcement are covered. We use ten role-level actor subsets: frontier developers/labs, compute/cloud providers, chip suppliers, regulators/public authorities, third-party evaluators/safety institutes, model hubs/distribution platforms, open-source/open-weight actors, foreign states/labs, downstream deployers, and critical-infrastructure operators/affected publics. Actors can belong to multiple subsets; the mapping is based on the governance lever controlled, not on identity.
 
 \subsection{Failure Pathways}
-We model seven source-grounded pathways: foreign free-riding, enforcement gap, capability leakage, open-weight proliferation, governance lag, rivalry acceleration, and systemic dependency. Each pathway is represented as a generic mechanism chain from a governance gap to an endpoint. This makes the taxonomy testable: a new row must instantiate the four chain steps, not merely resemble a label.
+We model seven source-grounded pathways, each instantiated by a real, cited event (Table~\ref{tab:realevents}): foreign free-riding, enforcement gap, capability leakage (a 2024 AI trade-secret theft from Google), open-weight proliferation (Mixtral's 2023 BitTorrent release), governance lag (frontier training compute growing $5\times$/year since 2020), rivalry acceleration (the 2019 INF Treaty suspension over an unverifiable breach), and systemic dependency (the 2003 Northeast blackout cascade). Each pathway is a generic mechanism chain from a governance gap to an endpoint, so the taxonomy is testable: a new row must instantiate the four chain steps against a source, not merely resemble a label.
 
 \subsection{Closure Model}
 For a measure $m$ and pathway $p$, \textsc{Cast} computes a closure score
@@ -586,6 +586,29 @@ The six questions in full, each with the failure it detects and a plain-language
 \paragraph{Question 5: Can the capability still be contained after release? (containment)} A policy can fail if it assumes revocable access after a capability has spread. \emph{Example:} API access can be revoked; open weights, once copied and mirrored, cannot. \emph{Output:} ``it assumes revocable access the release mode has already removed.''
 
 \paragraph{Question 6: What repair actually targets the missing link? (the diagnosis)} A policy can fail if the fix strengthens the wrong part of the system. \textsc{Cast} compares candidate repairs and reports the one that most closes the open pathway. \emph{Output:} ``the repair is not a generic stronger rule; it is the specific missing link: coverage, verification, enforcement, timeliness, containment, or resilience.''
+
+\section{Appendix: Pathways in Real Events}
+Table~\ref{tab:realevents} grounds each pathway in a real, cited event with its verbatim source excerpt, so the taxonomy is not abstract. The bottleneck is the weakest link coded for that specific case; the same pathway can bind at different links in other cases.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.16\linewidth}p{0.15\linewidth}p{0.44\linewidth}p{0.11\linewidth}}
+\toprule
+Pathway & Real event (year) & Verbatim source excerpt & Bottleneck \\
+\midrule
+Foreign free-riding & US telecom breach (2024) & ``Chinese hackers, dubbed Salt Typhoon, breached at least eight U.S.\ telecommunications providers'' (CSIS) & coverage \\
+Enforcement gap & AI ``hallucinations'' in a court filing (2025) & ``Sullivan \& Cromwell law firm apologizes for AI `hallucinations' in court filing'' (AI Incident Database) & verification \\
+Capability leakage & AI trade-secret theft (2024) & ``pilfered from Google over 500 confidential files containing artificial intelligence (AI) trade secrets'' (US DOJ) & containment \\
+Open-weight proliferation & Mixtral release (2023) & ``Mixtral 8x7B was released via a BitTorrent link posted on Twitter on December 9, 2023'' (Mistral AI) & containment \\
+Governance lag & Frontier compute growth (2024) & ``training compute for frontier language models has been growing at 5x per year since 2020'' (Epoch AI) & timeliness \\
+Rivalry acceleration & INF Treaty suspension (2019) & ``the United States has determined Russia to be in material breach of the treaty, and has \ldots\ suspended our obligations'' (Arms Control Association) & verification \\
+Systemic dependency & Northeast blackout (2003) & ``a manageable local blackout cascaded into the collapse of much of the Northeast regional electricity distribution system'' (Wikipedia) & resilience \\
+\bottomrule
+\end{tabular}
+\caption{Each pathway shown with a real, cited event and its verbatim excerpt (drawn from the released dataset). The set spans recent AI cases (trade-secret theft, Mixtral, compute growth) and historical analogues (INF, blackout), consistent with the finding that recent AI failures recur as older governance mechanisms. Bottlenecks are the coded weakest link for each specific case.}
+\label{tab:realevents}
+\end{table*}
 
 \section{Appendix: Worked Policy Diagnoses}
 Each example traces the full mechanism chain---governance gap $\rightarrow$ capability/hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint $\rightarrow$ pathway $\rightarrow$ bottleneck $\rightarrow$ repair---and reasons step by step why each edge holds and why the pathway beats its alternatives, in the SECC edge-card style.
