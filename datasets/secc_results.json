@@ -1,0 +1,522 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n": 57,
+  "edge_survival_after_secc": {
+    "gap->movement": [
+      0.825,
+      0.706,
+      0.902
+    ],
+    "movement->control": [
+      0.912,
+      0.811,
+      0.962
+    ],
+    "control->endpoint": [
+      1.0,
+      0.937,
+      1.0
+    ],
+    "endpoint->pathway": [
+      0.772,
+      0.648,
+      0.862
+    ],
+    "pathway->bottleneck": [
+      0.649,
+      0.519,
+      0.76
+    ]
+  },
+  "strict_certified": [
+    0.474,
+    0.35,
+    0.601
+  ],
+  "n_certified": 27,
+  "n_exploratory": 30,
+  "n_audit_priority": 23,
+  "certified_ids": [
+    "G01",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "G09",
+    "G13",
+    "H01",
+    "H04",
+    "H07",
+    "H10",
+    "E01",
+    "E02",
+    "H11",
+    "E04",
+    "E05",
+    "E06",
+    "H16",
+    "G14",
+    "E10",
+    "H20",
+    "H21",
+    "H25",
+    "H26",
+    "H27",
+    "E11",
+    "E12"
+  ],
+  "exploratory_ids": [
+    "G02",
+    "G06",
+    "G08",
+    "G10",
+    "G11",
+    "G12",
+    "H02",
+    "H03",
+    "H05",
+    "H06",
+    "H08",
+    "H09",
+    "E03",
+    "H12",
+    "H13",
+    "H14",
+    "E07",
+    "H15",
+    "H17",
+    "E08",
+    "E09",
+    "H18",
+    "H19",
+    "H22",
+    "H23",
+    "H24",
+    "H28",
+    "H29",
+    "H30",
+    "E13"
+  ],
+  "rows": [
+    {
+      "id": "G01",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "G02",
+      "pathway": "governance_lag",
+      "certified": false,
+      "failed_edges": [
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "G03",
+      "pathway": "governance_lag",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "G04",
+      "pathway": "enforcement_gap",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "G05",
+      "pathway": "governance_lag",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "G06",
+      "pathway": "enforcement_gap",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "G07",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "G08",
+      "pathway": "foreign_free_riding",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement"
+      ]
+    },
+    {
+      "id": "G09",
+      "pathway": "governance_lag",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "G10",
+      "pathway": "governance_lag",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "G11",
+      "pathway": "enforcement_gap",
+      "certified": false,
+      "failed_edges": [
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "G12",
+      "pathway": "enforcement_gap",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "G13",
+      "pathway": "enforcement_gap",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H01",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H02",
+      "pathway": "governance_lag",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement"
+      ]
+    },
+    {
+      "id": "H03",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement",
+        "movement->control",
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H04",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H05",
+      "pathway": "systemic_dependency",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement",
+        "movement->control"
+      ]
+    },
+    {
+      "id": "H06",
+      "pathway": "enforcement_gap",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement",
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H07",
+      "pathway": "governance_lag",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H08",
+      "pathway": "governance_lag",
+      "certified": false,
+      "failed_edges": [
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H09",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H10",
+      "pathway": "systemic_dependency",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E01",
+      "pathway": "open_proliferation",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E02",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E03",
+      "pathway": "enforcement_gap",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H11",
+      "pathway": "rivalry_acceleration",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H12",
+      "pathway": "enforcement_gap",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H13",
+      "pathway": "systemic_dependency",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement"
+      ]
+    },
+    {
+      "id": "H14",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "E04",
+      "pathway": "open_proliferation",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E05",
+      "pathway": "governance_lag",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E06",
+      "pathway": "rivalry_acceleration",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E07",
+      "pathway": "governance_lag",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement",
+        "movement->control",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H15",
+      "pathway": "systemic_dependency",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway"
+      ]
+    },
+    {
+      "id": "H16",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H17",
+      "pathway": "governance_lag",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway"
+      ]
+    },
+    {
+      "id": "G14",
+      "pathway": "rivalry_acceleration",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E08",
+      "pathway": "enforcement_gap",
+      "certified": false,
+      "failed_edges": [
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "E09",
+      "pathway": "open_proliferation",
+      "certified": false,
+      "failed_edges": [
+        "gap->movement"
+      ]
+    },
+    {
+      "id": "E10",
+      "pathway": "open_proliferation",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H18",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H19",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H20",
+      "pathway": "rivalry_acceleration",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H21",
+      "pathway": "rivalry_acceleration",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H22",
+      "pathway": "rivalry_acceleration",
+      "certified": false,
+      "failed_edges": [
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H23",
+      "pathway": "systemic_dependency",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway"
+      ]
+    },
+    {
+      "id": "H24",
+      "pathway": "systemic_dependency",
+      "certified": false,
+      "failed_edges": [
+        "movement->control"
+      ]
+    },
+    {
+      "id": "H25",
+      "pathway": "systemic_dependency",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H26",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H27",
+      "pathway": "foreign_free_riding",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "E11",
+      "pathway": "open_proliferation",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H28",
+      "pathway": "rivalry_acceleration",
+      "certified": false,
+      "failed_edges": [
+        "movement->control"
+      ]
+    },
+    {
+      "id": "E12",
+      "pathway": "open_proliferation",
+      "certified": true,
+      "failed_edges": []
+    },
+    {
+      "id": "H29",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "H30",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "endpoint->pathway",
+        "pathway->bottleneck"
+      ]
+    },
+    {
+      "id": "E13",
+      "pathway": "capability_leakage",
+      "certified": false,
+      "failed_edges": [
+        "pathway->bottleneck"
+      ]
+    }
+  ]
+}
