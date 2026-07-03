@@ -46,6 +46,39 @@ We introduce \textsc{Cast} (Coverage-Aware Stress Test), a source-grounded pilot
 \end{itemize}
 The present paper is scoped as a pilot. RQ1--RQ3 are addressed with the released data and code. RQ4 is answered partially and unevenly: pathway labels reproduce more strongly than bottleneck labels. \textcolor{red}{RQ5 is addressed by a released expert-audit instrument with pre-registered target agreement (Table~\ref{tab:expert}), which the contested-label pattern of the automated layers is expected to confirm.}
 
+\section{Policy-Facing Tasks}
+\textsc{Cast} is built for policy staff, regulators, expert advisory groups, and elected officials who need to know whether an AI-governance measure will work in practice. Rather than asking users to read model scores, \textsc{Cast} organizes the analysis into six plain-language stress-test tasks. Each closure variable in the technical model corresponds to one policy question; a measure fails a task when the corresponding link is missing, and the diagnosis names the specific missing link rather than recommending a generically ``stronger'' rule.
+
+\begin{itemize}
+\item \textbf{T1 --- Who must the policy reach? (coverage)} A measure fails if it binds one actor while the decisive actor sits elsewhere. \emph{A domestic compute-reporting rule looks strong, but if training can move offshore, a foreign free-riding pathway stays open.} Output: ``it fails not because it is weak, but because the actor it must bind is outside coverage.''
+\item \textbf{T2 --- Can anyone verify compliance? (verification)} A measure fails if it requires safe behavior no one can check. \emph{A lab claims its model passed dangerous-capability evals, but self-reported results are not independently auditable.} Output: ``it creates a requirement but no reliable way to know it is met.''
+\item \textbf{T3 --- Can anyone enforce consequences? (enforcement)} Visibility is not authority. \emph{Incident reporting alerts a regulator after harm, but if no one can order a deployment pause, the pathway stays open.} Output: ``it improves information flow but attaches no enforcement authority.''
+\item \textbf{T4 --- Will the response happen fast enough? (timeliness)} A measure fails if it reacts more slowly than capability changes. \emph{A model passes a pre-deployment eval, but new agentic or cyber capabilities appear afterward with no continuous monitoring.} Output: ``it works at launch but goes stale unless the update cycle outpaces capability change.''
+\item \textbf{T5 --- Can the capability still be contained after release? (containment)} A measure fails if it assumes revocable access after a capability has spread. \emph{API access can be revoked; open weights, once copied and mirrored, cannot.} Output: ``it assumes revocable access the release mode has already removed.''
+\item \textbf{T6 --- What repair targets the missing link? (the diagnosis)} \textsc{Cast} compares candidate repairs and reports the single one that most closes the open pathway. Output: ``the repair is not a generic stronger rule; it is the specific missing link: coverage, verification, enforcement, timeliness, containment, or resilience.''
+\end{itemize}
+
+Together these turn \textsc{Cast} into a policy stress test whose output is a briefing, not a recommendation: \emph{``this policy is promising, but it fails unless actor X is covered, body Y can verify compliance, authority Z can enforce consequences, and the response happens before the capability diffuses.''} Table~\ref{tab:policy} is the non-technical interface; six worked policy examples are in the appendix.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.11\linewidth}p{0.29\linewidth}p{0.28\linewidth}}
+\toprule
+Policy question & Cast variable & Example failure & Example repair \\
+\midrule
+Who must the policy reach? & coverage & Rule covers domestic labs but misses foreign developers or offshore compute & Compute-provider obligations, international verification, or supply-chain controls \\
+Can anyone check compliance? & verification & Company claims safety compliance but no independent audit exists & Third-party evaluation, audit access, reporting standards, or provenance checks \\
+Can anyone impose consequences? & enforcement & Incident is reported but no authority can pause deployment & Pause authority, license revocation, compute denial, fines, or liability \\
+Is the response fast enough? & timeliness & Evaluation cycle is slower than new model capabilities & Continuous monitoring, post-deployment evaluation, rapid escalation triggers \\
+Can the capability still be controlled? & containment & Open weights are copied and cannot be revoked & Move control upstream: staged release, pre-release containment, weight-security \\
+Can society continue if the system fails? & resilience & Critical sector depends on one model or provider with no fallback & Fallback systems, provider diversity, rollback plans, resilience audits \\
+\bottomrule
+\end{tabular}
+\caption{Plain-language stress-test interface. Technical users inspect the dataset, simulator, and validation layers; non-technical users read this table as a checklist for whether a governance measure has the implementation links required to work.}
+\label{tab:policy}
+\end{table*}
+
 \section{Related Work and Dataset Gap}
 \textbf{AI governance measures.} Frontier-AI governance proposals include frontier model regulation, dangerous-capability evaluations, compute governance, release controls, incident reporting, liability, verifiable claims, and institutional design \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,brundage2020verifiable,dafoe2018agenda}. These works motivate concrete measures, but usually assess one family of measures at a time. Current AI governance research increasingly focuses on implementation: evaluations and auditing, compute oversight, incident reporting, open-weight governance, international verification, and adaptive public-sector capacity.
 
@@ -207,42 +240,10 @@ Internal checks test whether the diagnostic machinery behaves as specified on co
 \subsection{Layer 2: Automated Reproducibility}
 Automated second-coding tests whether the codebook can be applied reproducibly. Two independent LLM coders from different model families re-code the 26-measure pilot from measure text alone, blind to the author labels (Table~\ref{tab:kappa}). The pattern is informative: the extractable field (binding level) reproduces substantially ($\kappa$ up to 0.65), the load-bearing interpretive labels---intended pathway and closure link---are fair-to-moderate ($\kappa\approx0.29$--$0.52$), and catastrophe family is poor ($\kappa\le0.15$), reflecting genuine overlap between misuse and loss-of-control framings. This tells us which fields need expert adjudication. A blind zero-shot labeler over the full 57-item chain set reaches pathway accuracy $0.56$ (95\% CI $[0.43,0.68]$, $\kappa$ 0.32), confirming that pathway assignment is non-trivial; supplying non-AI historical-analogue exemplars on the 12 held-out recent-AI items raises pathway accuracy from $0.75\,[0.47,0.91]$ to $0.83\,[0.55,0.95]$. At $n{=}12$ this improvement is within sampling noise, so we read only its direction---consistent with the pathways being recurring mechanisms rather than AI-specific stories---and do not claim a significant gain.
 
-We also run a multi-model panel of four LLMs spanning frontier and open models (Table~\ref{tab:panel}). The panel is not a substitute for expertise; it is a reproducibility stress test. The result is informative because the models \emph{disagree}: the strongest model (Opus) is the most skeptical (chain-step 0.70, bottleneck 0.71, usefulness 3.3/5) while a small model (Qwen) rubber-stamps. The pathway label is the most robust element (0.86--1.00 across all four), the finer chain-step and bottleneck labels are where the strong model pushes back, and mean cross-model agreement is moderate (0.60). Pathway assignment is reproducible across models; bottleneck assignment is contested and is prioritized for human audit.
+We also run a multi-model panel of four LLMs spanning frontier and open models (Table~\ref{tab:panel}, appendix). The panel is not a substitute for expertise; it is a reproducibility stress test. The result is informative because the models \emph{disagree}: the strongest model (Opus) is the most skeptical while a small model (Qwen) rubber-stamps. The pathway label is the most robust element (0.86--1.00 across all four); the finer chain-step and bottleneck labels are where the strong model pushes back, and mean cross-model agreement is moderate (0.60). Pathway assignment is reproducible across models; bottleneck assignment is contested and is prioritized for human audit.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{p{0.30\linewidth}cccc}
-\toprule
-Field & auth--A1 & auth--A2 & A1--A2 \\
-\midrule
-binding level & 0.75 & 0.53 & 0.65 \\
-measure category & 0.45 & 0.62 & 0.33 \\
-intended pathway & 0.29 & 0.52 & 0.33 \\
-closure link & 0.36 & 0.46 & 0.36 \\
-catastrophe family & 0.02 & 0.15 & 0.08 \\
-\bottomrule
-\end{tabular}
-\caption{Inter-coder Cohen's $\kappa$ on the 26-measure pilot. A1 and A2 are two independent LLM coders, blind to the author labels and to each other. Extractable fields reproduce substantially; interpretive labels reproduce moderately; catastrophe family is ambiguous and is flagged for expert adjudication.}
-\label{tab:kappa}
-\end{table}
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{p{0.34\linewidth}cccc}
-\toprule
-Model & step & path. & bottl. & use \\
-\midrule
-Claude Opus 4.8 & 0.70 & 0.95 & 0.71 & 3.3 \\
-Claude Sonnet 4.6 & 1.00 & 1.00 & 1.00 & 4.5 \\
-GPT-OSS 20B (open) & 0.74 & 0.86 & 0.81 & 4.0 \\
-Qwen3 8B & 0.95 & 1.00 & 1.00 & 5.0 \\
-\bottomrule
-\end{tabular}
-\caption{Multi-LLM panel on the 21-item audit sample (fraction-Yes that chain steps / pathway / bottleneck are plausible; usefulness 1--5). Mean cross-model agreement 0.60. \textbf{Not a human expert audit.} The frontier model is markedly more skeptical than the small model, so this is a cross-model reproducibility signal---strong for pathway, weaker for chain-step and bottleneck---not a correctness claim.}
-\label{tab:panel}
-\end{table}
+\subsection{Pathway Matching Across Time (history $\rightarrow$ 2023--2026)}
+The dataset is also a matching benchmark: can the 30 years of pre-2023 governance-failure chains recognize the pathway of a \emph{new} 2023--2026 AI event? We embed each item's observable text (summary + source excerpt) and retrieve the nearest prior chains, transferring their pathway and---the concrete payoff---their diagnosed bottleneck and candidate repair. Two settings (95\% Wilson CIs; \texttt{datasets/pathway\_matcher.py}). \textbf{Deployed-tool retrieval} (leave-one-out over the whole labeled corpus, deterministic, no API): the correct pathway is in the top-2 retrieved on $0.77\,[0.65,0.86]$ of items (top-1 $0.53$), against a $0.07$ majority baseline. \textbf{Strict temporal transfer} (train on $\le$2022, match 2023--2026, $n{=}29$): the harder setting, because recent AI events must match cross-domain historical analogues; a retrieval-augmented strong LLM (claude-sonnet-4-6) places the correct pathway among its choices on $0.86\,[0.69,0.95]$ of events and predicts a labeled pathway on $0.69\,[0.51,0.83]$, while strict single-label top-1 ($0.45$) and macro-F1 ($0.31$) remain hard---the model leans toward frequent classes. Notably, $21/29$ recent events' nearest precedent is a pre-2019 case (Table~\ref{tab:match}, appendix), so recent AI-governance failures recur as decades-old mechanisms: a 2025 open-weight release matches historical proliferation, a compute-reporting gap matches export-control free-riding. Matching a recent event to the \emph{right pathway family} is therefore reliable ($\approx0.8$); pinning the exact single label is the same open problem the silver check identifies.
 
 \subsection{Layer 3: Silver-Standard External Alignment}
 Because no dataset gives gold governance-pathway labels, we build a silver benchmark from 26 AI Incident Database reports spanning a decade. We extract \emph{independent} incident attributes: intentional misuse versus system failure, cross-jurisdiction actor, unauthorized access or capability transfer, over-reliance, and observed mitigation type. Pre-specified deterministic mapping rules then derive a silver pathway and two bottleneck labels: a preventive bottleneck (what would have stopped the incident) and a response bottleneck (what the observed mitigation strengthened). A strong LLM then applies the Cast codebook blind to the silver label.
@@ -275,9 +276,7 @@ Usefulness (mean, 1--5) & 4.2 & 4.1 & --- \\
 A summary of what each layer can and cannot prove is given in the appendix (Table~\ref{tab:validation}).
 
 \section{Use in Practice}
-A practitioner can use \textsc{Cast} as a tabletop workflow. First, add a new governance measure to the schema. Second, identify actor subsets required for implementation, verification, and enforcement. Third, map the measure to one or more pathways. Fourth, run the single-link stress test and inspect the bottleneck. The output is not ``adopt this policy.'' It is a structured diagnosis, such as: dangerous-capability evaluations help covered labs but leave governance lag open without continuous update and deployment-pause authority.
-
-The immediate users are policy staff, AI safety institutes, regulators, think tanks, and expert advisory groups. The credible deployment mode is staff-plus-expert use, not fully automated recommendation. This matters for social impact: political users need confidential and defensible advice, not an opaque model that appears to replace judgment.
+A practitioner runs the six policy tasks of Table~\ref{tab:policy} as a tabletop workflow: add a measure, identify the actor subsets it must reach, map it to one or more pathways, run the single-link stress test, and read the bottleneck. The output is not ``adopt this policy'' but a structured diagnosis. The immediate users are policy staff, AI safety institutes, regulators, think tanks, and expert advisory groups; the credible deployment mode is staff-plus-expert use, not automated recommendation. This matters for social impact: political users need confidential, defensible advice, not an opaque model that appears to replace judgment.
 
 \section{Limitations}
 The pilot corpus is small and English-language heavy. \textcolor{red}{Author-coded labels are hypotheses until human expert audit is completed.} Diagnostic failure scores are model outputs, not real-world probabilities. The scenario set is illustrative rather than exhaustive. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver benchmark is only a partial external check: although it is built from independently coded incident attributes, the mapping rules are constructed by us and the source datasets do not directly label governance pathways, so it is external in its inputs but not fully independent in its rule set. A fully external check would require third-party post-incident root-cause labels coded independently of our rules; we treat the silver result as consistency evidence, not gold, and weight it accordingly. Finally, \textsc{Cast} should not be used as an automated policy recommender. Its purpose is to expose missing links for human review.
@@ -443,5 +442,80 @@ V(x,\hat{y})=\lambda_1 I[\hat{p}\in S_p(x)] + \lambda_2 I[\hat{b}=b_s(x)]\\
 \end{array}
 \]
 where $S_p(x)$ is the silver pathway set, $b_s(x)$ is a silver bottleneck, $\Delta(\hat{b})$ is the single-link repair margin from the simulator, and $G$ is a grounding score. This can be used as a future RL-style reward, but in this paper it is only an evaluation interface. The chain need not be ``proved'' by RL; it is supported by source grounding, external alignment, counterfactual repair tests, and expert audit.
+
+\section{Appendix: Detailed Reproducibility Metrics}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}cccc}
+\toprule
+Field & auth--A1 & auth--A2 & A1--A2 \\
+\midrule
+binding level & 0.75 & 0.53 & 0.65 \\
+measure category & 0.45 & 0.62 & 0.33 \\
+intended pathway & 0.29 & 0.52 & 0.33 \\
+closure link & 0.36 & 0.46 & 0.36 \\
+catastrophe family & 0.02 & 0.15 & 0.08 \\
+\bottomrule
+\end{tabular}
+\caption{Inter-coder Cohen's $\kappa$ on the 26-measure pilot (Layer 2). A1 and A2 are two independent LLM coders, blind to the author labels and to each other. Extractable fields reproduce substantially; interpretive labels reproduce moderately; catastrophe family is ambiguous and is flagged for expert adjudication.}
+\label{tab:kappa}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.34\linewidth}cccc}
+\toprule
+Model & step & path. & bottl. & use \\
+\midrule
+Claude Opus 4.8 & 0.70 & 0.95 & 0.71 & 3.3 \\
+Claude Sonnet 4.6 & 1.00 & 1.00 & 1.00 & 4.5 \\
+GPT-OSS 20B (open) & 0.74 & 0.86 & 0.81 & 4.0 \\
+Qwen3 8B & 0.95 & 1.00 & 1.00 & 5.0 \\
+\bottomrule
+\end{tabular}
+\caption{Multi-LLM panel on the 21-item audit sample (Layer 2; fraction-Yes that chain steps / pathway / bottleneck are plausible; usefulness 1--5). Mean cross-model agreement 0.60. \textbf{Not a human expert audit.} The frontier model is markedly more skeptical than the small model, so this is a cross-model reproducibility signal---strong for pathway, weaker for chain-step and bottleneck---not a correctness claim.}
+\label{tab:panel}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.42\linewidth}cc}
+\toprule
+Matcher (setting) & metric & value [95\% CI] \\
+\midrule
+Embedding kNN, leave-one-out & top-1 & 0.53 [0.40, 0.65] \\
+Embedding kNN, leave-one-out & top-2 & 0.77 [0.65, 0.86] \\
+Embedding kNN, temporal $\le$2022$\to$23--26 & top-2 & 0.48 [0.31, 0.66] \\
+RAG + LLM, temporal (pred in gold) & acc & 0.69 [0.51, 0.83] \\
+RAG + LLM, temporal (either/either) & acc & 0.86 [0.69, 0.95] \\
+RAG + LLM, temporal & top-1 / macro-F1 & 0.45 / 0.31 \\
+Recent event nearest precedent is $\le$2019 & rate & 0.72 [0.54, 0.85] \\
+\bottomrule
+\end{tabular}
+\caption{Pathway matching across time (\texttt{datasets/pathway\_matcher.py}). Deployed-tool retrieval is deterministic; the retrieval-augmented LLM uses claude-sonnet-4-6 and is non-deterministic (model version reported). Matching a recent event to the correct pathway family is reliable ($\approx0.8$ at top-2 / either); exact single-label and per-class balance remain hard.}
+\label{tab:match}
+\end{table}
+
+\section{Appendix: Dataset Milestone Timeline}
+The corpus spans 1906--2026 (\texttt{datasets/timeline.csv}). The historical analogues (pre-2020) provide the mechanism precedents that the matcher transfers to recent AI events. Representative milestones: mid-century safety-institution failures (aviation, nuclear) $\rightarrow$ 2000s proliferation and export-control cases $\rightarrow$ 2010s cyber and infrastructure-dependency incidents $\rightarrow$ 2023--2026 AI-governance measures, model releases, and incidents (29 items), which is the query set for temporal matching.
+
+\section{Appendix: Example Cast Tasks}
+Six worked policy examples; each shows the input policy, the \textsc{Cast} task, the diagnosis, and the plain-language output.
+
+\textbf{Compute reporting.} Input: ``large AI training runs must be reported by domestic cloud providers.'' Diagnosis: improves domestic visibility, but the pathway stays open if training moves to offshore providers or unreported chip clusters. Output: \emph{may fail through actor coverage---needs international compute reporting, cloud-provider KYC, chip-supply monitoring, or reciprocal verification.}
+
+\textbf{Incident reporting.} Input: ``frontier developers must report serious incidents to a public authority.'' Diagnosis: improves information flow but does not create authority to pause deployment or restrict access. Output: \emph{may fail through enforcement---needs an escalation mechanism: who can order a pause, revoke a license, deny compute, or require fixes?}
+
+\textbf{Open-weight release.} Input: ``a model is evaluated before release, then its weights are made public.'' Diagnosis: once weights are copied and mirrored, post-hoc takedown cannot reach local copies. Output: \emph{may fail through containment---the repair must happen before release: staged release, stronger pre-release review, or restrictions on high-risk weights.}
+
+\textbf{Dangerous-capability evaluations.} Input: ``frontier models must pass dangerous-capability evaluations before deployment.'' Diagnosis: a one-time evaluation goes stale if new tool-use, cyber, or agentic capabilities appear after deployment. Output: \emph{may fail through timeliness---needs continuous post-deployment evaluation and a trigger for rapid review.}
+
+\textbf{Critical-infrastructure deployment.} Input: ``a critical sector may deploy an AI system if the provider satisfies safety documentation.'' Diagnosis: if many operators depend on the same model/provider with no fallback, a single failure becomes correlated across the sector. Output: \emph{may fail through resilience---needs fallback capacity, provider diversity, rollback plans, and sector-level stress testing.}
+
+\textbf{International AI agreement.} Input: ``countries agree to reciprocal restraint on risky frontier AI development.'' Diagnosis: a weakly verified agreement fails if states do not trust that others are also restraining. Output: \emph{may fail through verification---needs credible inspection, compute monitoring, or shared reporting that makes reciprocal restraint believable.}
 
 \end{document}
