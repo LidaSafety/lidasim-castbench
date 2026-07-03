@@ -1,0 +1,1079 @@
+{
+  "backend": "all-MiniLM-L6-v2",
+  "k": 5,
+  "loo_whole_corpus": {
+    "n": 57,
+    "top1": [
+      0.526,
+      0.399,
+      0.65
+    ],
+    "top2": [
+      0.772,
+      0.648,
+      0.862
+    ],
+    "recent_2023_2026": {
+      "n": 29,
+      "top1": [
+        0.31,
+        0.173,
+        0.492
+      ],
+      "top2": [
+        0.621,
+        0.44,
+        0.773
+      ]
+    },
+    "per_pathway_top1": {
+      "capability_leakage": "7/8",
+      "enforcement_gap": "0/9",
+      "foreign_free_riding": "4/9",
+      "governance_lag": "5/11",
+      "open_proliferation": "6/6",
+      "rivalry_acceleration": "5/7",
+      "systemic_dependency": "3/7"
+    }
+  },
+  "temporal_transfer": {
+    "n_reference_pre2023": 28,
+    "n_query_2023_2026": 29,
+    "reference_pathways": {
+      "governance_lag": 3,
+      "capability_leakage": 6,
+      "systemic_dependency": 6,
+      "rivalry_acceleration": 6,
+      "enforcement_gap": 1,
+      "open_proliferation": 3,
+      "foreign_free_riding": 3
+    },
+    "top1_accuracy": [
+      0.31,
+      0.173,
+      0.492
+    ],
+    "top2_accuracy": [
+      0.483,
+      0.314,
+      0.656
+    ],
+    "majority_baseline": 0.069,
+    "majority_class": "capability_leakage",
+    "cross_era_recurrence_rate": [
+      0.724,
+      0.543,
+      0.853
+    ],
+    "candidate_novel": 11,
+    "rows": [
+      {
+        "id": "G01",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "foreign_free_riding",
+        "pred_pathway": "foreign_free_riding",
+        "pred_top2": [
+          "foreign_free_riding",
+          "rivalry_acceleration"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E06",
+          "year": 2017,
+          "domain": "AI_policy",
+          "pathway": "rivalry_acceleration",
+          "similarity": 0.373,
+          "bottleneck": "verification",
+          "suggested_repair": "credible reciprocal verification enabling restraint"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "G02",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "governance_lag",
+        "pred_top2": [
+          "governance_lag",
+          "rivalry_acceleration"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E06",
+          "year": 2017,
+          "domain": "AI_policy",
+          "pathway": "rivalry_acceleration",
+          "similarity": 0.34,
+          "bottleneck": "verification",
+          "suggested_repair": "credible reciprocal verification enabling restraint"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G03",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "systemic_dependency"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H13",
+          "year": 2011,
+          "domain": "critical_infrastructure_analogue",
+          "pathway": "systemic_dependency",
+          "similarity": 0.348,
+          "bottleneck": "resilience",
+          "suggested_repair": "hardened, independent fallback + realistic resilience audits"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G04",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "open_proliferation",
+        "pred_top2": [
+          "open_proliferation",
+          "enforcement_gap"
+        ],
+        "correct_top1": false,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E04",
+          "year": 2022,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.244,
+          "bottleneck": "containment",
+          "suggested_repair": "pre-release safeguards / gated release that holds"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": true
+      },
+      {
+        "id": "G05",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "systemic_dependency"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H13",
+          "year": 2011,
+          "domain": "critical_infrastructure_analogue",
+          "pathway": "systemic_dependency",
+          "similarity": 0.384,
+          "bottleneck": "resilience",
+          "suggested_repair": "hardened, independent fallback + realistic resilience audits"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "G06",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "governance_lag",
+        "pred_top2": [
+          "governance_lag",
+          "capability_leakage"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H07",
+          "year": 2015,
+          "domain": "public_health_analogue",
+          "pathway": "governance_lag",
+          "similarity": 0.282,
+          "bottleneck": "timeliness",
+          "suggested_repair": "pre-authorized rapid-response escalation"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G07",
+        "year": 2024,
+        "domain": "AI_policy",
+        "true_pathway": "foreign_free_riding",
+        "pred_pathway": "governance_lag",
+        "pred_top2": [
+          "governance_lag",
+          "rivalry_acceleration"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "E06",
+          "year": 2017,
+          "domain": "AI_policy",
+          "pathway": "rivalry_acceleration",
+          "similarity": 0.465,
+          "bottleneck": "verification",
+          "suggested_repair": "credible reciprocal verification enabling restraint"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "G08",
+        "year": 2024,
+        "domain": "AI_policy",
+        "true_pathway": "foreign_free_riding",
+        "pred_pathway": "open_proliferation",
+        "pred_top2": [
+          "open_proliferation",
+          "capability_leakage"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "E09",
+          "year": 2019,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.517,
+          "bottleneck": "containment",
+          "suggested_repair": "a binding pre-release containment/staging requirement"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "G09",
+        "year": 2024,
+        "domain": "AI_policy",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "open_proliferation",
+        "pred_top2": [
+          "open_proliferation",
+          "governance_lag"
+        ],
+        "correct_top1": false,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E09",
+          "year": 2019,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.347,
+          "bottleneck": "containment",
+          "suggested_repair": "a binding pre-release containment/staging requirement"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G10",
+        "year": 2024,
+        "domain": "AI_policy",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "open_proliferation"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H29",
+          "year": 2010,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.336,
+          "bottleneck": "containment",
+          "suggested_repair": "crown-jewel segmentation + exfiltration detection"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G11",
+        "year": 2024,
+        "domain": "AI_policy",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "rivalry_acceleration",
+        "pred_top2": [
+          "rivalry_acceleration",
+          "governance_lag"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "E06",
+          "year": 2017,
+          "domain": "AI_policy",
+          "pathway": "rivalry_acceleration",
+          "similarity": 0.334,
+          "bottleneck": "verification",
+          "suggested_repair": "credible reciprocal verification enabling restraint"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G12",
+        "year": 2025,
+        "domain": "AI_policy",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "rivalry_acceleration",
+        "pred_top2": [
+          "rivalry_acceleration",
+          "governance_lag"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "E06",
+          "year": 2017,
+          "domain": "AI_policy",
+          "pathway": "rivalry_acceleration",
+          "similarity": 0.302,
+          "bottleneck": "verification",
+          "suggested_repair": "credible reciprocal verification enabling restraint"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G13",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "enforcement_gap",
+        "pred_top2": [
+          "enforcement_gap",
+          "governance_lag"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "H12",
+          "year": 2019,
+          "domain": "aviation_industrial_analogue",
+          "pathway": "enforcement_gap",
+          "similarity": 0.303,
+          "bottleneck": "verification",
+          "suggested_repair": "independent third-party safety assessment"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "H01",
+        "year": 2024,
+        "domain": "cybersecurity_analogue",
+        "true_pathway": "foreign_free_riding",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "systemic_dependency"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H30",
+          "year": 2020,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.447,
+          "bottleneck": "containment",
+          "suggested_repair": "supply-chain provenance + downstream verification"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": false
+      },
+      {
+        "id": "H02",
+        "year": 2025,
+        "domain": "cybersecurity_analogue",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "systemic_dependency"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H29",
+          "year": 2010,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.587,
+          "bottleneck": "containment",
+          "suggested_repair": "crown-jewel segmentation + exfiltration detection"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "H03",
+        "year": 2024,
+        "domain": "cybersecurity_analogue",
+        "true_pathway": "capability_leakage",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "H30",
+          "year": 2020,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.506,
+          "bottleneck": "containment",
+          "suggested_repair": "supply-chain provenance + downstream verification"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": false
+      },
+      {
+        "id": "H04",
+        "year": 2024,
+        "domain": "cybersecurity_analogue",
+        "true_pathway": "foreign_free_riding",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "systemic_dependency"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H29",
+          "year": 2010,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.413,
+          "bottleneck": "containment",
+          "suggested_repair": "crown-jewel segmentation + exfiltration detection"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "H05",
+        "year": 2026,
+        "domain": "cybersecurity_analogue",
+        "true_pathway": "systemic_dependency",
+        "pred_pathway": "systemic_dependency",
+        "pred_top2": [
+          "systemic_dependency",
+          "capability_leakage"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "H10",
+          "year": 2003,
+          "domain": "critical_infrastructure_analogue",
+          "pathway": "systemic_dependency",
+          "similarity": 0.509,
+          "bottleneck": "resilience",
+          "suggested_repair": "maintained fallback + cascade-containment controls and drills"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "H06",
+        "year": 2026,
+        "domain": "cybersecurity_analogue",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "rivalry_acceleration"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H29",
+          "year": 2010,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.467,
+          "bottleneck": "containment",
+          "suggested_repair": "crown-jewel segmentation + exfiltration detection"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "E01",
+        "year": 2023,
+        "domain": "AI_model_release",
+        "true_pathway": "open_proliferation",
+        "pred_pathway": "open_proliferation",
+        "pred_top2": [
+          "open_proliferation",
+          "capability_leakage"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E04",
+          "year": 2022,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.392,
+          "bottleneck": "containment",
+          "suggested_repair": "pre-release safeguards / gated release that holds"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": false
+      },
+      {
+        "id": "E02",
+        "year": 2025,
+        "domain": "AI_model_release",
+        "true_pathway": "foreign_free_riding",
+        "pred_pathway": "open_proliferation",
+        "pred_top2": [
+          "open_proliferation",
+          "foreign_free_riding"
+        ],
+        "correct_top1": false,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E04",
+          "year": 2022,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.402,
+          "bottleneck": "containment",
+          "suggested_repair": "pre-release safeguards / gated release that holds"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": false
+      },
+      {
+        "id": "E03",
+        "year": 2025,
+        "domain": "AI_incident",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "enforcement_gap"
+        ],
+        "correct_top1": false,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "H19",
+          "year": 2013,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.327,
+          "bottleneck": "containment",
+          "suggested_repair": "insider-threat controls + exfiltration detection (weight security)"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "E05",
+        "year": 2024,
+        "domain": "capability_update",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "open_proliferation",
+        "pred_top2": [
+          "open_proliferation",
+          "capability_leakage"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "E11",
+          "year": 2022,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.35,
+          "bottleneck": "containment",
+          "suggested_repair": "pre-release containment for genuinely dangerous capability"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": false
+      },
+      {
+        "id": "E07",
+        "year": 2025,
+        "domain": "AI_capability",
+        "true_pathway": "governance_lag",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "systemic_dependency"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H13",
+          "year": 2011,
+          "domain": "critical_infrastructure_analogue",
+          "pathway": "systemic_dependency",
+          "similarity": 0.3,
+          "bottleneck": "resilience",
+          "suggested_repair": "hardened, independent fallback + realistic resilience audits"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": true
+      },
+      {
+        "id": "G14",
+        "year": 2023,
+        "domain": "AI_policy",
+        "true_pathway": "rivalry_acceleration",
+        "pred_pathway": "rivalry_acceleration",
+        "pred_top2": [
+          "rivalry_acceleration",
+          "governance_lag"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E06",
+          "year": 2017,
+          "domain": "AI_policy",
+          "pathway": "rivalry_acceleration",
+          "similarity": 0.379,
+          "bottleneck": "verification",
+          "suggested_repair": "credible reciprocal verification enabling restraint"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "E08",
+        "year": 2025,
+        "domain": "AI_incident",
+        "true_pathway": "enforcement_gap",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "rivalry_acceleration"
+        ],
+        "correct_top1": false,
+        "correct_top2": false,
+        "matched_precedent": {
+          "id": "H19",
+          "year": 2013,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.382,
+          "bottleneck": "containment",
+          "suggested_repair": "insider-threat controls + exfiltration detection (weight security)"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      },
+      {
+        "id": "E10",
+        "year": 2023,
+        "domain": "AI_model_release",
+        "true_pathway": "open_proliferation",
+        "pred_pathway": "open_proliferation",
+        "pred_top2": [
+          "open_proliferation",
+          "capability_leakage"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E04",
+          "year": 2022,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.394,
+          "bottleneck": "containment",
+          "suggested_repair": "pre-release safeguards / gated release that holds"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": false
+      },
+      {
+        "id": "E12",
+        "year": 2023,
+        "domain": "AI_model_release",
+        "true_pathway": "open_proliferation",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage",
+          "open_proliferation"
+        ],
+        "correct_top1": false,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "E04",
+          "year": 2022,
+          "domain": "AI_model_release",
+          "pathway": "open_proliferation",
+          "similarity": 0.418,
+          "bottleneck": "containment",
+          "suggested_repair": "pre-release safeguards / gated release that holds"
+        },
+        "cross_era_recurrence": false,
+        "candidate_novel": false
+      },
+      {
+        "id": "E13",
+        "year": 2024,
+        "domain": "AI_incident",
+        "true_pathway": "capability_leakage",
+        "pred_pathway": "capability_leakage",
+        "pred_top2": [
+          "capability_leakage"
+        ],
+        "correct_top1": true,
+        "correct_top2": true,
+        "matched_precedent": {
+          "id": "H19",
+          "year": 2013,
+          "domain": "cybersecurity_analogue",
+          "pathway": "capability_leakage",
+          "similarity": 0.509,
+          "bottleneck": "containment",
+          "suggested_repair": "insider-threat controls + exfiltration detection (weight security)"
+        },
+        "cross_era_recurrence": true,
+        "candidate_novel": false
+      }
+    ]
+  },
+  "rag_llm_temporal": {
+    "model": "claude-sonnet-4-6",
+    "k_exemplars": 6,
+    "n": 29,
+    "top1_strict": [
+      0.448,
+      0.284,
+      0.625
+    ],
+    "pred_in_gold_primary_or_secondary": [
+      0.69,
+      0.508,
+      0.827
+    ],
+    "either_pred_either_gold": [
+      0.862,
+      0.694,
+      0.945
+    ],
+    "macro_f1_strict": 0.313,
+    "rows": [
+      {
+        "id": "G01",
+        "year": 2023,
+        "true": "foreign_free_riding",
+        "pred": "governance_lag",
+        "pred_secondary": "enforcement_gap",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": true
+      },
+      {
+        "id": "G02",
+        "year": 2023,
+        "true": "governance_lag",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": false,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G03",
+        "year": 2023,
+        "true": "governance_lag",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": true
+      },
+      {
+        "id": "G04",
+        "year": 2023,
+        "true": "enforcement_gap",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G05",
+        "year": 2023,
+        "true": "governance_lag",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": true
+      },
+      {
+        "id": "G06",
+        "year": 2023,
+        "true": "enforcement_gap",
+        "pred": "enforcement_gap",
+        "pred_secondary": "capability_leakage",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G07",
+        "year": 2024,
+        "true": "foreign_free_riding",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": false
+      },
+      {
+        "id": "G08",
+        "year": 2024,
+        "true": "foreign_free_riding",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": false,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G09",
+        "year": 2024,
+        "true": "governance_lag",
+        "pred": "governance_lag",
+        "pred_secondary": "enforcement_gap",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G10",
+        "year": 2024,
+        "true": "governance_lag",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": false,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G11",
+        "year": 2024,
+        "true": "enforcement_gap",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G12",
+        "year": 2025,
+        "true": "enforcement_gap",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G13",
+        "year": 2023,
+        "true": "enforcement_gap",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "H01",
+        "year": 2024,
+        "true": "foreign_free_riding",
+        "pred": "capability_leakage",
+        "pred_secondary": "systemic_dependency",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": false
+      },
+      {
+        "id": "H02",
+        "year": 2025,
+        "true": "governance_lag",
+        "pred": "capability_leakage",
+        "pred_secondary": "systemic_dependency",
+        "ok1": false,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "H03",
+        "year": 2024,
+        "true": "capability_leakage",
+        "pred": "capability_leakage",
+        "pred_secondary": "systemic_dependency",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "H04",
+        "year": 2024,
+        "true": "foreign_free_riding",
+        "pred": "capability_leakage",
+        "pred_secondary": "systemic_dependency",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": false
+      },
+      {
+        "id": "H05",
+        "year": 2026,
+        "true": "systemic_dependency",
+        "pred": "rivalry_acceleration",
+        "pred_secondary": "systemic_dependency",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": true
+      },
+      {
+        "id": "H06",
+        "year": 2026,
+        "true": "enforcement_gap",
+        "pred": "capability_leakage",
+        "pred_secondary": "systemic_dependency",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": false
+      },
+      {
+        "id": "E01",
+        "year": 2023,
+        "true": "open_proliferation",
+        "pred": "open_proliferation",
+        "pred_secondary": "",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "E02",
+        "year": 2025,
+        "true": "foreign_free_riding",
+        "pred": "enforcement_gap",
+        "pred_secondary": "open_proliferation",
+        "ok1": false,
+        "ok1_gold2": false,
+        "ok2": true
+      },
+      {
+        "id": "E03",
+        "year": 2025,
+        "true": "enforcement_gap",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "E05",
+        "year": 2024,
+        "true": "governance_lag",
+        "pred": "governance_lag",
+        "pred_secondary": "rivalry_acceleration",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "E07",
+        "year": 2025,
+        "true": "governance_lag",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": false,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "G14",
+        "year": 2023,
+        "true": "rivalry_acceleration",
+        "pred": "enforcement_gap",
+        "pred_secondary": "foreign_free_riding",
+        "ok1": false,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "E08",
+        "year": 2025,
+        "true": "enforcement_gap",
+        "pred": "enforcement_gap",
+        "pred_secondary": "governance_lag",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "E10",
+        "year": 2023,
+        "true": "open_proliferation",
+        "pred": "open_proliferation",
+        "pred_secondary": "",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "E12",
+        "year": 2023,
+        "true": "open_proliferation",
+        "pred": "capability_leakage",
+        "pred_secondary": "open_proliferation",
+        "ok1": false,
+        "ok1_gold2": true,
+        "ok2": true
+      },
+      {
+        "id": "E13",
+        "year": 2024,
+        "true": "capability_leakage",
+        "pred": "capability_leakage",
+        "pred_secondary": "",
+        "ok1": true,
+        "ok1_gold2": true,
+        "ok2": true
+      }
+    ]
+  }
+}
