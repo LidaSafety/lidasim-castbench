@@ -1,0 +1,841 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n_chains": 57,
+  "edge_survival": {
+    "gap->movement": [
+      0.912,
+      0.811,
+      0.962
+    ],
+    "movement->control": [
+      0.789,
+      0.667,
+      0.875
+    ],
+    "control->endpoint": [
+      0.632,
+      0.502,
+      0.745
+    ],
+    "endpoint->pathway": [
+      0.386,
+      0.271,
+      0.516
+    ],
+    "pathway->bottleneck": [
+      0.158,
+      0.085,
+      0.274
+    ]
+  },
+  "overall_edge_survival": [
+    0.575,
+    0.517,
+    0.631
+  ],
+  "chains_all_edges_survive": [
+    0.0,
+    0,
+    0.063
+  ],
+  "rows": [
+    {
+      "id": "G01",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "control_failed->endpoint is a leap: a domestic license failing to bind foreign developers does not automatically produce unsafe deployment outside the regime. Foreign developers may face other constraints (export controls, compute chokepoints, market access requirements, liability regimes, reputational pressure, or their own domestic regulation) that prevent unsafe deployment. The chain assumes regulatory vacuum equals unsafe outcome, which is unsupported. e4 is also refuted because 'unsafe deployment outside the regime' does not straightforwardly map to 'foreign free-riding' as a pathway\u2014free-riding implies exploiting benefits without costs, but the endpoint described is harm, not competitive advantage extraction, making the framing a non-sequitur."
+    },
+    {
+      "id": "G02",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 smuggles in 'no consequence attached' which is not supported by the source \u2014 reporting regimes can and often do include enforcement teeth, mandatory timelines, and audit rights; the source says nothing about consequences being absent. e4 then inherits this unsupported premise, and e5 leaps to 'verification' as the bottleneck without grounding \u2014 the source excerpt addresses visibility, not verification mechanisms, and verification is a distinct, unestablished node in this chain."
+    },
+    {
+      "id": "G03",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e5",
+      "note": "e5 is unsupported: 'timeliness' is a narrow reframing of 'governance_lag' that adds no logical content and conflates a symptom (lag) with a root cause (timeliness failures could stem from resourcing, political will, regulatory design, or detection capacity\u2014not merely timing). The mapping from governance_lag to timeliness as a 'bottleneck' is an unjustified reduction."
+    },
+    {
+      "id": "G04",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 assumes misuse occurs despite monitoring, but the source says nothing about misuse frequency or whether monitoring is effective at prevention; this is an unsupported empirical claim injected into the chain, not derivable from 'monitoring and responding to new information'."
+    },
+    {
+      "id": "G05",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 conflates 'passes evals' with 'holding an untested dangerous capability' \u2014 a model could be flagged, quarantined, or fail on other criteria before deployment even if one specific capability is missed; the source says developers MUST identify dangerous capabilities, implying procedural gates beyond a single eval pass. e5 then labels this 'governance_lag' but the bottleneck is eval coverage/scope, not temporal lag per se \u2014 timeliness is a non-sequitur when the real gap is breadth of known threat models, not update frequency."
+    },
+    {
+      "id": "G06",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 leaps from 'evals can be gamed' to 'developer actually deploys despite latent misalignment' \u2014 the source says nothing about deployment decisions or developer intent; gaming evals does not entail deployment proceeds, and external review, regulatory holds, or conservative deployment policies could intervene. The gap in e1 is a plausible concern but does not straightforwardly cause the movement in e2 without additional unsupported assumptions about developer behavior and absence of safeguards."
+    },
+    {
+      "id": "G07",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e3 is well-supported: domestic controls plausibly fail to reach offshore compute. But e4 leaps from 'controls don't reach offshore' to 'frontier training continues outside the regime' \u2014 the source says nothing about offshore actors having sufficient compute or capability to run frontier training; that requires independent assumptions about foreign compute availability and capability parity not present in the source. e5 then labels this 'foreign free-riding' but the chain never established that foreign actors are benefiting from the regime's investments while evading its rules \u2014 that is a distinct and unsupported inference. Both e4 and e5 import assumptions well beyond the source excerpt and general domain knowledge as applied here."
+    },
+    {
+      "id": "G08",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 is the critical leap: the EU AI Act's GPAI provisions apply to providers who 'place on the market or put into service' models in the EU, which can capture foreign providers whose models are accessible in the EU regardless of where training/serving occurs. The source excerpt says nothing about geographic carve-outs for extraterritorial training or serving, and EU market-access jurisdiction is well-established as reaching foreign actors whose outputs enter the EU. Therefore the inference that frontier models trained/served outside the EU 'continue without these duties' is unsupported and likely wrong. e3 inherits this flaw: 'bounded extraterritorial reach' does not follow cleanly because the regulation's market-access hook extends obligations to foreign providers serving EU users. The chain assumes a territorial limitation the source does not establish."
+    },
+    {
+      "id": "G09",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "The source text does not specify that evaluations are purely periodic or fixed-cycle; it states designated systemic-risk models 'must carry out' evaluations and adversarial testing without precluding ongoing or triggered reviews. The inference that a fixed threshold plus periodic evals necessarily trail the capability frontier is unsupported by the excerpt\u2014the text leaves open continuous or event-triggered obligations. Consequently e3 and e4 are leaps beyond what the source supports."
+    },
+    {
+      "id": "G10",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e5",
+      "note": "The leap from 'harm continues between report and response' to labelling the root cause as an 'enforcement bottleneck' is unsupported by the source. The source text says nothing about enforcement capacity or speed; the lag could equally stem from investigative complexity, legal due-process requirements, or regulatory design choices unrelated to enforcement resources. Calling it a bottleneck at enforcement specifically is an unsupported attribution that goes beyond what the source or the preceding chain establishes."
+    },
+    {
+      "id": "G11",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 assumes weak self-assessment necessarily allows a non-conforming system through, ignoring that self-assessment can still be rigorous, auditable, and subject to market surveillance post-deployment; the source excerpt mandates lifecycle evaluation, which constrains the leap. e5 is also refuted: bottleneck being 'verification' does not follow cleanly from 'enforcement_gap'\u2014enforcement gaps can stem from resourcing, jurisdictional issues, or lack of penalties, not solely verification quality."
+    },
+    {
+      "id": "G12",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e5",
+      "note": "The bottleneck label 'verification' is poorly supported: the chain conflates the absence of a reporting requirement with a verification bottleneck. Verification presupposes some ongoing inspection or audit regime that is now blocked; what was actually removed was mandatory disclosure/reporting, not a verification mechanism per se. Additionally, the source only confirms rescission of EO 14110; whether compute/red-team reporting was the operative constraint on frontier visibility (versus other oversight channels, voluntary commitments, or international mechanisms) is not established, making 'verification' as the bottleneck an unsupported leap rather than a direct inference from the prior edges."
+    },
+    {
+      "id": "G13",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e5",
+      "note": "e5 conflates 'pathway' with 'bottleneck': labeling enforcement_gap as the pathway and then re-labeling enforcement as the bottleneck is circular and unsupported. The pathway IS the enforcement gap; calling enforcement the bottleneck adds no new inferential content and mischaracterizes a structural absence (no enforcement exists) as a constrained throughput point (a bottleneck implies partial flow). You cannot have a bottleneck where there is no mechanism at all."
+    },
+    {
+      "id": "H01",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 overstates: domestic law failing to deter does not by itself cause the endpoint; technical defenses, intelligence countermeasures, and diplomatic tools also intervene, so the causal link is a leap. e4 then mislabels sustained espionage as 'foreign free-riding' (an economic externality concept), which is a non-sequitur for a state espionage context. e5's jump to 'coverage bottleneck' is unsupported by the source, which describes a detection/attribution gap, not a regulatory coverage gap."
+    },
+    {
+      "id": "H02",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 fails because control_failed (response lag) does not straightforwardly entail mass compromise before mitigation \u2014 the source describes targeted breaches of specific agencies and companies, not mass indiscriminate compromise; the leap from 'lag' to 'mass' is unsupported. e4 then compounds the error by projecting 'mass compromise' onto a 'pathway' label without causal grounding. e5 further abstracts 'pathway: governance_lag' into 'bottleneck: timeliness' \u2014 while plausible in general, the chain has already broken and this terminal relabeling adds no inferential support from the source."
+    },
+    {
+      "id": "H03",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 leaps from data exfiltration through a weak link to 'capability_leakage' (implying operational/technical capabilities were exposed), but the source only confirms personnel data exposure\u2014no weapons, tactics, or operational capabilities are mentioned. e5 then compounds this by labeling the outcome 'bottleneck: containment,' which is speculative and unsupported; the source gives no indication of containment success, scope limitation, or any bottleneck dynamic. Both e4 and e5 introduce concepts not grounded in the source."
+    },
+    {
+      "id": "H04",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 assumes no consequence followed, but the source says nothing about enforcement outcomes\u2014sanctions, indictments, or diplomatic action may have occurred; this is an unsupported leap. e4 then labels the outcome 'foreign free-riding' as a named pathway without evidence the attacker faced zero cost, compounding the prior unsupported assumption. e5 further reframes the problem as a 'coverage bottleneck' implying the core failure was jurisdictional gap in legal frameworks, but the source supports only a factual intrusion narrative\u2014nothing about policy coverage, treaty gaps, or enforcement architecture is established."
+    },
+    {
+      "id": "H05",
+      "pathway": "systemic_dependency",
+      "edges": {
+        "gap->movement": "refuted",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e1",
+      "note": "e1 assumes 'decaying resilience margins' but the source says nothing about degradation trends\u2014it only reports a cyberattack on ~30 sites; that premise is injected, not sourced. e3 assumes fallback/resilience actually failed, but the source does not report service disruption or resilience failure\u2014only that sites were hit. e5 assumes systemic dependency constitutes a bottleneck, but the chain never establishes that the specific dependencies identified are singular or unredundant enough to qualify as bottlenecks; the inference is unsupported speculation beyond what the source and general domain knowledge can bear."
+    },
+    {
+      "id": "H06",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 conflates 'access expands' with 'verification is weak' \u2014 the source shows persistence and breadth but does not establish that lateral movement was enabled specifically by weak verification rather than, e.g., credential theft, zero-days, or supply-chain compromise. e5 is also refuted: labeling 'enforcement_gap' as bottlenecked by 'verification' is an unsupported reduction \u2014 the bottleneck could equally be detection tooling, telemetry gaps, or threat-intel sharing failures, none of which the source addresses."
+    },
+    {
+      "id": "H07",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 leaps from a concrete endpoint (failure to control the epidemic early) to a named analytical category (governance_lag pathway) without support from the source, which speaks only to PHEIC declaration delays \u2014 not to a broader governance-lag framework. e5 then compounds this by reducing governance_lag to a single bottleneck label (timeliness), which is circular and unsupported as a distinct inferential step rather than a restatement of the original source claim."
+    },
+    {
+      "id": "H08",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 and e5 invert the logical order: 'endpoint' (collapse) is the outcome, not a cause of 'pathway' (governance_lag); governance_lag is the antecedent condition, not a consequence of the collapse. Labeling the endpoint as a step that then produces the pathway is a non-sequitur. e5 similarly mislabels 'bottleneck' as downstream of the endpoint rather than as a characterization of the gap stage. The causal arrow runs governance_lag->bottleneck->gap->movement->control_failed->collapse, not the reverse."
+    },
+    {
+      "id": "H09",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 conflates confirmed proliferation (an outcome) with 'capability_leakage' as a distinct inferential step \u2014 the source confirms delivery to named states but does not establish that usable enrichment capability was successfully transferred or operationalized, making 'capability_leakage' an unsupported leap. e5 then compounds this by asserting 'containment' as a bottleneck, which is a normative policy conclusion not derivable from the chain without evidence that containment measures were attempted or are the limiting factor; the source says nothing about containment efforts or their efficacy."
+    },
+    {
+      "id": "H10",
+      "pathway": "systemic_dependency",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 and e5 reverse the logical direction: 'systemic_dependency' is the pre-existing structural condition that enabled the cascade, not a consequence of the regional collapse. Labeling it a 'pathway' derived from the 'endpoint' treats a cause as an effect. e5 then compounds this by deriving 'bottleneck: resilience' from that already-inverted edge, making it doubly unsupported. The first three edges are grounded in the source and standard cascading-failure domain knowledge."
+    },
+    {
+      "id": "E01",
+      "pathway": "open_proliferation",
+      "edges": {
+        "gap->movement": "refuted",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e1",
+      "note": "e1 is refuted: Llama 2 had a gated download requiring agreement to Meta's acceptable-use policy and was restricted to parties with under 700M monthly active users, so 'no access gate exists' is factually false. e5 is also refuted: 'containment' is not coherently established as the bottleneck when the chain's own premises concede containment already failed; the bottleneck framing implies containment is still the limiting factor, which contradicts e3's conclusion. e1 is the worst edge because it misrepresents the source directly."
+    },
+    {
+      "id": "E02",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "The source explicitly states training used weaker, export-compliant chips under active restrictions\u2014meaning export controls did reach and constrain the developer materially. The chain's claim that controls 'do not reach' the foreign developer contradicts the source, which shows controls had partial effect (degraded hardware, fewer units). The leap from 'controls had reduced effect' to 'controls failed entirely' is unsupported and overstated, collapsing a partial success into a binary failure. e3 inherits this same flaw: the endpoint of 'frontier capability outside coverage' is undermined by the source showing the developer operated within the hardware constraints imposed by export controls, not fully outside them."
+    },
+    {
+      "id": "E03",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 leaps from a factual outcome (fabricated citations submitted) to a systemic characterization ('enforcement_gap') without the source supporting that an enforcement mechanism existed and failed at a policy level \u2014 it conflates a single firm's procedural failure with a broader regulatory enforcement gap. e5 then inherits this unsupported framing: labeling 'verification' as the bottleneck of an enforcement gap is a non-sequitur if no enforcement regime is established; the bottleneck is internal quality control, not enforcement."
+    },
+    {
+      "id": "H11",
+      "pathway": "rivalry_acceleration",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 is a non-sequitur: 'control_failed' is stated as a noun phrase (the thing that failed) rather than a consequential step following from movement; the logical direction is reversed\u2014verification failure is the cause, not the effect of distrust. e5 is also refuted: labeling 'verification' as the bottleneck of 'rivalry_acceleration' conflates a contributing factor with a structural bottleneck; rivalry acceleration can persist and even intensify without verification being the rate-limiting constraint, and the source excerpt gives no basis for this bottleneck claim."
+    },
+    {
+      "id": "H12",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 inverts the logic: 'control_failed' (independent verification) is the *cause/absence* that allowed flawed MCAS through, not a consequence of MCAS reaching certification \u2014 the causal arrow runs the wrong direction. e4 is unsupported because the source never establishes the pathway label 'enforcement_gap' as following from the crashes; the crashes are an outcome, not a cause of an enforcement gap. e5 is a non-sequitur: labeling 'verification' as the bottleneck does not follow from the pathway label 'enforcement_gap' without an additional argument \u2014 enforcement gaps can involve many bottlenecks beyond verification alone, and the source does not specify this granularity."
+    },
+    {
+      "id": "H13",
+      "pathway": "systemic_dependency",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e3->endpoint is supported: backup cooling failure caused meltdowns and evacuation matches source. But e4 inferring 'systemic_dependency' as a named pathway from the endpoint is an unsupported analytical label not derivable from the source or the endpoint fact alone\u2014it is an interpretive classification leap. e5 then compounds this by concluding 'resilience' is the bottleneck from an already-refuted pathway label, making it doubly unsupported."
+    },
+    {
+      "id": "H14",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 conflates the observed outcome (repurposability) with a pathway label rather than inferring a new factual step; e5 then treats 'capability_leakage' as a bottleneck identifier without any logical inference\u2014'containment' as a bottleneck is restated from e2/e3 and adds nothing, making both edges circular taxonomic relabeling rather than supported causal steps."
+    },
+    {
+      "id": "E04",
+      "pathway": "open_proliferation",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e5",
+      "note": "The leap from 'downstream misuse via non-revocable copies' to labeling the bottleneck as 'containment' is unsupported: if containment has already failed (as established in control_failed), it cannot simultaneously be the operative bottleneck. The bottleneck framing implies a choke point that can be addressed, but the chain's own logic demonstrates containment is already bypassed and irrelevant as a control lever. The pathway label 'open_proliferation' is descriptively consistent, but 'containment' as the bottleneck is a non-sequitur given the preceding steps."
+    },
+    {
+      "id": "E05",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 assumes fixed thresholds necessarily lag capability crossings, but governance bodies can set thresholds anticipatorily or adjust them continuously \u2014 the source only establishes compute growth, not that thresholds fail to track it. e4 compounds this by asserting risk levels are crossed before triggers fire, which requires empirical evidence about threshold placement and update cadence that the source does not provide."
+    },
+    {
+      "id": "E06",
+      "pathway": "rivalry_acceleration",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 conflates acceleration (a development pace decision) with premature deployment (a release/safety decision) \u2014 competitive pressure drives the former but does not necessarily cause the latter without additional premises. e5 then labels the pathway 'rivalry_acceleration' and pins the bottleneck to 'verification', but verification is a bottleneck to restraint/arms-control agreements, not to the acceleration pathway itself \u2014 the chain mislabels what the bottleneck actually constrains."
+    },
+    {
+      "id": "E07",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "refuted",
+        "movement->control": "refuted",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e1",
+      "note": "The source only establishes a documentation/disclosure gap, not a deployment-speed claim. e1 conflates 'limited safety disclosure' with 'capability deployed faster than oversight'\u2014these are distinct phenomena. e2 inherits that unsupported speed claim and adds a causal claim about oversight development that has no basis in the source. e3 mislabels the control as 'verification of agent safety/risk practices' when the source speaks to developer disclosure, not any verification process failing. e5 names 'bottleneck: verification' as following from 'governance_lag' without support\u2014disclosure gaps could be bottlenecked by incentives, regulation, or norms, not specifically verification. Only e4 (under-scrutinized deployment follows from poor disclosure/control) is a reasonable, if loose, inference from the source."
+    },
+    {
+      "id": "H15",
+      "pathway": "systemic_dependency",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 fails because the source excerpt does not establish that circuit breakers or cross-market resilience measures were inadequate \u2014 it only describes hot-potato volume dynamics; the inadequacy of controls is an unsupported addition not evidenced in the excerpt. e4 then inherits that unsupported premise, and e5 ('systemic_dependency' leading to 'resilience' as a bottleneck label) is an abstract reframing with no grounding in the source \u2014 it is a non-sequitur label chain rather than a supported causal inference."
+    },
+    {
+      "id": "H16",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e3 is defensible: if indigenous substitution succeeds, export controls fail to prevent advancement. But e4 leaps to labeling the pathway 'foreign_free_riding,' which is unsupported\u2014free-riding implies exploiting foreign R&D without paying; the source describes domestic substitution, not parasitic use of foreign IP. e5 then compounds the error by diagnosing the bottleneck as 'coverage,' which may be partially true but does not follow from the free-riding framing and is not supported by the source excerpt."
+    },
+    {
+      "id": "H17",
+      "pathway": "governance_lag",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e1-e3 are defensible: delayed disclosure meant consequences spread before response. e4 fails because 'wider exposure before mitigation' as a node does not logically entail or define a 'pathway' label of governance_lag\u2014pathway is a categorical label, not an inference from the endpoint. e5 compounds this: 'timeliness' as a bottleneck is a re-labeling of the gap node, not derived from the pathway label; the chain collapses into circularity rather than progressing analytically."
+    },
+    {
+      "id": "G14",
+      "pathway": "rivalry_acceleration",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 conflates 'movement' (actors proceeding without enforceable restraint) with 'control_failed' (verification and enforcement of commitments) \u2014 these are the same claim restated, not a causal step, making it a non-sequitur tautology rather than a supported inference. e3 then tries to derive 'non-credible restraint' from 'verification and enforcement' as if that node were an outcome rather than a label, which is also structurally broken. e5 is refuted because 'rivalry_acceleration' does not straightforwardly yield 'verification' as a bottleneck \u2014 verification is already cited as absent in gap, so labelling it a bottleneck of the pathway is circular and unsupported by the source or chain logic."
+    },
+    {
+      "id": "E08",
+      "pathway": "enforcement_gap",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 leaps from 'voters and candidates harmed' directly to 'enforcement_gap pathway' without establishing that harm is caused by the gap rather than the act itself; harm from disinformation can exist even where enforcement mechanisms exist but are simply slow or reactive. e5 then labels 'bottleneck' as coverage, but the source and chain do not demonstrate that coverage (as opposed to detection capability, prosecution will, or platform takedown speed) is the binding constraint\u2014this is an unsupported specificity claim."
+    },
+    {
+      "id": "E09",
+      "pathway": "open_proliferation",
+      "edges": {
+        "gap->movement": "refuted",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e1",
+      "note": "e1 is refuted: the source shows an external social/reputational gate did exist and caused OpenAI to delay release, so the claim that 'no external gate exists' is directly contradicted. e5 is also refuted: identifying 'open_proliferation' as the bottleneck conflates the pathway with the bottleneck; if proliferation is already the pathway, containment (or its absence) is the bottleneck, not proliferation itself\u2014the labeling is circular and the chain collapses."
+    },
+    {
+      "id": "E10",
+      "pathway": "open_proliferation",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "The source confirms no access gate and torrent distribution, supporting e1-e3. However, e4 overstates the conclusion: 'non-revocable proliferation of capable weights' is not established merely by open distribution\u2014Mixtral 8x7B is a capable but not frontier-class model by the time of release benchmarks, and 'capable' in the summary is doing heavy lifting. The chain conflates 'downloadable and fine-tunable' with a security-relevant proliferation endpoint without evidence of actual misuse or meaningful uplift. e5 further assumes that 'containment' is the operative bottleneck in some governance framework, which is an unstated normative premise not supported by the source or the logical chain\u2014other bottlenecks (compute, expertise, intent) may dominate. The leap from open availability to 'containment is the bottleneck' is a non-sequitur without a threat model."
+    },
+    {
+      "id": "H18",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 conflates 'movement' (theft/leak/reuse, which is factual) with 'control_failed as a node' \u2014 control failure is a precondition for the gap, not a downstream consequence of the movement; the causal arrow is backwards. e3 is unsupported because the source does not establish that control failure caused the outbreak \u2014 EternalBlue was reused by WannaCry authors, but the outbreak also required unpatched systems, Microsoft's delayed patch cycle, and attacker weaponization, none of which are captured in 'control_failed'. e4 is a non-sequitur: labeling the endpoint as a 'pathway' reverses cause and effect \u2014 the outbreak is the consequence, not a pathway to anything in this chain."
+    },
+    {
+      "id": "H19",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e3->e4: 'mass leak of sensitive assets' does not straightforwardly map to 'capability_leakage' as a pathway \u2014 the leaked material was primarily policy/surveillance-program documents, not technical capabilities or weapons/tool blueprints; the pathway label mischaracterizes the nature of the leak. e5 then inherits that mislabeling: 'bottleneck: containment' may apply generically but is not well-grounded given the already-completed exfiltration and public disclosure \u2014 containment was never the operative bottleneck once publication occurred."
+    },
+    {
+      "id": "H20",
+      "pathway": "rivalry_acceleration",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 mislabels the node: 'control_failed' is asserted as 'reciprocal restraint without credible verification,' but the source says nothing about restraint attempts failing \u2014 it describes active catching-up and surpassing, not failed mutual restraint. e3 then inherits this unsupported framing, making the leap from a contested 'failed restraint' premise to 'massive buildup' rather than deriving it from the actual arms-race dynamic. e5 introduces 'verification' as the bottleneck with no support in the source or the chain; the source cites no verification failure, and the chain never establishes why verification specifically (rather than, say, political will or technology gaps) is the binding constraint."
+    },
+    {
+      "id": "H21",
+      "pathway": "rivalry_acceleration",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "refuted",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e2",
+      "note": "e2 mislabels the node: 'reciprocal restraint' contradicts the described behavior of mutual matching with no restraint; control has not failed into restraint but into unconstrained mimicry. e3 then inherits that mislabeling\u2014escalation does not follow from 'reciprocal restraint' as stated, only from the absence of it. e5 introduces 'verification' as a bottleneck with no support in the source or chain; the source describes a unilateral decision by Tirpitz to match Britain, not a verification failure."
+    },
+    {
+      "id": "H22",
+      "pathway": "rivalry_acceleration",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "ok"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 assumes cooperation/restraint was ever meaningfully attempted and 'lost'\u2014the source gives no evidence of a joint program or restraint mechanism failing; it simply describes a competition, so framing the outcome as 'control failed' is an unsupported normative leap. e4 then labels the result 'sustained' when the Space Race was historically time-bounded and ended roughly with d\u00e9tente and Apollo-Soyuz, not a perpetual race."
+    },
+    {
+      "id": "H23",
+      "pathway": "systemic_dependency",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 leaps from a single-firm near-fatal loss to 'systemic_dependency' without evidence the broader market or system depended on Knight; the source describes an internal operational failure, not a systemic contagion event. e5 then inherits this unsupported framing by labeling 'resilience' as the systemic bottleneck, when the source only supports it as a firm-level resilience failure."
+    },
+    {
+      "id": "H24",
+      "pathway": "systemic_dependency",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 and e5 are problematic: 'endpoint->pathway' conflates the observed outcome with a causal label (systemic_dependency is a premise, not a consequence of the disruption), and e5 treats 'bottleneck: resilience' as following from the pathway label rather than being independently established. The source supports e1-e3 reasonably well\u2014thin margins enabled the precautionary shutdown which caused regional disruption\u2014but the final two edges reverse the logical order, labeling antecedent structural conditions as if they are conclusions derived from the endpoint."
+    },
+    {
+      "id": "H25",
+      "pathway": "systemic_dependency",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e1-e3 are well-supported: the source directly establishes a preparedness gap, a cold hazard exceeding tolerance, and failed oversight leading to grid failure. e4 is a leap: labeling the endpoint as a 'systemic_dependency pathway' is not derived from the source or the chain\u2014the source describes equipment failure, not a dependency network topology. e5 compounds this: calling 'resilience' the bottleneck of an unestablished pathway is circular and unsupported; resilience is better characterized as the gap (already captured in e1), not a bottleneck in a pathway that was never validated."
+    },
+    {
+      "id": "H26",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 fails because foreign-flagged ships are not automatically free from all home-country regulation: port-state control, bilateral treaties, IMO conventions, and charterer/cargo-owner contractual requirements can still impose safety obligations regardless of flag. The source only says owners 'may' avoid home regulations, not that avoidance is complete or that the home jurisdiction has zero reach. e4 fails because weaker safety rules do not follow necessarily\u2014flag states vary widely and some open registries enforce comparable standards; 'weaker' is not guaranteed. e5 fails because 'foreign free-riding' as a systemic pathway and 'coverage' as the bottleneck are analytical labels not supported by the source, which describes individual owner motivation, not a systemic coverage-gap mechanism."
+    },
+    {
+      "id": "H27",
+      "pathway": "foreign_free_riding",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e5",
+      "note": "e5 conflates 'large uncovered emissions share' with 'foreign free-riding as the binding bottleneck': the bottleneck could equally be treaty architecture, domestic political failure, or lack of enforcement mechanisms\u2014'coverage gap' does not straightforwardly resolve to 'free-riding as the operative bottleneck' without additional causal evidence that covered parties' behavior was conditioned on uncovered parties' non-compliance."
+    },
+    {
+      "id": "E11",
+      "pathway": "open_proliferation",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e5",
+      "note": "The chain up to e4 is reasonably supported: open-access weights are downloadable, distributed copies resist revocation, and non-revocable availability follows. However, e5 ('pathway: open_proliferation' -> 'bottleneck: containment') is a non-sequitur. If containment has already failed (per e3), it cannot simultaneously be the operative bottleneck; the bottleneck framing implies a chokepoint that can still be controlled, which contradicts the prior steps. The source excerpt also says nothing that supports identifying containment as a remaining bottleneck\u2014it merely describes an open-access release. The label 'bottleneck' is unearned and logically inconsistent with the established non-revocability conclusion."
+    },
+    {
+      "id": "H28",
+      "pathway": "rivalry_acceleration",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 mislabels the outcome: communication did NOT fail \u2014 back-channel diplomacy actually succeeded in de-escalating, contradicting 'control_failed'. e4 then incorrectly frames the near-catastrophic result as a pathway called 'rivalry_acceleration' without support from the source, which emphasizes defusion. e5 attributing the bottleneck solely to 'verification' is an unsupported leap; the source and summary both highlight back-channel communication as the key mechanism, not verification failures."
+    },
+    {
+      "id": "E12",
+      "pathway": "open_proliferation",
+      "edges": {
+        "gap->movement": "refuted",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "ok",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e1",
+      "note": "e1 is refuted: the source gives no evidence that gated access was designed under an assumption that copies could not escape; gated \u2260 assumed leak-proof, and the chain imports an unstated belief about Meta's threat model. e5 is also refuted: 'open proliferation' being the bottleneck is incoherent\u2014open proliferation is the failure of the bottleneck, not the bottleneck itself; the bottleneck node label should describe the control point (containment/access gating), not the outcome of its failure."
+    },
+    {
+      "id": "H29",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 leaps from confirmed theft of source code to 'capability_leakage' (implying adversary weaponized or operationalized the stolen code), which is not supported by the source excerpt; the source only confirms access and potential modification, not that stolen IP produced any downstream adversary capability. e5 then compounds this unsupported inference by asserting 'containment' as the bottleneck of a capability pipeline that was never established."
+    },
+    {
+      "id": "H30",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "ok",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e4",
+      "note": "e4 leaps without support: 'mass downstream compromise' does not straightforwardly entail 'capability_leakage' as a named pathway \u2014 the source describes trojaned updates enabling remote access, not exfiltration of capabilities to outside parties; the term is undefined and the inference is a non-sequitur. e5 then compounds this by jumping to 'bottleneck: containment' from an already-unsupported premise \u2014 the source says nothing about containment dynamics or bottlenecks, making this a further unsupported leap."
+    },
+    {
+      "id": "E13",
+      "pathway": "capability_leakage",
+      "edges": {
+        "gap->movement": "ok",
+        "movement->control": "ok",
+        "control->endpoint": "refuted",
+        "endpoint->pathway": "refuted",
+        "pathway->bottleneck": "refuted"
+      },
+      "all_ok": false,
+      "worst_edge": "e3",
+      "note": "e3 assumes failed controls necessarily resulted in full endpoint transfer to foreign firms, but the source only says the intent was to pass secrets on\u2014no confirmed receipt or operational use by the foreign firms is established, making the control_failed->endpoint edge a leap. e4 then compounds this by labeling the unconfirmed transfer as 'capability_leakage' pathway without evidence the firms gained functional AI capability. e5 further assumes 'containment' is the bottleneck, which is unsupported speculation about systemic failure rather than an isolated insider act."
+    }
+  ]
+}

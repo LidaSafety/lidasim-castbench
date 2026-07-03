@@ -171,7 +171,7 @@ Source grounding & 100\% of rows have a verbatim excerpt and URL \\
 Each field is extracted, author-coded, or rule-derived, and this distinction is central: extracted fields (source name, URL, date, verbatim excerpt, explicitly named actors) make the dataset auditable; author-coded fields (actor subsets, the four chain steps, pathway, closure variable, bottleneck, repair) are hypotheses; silver labels are produced from independent incident attributes by pre-specified rules and provide external consistency checks, not human gold labels. The full per-field provenance table is given in the appendix (Table~\ref{tab:provenance}).
 
 \subsection{Grounding and Splits: Guarding Against Hallucination and Bias}
-A natural worry is that a dataset about AI could itself be AI-hallucinated, or that its splits could be arranged to flatter the results. We guard against both, and verify it reproducibly (\texttt{datasets/verify\_integrity.py}). \textbf{No model generates the data.} Every row is hand-authored from a named source: it carries a verbatim excerpt, a URL, and a date, and the build script rejects any row lacking an excerpt. All 57 rows have an HTTP source URL (45 distinct sources) and 57/57 have distinct excerpts (no duplication or padding); a reviewer can click any URL to check the quote. Language models enter only \emph{downstream}, as blind coders and evaluators applied to this fixed data---never as its author. \textbf{Splits are deterministic, not hand-picked.} We use three rules: a \emph{random} split (SHA-256 hash of the item id, 70/15/15), a \emph{temporal} split by calendar year ($\le$2019 / $\le$2023 / later), and a \emph{domain-transfer} split by source domain (non-AI analogues / AI policy / AI events). Recomputing the rules reproduces the stored splits exactly (0/57 mismatches on all three), so no split can be cherry-picked per item. \textbf{No leakage.} On the temporal history-to-present matcher split, the pre-2022 training cases and the 2023--2026 test cases share zero source URLs and zero excerpts. We also report the per-split pathway balance (appendix, Table~\ref{tab:balance}); it is uneven---some pathways are rare in the pre-2022 pool---which is one honest reason strict single-label temporal transfer is hard, and we do not hide it.
+Two worries---that a dataset about AI could itself be AI-hallucinated, and that its splits could be arranged to flatter the results---are addressed and verified reproducibly (\texttt{verify\_integrity.py}). No model generates the data: every row is hand-authored from a named source with a verbatim excerpt, URL, and date (all 57 rows, 45 distinct sources, no duplicate excerpts; the build script rejects any row lacking an excerpt), and a reviewer can click any URL to check the quote. Language models enter only downstream, as blind coders and evaluators on this fixed data. Splits are deterministic, not hand-picked---a random hash of the item id, a temporal split by year, and a domain-transfer split by source domain---and recomputing the rules reproduces the stored splits exactly (0/57 mismatches), so nothing can be cherry-picked. The history-to-present matcher split shares zero source URLs and zero excerpts across train and test; the per-split pathway balance (appendix, Table~\ref{tab:balance}) is uneven, which we disclose as one reason strict single-label temporal transfer is hard.
 
 \subsection{Causal-Chain Examples}
 Table~\ref{tab:examples} gives expert-facing examples. Experts rate each chain step rather than only the final pathway label.
@@ -231,6 +231,11 @@ Algorithm~\ref{alg:cast} summarizes the workflow. A user selects a governance bu
 We report a diagnostic failure score: the fraction of stress-test trajectories in which the scenario endpoint remains open under the scenario assumptions. It is not a forecast of real catastrophe probability. The score is used only for relative diagnosis: which repair has the largest margin over plausible wrong repairs.
 
 \section{Evaluation and Validation}
+
+\subsection{Is the Mechanism Chain Valid?}
+Because the core object is a chain $x_1\!\rightarrow\!\cdots\!\rightarrow\!x_n$, the first question is whether it is valid rather than invented. Only the first node is directly source-grounded; the gap$\rightarrow$movement$\rightarrow$control$\rightarrow$endpoint$\rightarrow$pathway$\rightarrow$bottleneck edges are \emph{defeasible mechanism inferences}, so validity is tested by necessary conditions, not proven. An adversarial per-edge test---a skeptic asked to \emph{refute} each edge, defaulting to ``refuted'' when unsure (\texttt{chain\_validity.py}; 57 chains, Table~\ref{tab:validity})---yields a clean gradient: early mechanism edges survive strongly (gap$\rightarrow$movement $0.91$, movement$\rightarrow$control $0.79$), while the interpretive tail degrades (endpoint$\rightarrow$pathway $0.39$, pathway$\rightarrow$bottleneck $0.16$), and no chain survives all five edges. Two non-LLM checks agree on where validity lives: the bottleneck is \emph{falsifiable}---the correct repair beats the best wrong repair 11/11, which would fail if the bottleneck edge were wrong---and the pathway matches an external silver taxonomy on $0.77$ of incidents. The mechanism spine is defensible and the pathway externally supported; the final bottleneck edge is the weakest link, which is why it is routed to experts rather than reported as validated.
+
+\subsection{Validation Hierarchy}
 The central validation challenge is that no existing dataset directly labels AI-governance failure pathways. We therefore use a hierarchy of evidence (Table~\ref{tab:results}), ordered weakest to strongest. The hierarchy is intentionally conservative: each layer answers a different question and has a different strength. All reported scores come from automated coders or deterministic rules; no human gold labels are used. We read directions and gaps between labels rather than treating any single value as ground truth, and we are explicit about which layer each number belongs to. Because every sample here is small, we report 95\% Wilson confidence intervals for the key proportions and interpret only effects whose intervals separate; Layer-1 values are unit tests on controlled inputs and are not counted as evidence of external validity.
 
 \begin{table}[t]
@@ -537,6 +542,27 @@ total & 22 & 17 & 18 \\
 \end{tabular}
 \caption{Per-split pathway balance for the temporal split (\texttt{verify\_integrity.py}). The distribution is uneven---some pathways (e.g.\ open-weight proliferation, rivalry acceleration) are rare or absent in a given split---which is one honest reason strict single-label temporal transfer is hard. Splits are recomputed from deterministic rules and match the stored splits exactly (0/57 mismatches); the temporal history-to-present matcher split shares zero source URLs and zero excerpts across train/test.}
 \label{tab:balance}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.42\linewidth}c}
+\toprule
+Chain edge & survives refutation [95\% CI] \\
+\midrule
+gap $\rightarrow$ movement & 0.91 [0.81, 0.96] \\
+movement $\rightarrow$ control & 0.79 [0.67, 0.88] \\
+control $\rightarrow$ endpoint & 0.63 [0.50, 0.75] \\
+endpoint $\rightarrow$ pathway & 0.39 [0.27, 0.52] \\
+pathway $\rightarrow$ bottleneck & 0.16 [0.09, 0.27] \\
+\midrule
+overall (285 edges) & 0.58 [0.52, 0.63] \\
+chains with all 5 edges intact & 0/57 \\
+\bottomrule
+\end{tabular}
+\caption{Adversarial per-edge chain validity (\texttt{chain\_validity.py}): a skeptical judge tries to \emph{refute} each edge and defaults to ``refuted'' when unsure. Early mechanism edges survive strongly; the interpretive endpoint$\rightarrow$pathway and pathway$\rightarrow$bottleneck edges do not. This is a deliberately harsh reproducibility stress test, not human ground truth, but it localizes where each chain is strong and where it needs expert review---consistent with the silver and matching results.}
+\label{tab:validity}
 \end{table}
 
 \section{Appendix: Dataset Milestone Timeline}
