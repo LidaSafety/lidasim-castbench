@@ -393,6 +393,26 @@ Hale, T.; Angrist, N.; Goldszmidt, R.; Kira, B.; Petherick, A.; and others. 2021
 \newblock A Global Panel Database of Pandemic Policies (Oxford COVID-19 Government Response Tracker).
 \newblock \emph{Nature Human Behaviour}, 5: 529--538.
 
+\bibitem[Collingridge(1980)]{collingridge1980}
+Collingridge, D. 1980.
+\newblock \emph{The Social Control of Technology}.
+\newblock Frances Pinter.
+
+\bibitem[Hatz(2025)]{hatz2025nuclear}
+Hatz, S. 2025.
+\newblock The Nuclear Analogy in AI Governance Research.
+\newblock \emph{arXiv preprint arXiv:2510.21203}.
+
+\bibitem[Hendrycks et~al.(2025)]{hendrycks2025superintelligence}
+Hendrycks, D.; Schmidt, E.; and Wang, A. 2025.
+\newblock Superintelligence Strategy: Expert Version.
+\newblock \emph{arXiv preprint arXiv:2503.05628}.
+
+\bibitem[Hacker et~al.(2025)]{hacker2025systemic}
+Hacker, P.; Edwards, L.; and Kasirzadeh, A. 2025.
+\newblock AI, Digital Platforms, and the New Systemic Risk.
+\newblock \emph{arXiv preprint arXiv:2509.17878}.
+
 \end{thebibliography}
 
 \appendix
@@ -611,21 +631,21 @@ Enforcement gap & Boeing 737 MAX delegated oversight (2019) $\rightarrow$ AI rep
 \end{table*}
 
 \subsection{Why these events form one pathway}
-Membership in a pathway is by \emph{shared mechanism}, not shared domain: an event joins a pathway only if it instantiates the same governance gap $\rightarrow$ movement $\rightarrow$ failed control $\rightarrow$ endpoint invariant, which is checkable against its source excerpt and refutable if the invariant does not hold (the same adversarial test SECC applies per edge). This is what makes the grouping reliable rather than thematic; below we state the invariant and the discriminating criterion for each chain.
+Membership in a pathway is by \emph{shared mechanism}, not shared domain: an event joins a pathway only if it instantiates the same governance gap $\rightarrow$ movement $\rightarrow$ failed control $\rightarrow$ endpoint invariant, which is checkable against its source excerpt and refutable if the invariant does not hold (the same adversarial test SECC applies per edge). Crucially, these groupings are not our invention: each analogy has already been drawn independently in public scholarship and policy, so the pathway rests on a recognized cause--effect framing rather than a novel leap. Below we state the invariant, cite where the analogy is publicly made, and give the discriminating criterion for each chain.
 
-\textbf{Capability leakage.} Invariant: a capability held by a covered actor is transferred to an uncovered actor, after which no control can recall it. Khan (centrifuge designs pass to Libya/NK/Iran through an intermediary network), Stuxnet (its source becomes downloadable and re-targetable), EternalBlue (stolen and leaked, then reused in WannaCry), and the ex-Google theft (proprietary AI methods taken outside the firm) all share transfer~$\rightarrow$~irreversibility. Discriminator vs.\ open proliferation: transfer via an intermediary, not public release.
+\textbf{Capability leakage.} Invariant: a capability held by a covered actor is transferred to an uncovered actor, after which no control can recall it. Khan (centrifuge designs pass to Libya/NK/Iran through an intermediary network), Stuxnet (its source becomes downloadable and re-targetable), EternalBlue (stolen and leaked, then reused in WannaCry), and the ex-Google theft (proprietary AI methods taken outside the firm) all share transfer~$\rightarrow$~irreversibility. The AI-as-dual-use-proliferation framing, using exactly these nuclear and cyber precedents, is drawn across a large literature surveyed by \citet{hatz2025nuclear}. Discriminator vs.\ open proliferation: transfer via an intermediary, not public release.
 
-\textbf{Open-weight proliferation.} Invariant: a capability is released publicly under an assumption of revocable access, then copied and mirrored so revocation cannot reach the copies. GPT-2, Stable Diffusion, the Llama torrent, and Mixtral each instantiate public release~$\rightarrow$~local copies~$\rightarrow$~takedown cannot reach them. Discriminator vs.\ leakage: distribution is public and direct, with no covered intermediary.
+\textbf{Open-weight proliferation.} Invariant: a capability is released publicly under an assumption of revocable access, then copied and mirrored so revocation cannot reach the copies. GPT-2, Stable Diffusion, the Llama torrent, and Mixtral each instantiate public release~$\rightarrow$~local copies~$\rightarrow$~takedown cannot reach them. The nonproliferation analogy for released weights and for compute is public and explicit \citep{sastry2024compute,hatz2025nuclear}. Discriminator vs.\ leakage: distribution is public and direct, with no covered intermediary.
 
-\textbf{Systemic dependency.} Invariant: many actors converge on one shared component or provider with no fallback, so a single fault propagates as a correlated cascade. The blackout, flash crash, Fukushima, Colonial Pipeline, and Poland-grid events each show a local failure in a shared dependency cascading system-wide because diversity or fallback is absent. Discriminator: correlation through shared dependence, not transfer or release.
+\textbf{Systemic dependency.} Invariant: many actors converge on one shared component or provider with no fallback, so a single fault propagates as a correlated cascade. The blackout, flash crash, Fukushima, Colonial Pipeline, and Poland-grid events each show a local failure in a shared dependency cascading system-wide because diversity or fallback is absent. The mapping from financial contagion and infrastructure single-points-of-failure to AI ``model monoculture'' is made directly by \citet{hacker2025systemic}. Discriminator: correlation through shared dependence, not transfer or release.
 
-\textbf{Rivalry acceleration.} Invariant: actors cannot credibly verify reciprocal restraint, so each hedges by accelerating and cooperation collapses. The naval race, nuclear race, Cuban Missile Crisis, ``AI arms race,'' and INF collapse each show unverifiable restraint~$\rightarrow$~mutual acceleration. Discriminator vs.\ free-riding: the failure is unverifiable mutual restraint, not a single actor escaping jurisdiction.
+\textbf{Rivalry acceleration.} Invariant: actors cannot credibly verify reciprocal restraint, so each hedges by accelerating and cooperation collapses. The naval race, nuclear race, Cuban Missile Crisis, ``AI arms race,'' and INF collapse each show unverifiable restraint~$\rightarrow$~mutual acceleration. The arms-race framing and the centrality of verification to any AI restraint regime are argued explicitly by \citet{hendrycks2025superintelligence}. Discriminator vs.\ free-riding: the failure is unverifiable mutual restraint, not a single actor escaping jurisdiction.
 
-\textbf{Governance lag.} Invariant: the hazard changes faster than the institution's evaluate-and-respond cycle, so the response arrives too late. Chernobyl's delayed acknowledgement, the unattended 2008 build-up, the WHO's delayed PHEIC, and $5\times$/yr compute growth each show a control that exists but is outpaced. Discriminator: the control is too slow, not absent (enforcement) or mis-scoped (coverage).
+\textbf{Governance lag.} Invariant: the hazard changes faster than the institution's evaluate-and-respond cycle, so the response arrives too late. Chernobyl's delayed acknowledgement, the unattended 2008 build-up, the WHO's delayed PHEIC, and $5\times$/yr compute growth each show a control that exists but is outpaced. This is the classic ``pacing problem''/Collingridge dilemma \citep{collingridge1980}. Discriminator: the control is too slow, not absent (enforcement) or mis-scoped (coverage).
 
-\textbf{Foreign free-riding.} Invariant: the decisive actor operates outside the regulating jurisdiction, so a domestic rule cannot bind it. Flags of convenience, Kyoto's exemptions, the Salt Typhoon breach, and training under chip-export limits each show the decisive actor beyond coverage. Discriminator: the actor is out of scope, not merely unpunished (enforcement).
+\textbf{Foreign free-riding.} Invariant: the decisive actor operates outside the regulating jurisdiction, so a domestic rule cannot bind it. Flags of convenience, Kyoto's exemptions, the Salt Typhoon breach, and training under chip-export limits each show the decisive actor beyond coverage---the collective-action free-rider structure \citep{ostrom1990governing}. Discriminator: the actor is out of scope, not merely unpunished (enforcement).
 
-\textbf{Enforcement gap.} Invariant: a violation is observable but no actor holds authority to impose consequences, or that authority is withdrawn. Boeing's delegated oversight, AI reporting without pause power, the EO~14110 rescission, and unsanctioned AI-misuse incidents each show visibility without authority. Discriminator: authority is missing, not the information (governance lag) or the scope (coverage).
+\textbf{Enforcement gap.} Invariant: a violation is observable but no actor holds authority to impose consequences, or that authority is withdrawn. Boeing's delegated oversight, AI reporting without pause power, the EO~14110 rescission, and unsanctioned AI-misuse incidents each show visibility without authority---the regulatory-capture/delegated-oversight pattern \citep{stigler1971regulation}. Discriminator: authority is missing, not the information (governance lag) or the scope (coverage).
 
 \section{Appendix: Worked Policy Diagnoses}
 Each example traces the full mechanism chain---governance gap $\rightarrow$ capability/hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint $\rightarrow$ pathway $\rightarrow$ bottleneck $\rightarrow$ repair---and reasons step by step why each edge holds and why the pathway beats its alternatives, in the SECC edge-card style.
