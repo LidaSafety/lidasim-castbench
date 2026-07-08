@@ -184,23 +184,29 @@ where $r$ is relevance, $a$ is actor coverage, $v$ is verification, $e$ is enfor
 This multiplicative form is a conservative bottleneck model rather than a probability model. We do not interpret its absolute value. We check robustness against min-link and additive-with-threshold aggregators; in the seven scenario factor vectors, the diagnosed bottleneck is invariant across forms.
 
 \section{Diagnostic Stress-Test Workflow}
-Algorithm~\ref{alg:cast} summarizes the workflow. A user selects a governance bundle, converts its source-grounded labels into closure factors, runs a role-level stress test, and performs a \emph{counterfactual sweep}: holding the scenario fixed, it strengthens exactly one closure link at a time, all else equal, and measures the change in the diagnostic failure score; the link whose repair moves it most is the diagnosed bottleneck. This is counterfactual-intervention evaluation on a source-grounded rather than synthetic substrate, yielding a ranked bottleneck diagnosis.
+The workflow selects a governance bundle, converts its source-grounded labels into closure factors, runs a role-level stress test, and performs a \emph{counterfactual sweep}: holding the scenario fixed, it strengthens exactly one closure link at a time, all else equal, and measures the change in the diagnostic failure score; the link whose repair moves it most is the diagnosed bottleneck. This is counterfactual-intervention evaluation on a source-grounded rather than synthetic substrate. Table~\ref{tab:output} shows an example output for the running example.
 
-\begin{algorithm}[t]
-\caption{\textsc{Cast} diagnostic stress test}
-\label{alg:cast}
-\begin{algorithmic}[1]
-\REQUIRE Governance bundle $B$, pathway $p$, closure factors $F$
-\STATE Map each measure in $B$ to actor subsets and closure variables
-\STATE Initialize baseline regime $R_0$ from the source-grounded labels
-\STATE Run stress test under $R_0$ to estimate diagnostic failure score $D_0$
-\FOR{each repairable link $j \in \{a,v,e,t,h\}$}
-    \STATE Construct $R_j$ by repairing link $j$ only
-    \STATE Run stress test under $R_j$ and compute drop $\Delta_j=D_0-D_j$
-\ENDFOR
-\STATE Return bottleneck $b=\arg\max_j \Delta_j$ and ranked repair list
-\end{algorithmic}
-\end{algorithm}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+\multicolumn{2}{l}{\emph{Output: 2024 AI trade-secret theft.} chain: covered lab} \\
+\multicolumn{2}{l}{$\rightarrow$ insider $\rightarrow$ uncovered actor $\rightarrow$ access control cannot recall} \\
+\multicolumn{2}{l}{$\rightarrow$ \textbf{capability leakage}; base failure score $0.93$} \\
+\midrule
+Counterfactual repair (one link, all else equal) & failure drop \\
+\midrule
+\textbf{containment} (upstream access control) & \textbf{0.16} \\
+verification & 0.05 \\
+enforcement & 0.05 \\
+timeliness & 0.02 \\
+coverage / resilience & 0.01 \\
+\bottomrule
+\end{tabular}
+\caption{Example \textsc{Cast} output for the running example: the counterfactual sweep repairs one closure link at a time, and the diagnosed bottleneck is \emph{containment} (largest failure drop), so the targeted repair is upstream access control and post-hoc monitoring is weak. Factor vector author-illustrative; only the ranking is read (\texttt{closure\_forms.py}).}
+\label{tab:output}
+\end{table}
 
 We report a diagnostic failure score: the fraction of stress-test trajectories in which the scenario endpoint remains open under the scenario assumptions. It is not a forecast of real catastrophe probability. The score is used only for relative diagnosis: which repair has the largest margin over plausible wrong repairs.
 
