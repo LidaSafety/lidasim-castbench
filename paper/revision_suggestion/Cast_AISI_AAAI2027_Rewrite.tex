@@ -232,8 +232,8 @@ Priority target & failing edge is pathway/bottleneck & 23 \\
 \label{tab:secc}
 \end{table}
 
-\subsection{Validation Hierarchy}
-We validate \textsc{Cast} fully automatically---no gold labels---through a hierarchy of independent checks (Table~\ref{tab:results}): internal consistency, automated reproducibility across model families, silver-standard alignment to independently coded incident attributes, and an agentic simulation in which LLM role-agents play out each scenario. Each layer contributes a different, independent signal; we report 95\% Wilson confidence intervals and separate labels with a paired test where samples are small.
+\subsection{How We Evaluate}
+We evaluate \textsc{Cast} as a diagnostic workflow, fully automatically and without gold labels, along the dimensions an AI-for-social-impact contribution is judged on \citep{aaai27aisi}: the \emph{data} is source-grounded and leak-free (above); the \emph{problem model} is made explicit and certified edge-by-edge (SECC); and the \emph{workflow output} is checked for external and behavioral consistency---against independently coded incident attributes (silver alignment) and against what emerges when role-agents play each scenario out (agentic simulation), backed by transfer and negative-control stress tests (Table~\ref{tab:results}). We report 95\% Wilson confidence intervals and separate labels with a paired test where samples are small.
 
 \begin{table}[t]
 \centering
@@ -242,54 +242,47 @@ We validate \textsc{Cast} fully automatically---no gold labels---through a hiera
 \toprule
 Test & Setup & Result \\
 \midrule
-\multicolumn{3}{l}{\emph{Layer 1: internal consistency}}\\
+\multicolumn{3}{l}{\emph{Internal consistency (mechanics)}}\\
 Bottleneck diagnosis & sim vs.\ coded link, 17 cases & 0.94 / $\kappa$ 0.93 \\
 Repair discrimination & correct vs.\ best wrong, 11 cases & win 1.00 / margin 0.24 \\
 New-pathway flag & 5 known / 5 novel & 0/5 FP, 5/5 TP \\
 Source grounding & field audit, 10 events & 1.00 \\
 Closure-form invariance & 3 aggregators, 7 scenarios & 7/7 identical \\
 \midrule
-\multicolumn{3}{l}{\emph{Layer 2: automated reproducibility}}\\
-Second-coder $\kappa$ & 2 LLM coders, 26 measures & 0.08--0.65 (Tab.~\ref{tab:kappa}) \\
+\multicolumn{3}{l}{\emph{Automated recoding \& transfer}}\\
 Zero-shot chain labeling & blind LLM, 57 items & pathway 0.56 / $\kappa$ 0.32 \\
 Actor--behavior--pathway synthesis & LLM applies rules, 12 events & actor-role F1 0.61 / pathway 0.67 \\
 Pathway matching (history $\to$ 23--26) & retrieval, temporal & top-2 0.77 / 0.86 \\
-Multi-model panel & 4 LLMs, 21 items & pathway 0.86--1.00 (Tab.~\ref{tab:panel}) \\
 \midrule
-\multicolumn{3}{l}{\emph{Layer 3: silver-standard alignment}}\\
+\multicolumn{3}{l}{\emph{External alignment (silver standard)}}\\
 Pathway (AIID) & silver rule vs.\ blind Cast, 26 & top-2 0.77 / top-1 0.46 \\
 Preventive bottleneck & vs.\ cause-implied silver, 26 & 0.19 \\
 Response bottleneck & vs.\ mitigation-implied silver, 21 & 0.19 \\
 \midrule
-\multicolumn{3}{l}{\emph{Layer 4: agentic simulation}}\\
+\multicolumn{3}{l}{\emph{Agentic simulation}}\\
 Emergent vs.\ coded bottleneck & LLM role-agents, 7 scenarios & 4/7 = 0.57 \\
 \bottomrule
 \end{tabular}
-\caption{Layered evaluation results. Layer-1 values are deterministic internal-consistency checks (near-perfect is an expected unit-test outcome, not generalization). Layers 2--3 are measured automated-reproducibility and external-alignment signals. Layer 4 plays each scenario out with LLM role-agents and compares the failure link that emerges to the coded bottleneck. Across layers, pathway labels reproduce substantially while the fine-grained bottleneck label is the harder target; 95\% Wilson CIs are given in the text, and a paired McNemar test on the silver incidents separates the two labels at matched top-1 ($p=0.016$).}
+\caption{Evaluation results. Internal-consistency values are deterministic checks that the machinery behaves as intended (near-perfect is an expected unit-test outcome, not generalization); the remaining blocks are external and behavioral signals---automated recoding and history-to-present transfer, silver-standard alignment to independently coded incident attributes, and an agentic simulation that plays each scenario out and compares the emergent failure link to the coded bottleneck. Pathway labels reproduce substantially while the fine-grained bottleneck label is the harder target; 95\% Wilson CIs are given in the text, and a paired McNemar test on the silver incidents separates the two labels at matched top-1 ($p=0.016$).}
 \label{tab:results}
 \end{table}
 
-\subsection{Layer 1: Internal Consistency}
+\subsection{Internal Consistency}
 Internal checks verify the machinery on controlled cases (Table~\ref{tab:results}): the counterfactual sweep recovers the coded bottleneck on 17/17 cases ($\kappa$ 0.93), the diagnosed repair beats the best wrong repair 11/11, the new-pathway trigger scores 0/5 false and 5/5 true positives, grounding holds on all 10 events, and the bottleneck is invariant across three closure aggregators. These near-perfect values are expected unit-test outcomes, not generalization; they confirm the machinery behaves as intended before any external test.
 
-\subsection{Layer 2: Automated Reproducibility}
-Automated second-coding tests whether the codebook can be applied reproducibly. Two independent LLM coders from different model families re-code the 26-measure pilot from measure text alone, blind to the author labels (Table~\ref{tab:kappa}). The pattern is informative: the extractable field (binding level) reproduces substantially ($\kappa$ up to 0.65), the load-bearing interpretive labels---intended pathway and closure link---are fair-to-moderate ($\kappa\approx0.29$--$0.52$), and catastrophe family is poor ($\kappa\le0.15$), reflecting genuine overlap between misuse and loss-of-control framings. This tells us which fields the silver and agentic checks target. A blind zero-shot labeler over the full 57-item chain set reaches pathway accuracy $0.56$ (95\% CI $[0.43,0.68]$, $\kappa$ 0.32), confirming that pathway assignment is non-trivial; supplying non-AI historical-analogue exemplars on the 12 held-out recent-AI items raises pathway accuracy from $0.75\,[0.47,0.91]$ to $0.83\,[0.55,0.95]$, consistent with the pathways being recurring mechanisms rather than AI-specific stories.
-
-We also run a multi-model panel of four LLMs spanning frontier and open models (Table~\ref{tab:panel}, appendix). The panel is a cross-model reproducibility check. The result is informative because the models \emph{disagree}: the strongest model (Opus) is the most skeptical while a small model (Qwen) rubber-stamps. The pathway label is the most robust element (0.86--1.00 across all four); the finer chain-step and bottleneck labels are where the strong model pushes back, and mean cross-model agreement is moderate (0.60). Pathway assignment is reproducible across models; the bottleneck is the target of the silver and agentic checks.
-
 \subsection{Transfer, Baselines, and Negative Controls}
-A central claim is that \emph{new AI governance failures often resemble older governance failures} in cyber, public health, export controls, finance, and infrastructure. Most recent events' nearest precedent is a pre-2019 case---a 2025 open-weight release matches historical proliferation, a compute-reporting gap matches export-control free-riding---and a mechanism-aware model matches the right pathway family across the history-to-present split at $\approx0.8$ top-2 (Table~\ref{tab:match}), though surface retrieval does not (next subsection). Recent AI failures are largely \emph{new technologies with old governance mechanisms}.
+A central claim is that \emph{new AI governance failures often resemble older governance failures} in cyber, public health, export controls, finance, and infrastructure. Most recent events' nearest precedent is a pre-2019 case---a 2025 open-weight release matches historical proliferation, a compute-reporting gap matches export-control free-riding---and a mechanism-aware model matches the right pathway family across the history-to-present split at $\approx0.8$ top-2 (Table~\ref{tab:match}), though surface retrieval does not (next subsection). Recent AI failures are largely \emph{new technologies with old governance mechanisms}. A blind zero-shot labeler over all 57 chains reaches pathway accuracy $0.56$ ($\kappa$ 0.32), confirming the assignment is non-trivial, and supplying non-AI historical exemplars lifts held-out pathway accuracy from $0.75$ to $0.83$---direct evidence the pathways recur rather than being AI-specific stories.
 
 Three deterministic stress tests reposition surface methods as baselines, not our method (Table~\ref{tab:labelfree}). A keyword classifier matches embedding retrieval at pathway naming ($0.54$ vs.\ $0.51$ top-1, both far above the $0.19$ majority), yet a surface predictor passes only $3/7$ adversarial negative controls---cases written so a surface cue tempts a pathway whose invariant is violated (a revocable-API model, strong enforcement)---and transfers weakly across domains ($0.37$): pathway naming is partly lexical, but surface features cannot read the invariant, so the mechanism-level membership rule and reasoning-based certification, not a classifier, carry the diagnosis. Abstaining on low-margin cases lifts accuracy on the confident $40\%$ to $0.65$ (vs.\ $0.51$ overall), routing the rest to review.
 
 The dataset also supports first-draft memo generation (Table~\ref{tab:memo} format): a model proposes actors, pathway, and a candidate bottleneck as decision support, not ground truth (actor-role $\mathrm{F1}\,0.61$, pathway top-1 $0.67$ on twelve held-out events).
 
-\subsection{Layer 3: Silver-Standard External Alignment}
+\subsection{Silver-Standard External Alignment}
 Because no dataset gives gold governance-pathway labels, we build a silver benchmark from 26 AI Incident Database reports spanning a decade. We extract \emph{independent} incident attributes: intentional misuse versus system failure, cross-jurisdiction actor, unauthorized access or capability transfer, over-reliance, and observed mitigation type. Pre-specified deterministic mapping rules then derive a silver pathway and two bottleneck labels: a preventive bottleneck (what would have stopped the incident) and a response bottleneck (what the observed mitigation strengthened). A strong LLM then applies the Cast codebook blind to the silver label.
 
 Under these pre-specified mapping rules the pathway label receives silver support: \textsc{Cast} matches the rule-derived silver pathway on 20/26 incidents (top-2 $0.77$, 95\% Wilson CI $[0.58,0.89]$) and 12/26 (top-1 $0.46$, $[0.29,0.65]$). The fine-grained bottleneck label does not, but the $\approx0.19$ figure conflates \emph{two different tasks} rather than marking a single failure. The preventive-bottleneck task (which upstream control would have stopped the incident) is what \textsc{Cast} diagnoses, checked against the cause-implied silver bottleneck ($0.19$, $[0.09,0.38]$). The response-bottleneck task (which link the observed mitigation actually strengthened) is checked against the mitigation-implied silver bottleneck ($0.19$, $[0.08,0.40]$, $n{=}21$ mitigated). The two disagree by construction: observed responses are reactive legal or enforcement actions after harm, whereas \textsc{Cast} asks which upstream link would have closed the pathway before harm. At \emph{matched} top-1 the pathway ($0.46\,[0.29,0.65]$) and preventive-bottleneck ($0.19\,[0.09,0.38]$) Wilson intervals overlap, so we do not rest the gap on interval separation. A \emph{paired} test on the same 26 incidents is what settles it: on 7 incidents \textsc{Cast} gets the pathway right while missing the bottleneck, and on none the reverse (McNemar exact $p=0.016$). Against the identical majority-class baseline ($0.385$ for both labels), pathway attribution reaches baseline while bottleneck diagnosis falls well below it. The gap between a reproducible pathway label and a harder-to-reproduce bottleneck label is therefore a real, paired effect, not an artifact of comparing different top-$k$. The consistent $\approx0.19$ across both tasks makes the bottleneck the target of the agentic-simulation check below.
 
-\subsection{Layer 4: Agentic-Simulation Validation}
+\subsection{Agentic-Simulation Validation}
 The silver and panel layers check the bottleneck label against \emph{static} attributes and \emph{re-coders}. The strongest independent test asks a different question: when the actors actually \emph{play out} the scenario, does the same failure link emerge on its own? We run a short LLM multi-agent simulation for each of seven governance scenarios. Role-agents---a frontier developer (deploy fast while appearing compliant), a regulator (prevent harm using only the powers the measure actually grants), and a scenario-specific third actor (a foreign compute provider, a subcontractor, a rival state, $\ldots$)---each take a concrete action over two rounds, given \emph{only} the situation and their incentive, never the coded bottleneck. A separate extractor then reads the transcript and names the single closure link whose failure drove the bad outcome. Agreement with the independently coded bottleneck is a behavioral, label-free check that the diagnosed link is what the incentives actually produce, not merely our annotation.
 
 The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios (timeliness, containment, verification, and resilience recovered exactly). The three misses are diagnostic rather than random: in each, the agents converge on \emph{verification} or \emph{coverage}---the earliest link an actor can exploit---while the codebook records the downstream link that ultimately breaks (e.g., a licensed-then-resold model is coded \emph{containment} but the agents surface the \emph{coverage} gap the subcontractor walks through). The simulation thus confirms the pathway-level dynamics and localizes exactly where the bottleneck label is contestable---the same fine-grained link the silver and panel layers flag---giving three independent signals (silver alignment, cross-model panel, agentic play) that agree on \emph{which} label is reliable and which is the open target.
@@ -305,6 +298,11 @@ Frontier-AI governance is not only a question of whether a rule is strict. It is
 
 
 \begin{thebibliography}{99}
+
+\bibitem[AAAI(2026)]{aaai27aisi}
+AAAI. 2026.
+\newblock Call for the Special Track on AI for Social Impact (AAAI-27).
+\newblock \url{https://aaai.org/conference/aaai/aaai-27/aisi-call/}.
 
 \bibitem[Anderljung et~al.(2023)]{anderljung2023frontier}
 Anderljung, M.; Barnhart, J.; Korinek, A.; Leung, J.; O'Keefe, C.; Whittlestone, J.; and others. 2023.
@@ -462,8 +460,8 @@ observed mitigation & AIID report & extracted when present \\
 \label{tab:provenance}
 \end{table}
 
-\section{Appendix: Validation Hierarchy Summary}
-Table~\ref{tab:validation} summarizes what each validation layer can and cannot prove.
+\section{Appendix: Evaluation Summary}
+Table~\ref{tab:validation} summarizes what each evaluation check can and cannot prove.
 
 \begin{table}[h]
 \centering
@@ -478,7 +476,7 @@ Silver alignment & consistency with incident attributes and observed responses &
 Agentic simulation & the emergent failure link when agents play the scenario & real-world correctness \\
 \bottomrule
 \end{tabular}
-\caption{Validation hierarchy. Each layer answers a different question. All four layers are executed automatically; Layer 4 plays each scenario out with LLM role-agents and compares the emergent failure link to the coded bottleneck (4/7).}
+\caption{What each evaluation check can and cannot prove. Every check is executed automatically; the agentic simulation plays each scenario out with LLM role-agents and compares the emergent failure link to the coded bottleneck (4/7).}
 \label{tab:validation}
 \end{table}
 
@@ -502,7 +500,7 @@ V(x,\hat{y})=\lambda_1 I[\hat{p}\in S_p(x)] + \lambda_2 I[\hat{b}=b_s(x)]\\
 \]
 where $S_p(x)$ is the silver pathway set, $b_s(x)$ is a silver bottleneck, $\Delta(\hat{b})$ is the single-link repair margin from the simulator, and $G$ is a grounding score. This can be used as a future RL-style reward, but in this paper it is only an evaluation interface. The chain need not be ``proved'' by RL; it is supported by source grounding, external alignment, counterfactual repair tests, and agentic simulation.
 
-\section{Appendix: Detailed Reproducibility Metrics}
+\section{Appendix: Detailed Evaluation Metrics}
 
 \begin{table}[h]
 \centering
@@ -530,41 +528,6 @@ surface predictor avoids the invalid pathway & 3/7 \\
 \end{tabular}
 \caption{Deterministic label-free stress tests. Surface methods (keyword, embedding retrieval) name pathways moderately but fail the invariant checks---negative controls (3/7) and strict domain transfer (top-2 0.37)---because they cannot read the mechanism; a mechanism-aware model recovers the same transfer at 0.86. This positions surface methods as baselines and motivates the mechanism-level membership rule and reasoning-based certification. Abstention on low-confidence cases lifts accuracy on the confident core.}
 \label{tab:labelfree}
-\end{table}
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{p{0.30\linewidth}cccc}
-\toprule
-Field & auth--A1 & auth--A2 & A1--A2 \\
-\midrule
-binding level & 0.75 & 0.53 & 0.65 \\
-measure category & 0.45 & 0.62 & 0.33 \\
-intended pathway & 0.29 & 0.52 & 0.33 \\
-closure link & 0.36 & 0.46 & 0.36 \\
-catastrophe family & 0.02 & 0.15 & 0.08 \\
-\bottomrule
-\end{tabular}
-\caption{Inter-coder Cohen's $\kappa$ on the 26-measure pilot (Layer 2). A1 and A2 are two independent LLM coders, blind to the author labels and to each other. Extractable fields reproduce substantially; interpretive labels reproduce moderately; catastrophe family is ambiguous and is the harder target for the downstream checks.}
-\label{tab:kappa}
-\end{table}
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{p{0.34\linewidth}cccc}
-\toprule
-Model & step & path. & bottl. & use \\
-\midrule
-Claude Opus 4.8 & 0.70 & 0.95 & 0.71 & 3.3 \\
-Claude Sonnet 4.6 & 1.00 & 1.00 & 1.00 & 4.5 \\
-GPT-OSS 20B (open) & 0.74 & 0.86 & 0.81 & 4.0 \\
-Qwen3 8B & 0.95 & 1.00 & 1.00 & 5.0 \\
-\bottomrule
-\end{tabular}
-\caption{Multi-LLM panel on the 21-item audit sample (Layer 2; fraction-Yes that chain steps / pathway / bottleneck are plausible; usefulness 1--5). Mean cross-model agreement 0.60. The frontier model is markedly more skeptical than the small model, so this is a cross-model reproducibility signal---strong for pathway, weaker for chain-step and bottleneck.}
-\label{tab:panel}
 \end{table}
 
 \begin{table}[h]
