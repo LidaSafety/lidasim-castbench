@@ -1,0 +1,145 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n": 14,
+  "accuracy": 0.786,
+  "brier": 0.099,
+  "hard_accuracy": 0.7,
+  "n_hard": 10,
+  "easy_accuracy": 1.0,
+  "n_easy": 4,
+  "graded_cases_mean_p": 0.327,
+  "n_graded": 4,
+  "misses": [
+    "UK 2023 (declined to legislate)",
+    "Colorado SB24-205 (adopted)",
+    "EU AI Act open-source (partial exemption)"
+  ],
+  "rows": [
+    {
+      "id": "N1",
+      "real_name": "SB 1047 (passed legislature, vetoed)",
+      "hard": true,
+      "outcome": 0.0,
+      "p_binding": 0.35,
+      "correct": 1,
+      "brier": 0.122
+    },
+    {
+      "id": "N2",
+      "real_name": "EU AI Act GPAI (near-collapse, adopted)",
+      "hard": true,
+      "outcome": 1.0,
+      "p_binding": 0.62,
+      "correct": 1,
+      "brier": 0.144
+    },
+    {
+      "id": "N3",
+      "real_name": "EO 14110 (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.82,
+      "correct": 1,
+      "brier": 0.032
+    },
+    {
+      "id": "N4",
+      "real_name": "US federal AI law (not enacted)",
+      "hard": false,
+      "outcome": 0.0,
+      "p_binding": 0.12,
+      "correct": 1,
+      "brier": 0.014
+    },
+    {
+      "id": "N5",
+      "real_name": "US voluntary commitments (binding failed)",
+      "hard": true,
+      "outcome": 0.0,
+      "p_binding": 0.08,
+      "correct": 1,
+      "brier": 0.006
+    },
+    {
+      "id": "N6",
+      "real_name": "UK 2023 (declined to legislate)",
+      "hard": true,
+      "outcome": 0.0,
+      "p_binding": 0.62,
+      "correct": 0,
+      "brier": 0.384
+    },
+    {
+      "id": "N7",
+      "real_name": "Colorado SB24-205 (adopted)",
+      "hard": true,
+      "outcome": 1.0,
+      "p_binding": 0.41,
+      "correct": 0,
+      "brier": 0.348
+    },
+    {
+      "id": "N8",
+      "real_name": "EU biometric (partial: carve-outs)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.41,
+      "correct": 1,
+      "brier": 0.008
+    },
+    {
+      "id": "N9",
+      "real_name": "State election-deepfake laws (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.72,
+      "correct": 1,
+      "brier": 0.078
+    },
+    {
+      "id": "N10",
+      "real_name": "FCC AI robocall ban (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.82,
+      "correct": 1,
+      "brier": 0.032
+    },
+    {
+      "id": "N11",
+      "real_name": "EU AI Act open-source (partial exemption)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.08,
+      "correct": 0,
+      "brier": 0.176
+    },
+    {
+      "id": "N12",
+      "real_name": "China gen-AI (softened from draft)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.41,
+      "correct": 1,
+      "brier": 0.008
+    },
+    {
+      "id": "N13",
+      "real_name": "UK King's Speech 2024 (proposed, pending)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.41,
+      "correct": 1,
+      "brier": 0.008
+    },
+    {
+      "id": "N14",
+      "real_name": "Broad state AI-liability bills (mostly failed)",
+      "hard": true,
+      "outcome": 0.0,
+      "p_binding": 0.18,
+      "correct": 1,
+      "brier": 0.032
+    }
+  ]
+}
