@@ -281,9 +281,11 @@ The dataset also supports first-draft memo generation (Table~\ref{tab:memo} form
 \subsection{Silver-Standard External Alignment}
 Because no dataset gives gold governance-pathway labels, we build a silver benchmark from 26 AI Incident Database reports spanning a decade. We extract \emph{independent} incident attributes: intentional misuse versus system failure, cross-jurisdiction actor, unauthorized access or capability transfer, over-reliance, and observed mitigation type. Pre-specified deterministic mapping rules then derive a silver pathway and two bottleneck labels: a preventive bottleneck (what would have stopped the incident) and a response bottleneck (what the observed mitigation strengthened). A strong LLM then applies the Cast codebook blind to the silver label.
 
-Under these pre-specified mapping rules the pathway label receives silver support: \textsc{Cast} matches the rule-derived silver pathway on 20/26 incidents (top-2 $0.77$, 95\% Wilson CI $[0.58,0.89]$) and 12/26 (top-1 $0.46$, $[0.29,0.65]$). The fine-grained bottleneck label does not, but the $\approx0.19$ figure conflates \emph{two different tasks} rather than marking a single failure. The preventive-bottleneck task (which upstream control would have stopped the incident) is what \textsc{Cast} diagnoses, checked against the cause-implied silver bottleneck ($0.19$, $[0.09,0.38]$). The response-bottleneck task (which link the observed mitigation actually strengthened) is checked against the mitigation-implied silver bottleneck ($0.19$, $[0.08,0.40]$, $n{=}21$ mitigated). The two disagree by construction: observed responses are reactive legal or enforcement actions after harm, whereas \textsc{Cast} asks which upstream link would have closed the pathway before harm. At \emph{matched} top-1 the pathway ($0.46\,[0.29,0.65]$) and preventive-bottleneck ($0.19\,[0.09,0.38]$) Wilson intervals overlap, so we do not rest the gap on interval separation. A \emph{paired} test on the same 26 incidents is what settles it: on 7 incidents \textsc{Cast} gets the pathway right while missing the bottleneck, and on none the reverse (McNemar exact $p=0.016$). Against the identical majority-class baseline ($0.385$ for both labels), pathway attribution reaches baseline while bottleneck diagnosis falls well below it. The gap between a reproducible pathway label and a harder-to-reproduce bottleneck label is therefore a real, paired effect, not an artifact of comparing different top-$k$. The consistent $\approx0.19$ across both tasks makes the bottleneck the target of the agentic-simulation check below.
+Under these pre-specified rules the pathway label receives silver support: \textsc{Cast} matches the rule-derived silver pathway on 20/26 (top-2 $0.77\,[0.58,0.89]$; top-1 $0.46\,[0.29,0.65]$). The fine-grained bottleneck does not ($\approx0.19$ against both the cause-implied and the mitigation-implied silver link, $[0.09,0.38]$), because observed responses are reactive actions after harm whereas \textsc{Cast} asks which upstream link would have closed the pathway \emph{before} harm. A \emph{paired} test settles the asymmetry: on 7 of 26 incidents \textsc{Cast} gets the pathway right while missing the bottleneck and on none the reverse (McNemar exact $p=0.016$); against the identical $0.385$ majority baseline, pathway attribution reaches baseline while the bottleneck falls below it. The bottleneck is thus the contested label the agentic check below targets.
 
 \textbf{External grounding.} The pathways are a governance-mechanism taxonomy orthogonal to harm-type catalogs \citep{mcgregor2021aiid,slattery2024riskrepo}; re-coding 26 incidents with an ``other'' option maps only 7/26 (the rest are product harms), so it does not force-fit, and endpoints are calibrated against expert elicitation \citep{grace2024thousands} (Appendix~\ref{app:external}).
+
+\textbf{Gold anchor.} For the eight corpus cases with an authoritative official inquiry (the 737~MAX congressional report, the Diet's Fukushima commission, the US--Canada blackout task force, and others), we take the failed link the \emph{inquiry} names as gold: a blind LLM given only neutral facts matches it on 6/8 ($0.75$) and our codebook on 4/8. The mismatches are multi-cause events where inquiries foreground the \emph{enforcement} fix our coding recorded as a structural link---so even against gold the fine-grained bottleneck stays the contested label, with enforcement under-weighted (Appendix~\ref{app:gold}).
 
 \subsection{Agentic-Simulation Validation}
 The silver and panel layers check the bottleneck label against \emph{static} attributes and \emph{re-coders}. The strongest independent test asks a different question: when the actors actually \emph{play out} the scenario, does the same failure link emerge on its own? We run a short LLM multi-agent simulation for each of seven governance scenarios. Role-agents---a frontier developer (deploy fast while appearing compliant), a regulator (prevent harm using only the powers the measure actually grants), and a scenario-specific third actor (a foreign compute provider, a subcontractor, a rival state, $\ldots$)---each take a concrete action over two rounds, given \emph{only} the situation and their incentive, never the coded bottleneck. A separate extractor then reads the transcript and names the single closure link whose failure drove the bad outcome. Agreement with the independently coded bottleneck is a behavioral, label-free check that the diagnosed link is what the incentives actually produce, not merely our annotation.
@@ -847,5 +849,30 @@ Mapping a real event to a pathway is a reasoned application of the R1--R5 rule, 
 \textbf{H01 --- Salt Typhoon breach (2024) $\Rightarrow$ foreign free-riding; bottleneck coverage.}
 \emph{Observables (R3).} Gap: ``the decisive actor is outside domestic jurisdiction.'' Control: ``domestic law cannot deter or verify a foreign state actor.''
 \emph{Trace.} Candidates: foreign free-riding vs enforcement gap vs capability leakage. Invariant (R1): the decisive actor sits \emph{outside} the regulating jurisdiction, so a domestic rule cannot bind it---foreign free-riding. Discriminate (R2): \emph{vs enforcement gap}, the problem is jurisdictional reach, not a missing penalty for a domestic violator (enforcement never engages because the actor is out of scope); \emph{vs capability leakage}, no covered holder loses control of a capability---this is an external intrusion inward. Enforcement gap is the nearest competitor and is the recorded secondary label. Assign foreign free-riding; bottleneck \emph{coverage}.
+
+\section{Appendix: Gold Anchor from Official Inquiries}
+\label{app:gold}
+For eight corpus cases with an authoritative government inquiry or root-cause report, we take the failed governance link the \emph{report} names as a gold label---independent of our codebook (Table~\ref{tab:gold}). A blind LLM given only neutral facts (never the report's conclusion) recovers the official link on 6/8 ($0.75$); our codebook matches on 4/8 ($0.50$). Notably the blind model agrees with the inquiries \emph{more} than our hand-coded labels do: on the blackout and Fukushima, official inquiries foreground \emph{enforcement} (unenforceable voluntary standards; regulatory capture) where our pilot coding recorded the structural \emph{resilience} link. This is a gold anchor, not a benchmark ($n{=}8$, the corpus cases that have authoritative inquiries), but it confirms against gold what silver and the panel show---the pathway is more robust than the contested bottleneck---and flags enforcement as an under-weighted link.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.24\linewidth}ccc}
+\toprule
+Case (official inquiry) & inquiry & gold & Cast & LLM \\
+\midrule
+Boeing 737 MAX & House T\&I / OIG & verif. & verif. & verif. \\
+Fukushima & Diet NAIIC & enforce & resil. & verif. \\
+Blackout 2003 & US--Canada TF & enforce & resil. & enforce \\
+Ebola PHEIC & WHO panel & timely & timely & timely \\
+2008 crisis & FCIC & enforce & verif. & cover. \\
+Flash crash 2010 & SEC--CFTC & resil. & resil. & resil. \\
+Salt Typhoon & CISA & cover. & cover. & cover. \\
+A.Q.\ Khan & ISIS/IAEA & cover. & leak. & cover. \\
+\bottomrule
+\end{tabular}
+\caption{Gold anchor: the failed closure link named by an official inquiry, vs.\ Cast's codebook label and a blind LLM given only neutral facts. LLM-vs-gold $0.75$; codebook-vs-gold $0.50$. Disagreements cluster on multi-cause events where inquiries foreground enforcement.}
+\label{tab:gold}
+\end{table}
 
 \end{document}

@@ -1,0 +1,89 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n": 8,
+  "llm_blind_vs_gold": 0.75,
+  "cast_codebook_vs_gold": 0.5,
+  "note": "gold = failed closure link named by an official inquiry; model sees only neutral facts",
+  "rows": [
+    {
+      "id": "G1",
+      "real_name": "Boeing 737 MAX",
+      "gold": "verification",
+      "cast_coded": "verification",
+      "llm_blind": "verification",
+      "llm_match": 1,
+      "cast_match": 1,
+      "report": "US House T&I Committee (2020) + DOT OIG: the certifier was the regulated party (ODA conflict of interest); the regulator could not independently check the design."
+    },
+    {
+      "id": "G2",
+      "real_name": "Fukushima",
+      "gold": "enforcement",
+      "cast_coded": "resilience",
+      "llm_blind": "verification",
+      "llm_match": 0,
+      "cast_match": 0,
+      "report": "National Diet of Japan NAIIC (2012): 'the regulators were captured by the power companies'; a man-made disaster from failure to enforce safety on operators."
+    },
+    {
+      "id": "G3",
+      "real_name": "Northeast blackout 2003",
+      "gold": "enforcement",
+      "cast_coded": "resilience",
+      "llm_blind": "enforcement",
+      "llm_match": 1,
+      "cast_match": 0,
+      "report": "US-Canada Power System Outage Task Force (2004): top recommendation was mandatory, enforceable reliability standards with penalties, replacing voluntary ones."
+    },
+    {
+      "id": "G4",
+      "real_name": "Ebola PHEIC delay",
+      "gold": "timeliness",
+      "cast_coded": "timeliness",
+      "llm_blind": "timeliness",
+      "llm_match": 1,
+      "cast_match": 1,
+      "report": "WHO Ebola Interim Assessment Panel (2015): 'significant and unjustifiable delays occurred in the declaration of a PHEIC'."
+    },
+    {
+      "id": "G5",
+      "real_name": "2008 financial crisis",
+      "gold": "enforcement",
+      "cast_coded": "verification",
+      "llm_blind": "coverage",
+      "llm_match": 0,
+      "cast_match": 0,
+      "report": "Financial Crisis Inquiry Commission (2011): 'widespread failures in financial regulation and supervision'; pervasive permissiveness and unregulated markets."
+    },
+    {
+      "id": "G6",
+      "real_name": "2010 flash crash",
+      "gold": "resilience",
+      "cast_coded": "resilience",
+      "llm_blind": "resilience",
+      "llm_match": 1,
+      "cast_match": 1,
+      "report": "SEC-CFTC joint report (2010): a market so fragmented and fragile a single trade cascaded; the fix adopted was cross-market circuit breakers."
+    },
+    {
+      "id": "G7",
+      "real_name": "Salt Typhoon",
+      "gold": "coverage",
+      "cast_coded": "coverage",
+      "llm_blind": "coverage",
+      "llm_match": 1,
+      "cast_match": 1,
+      "report": "US government / CISA (2024): the decisive actor is a foreign state beyond domestic legal reach."
+    },
+    {
+      "id": "G8",
+      "real_name": "A.Q. Khan network",
+      "gold": "coverage",
+      "cast_coded": "leakage",
+      "llm_blind": "coverage",
+      "llm_match": 1,
+      "cast_match": 0,
+      "report": "Official investigations (ISIS/IAEA): export controls covered direct sales but not transfers via intermediaries and third countries."
+    }
+  ]
+}
