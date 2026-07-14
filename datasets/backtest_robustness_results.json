@@ -1,0 +1,94 @@
+{
+  "model": "claude-sonnet-4-6",
+  "synthetic_control": {
+    "n": 8,
+    "accuracy": 1.0,
+    "rows": [
+      {
+        "label": "S1",
+        "p_binding": 0.93,
+        "expected": 1,
+        "correct": 1
+      },
+      {
+        "label": "S2",
+        "p_binding": 0.05,
+        "expected": 0,
+        "correct": 1
+      },
+      {
+        "label": "S3",
+        "p_binding": 0.82,
+        "expected": 1,
+        "correct": 1
+      },
+      {
+        "label": "S4",
+        "p_binding": 0.08,
+        "expected": 0,
+        "correct": 1
+      },
+      {
+        "label": "S5",
+        "p_binding": 0.91,
+        "expected": 1,
+        "correct": 1
+      },
+      {
+        "label": "S6",
+        "p_binding": 0.03,
+        "expected": 0,
+        "correct": 1
+      },
+      {
+        "label": "S7",
+        "p_binding": 0.72,
+        "expected": 1,
+        "correct": 1
+      },
+      {
+        "label": "S8",
+        "p_binding": 0.03,
+        "expected": 0,
+        "correct": 1
+      }
+    ]
+  },
+  "counterfactual_flip": {
+    "n": 5,
+    "flip_accuracy": 1.0,
+    "rows": [
+      {
+        "label": "CF1(SB1047-flip)",
+        "p_binding": 0.82,
+        "expected": 1,
+        "correct": 1
+      },
+      {
+        "label": "CF2(deepfake-flip)",
+        "p_binding": 0.3,
+        "expected": 0,
+        "correct": 1
+      },
+      {
+        "label": "CF3(federal-flip)",
+        "p_binding": 0.82,
+        "expected": 1,
+        "correct": 1
+      },
+      {
+        "label": "CF4(facialban-flip)",
+        "p_binding": 0.82,
+        "expected": 1,
+        "correct": 1
+      },
+      {
+        "label": "CF5(robocall-flip)",
+        "p_binding": 0.15,
+        "expected": 0,
+        "correct": 1
+      }
+    ]
+  },
+  "note": "synthetic + counterfactual are leakage-free: no real outcome to recall"
+}
