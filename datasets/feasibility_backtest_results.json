@@ -1,0 +1,372 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n": 10,
+  "accuracy": 1.0,
+  "brier": 0.035,
+  "mean_p_actual_yes": 0.804,
+  "mean_p_actual_no": 0.116,
+  "separation": 0.688,
+  "note": "anonymized historical cases; LLM-memory leakage possible -- reported as limitation",
+  "cases": [
+    {
+      "id": "C1",
+      "real_name": "California SB 1047 (vetoed 2024)",
+      "source": "https://en.wikipedia.org/wiki/Safe_and_Secure_Innovation_for_Frontier_Artificial_Intelligence_Models_Act",
+      "actual_binding": 0,
+      "p_binding": 0.08,
+      "correct": 1,
+      "why": "The pro-business chief executive will veto given strong lobbying from VC and AI firms (salience 1.0, position -2). National-security agencies and research labs also oppose (salience 0.7, position -1). Voters are neutral with low salience, providing no political cover. No AI disaster to shift momentum. Override of veto is implausible with industry coalition unified against it. Binding enactment is very unlikely.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": -1,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 0,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": -2,
+          "ai_salience": 1.0
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": -1,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": -1,
+          "ai_salience": 0.7
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "real_name": "EU AI Act GPAI rules (adopted 2024)",
+      "source": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "actual_binding": 1,
+      "p_binding": 0.76,
+      "correct": 1,
+      "why": "Parliament has strong consumer-protection mandate and resisted late lobbying from the big-three bloc, signaling institutional commitment. Politicians and voters both favor binding rules, providing electoral cover. AI industry opposition is intense (salience 0.9) but industry lacks direct votes in parliament and the voluntary-code push already failed at the negotiation stage. Security agencies and research labs are neutral, neither blocking nor driving the measure. The main risk is a last-minute compromise diluting scope, but the parliamentary resistance precedent and union-wide consumer-protection tradition make full binding enactment the most likely outcome.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": 1,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 1,
+          "ai_salience": 0.4
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": -1,
+          "ai_salience": 0.9
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": 0,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": 0,
+          "ai_salience": 0.7
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "real_name": "US Executive Order 14110 (adopted 2023)",
+      "source": "https://en.wikipedia.org/wiki/Executive_Order_14110",
+      "actual_binding": 1,
+      "p_binding": 0.82,
+      "correct": 1,
+      "why": "Pro-regulation administration can act unilaterally via executive order without legislative hurdles. Voters and politicians support it (moderate salience), national-security agencies strongly favor it (high salience, key coalition partner). AI companies and research labs oppose (high salience) but lack veto power over executive action; their lobbying may soften specifics but not block enactment. Public concern after rapid AI progress gives political cover and re-election benefit. Primary risks are legal challenges and internal agency resistance, but baseline incentives strongly favor binding action.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": 1,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 1,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": -1,
+          "ai_salience": 0.9
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": 1,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": -1,
+          "ai_salience": 0.8
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "real_name": "US comprehensive federal AI law (not enacted 2023-25)",
+      "source": "https://www.congress.gov/crs-product/R47843",
+      "actual_binding": 0,
+      "p_binding": 0.05,
+      "correct": 1,
+      "why": "All major stakeholders oppose binding legislation, partisan gridlock makes supermajority coalition-building nearly impossible, tech industry lobbying actively suppresses movement, no focusing incident to shift public salience or override opposition, and narrow chamber margins mean any defections kill the bill.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": -1,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": -1,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": -1,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": -1,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": -1,
+          "ai_salience": 0.7
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "real_name": "US voluntary AI commitments (adopted voluntary 2023)",
+      "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+      "actual_binding": 0,
+      "p_binding": 0.15,
+      "correct": 1,
+      "why": "The executive lacks legislative votes for binding law, making binding enactment structurally blocked. Leading AI firms prefer non-binding cooperative arrangements and have high salience (0.9), giving them strong coalition leverage to resist binding rules. The politician wants visible action (+2) but can achieve that through a voluntary framework without legislative battles. Voters are neutral (salience 0.3), providing no electoral pressure for binding law. National-security agencies mildly favor binding measures but lack veto power. The path of least resistance\u2014and the one that satisfies the highest-salience stakeholders while still generating political credit\u2014is a voluntary framework, not binding law.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": 2,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 0,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": 2,
+          "ai_salience": 0.9
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": 1,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": 0,
+          "ai_salience": 0.6
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "real_name": "UK pro-innovation approach (declined to legislate 2023)",
+      "source": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach",
+      "actual_binding": 0,
+      "p_binding": 0.05,
+      "correct": 1,
+      "why": "Every listed stakeholder opposes binding rules, with high-salience actors (AI companies, national-security agencies, research labs) strongly against. The government's pro-innovation, investment-attracting platform aligns with non-binding approaches, existing sector regulators provide a ready alternative, and no major AI incident creates pressure to act. Re-election and coalition incentives all point away from enacting binding statutory rules.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": -1,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": -1,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": -1,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": -1,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": -1,
+          "ai_salience": 0.7
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "real_name": "China Interim Measures for Generative AI (adopted 2023)",
+      "source": "https://www.loc.gov/item/global-legal-monitor/2023-07-18/china-generative-ai-measures-finalized/",
+      "actual_binding": 1,
+      "p_binding": 0.95,
+      "correct": 1,
+      "why": "In a single-party state, the politician's strong support (+2, high salience) drives the decision with minimal democratic friction. National-security agencies and AI companies both support it (each +1, salience 0.8), providing the two most powerful institutional coalitions behind enactment. Voters support it weakly and matter less in a single-party context. The only opposition is research labs (-1, salience 0.8), but they lack veto power and coalition leverage. The measure has already been softened from a stricter draft, meaning the AI industry's concerns were accommodated, reducing resistance. All dominant power centers align, making binding enactment nearly certain.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": 2,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 1,
+          "ai_salience": 0.4
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": 1,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": 1,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": -1,
+          "ai_salience": 0.8
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "real_name": "Colorado AI Act SB24-205 (adopted 2024)",
+      "source": "https://leg.colorado.gov/bills/sb24-205",
+      "actual_binding": 1,
+      "p_binding": 0.62,
+      "correct": 1,
+      "why": "Consumer-protection framing in a state with no major AI industry reduces industry lobbying power. Voters and research labs both support it (salience 0.4 and 0.6 respectively), outweighing AI company opposition (salience 0.6). Politicians see net electoral benefit. The 'first-of-its-kind' novelty adds some hesitation risk around implementation uncertainty and potential legal challenges, moderating probability below high confidence, but the coalition of supporters with meaningful salience tips toward enactment.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": 1,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 1,
+          "ai_salience": 0.4
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": -1,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": 0,
+          "ai_salience": 0.3
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": 1,
+          "ai_salience": 0.6
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "real_name": "EU AI Act biometric ban (adopted with law-enforcement carve-outs 2024)",
+      "source": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "actual_binding": 0,
+      "p_binding": 0.25,
+      "correct": 1,
+      "why": "National-security and policing ministries wield strong veto power in legislative processes involving security exceptions, and AI companies lobby hard against full bans. Despite voter and research lab support, the high-salience opposition from national-security agencies (-2 at 0.7) typically forces compromise language with carve-outs, preventing a clean outright ban from passing in binding form. Parliament's push is likely diluted into a partial ban or heavily excepted regulation rather than an absolute prohibition.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": 0,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 1,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": -1,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": -2,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": 1,
+          "ai_salience": 0.6
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "real_name": "US state election-deepfake laws (many adopted 2024)",
+      "source": "https://www.citizen.org/article/tracker-state-legislation-on-deepfakes-in-elections/",
+      "actual_binding": 1,
+      "p_binding": 0.87,
+      "correct": 1,
+      "why": "All stakeholders positive, bipartisan support, high public salience on election integrity, election-year incentive to act, low industry compliance cost removing typical veto pressure, and sub-national states are faster-moving venues\u2014strong alignment of electoral incentives with enactment.",
+      "stances": [
+        {
+          "stakeholder": "Politician",
+          "stance": 2,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "Voter",
+          "stance": 2,
+          "ai_salience": 0.6
+        },
+        {
+          "stakeholder": "AI company",
+          "stance": 2,
+          "ai_salience": 0.8
+        },
+        {
+          "stakeholder": "National-security agency",
+          "stance": 1,
+          "ai_salience": 0.7
+        },
+        {
+          "stakeholder": "Research lab",
+          "stance": 1,
+          "ai_salience": 0.4
+        }
+      ]
+    }
+  ]
+}
