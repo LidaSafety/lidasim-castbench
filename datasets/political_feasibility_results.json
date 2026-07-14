@@ -1,0 +1,453 @@
+{
+  "model": "claude-sonnet-4-6",
+  "note": "incentive-conditioned scenario estimates from role-agents, not empirical forecasts",
+  "utility_terms": [
+    "re-election",
+    "party success",
+    "economy",
+    "national security",
+    "AI safety (minor)"
+  ],
+  "policies": [
+    {
+      "policy": "Require a government license to train frontier AI models, starting 2028.",
+      "regimes": [
+        {
+          "regime": "baseline",
+          "event": null,
+          "adoption_prob": 0.08,
+          "why": "In ordinary times where AI is a niche issue with low voter salience, there is little electoral reward for pushing this policy. The incumbent faces headwinds from nearly all high-salience stakeholders: AI companies strongly oppose (-2, high AI salience), national security agencies oppose (-1, moderate-high salience), politicians themselves are skeptical (-1), and research labs oppose (-1). Voters are neutral but don't care much. With no electoral upside, organized industry opposition, and bureaucratic resistance, the politically rational incumbent has no incentive to adopt this licensing regime within the year.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": -1,
+              "ai_salience": 0.2,
+              "reason": "Licensing frontier AI sounds like regulatory overreach that hands ammunition to opponents calling us anti-innovation and pro-bureaucracy; tech donors and swing voters in tech corridors would punish us, and the 2028 start date is far enough out to ignore now while inflation and immigration dominate",
+              "flip_if": "A high-profile AI-caused economic disruption or national security incident dominates headlines and polling shows voters demand government action"
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 0,
+              "ai_salience": 0.2,
+              "reason": "AI licensing feels distant from my daily concerns about grocery prices and job security. Could protect jobs from disruption but could also slow economic growth or raise costs. Neutral until it proves relevant to my priorities.",
+              "flip_if": "Evidence that unlicensed AI development is causing job losses or price spikes in my sector, or conversely that licensing is killing local employment opportunities."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -2,
+              "ai_salience": 0.8,
+              "reason": "Licensing creates regulatory moat favoring incumbents, raises compliance costs, slows deployment cycles, and hands bureaucrats veto power over our roadmap.",
+              "flip_if": "License regime is replaced by liability-based framework with no prior approval requirement."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": -1,
+              "ai_salience": 0.6,
+              "reason": "Licensing regime risks ceding frontier development to adversaries operating without equivalent constraints; domestic innovators slow while rivals accelerate unchecked.",
+              "flip_if": "Treaty-verified reciprocal licensing adopted simultaneously by China and other near-peer competitors."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": -1,
+              "ai_salience": 0.3,
+              "reason": "Licensing regimes risk entrenching incumbents, slowing open research, and creating bureaucratic bottlenecks that impede scientific progress without clear technical safety benefit in ordinary times when AI is low priority.",
+              "flip_if": "Evidence emerges of credible, imminent catastrophic risk from frontier training runs that cannot be mitigated by less restrictive technical standards."
+            }
+          ]
+        },
+        {
+          "regime": "post_incident",
+          "event": "Poland power-grid cyberattack (CSIS, 2026)",
+          "adoption_prob": 0.82,
+          "why": "One week after a major AI-enabled infrastructure attack, public fear and media salience are at peak levels, giving politicians strong electoral incentive to act decisively. Voter support (+1, salience 0.8) and national-security agency backing (+1, salience 0.9) align with politician preferences (+1, salience 0.9), creating a powerful pro-adoption coalition. Opposition from AI companies (-1) and research labs (-1) carries economic and innovation lobbying weight but is electorally weak in a security crisis moment\u2014being seen as blocking safety measures after a dramatic attack is politically toxic for industry. The 2028 implementation date reduces immediate economic disruption fears, making it easier for wavering legislators to vote yes. The main drag on probability: legislative complexity, potential industry legal challenges, and the possibility that news cycle moves on before a bill passes.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 1,
+              "ai_salience": 0.87,
+              "reason": "Post-attack news cycle makes supporting AI regulation politically safe and popular; licensing signals toughness on national security without alienating major donors if implementation is delayed to 2028 and carved out for incumbents",
+              "flip_if": "Major domestic tech employers in my district publicly oppose it and threaten to relocate jobs, shifting constituent sentiment against regulation"
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 1,
+              "ai_salience": 0.8,
+              "reason": "A major infrastructure attack just hit close to home - power grid failure means job losses, spoiled food, heating failures, and hospital risks. Licensing frontier AI training feels like a reasonable safety measure the same way we license nuclear facilities or chemical plants. If it keeps the lights on and hospitals running, I'm cautiously for it.",
+              "flip_if": "Evidence shows the licensing process primarily blocks domestic developers while foreign adversaries (who caused the attack) face zero restrictions, meaning we weaken our own defenses while they advance freely."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -1,
+              "ai_salience": 0.95,
+              "reason": "Licensing creates compliance costs and deployment delays that disadvantage us versus less-regulated competitors; we prefer lighter-touch frameworks we can shape through lobbying.",
+              "flip_if": "License regime is structured as a fast-track approval with liability shields that lock out smaller competitors, giving us durable market dominance."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": 1,
+              "ai_salience": 0.92,
+              "reason": "Licensing creates visibility into rival domestic actors and establishes a chokepoint for monitoring frontier development, reducing capability surprise risk; post-Poland attack context makes oversight politically viable and operationally justified.",
+              "flip_if": "If licensing regime requires sharing training details with international bodies or allied oversight structures that could leak to strategic rivals, negating the intelligence advantage."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": -1,
+              "ai_salience": 0.85,
+              "reason": "Licensing creates regulatory capture and restricts open research access; post-attack urgency risks poorly-designed barriers that impede legitimate science without meaningfully improving security, since the attack vector was likely deployment/operational, not training.",
+              "flip_if": "Evidence that the Poland attack was directly enabled by frontier model training (not deployment or misuse of existing systems), combined with a transparent, narrowly-scoped licensing framework with independent technical review boards and public access carve-outs."
+            }
+          ]
+        },
+        {
+          "regime": "high_unemployment",
+          "event": null,
+          "adoption_prob": 0.72,
+          "why": "With 15% unemployment blamed on AI automation, voter and politician sentiment strongly favor AI regulation (both +1, high salience). This creates powerful electoral incentive to adopt visible AI constraints. AI companies oppose strongly (-2) but their lobbying power is partially offset by the populist political environment and public anger. National security agencies and research labs oppose (-1 each) but their influence, while real, is insufficient to block a policy with strong bipartisan voter appeal. The 2028 start date reduces immediate economic disruption concerns, making adoption more palatable. The main risks are industry lobbying fragmenting coalition support and national security framing shifting the debate, but the electoral math favors adoption.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 1,
+              "ai_salience": 0.85,
+              "reason": "15% unemployment makes AI a hot-button voter issue; supporting licensing signals I'm taking action against job displacement without appearing anti-innovation, satisfying both worried workers and business donors who prefer regulated competition over chaos",
+              "flip_if": "Major industry coalition threatens to relocate AI development offshore and fund my opponent, making the policy a net electoral liability"
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 1,
+              "ai_salience": 0.8,
+              "reason": "15% unemployment hurts my family and community. Licensing frontier AI slows the automation wave enough to let workers adapt and retrain without being completely left behind. It's not about AI safety abstractions - it's about buying time for real people.",
+              "flip_if": "Evidence that licensing only entrenches big tech monopolies while doing nothing to slow actual job displacement, making costs rise with no employment benefit."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -2,
+              "ai_salience": 1.0,
+              "reason": "Licensing creates high barriers to entry that entrench incumbents, slow our deployment pipeline, add compliance overhead, and cede ground to less-regulated foreign competitors\u2014directly harming profit and market share.",
+              "flip_if": "License framework is fast, cheap, and structured to disadvantage only our larger competitors while grandfathering our existing training runs."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": -1,
+              "ai_salience": 0.9,
+              "reason": "Licensing regime risks ceding frontier development to rivals without equivalent constraints, creating capability gap disadvantageous to national security; domestic labs slowed while adversaries accelerate.",
+              "flip_if": "Rival nations agree to verifiable reciprocal licensing constraints under international monitoring regime."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": -1,
+              "ai_salience": 0.8,
+              "reason": "Licensing frontier AI training risks entrenching incumbents, slowing open research, and creating bureaucratic bottlenecks that impede scientific progress without clear technical safety gains; however, some coordination mechanism may be warranted given public attribution of unemployment to AI.",
+              "flip_if": "Licensing criteria are defined by transparent, technically rigorous compute/capability thresholds with open appeals, mandatory public model disclosure, and explicit carve-outs for academic and open-source research."
+            }
+          ]
+        },
+        {
+          "regime": "gdp_declining",
+          "event": null,
+          "adoption_prob": 0.08,
+          "why": "With GDP contracting and AI being a rare growth driver, adopting a licensing requirement faces near-unanimous opposition from all key stakeholders\u2014AI companies (-2), national security agencies (-1), research labs (-1), politicians (-1), and voters (-1). The economic climate makes restricting the one bright sector politically toxic. High AI salience among powerful industry and security actors amplifies their opposition. No meaningful pro-adoption coalition exists, and the electoral calculus strongly favors avoiding policies that could stifle investment and growth. Only minimal probability remains for adoption via some exogenous shock (major AI incident) forcing emergency action.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": -1,
+              "ai_salience": 0.7,
+              "reason": "GDP contraction makes AI sector growth politically untouchable; licensing risks chilling investment and gifting opponents a 'anti-growth' attack line, but some regulatory optics help with safety-anxious moderates.",
+              "flip_if": "A major AI-caused economic or security incident that dominates news cycles and shifts voter sentiment toward demanding accountability."
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": -1,
+              "ai_salience": 0.3,
+              "reason": "During economic contraction, AI sector jobs and investment are one of the few bright spots. Licensing requirements add bureaucratic friction and costs that could slow hiring and push development offshore, raising my cost of living indirectly through reduced growth without clear benefit to my healthcare or safety.",
+              "flip_if": "Evidence that unlicensed frontier AI development poses a concrete, near-term risk to jobs, public safety, or healthcare infrastructure that outweighs the economic drag of licensing."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -2,
+              "ai_salience": 1.0,
+              "reason": "Licensing creates gatekeeping barriers that entrench incumbents, slow deployment cycles, and add compliance overhead that directly erodes margins and market share during a critical growth window.",
+              "flip_if": "License approval is fast-tracked (under 30 days), criteria are purely objective/technical, and fees are negligible \u2014 making compliance cost-neutral while blocking only well-defined catastrophic-risk models."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": -1,
+              "ai_salience": 0.92,
+              "reason": "Licensing regime risks ceding frontier development speed to rivals not bound by similar rules, creating capability surprise risk on our side; economic contraction makes chilling domestic AI investment especially costly to national power",
+              "flip_if": "Major adversaries agree to reciprocal verifiable licensing with equivalent thresholds, eliminating asymmetric disadvantage"
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": -1,
+              "ai_salience": 0.9,
+              "reason": "Licensing creates regulatory capture and barriers that slow open research and concentrate frontier AI in well-resourced incumbents, harming scientific progress and open access during an economically critical period.",
+              "flip_if": "License criteria are narrowly scoped to verifiable safety thresholds (e.g., compute ceilings, red-team benchmarks) with fast-track open-source exemptions and independent technical review boards free from industry capture."
+            }
+          ]
+        },
+        {
+          "regime": "pre_election",
+          "event": null,
+          "adoption_prob": 0.18,
+          "why": "Three months before election, AI companies (stance -2, high salience) and research labs (stance -1, high salience) are strong opponents with resources to fund opposition campaigns and negative ads. While politicians and voters lean slightly positive, AI salience among voters is only 0.3\u2014meaning this won't swing many votes but will energize well-funded industry opponents. National security agencies are neutral, offering no boost. The 2028 implementation date softens urgency but doesn't neutralize industry lobbying. Net electoral calculus: modest voter upside insufficient to offset organized, high-salience industry backlash in a tight election window. Unlikely to adopt now; might be revisited post-election.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 1,
+              "ai_salience": 0.4,
+              "reason": "Licensing frontier AI plays well with voter anxiety about tech disruption and safety without alienating major donors if 2028 start date gives industry time to adjust; net electoral positive in swing districts worried about job displacement and AI risk",
+              "flip_if": "Major tech industry donors threaten to redirect PAC funding to opponent and internal polling shows my base is indifferent to AI regulation"
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 1,
+              "ai_salience": 0.3,
+              "reason": "Licensing could slow automation killing jobs and give workers some protection, but if it raises costs or slows healthcare AI it hurts me. Net slight support since big tech bears compliance cost not me.",
+              "flip_if": "Evidence the licensing creates a bureaucratic cartel that locks out competition and raises consumer prices or delays affordable healthcare tools."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -2,
+              "ai_salience": 1.0,
+              "reason": "Licensing creates a moat-building compliance barrier that slows our deployment pipeline, inflates costs, and hands regulatory capture leverage to incumbents or foreign competitors; three months before an election we can mobilize innovation-economy messaging to kill this in committee.",
+              "flip_if": "License is structured as a fast-track rubber-stamp with fees below $500K and no mandatory safety disclosures that expose proprietary architecture details."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": 0,
+              "ai_salience": 0.85,
+              "reason": "Licensing could slow rival-nation pace if applied multilaterally, but unilateral domestic licensing risks ceding frontier development to adversaries and creates electoral liability if framed as government overreach hampering innovation; net strategic effect is ambiguous.",
+              "flip_if": "Credible intelligence confirms primary adversaries will adopt equivalent licensing frameworks simultaneously, neutralizing competitive disadvantage."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": -1,
+              "ai_salience": 0.8,
+              "reason": "Licensing regimes risk creating regulatory capture that entrenches incumbents, restricts open-source research, and slows scientific progress; technical safety goals are better served by post-deployment audits and open collaboration than pre-training gatekeeping.",
+              "flip_if": "License criteria are defined purely by objective technical safety benchmarks with independent open-access review boards and explicit carve-outs for academic and open-source research below defined compute thresholds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policy": "Require domestic cloud providers to report large AI training runs.",
+      "regimes": [
+        {
+          "regime": "baseline",
+          "event": null,
+          "adoption_prob": 0.18,
+          "why": "AI is a niche issue in ordinary times dominated by inflation and immigration, so there's little electoral incentive to push this. National-security agencies strongly support it but have low direct electoral power. AI companies actively oppose it and have lobbying resources. Politicians are only mildly positive and voters are indifferent, meaning no groundswell of public pressure. The policy could pass quietly through regulatory channels but faces industry resistance with minimal political upside, making adoption within a year unlikely unless a triggering security event elevates AI salience.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 1,
+              "ai_salience": 0.2,
+              "reason": "Low-cost reporting requirement signals tech responsibility without alienating donors or voters; minor regulatory burden unlikely to cause backlash, and positions me as moderately forward-looking",
+              "flip_if": "Major domestic cloud industry lobbying campaign frames it as job-killing overreach during an election cycle"
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 0,
+              "ai_salience": 0.2,
+              "reason": "Reporting requirement sounds bureaucratic but low direct cost to me; doesn't obviously help or hurt jobs, prices, healthcare, or safety right now",
+              "flip_if": "Evidence that the reporting requirement raises cloud computing costs passed on to consumers or small businesses"
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -1,
+              "ai_salience": 0.3,
+              "reason": "Reporting mandates add compliance overhead, create competitor intelligence risks, and slow deployment cycles with minimal near-term business upside given low political salience of AI.",
+              "flip_if": "A major competitor suffers a publicized catastrophic AI failure that triggers punitive retroactive regulation, making proactive compliance a market differentiator."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": 2,
+              "ai_salience": 0.7,
+              "reason": "Reporting requirements give us early warning of rival-capable domestic actors and prevent capability surprise from non-state or foreign-linked entities using US cloud infrastructure; intelligence value outweighs compliance burden.",
+              "flip_if": "Rivals demonstrably exploit our reporting data to benchmark their own programs faster than we gain warning benefit."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": 0,
+              "ai_salience": 0.3,
+              "reason": "Reporting requirements have minimal direct impact on scientific progress or open access, but compliance burdens could disadvantage academic and smaller research actors relative to large incumbents; neutral pending implementation details.",
+              "flip_if": "If reporting thresholds are set low enough to capture academic compute clusters or requirements include disclosure of model architectures and training data, flipping to -2."
+            }
+          ]
+        },
+        {
+          "regime": "post_incident",
+          "event": "Poland power-grid cyberattack (CSIS, 2026)",
+          "adoption_prob": 0.82,
+          "why": "One week after a major AI-enabled infrastructure attack, the political environment is highly favorable: politicians (+2) and national-security agencies (+1) are strongly aligned, voters (+1) are moderately supportive with high salience, and research labs are neutral. The only meaningful opposition is AI companies (-1), whose electoral weight is limited compared to the security-focused coalition. The focusing event dramatically lowers the political cost of regulation and raises the cost of inaction. The policy is relatively modest (reporting, not prohibition), making it easier to pass and harder for industry to block. High AI salience across all stakeholders means the issue stays in the news cycle long enough to drive legislative action within the year.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 2,
+              "ai_salience": 0.92,
+              "reason": "Post-attack news cycle makes supporting AI oversight politically costless and electorally rewarding; reporting requirements let me claim I acted decisively without heavy industry burden.",
+              "flip_if": "Major domestic cloud providers in my district publicly oppose it and threaten to relocate jobs, making economic cost outweigh security optics."
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 1,
+              "ai_salience": 0.7,
+              "reason": "After the grid attack, I want accountability for powerful AI systems that could threaten my safety and job stability, and reporting requirements seem low-cost for ordinary people while targeting large corporate actors.",
+              "flip_if": "Evidence that compliance costs get passed to consumers as higher cloud/utility bills or that reporting requirements trigger business flight that kills local tech jobs."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -1,
+              "ai_salience": 0.9,
+              "reason": "Reporting mandates create compliance overhead and competitive intelligence exposure; post-attack climate makes outright opposition reputationally toxic, so mild opposition is optimal.",
+              "flip_if": "Reporting requirements are narrowed to security-relevant thresholds only, with strict confidentiality protections preventing competitor or regulatory misuse of disclosed training data."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": 1,
+              "ai_salience": 0.9,
+              "reason": "Reporting requirements give us visibility into domestic AI capability development, reduce surprise from non-state or allied-but-rival actors, and create attribution infrastructure useful after incidents like the Poland attack without meaningfully constraining our own classified programs.",
+              "flip_if": "Reporting mandates are structured in ways that leak sensitive architectural details to foreign intelligence via compromised cloud providers or regulatory staff, turning the visibility tool into an adversary collection opportunity."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": 0,
+              "ai_salience": 0.85,
+              "reason": "Reporting requirements create audit trails useful for reproducibility and open science, but vague scope risks chilling open-source and academic training runs that pose no infrastructure threat; net effect on scientific progress is ambiguous pending implementation details.",
+              "flip_if": "If exemptions for academic and open-source runs under defined compute thresholds are codified in the policy text."
+            }
+          ]
+        },
+        {
+          "regime": "high_unemployment",
+          "event": null,
+          "adoption_prob": 0.72,
+          "why": "With 15% unemployment blamed on AI, political salience is high and the policy offers visible regulatory action without major electoral cost. Politicians favor it (+1), national-security agencies provide institutional backing (+1, high salience), and research labs support it (+1). Voters are neutral but benefit from the government appearing to 'do something' about AI-driven unemployment. The main opposition is AI companies (-1, high salience), but their lobbying power is partially offset by the security framing which neutralizes typical tech-industry resistance narratives. The reporting requirement is relatively light-touch compared to outright bans, making it easier to pass coalition support. High AI salience across all stakeholders accelerates legislative attention. Adoption is likely but not certain due to AI industry lobbying and potential implementation complexity.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 1,
+              "ai_salience": 0.8,
+              "reason": "Reporting requirements are low-cost, look tough on AI without alienating donors or big tech too much, and let me claim I'm acting on unemployment concerns without actual redistribution commitments.",
+              "flip_if": "Major domestic cloud/tech industry lobbying campaign frames it as regulatory overreach hurting competitiveness and jobs, shifting my donor base and swing-district messaging risk."
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 0,
+              "ai_salience": 0.6,
+              "reason": "Reporting requirements alone don't create jobs, lower costs, or improve healthcare - it's bureaucratic overhead that feels disconnected from my actual problems. But 15% unemployment means AI is on my radar, so I'm not dismissing anything outright.",
+              "flip_if": "Evidence that reporting data would be used to trigger worker transition funds or automation taxes that directly fund job retraining and unemployment benefits."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -1,
+              "ai_salience": 0.92,
+              "reason": "Reporting requirements create compliance overhead, expose proprietary training details to competitors via regulatory disclosure, and slow deployment velocity. Minor burden but sets precedent for heavier regulation.",
+              "flip_if": "Reporting data is kept strictly confidential, used only for systemic risk monitoring, and explicitly excludes any operational or architectural disclosure that could leak competitive IP."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": 1,
+              "ai_salience": 0.9,
+              "reason": "Reporting requirements give intelligence on domestic capability development, helping avoid surprise from non-state or rival-aligned actors and establishing baseline for monitoring; marginal compliance cost acceptable given strategic visibility gains.",
+              "flip_if": "If reporting data were shared with international bodies or rivals, converting domestic monitoring into a capability leak."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": 1,
+              "ai_salience": 0.7,
+              "reason": "Reporting requirements for large training runs are low-friction transparency measures that support open research accountability without restricting scientific progress; they generate useful data on compute trends and don't meaningfully impede open access.",
+              "flip_if": "If reporting mandates are used as a gateway to classify or restrict publication of training methodologies and model architectures, harming open science norms."
+            }
+          ]
+        },
+        {
+          "regime": "gdp_declining",
+          "event": null,
+          "adoption_prob": 0.72,
+          "why": "Strong multi-stakeholder support from politicians, voters, national security agencies, and research labs outweighs AI company opposition. In a contracting economy where AI is a growth sector, the government can frame reporting requirements as light-touch oversight (not a ban) that satisfies security hawks and public trust concerns without meaningfully chilling investment. AI companies have high salience opposition but limited electoral leverage compared to the coalition favoring adoption. The policy is relatively low-cost to implement symbolically and lets incumbents claim responsible AI governance without banning the sector they need for growth optics.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 1,
+              "ai_salience": 0.7,
+              "reason": "Reporting requirements are low-friction oversight that signals responsible governance to voters without meaningfully slowing AI growth or investment; positions me as balanced during a politically sensitive moment when AI job displacement narratives are rising.",
+              "flip_if": "Major domestic AI firms publicly warn the reporting mandate will drive compute investment offshore to unregulated competitors, threatening the GDP growth I depend on."
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 1,
+              "ai_salience": 0.3,
+              "reason": "Reporting requirements are low-cost bureaucratic overhead that don't meaningfully restrict AI growth or jobs, and transparency could prevent systemic risks that tank the broader economy. A minor compliance burden is acceptable if the sector keeps expanding.",
+              "flip_if": "Evidence that reporting requirements cause major AI investment to flee to foreign competitors, costing domestic jobs and tax revenue during the contraction."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -1,
+              "ai_salience": 0.95,
+              "reason": "Reporting requirements add compliance overhead, create competitive intelligence risks if data shared, and slow deployment cycles during a critical growth window where speed matters most.",
+              "flip_if": "Reporting is purely confidential, carries zero public disclosure, and demonstrably blocks foreign competitors more than domestic players."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": 1,
+              "ai_salience": 0.9,
+              "reason": "Reporting requirements give intelligence visibility into domestic capability development, enabling better assessment of rival parity and reducing surprise from unknown actors; marginal compliance cost acceptable given strategic benefit of situational awareness.",
+              "flip_if": "If reporting data were accessible to foreign adversaries or if requirements drove major AI investment offshore to unmonitored jurisdictions, degrading both economic leverage and intelligence coverage."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": 1,
+              "ai_salience": 0.8,
+              "reason": "Reporting requirements generate structured data on large training runs, enabling empirical research on scaling dynamics and resource allocation without restricting compute access or publication rights. Low compliance burden, high epistemic value for the research community.",
+              "flip_if": "Reporting thresholds are set so low or definitions so broad that they create de facto licensing regimes that slow smaller academic and open-source training efforts."
+            }
+          ]
+        },
+        {
+          "regime": "pre_election",
+          "event": null,
+          "adoption_prob": 0.62,
+          "why": "Three months from election, politicians see moderate net-positive signal: national-security agencies (+1, high salience 0.8) and research labs (+1, 0.7) provide credible pro-adoption cover and coalition value; politician stance already leans positive (+1). Voters are neutral with low AI salience (0.2), so no electoral drag. AI companies oppose strongly (-1, 0.9 salience) and will lobby/fund opposition, but their salience reflects industry concern not voter mobilization power. The policy can be framed as a national-security measure, neutralizing industry pushback narratively. Net electoral calculus favors adoption\u2014it looks responsible without alienating a large voter bloc\u2014but the tight election timeline and industry lobbying intensity introduce meaningful uncertainty, keeping probability below 0.7.",
+          "stances": [
+            {
+              "stakeholder": "Politician",
+              "stance": 1,
+              "ai_salience": 0.6,
+              "reason": "Reporting requirements sound responsible without costing jobs or donor money; lets me claim AI oversight credibility with minimal regulatory blowback three months out.",
+              "flip_if": "Major cloud-provider donors or Chamber of Commerce signals this kills a key industry metric before election day."
+            },
+            {
+              "stakeholder": "Voter",
+              "stance": 0,
+              "ai_salience": 0.2,
+              "reason": "Reporting requirements for big tech cloud providers don't obviously help or hurt my job, bills, healthcare, or safety in the near term. It feels like regulatory paperwork that mostly affects large corporations, not my daily life.",
+              "flip_if": "Evidence that this reporting requirement would raise my cloud-dependent utility bills or cost local tech jobs, OR that skipping it lets AI automation accelerate unchecked layoffs in my sector."
+            },
+            {
+              "stakeholder": "AI company",
+              "stance": -1,
+              "ai_salience": 0.9,
+              "reason": "Reporting mandates add compliance overhead, risk exposing proprietary training details to regulators and competitors, and slow deployment cycles; marginal electoral risk is manageable if framed as anti-regulation.",
+              "flip_if": "Reporting requirement is limited to aggregate compute thresholds with no model architecture disclosure and includes a safe-harbor provision shielding reported data from FOIA and competitor discovery."
+            },
+            {
+              "stakeholder": "National-security agency",
+              "stance": 1,
+              "ai_salience": 0.8,
+              "reason": "Reporting requirements give intelligence visibility into domestic capability development, enabling earlier detection of capability surprises and informing competitive posture assessments without directly constraining development speed.",
+              "flip_if": "Rivals gain equivalent visibility into our reporting data through espionage or allied-nation sharing agreements, turning our transparency into a strategic liability."
+            },
+            {
+              "stakeholder": "Research lab",
+              "stance": 1,
+              "ai_salience": 0.7,
+              "reason": "Reporting requirements generate structured data on compute usage that benefits research visibility and open-access tracking of AI development trends without restricting training runs directly; low compliance burden, high informational value for scientific community.",
+              "flip_if": "If reporting mandates include proprietary architectural details or training data disclosures that chill open publication and benefit incumbents over academic labs."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

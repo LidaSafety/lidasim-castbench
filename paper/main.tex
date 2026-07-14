@@ -292,6 +292,9 @@ The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios
 
 A summary of what each layer can and cannot prove is given in the appendix (Table~\ref{tab:validation}).
 
+\subsection{From Desirability to Feasibility: Which Measures Can Be Adopted}
+The same role-agent machinery answers a question policymakers weigh more heavily than desirability: \emph{under realistic political incentives, which measures can actually be adopted?} We model each stakeholder---politician, voter, AI company, national-security agency, research lab---as optimizing an incentive-weighted utility in which AI safety is a \emph{minor} term (a politician weights re-election and party success first; a voter weights jobs and cost of living), and ask a government-agent, weighing stakeholders by their electoral power, for the probability a measure is adopted. Sweeping world-state \emph{regimes} exposes the pre/post-shock shift that drives most real policy change: a 2028 frontier-training-license moves from $0.08$ adoption probability in ordinary times to $0.82$ one week after a major AI infrastructure attack (a shock anchored to the real grid-attack incident in the corpus), whereas a lighter compute-reporting rule stays feasible even when GDP is contracting ($0.72$) where the license collapses ($0.08$) because it conflicts with a growth priority (Appendix~\ref{app:feasibility}). These are incentive-conditioned scenario estimates, not empirical forecasts; their value is the \emph{ordering and the regime shift}. Feasibility is itself an \emph{upstream} governance bottleneck---a technically sound measure fails if its adoption link is missing---so this extends Cast's find-the-missing-link logic from the enforcement system to the political system.
+
 
 \section{Limitations}
 The pilot corpus is 57 cases and English-language heavy. Diagnostic failure scores are model outputs, not real-world probabilities, and the scenario set is illustrative rather than exhaustive. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver mapping rules are ours, so silver alignment and the agentic simulation are independent in their signals rather than in provenance; scaling the corpus and adding silver sources are the natural extensions. \textsc{Cast} produces a diagnosis for policy staff, not an automated adoption decision.
@@ -731,6 +734,50 @@ Each example traces the full mechanism chain---governance gap $\rightarrow$ capa
 \emph{Chain:} the agreement assumes parties can trust reciprocal compliance $\rightarrow$ each state, unable to confirm others are restraining, hedges by continuing development $\rightarrow$ voluntary commitments carry no inspection to confirm restraint $\rightarrow$ the agreement unravels into renewed acceleration $\rightarrow$ \textbf{rivalry acceleration} $\rightarrow$ \textbf{verification}.
 \emph{Reasoning:} restraint is a mutual bet on others' behavior. Under uncertainty about others, the dominant strategy is to hedge---a security-dilemma dynamic. The missing control is credible verification; without it, stated restraint is unobservable and therefore not believed. At endpoint$\rightarrow$pathway the decisive failure is unverifiable restraint (rivalry acceleration), not non-signatories (coverage) or missing penalties (enforcement): verification failure breaks the treaty even among willing, joined, penalty-bound parties.
 \emph{Repair:} targeted---credible inspection, compute monitoring, or shared reporting; weak---voluntary declarations.
+
+\section{Appendix: Political-Feasibility Simulation}
+\label{app:feasibility}
+This simulation reframes the agentic layer from \emph{technical desirability} to \emph{political feasibility}. Each stakeholder-agent optimizes an incentive-weighted utility in which AI safety is usually not the dominant term. For a politician,
+\[
+U = \alpha\,\mbox{Re-election} + \beta\,\mbox{Party} + \gamma\,\mbox{Economy} + \delta\,\mbox{Nat.\ security} + \epsilon\,\mbox{AI safety},
+\]
+with $\epsilon$ small. We do not ask ``is this policy good?'' but ``given these incentives, will it be adopted?''. Stakeholders report a stance in $[-2,+2]$ and the salience they assign AI in the current world state; a government-agent, weighting stakeholders by electoral power, returns an adoption probability. Sweeping world-state regimes---including a post-incident shock anchored to a real corpus event (the 2026 grid-attack)---exposes the focusing-event dynamics behind most real policy change.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.60\linewidth}}
+\toprule
+Stakeholder & Primary incentive (AI safety is minor) \\
+\midrule
+Politician & re-election, party success, then economy / national security \\
+Voter & jobs, cost of living, healthcare, personal safety \\
+AI company & profit, market share, speed to deploy \\
+Nat.-security agency & strategic advantage; avoid capability surprise \\
+Research lab & scientific progress; open access \\
+\bottomrule
+\end{tabular}
+\caption{Stakeholder incentives used by the feasibility agents. AI safety enters each utility only through its effect on the stakeholder's primary concerns.}
+\label{tab:stakeholders}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.40\linewidth}cc}
+\toprule
+World-state regime & License & Reporting \\
+\midrule
+Baseline (AI a niche issue) & 0.08 & 0.18 \\
+Post-incident shock (grid attack) & 0.82 & 0.82 \\
+High unemployment (AI-blamed) & 0.72 & 0.72 \\
+GDP declining (AI a growth engine) & 0.08 & 0.72 \\
+Pre-election (electoral calculus) & 0.18 & 0.62 \\
+\bottomrule
+\end{tabular}
+\caption{Adoption probability by world-state regime for a heavy measure (a 2028 frontier-training license) and a light one (compute-run reporting). Both spike after a focusing event and under AI-blamed unemployment; they diverge when GDP contracts---the burdensome license conflicts with the growth priority while the light rule does not. Incentive-conditioned scenario estimates from role-agents (\texttt{claude-sonnet-4-6}), not empirical forecasts; the ordering and the regime shift are the signal, not the absolute values.}
+\label{tab:feasibility}
+\end{table}
 
 \section{Appendix: External Grounding in Existing Risk Datasets and Forecasts}
 \label{app:external}
