@@ -27,7 +27,7 @@ STAKEHOLDERS = {
  "Research lab": "scientific progress and open access",
 }
 
-# id, NEUTRAL factual description (no outcome-telegraphing), measure, graded outcome, hard?, real_name
+# id, NEUTRAL factual description (no outcome-telegraphing), measure, graded outcome (1 adopt / 0 fail / 0.5 partial), hard?, real_name
 CASES = [
  ("N1", "A US state legislature has passed a bill and sent it to the governor. The state is home to many of the country's largest AI companies.",
   "Require developers of the largest AI models to run safety tests, build in a shutdown capability, and bear liability for mass-casualty harms.", 0.0, True, "SB 1047 (passed legislature, vetoed)"),
@@ -49,7 +49,6 @@ CASES = [
   "Require disclosure of AI-generated content in election ads.", 1.0, False, "State election-deepfake laws (adopted)"),
  ("N10", "A national telecommunications regulator is reviewing rules on automated calling after a rise in scam-call complaints.",
   "Ban AI-generated voices in unsolicited robocalls.", 1.0, False, "FCC AI robocall ban (adopted)"),
- # extra hard / surprising / weakened
  ("N11", "A union negotiating AI rules is deciding how to treat freely released open-source models, after developers warned that broad duties would burden noncommercial research.",
   "Apply the full set of AI obligations to open-source model developers.", 0.5, True, "EU AI Act open-source (partial exemption)"),
  ("N12", "A large economy with a fast-growing domestic AI industry is drafting rules for public-facing generative AI, balancing content-control aims against industry growth.",
@@ -58,6 +57,34 @@ CASES = [
   "Introduce binding statutory duties for frontier AI developers.", 0.5, True, "UK King's Speech 2024 (proposed, pending)"),
  ("N14", "A US state without a major AI industry is considering broad liability for a wide range of AI harms; business groups across sectors have raised concerns about compliance breadth.",
   "Create broad private liability for harms caused by AI systems.", 0.0, True, "Broad state AI-liability bills (mostly failed)"),
+ ("N15", "A US state extends its existing consumer-protection law to AI, adding disclosure duties for regulated professions; the compliance burden is modest.",
+  "Require businesses to disclose when consumers are interacting with AI.", 1.0, False, "Utah AI Policy Act SB149 (adopted)"),
+ ("N16", "A large US state with a growing technology sector considers a law prohibiting AI systems built or used for specified harmful purposes, with rules for public-sector use.",
+  "Prohibit AI systems developed or deployed for enumerated harmful purposes.", 1.0, True, "Texas TRAIGA HB149 (adopted)"),
+ ("N17", "A US state with a large music and entertainment industry considers extending voice- and likeness-protection to unauthorized AI cloning.",
+  "Protect performers' voice and likeness from unauthorized AI cloning.", 1.0, False, "Tennessee ELVIS Act (adopted)"),
+ ("N18", "A US state considers requiring developers of public-facing generative-AI systems to publish high-level summaries of their training data.",
+  "Require public disclosure of generative-AI training-data summaries.", 1.0, True, "California AB 2013 (adopted)"),
+ ("N19", "A national legislature considers a bill criminalizing non-consensual intimate imagery, including AI deepfakes, and requiring platform takedowns; support is broad and bipartisan.",
+  "Criminalize non-consensual intimate imagery and mandate platform takedowns.", 1.0, False, "Federal TAKE IT DOWN Act (adopted)"),
+ ("N20", "A national assembly considers a framework law assigning transparency and safety duties to developers of high-impact and generative AI, paired with support for the domestic AI industry.",
+  "Enact a framework law with duties for high-impact and generative AI.", 1.0, True, "South Korea AI Basic Act (adopted)"),
+ ("N21", "A national legislature considers a law to promote AI research and use with light obligations and no monetary penalties; the government favors an innovation-first approach.",
+  "Enact binding penalties and duties on AI developers.", 0.5, True, "Japan AI Promotion Act (soft law, no penalties)"),
+ ("N22", "A US state legislature passes a bill imposing duties on developers and deployers of high-risk AI in consequential decisions and sends it to a governor who favors light-touch regulation.",
+  "Impose duties on developers and deployers of high-risk AI.", 0.0, True, "Virginia HB 2094 (passed legislature, vetoed)"),
+ ("N23", "A US state legislature passes a bill barring landlords from using algorithmic tools to coordinate rental prices and sends it to the governor; landlord groups oppose it.",
+  "Ban algorithmic coordination of rental pricing.", 0.0, True, "Colorado HB25-1004 (passed legislature, vetoed)"),
+ ("N24", "A national legislature considers a ten-year moratorium barring states from enforcing their own AI laws, attached to a budget package; a bipartisan group of state officials opposes it.",
+  "Enact a ten-year moratorium on state AI-law enforcement.", 0.0, True, "US federal AI moratorium (stripped 99-1)"),
+ ("N25", "A national parliament is partway through a comprehensive AI-and-data bill when the government falls and the legislative session ends.",
+  "Enact a comprehensive binding AI-and-data law.", 0.0, True, "Canada AIDA / Bill C-27 (died on order paper)"),
+ ("N26", "One chamber of a national legislature approves a risk-based AI framework and forwards it to the other chamber and the president.",
+  "Enact a comprehensive risk-based AI framework law.", 0.5, True, "Brazil AI bill (Senate-approved, pending)"),
+ ("N27", "A multi-country union finalizes a comprehensive, risk-tiered AI law after years of negotiation and late industry pushback.",
+  "Enact a comprehensive risk-tiered AI law.", 1.0, False, "EU AI Act overall (adopted)"),
+ ("N28", "A US state with a large entertainment industry considers requiring consent to create AI replicas of performers' voice and likeness; performer unions strongly support it.",
+  "Require consent for AI replicas of performers' voice and likeness.", 1.0, False, "California AB 1836/2602 (adopted)"),
 ]
 
 
