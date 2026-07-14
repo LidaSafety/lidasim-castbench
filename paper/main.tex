@@ -282,6 +282,8 @@ Because no dataset gives gold governance-pathway labels, we build a silver bench
 
 Under these pre-specified mapping rules the pathway label receives silver support: \textsc{Cast} matches the rule-derived silver pathway on 20/26 incidents (top-2 $0.77$, 95\% Wilson CI $[0.58,0.89]$) and 12/26 (top-1 $0.46$, $[0.29,0.65]$). The fine-grained bottleneck label does not, but the $\approx0.19$ figure conflates \emph{two different tasks} rather than marking a single failure. The preventive-bottleneck task (which upstream control would have stopped the incident) is what \textsc{Cast} diagnoses, checked against the cause-implied silver bottleneck ($0.19$, $[0.09,0.38]$). The response-bottleneck task (which link the observed mitigation actually strengthened) is checked against the mitigation-implied silver bottleneck ($0.19$, $[0.08,0.40]$, $n{=}21$ mitigated). The two disagree by construction: observed responses are reactive legal or enforcement actions after harm, whereas \textsc{Cast} asks which upstream link would have closed the pathway before harm. At \emph{matched} top-1 the pathway ($0.46\,[0.29,0.65]$) and preventive-bottleneck ($0.19\,[0.09,0.38]$) Wilson intervals overlap, so we do not rest the gap on interval separation. A \emph{paired} test on the same 26 incidents is what settles it: on 7 incidents \textsc{Cast} gets the pathway right while missing the bottleneck, and on none the reverse (McNemar exact $p=0.016$). Against the identical majority-class baseline ($0.385$ for both labels), pathway attribution reaches baseline while bottleneck diagnosis falls well below it. The gap between a reproducible pathway label and a harder-to-reproduce bottleneck label is therefore a real, paired effect, not an artifact of comparing different top-$k$. The consistent $\approx0.19$ across both tasks makes the bottleneck the target of the agentic-simulation check below.
 
+\textbf{External grounding and scope.} The seven pathways are a \emph{governance-mechanism} taxonomy---which closure link fails---orthogonal to harm-type catalogs such as the AI Incident Database and the MIT AI Risk Repository \citep{mcgregor2021aiid,slattery2024riskrepo}. Re-running the codebook over the 26 external incidents with an explicit ``other'' option maps only 7/26 to a pathway and rejects 19/26 as product harms with no failed governance closure link---evidence the taxonomy does not force-fit, and confirmation that the silver figures condition on the governance-relevant subset. The catastrophic endpoints are in turn calibrated against expert elicitation (a median 5\% on extremely bad outcomes; \citealt{grace2024thousands}), not asserted. Appendix~\ref{app:external} gives the cross-walk, coverage, and forecast detail.
+
 \subsection{Agentic-Simulation Validation}
 The silver and panel layers check the bottleneck label against \emph{static} attributes and \emph{re-coders}. The strongest independent test asks a different question: when the actors actually \emph{play out} the scenario, does the same failure link emerge on its own? We run a short LLM multi-agent simulation for each of seven governance scenarios. Role-agents---a frontier developer (deploy fast while appearing compliant), a regulator (prevent harm using only the powers the measure actually grants), and a scenario-specific third actor (a foreign compute provider, a subcontractor, a rival state, $\ldots$)---each take a concrete action over two rounds, given \emph{only} the situation and their incentive, never the coded bottleneck. A separate extractor then reads the transcript and names the single closure link whose failure drove the bad outcome. Agreement with the independently coded bottleneck is a behavioral, label-free check that the diagnosed link is what the incentives actually produce, not merely our annotation.
 
@@ -368,6 +370,21 @@ McGregor, S. 2021.
 Slattery, P.; and others. 2024.
 \newblock The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence.
 \newblock \emph{arXiv preprint arXiv:2408.12622}.
+
+\bibitem[Grace et~al.(2024)]{grace2024thousands}
+Grace, K.; Stewart, H.; Sandkühler, J.~F.; Thomas, S.; Weinstein-Raun, B.; and Brauner, J. 2024.
+\newblock Thousands of AI Authors on the Future of AI.
+\newblock \emph{arXiv preprint arXiv:2401.02843}.
+
+\bibitem[AIAAIC(2024)]{aiaaic}
+AIAAIC. 2024.
+\newblock The AIAAIC Repository of AI, Algorithmic, and Automation Incidents and Controversies.
+\newblock \url{https://www.aiaaic.org/aiaaic-repository}.
+
+\bibitem[OECD(2023)]{oecdaim}
+OECD. 2023.
+\newblock OECD AI Incidents Monitor (AIM).
+\newblock \url{https://oecd.ai/en/incidents}.
 
 \bibitem[Pittaras and McGregor(2022)]{pittaras2022failure}
 Pittaras, N.; and McGregor, S. 2022.
@@ -713,6 +730,36 @@ Each example traces the full mechanism chain---governance gap $\rightarrow$ capa
 \emph{Chain:} the agreement assumes parties can trust reciprocal compliance $\rightarrow$ each state, unable to confirm others are restraining, hedges by continuing development $\rightarrow$ voluntary commitments carry no inspection to confirm restraint $\rightarrow$ the agreement unravels into renewed acceleration $\rightarrow$ \textbf{rivalry acceleration} $\rightarrow$ \textbf{verification}.
 \emph{Reasoning:} restraint is a mutual bet on others' behavior. Under uncertainty about others, the dominant strategy is to hedge---a security-dilemma dynamic. The missing control is credible verification; without it, stated restraint is unobservable and therefore not believed. At endpoint$\rightarrow$pathway the decisive failure is unverifiable restraint (rivalry acceleration), not non-signatories (coverage) or missing penalties (enforcement): verification failure breaks the treaty even among willing, joined, penalty-bound parties.
 \emph{Repair:} targeted---credible inspection, compute monitoring, or shared reporting; weak---voluntary declarations.
+
+\section{Appendix: External Grounding in Existing Risk Datasets and Forecasts}
+\label{app:external}
+The pathways are not asserted in isolation; we position and test them against existing risk taxonomies, an external incident corpus, and expert forecasts.
+
+\textbf{Cross-walk to a published risk taxonomy.} The MIT AI Risk Repository \citep{slattery2024riskrepo} classifies AI risks by \emph{type of harm} into seven domains. Cast classifies by \emph{which governance closure link fails}. The axes are orthogonal (Table~\ref{tab:crosswalk}): one harm domain (e.g.\ \emph{malicious actors \& misuse}) spreads across several Cast pathways, and one Cast pathway spreads across several harm domains. Cast therefore adds a governance-mechanism layer that harm-type catalogs---and even the repository's causal taxonomy (entity/intent/timing), which still names a risk's cause rather than the link whose closure would break the chain---do not provide.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.32\linewidth}p{0.56\linewidth}}
+\toprule
+Cast pathway (failed governance link) & MIT harm domain(s) the resulting harm lands in \\
+\midrule
+foreign free-riding & malicious actors \& misuse; socioeconomic \\
+enforcement gap & malicious actors \& misuse; AI system safety \\
+capability leakage & privacy \& security; malicious actors \& misuse \\
+open proliferation & malicious actors \& misuse; misinformation \\
+governance lag & AI system safety, failures \& limitations \\
+rivalry acceleration & AI system safety; socioeconomic \\
+systemic dependency & AI system safety; socioeconomic \\
+\bottomrule
+\end{tabular}
+\caption{Cross-walk of the seven governance-mechanism pathways onto the harm-type domains of the MIT AI Risk Repository \citep{slattery2024riskrepo}. The many-to-many mapping shows the two taxonomies are orthogonal: Cast is a governance-mechanism cut across a recognized harm space, not a subset of it.}
+\label{tab:crosswalk}
+\end{table}
+
+\textbf{Coverage against an external incident corpus.} We re-run the codebook over 26 AI Incident Database reports \citep{mcgregor2021aiid} with an explicit ``other'' option, so the classifier may decline to assign a pathway. Only 7/26 (0.27) map to one of the seven; 19/26 are rejected as product harms (bias, an autonomous-vehicle crash, a wrongful arrest, a welfare-algorithm error) with no failed governance closure link. This is the intended behavior: the taxonomy does \emph{not} force-fit, and it confirms Cast is scoped to \emph{governance-measure} failures, not all AI harms---so the silver figures in the main text condition on this governance-relevant subset. Only the three deployment-era pathways (foreign free-riding, enforcement gap, open proliferation) surface in an incident database; the four frontier/state-level pathways (capability leakage, governance lag, rivalry acceleration, systemic dependency) are under-sampled by a deployment-incident corpus and instead populate Cast's governance-measure and historical-analogue cases---all seven appear across the temporal splits (Table~\ref{tab:balance}). The AIAAIC repository \citep{aiaaic} ($\approx$1009 incidents) and the OECD AI Incidents Monitor \citep{oecdaim} are the stated scale-up corpora; we report the 26-incident sample as a bound, not a silent cap.
+
+\textbf{Forecast calibration of the endpoints.} The claim that an unclosed pathway \emph{escalates toward a catastrophic endpoint} is calibrated against expert elicitation rather than asserted. The survey of 2{,}778 published AI authors by \citet{grace2024thousands} places a median 5\% (mean 16\%) probability on extremely bad outcomes such as human extinction, and a median 10\% on outcomes stemming from human inability to control advanced AI, with 38--51\% of respondents assigning at least a 10\% chance. These are field-level, not pathway-specific, figures; they establish that the endpoints Cast's chains terminate in are non-negligible in expert judgment, which is the premise for stress-testing a measure \emph{before} harm rather than after.
 
 \section{Appendix: Chain-of-Thought for Pathway Mapping}
 Mapping a real event to a pathway is a reasoned application of the R1--R5 rule, not a nearest-neighbour lookup: the mapper reads the observable chain, names the competing pathways, and eliminates them by their stated discriminators (R2), recording the runner-up as a \emph{secondary} label---which is exactly what the top-2 metric scores. We trace the two most confusable events, then one from a different family. Each step cites the coded chain field it rests on (R3).
