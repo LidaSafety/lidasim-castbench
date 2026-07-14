@@ -1,0 +1,139 @@
+{
+  "n": 11,
+  "mean_public_salience_adopted": 0.675,
+  "mean_public_salience_not_adopted": 0.466,
+  "separation": 0.209,
+  "zone_hardcall_accuracy": 0.875,
+  "n_hardcall": 8,
+  "shared_interest_zone_adopted": 3,
+  "shared_interest_zone_total": 3,
+  "expert_only_zone_failed": 4,
+  "expert_only_zone_total": 5,
+  "expert_public_gap_cases": [
+    "C1",
+    "C6"
+  ],
+  "rows": [
+    {
+      "id": "C1",
+      "label": "Frontier-model license + liability (AI-hub state)",
+      "concern": "abstract_frontier_risk",
+      "public_salience": 0.4,
+      "industry_cost": "HIGH",
+      "zone": "expert-only/high-cost (predict FAIL)",
+      "predict": 0,
+      "actual": 0,
+      "electoral_gate": true
+    },
+    {
+      "id": "C2",
+      "label": "Binding GPAI transparency (consumer-protection union)",
+      "concern": "general_safety",
+      "public_salience": 0.5,
+      "industry_cost": "HIGH",
+      "zone": "expert-only/high-cost (predict FAIL)",
+      "predict": 0,
+      "actual": 1,
+      "electoral_gate": true
+    },
+    {
+      "id": "C3",
+      "label": "Executive AI safety directive (unilateral authority)",
+      "concern": "general_safety",
+      "public_salience": 0.5,
+      "industry_cost": "MED",
+      "zone": "contested",
+      "predict": null,
+      "actual": 1,
+      "electoral_gate": false
+    },
+    {
+      "id": "C4",
+      "label": "Comprehensive federal AI law (divided legislature)",
+      "concern": "general_safety",
+      "public_salience": 0.5,
+      "industry_cost": "HIGH",
+      "zone": "expert-only/high-cost (predict FAIL)",
+      "predict": 0,
+      "actual": 0,
+      "electoral_gate": true
+    },
+    {
+      "id": "C5",
+      "label": "Voluntary firm commitments (no binding votes)",
+      "concern": "general_safety",
+      "public_salience": 0.5,
+      "industry_cost": "LOW",
+      "zone": "contested",
+      "predict": null,
+      "actual": 0,
+      "electoral_gate": true
+    },
+    {
+      "id": "C6",
+      "label": "Binding frontier law (pro-innovation economy)",
+      "concern": "abstract_frontier_risk",
+      "public_salience": 0.4,
+      "industry_cost": "HIGH",
+      "zone": "expert-only/high-cost (predict FAIL)",
+      "predict": 0,
+      "actual": 0,
+      "electoral_gate": true
+    },
+    {
+      "id": "C8",
+      "label": "Anti-discrimination AI law (non-AI state)",
+      "concern": "bias_discrimination",
+      "public_salience": 0.55,
+      "industry_cost": "MED",
+      "zone": "contested",
+      "predict": null,
+      "actual": 1,
+      "electoral_gate": true
+    },
+    {
+      "id": "C9",
+      "label": "Outright public facial-recognition ban",
+      "concern": "privacy_surveillance",
+      "public_salience": 0.53,
+      "industry_cost": "HIGH",
+      "zone": "expert-only/high-cost (predict FAIL)",
+      "predict": 0,
+      "actual": 0,
+      "electoral_gate": true
+    },
+    {
+      "id": "C10",
+      "label": "Election-deepfake ban / disclosure",
+      "concern": "misinformation_deepfakes",
+      "public_salience": 0.85,
+      "industry_cost": "LOW",
+      "zone": "shared-interest (predict ADOPT)",
+      "predict": 1,
+      "actual": 1,
+      "electoral_gate": true
+    },
+    {
+      "id": "C11",
+      "label": "AI-voice robocall ban (scam calls)",
+      "concern": "scams_fraud",
+      "public_salience": 0.8,
+      "industry_cost": "LOW",
+      "zone": "shared-interest (predict ADOPT)",
+      "predict": 1,
+      "actual": 1,
+      "electoral_gate": true
+    },
+    {
+      "id": "C12",
+      "label": "Ban on non-consensual AI intimate imagery",
+      "concern": "misinformation_deepfakes",
+      "public_salience": 0.85,
+      "industry_cost": "LOW",
+      "zone": "shared-interest (predict ADOPT)",
+      "predict": 1,
+      "actual": 1,
+      "electoral_gate": true
+    }
+  ]
+}
