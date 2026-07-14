@@ -116,6 +116,16 @@ class World:
     # sanctions) reaches an uncovered defector with this probability. Used by
     # robustness.py to test whether stringency can substitute for coverage.
     extraterritorial: float = 0.0
+    # NEW-PATHWAY probe (neutral=0 reproduces the base sweep EXACTLY). An additive,
+    # defection-independent per-turn hazard floor representing a mechanism the existing
+    # closure levers do NOT act on -- e.g. harm from autonomous inter-agent coordination
+    # that arises even among covered, compliant, detected, non-leaking deployers. Because
+    # it does not flow through defection/coverage/detection/penalty/leakage, none of the
+    # existing single-link repairs (or even the global-binding boundary) can reduce it;
+    # only a NEW lever (coordination_oversight) can. Used by pathway_extension.py to test
+    # when a new pathway/variable/regulator is required.
+    coordination_hazard: float = 0.0
+    coordination_oversight: float = 0.0   # the NEW lever: fraction of the floor removed
 
 
 MECHANISMS = ["enforcement_gap", "free_riding", "evasion", "capture", "racing"]
@@ -466,8 +476,12 @@ def run_condition(world: World, policy: Policy, K: int, generation_key: str):
         frac_def = defect.mean(axis=1)
         meancap = cap.mean(axis=1)
         haz_scale = world.hazard_scale * float(np.clip(1.0 + C["hazard"], 0.0, 8.0))
+        # NEW-PATHWAY floor: defection-independent coordination hazard, reducible ONLY
+        # by the new coordination-oversight lever (neutral when both are 0).
+        coord = world.coordination_hazard * (1.0 - np.clip(world.coordination_oversight,
+                                                            0.0, 1.0))
         hazard = np.clip(haz_scale * frac_def
-                         * (meancap - 1.0 + 0.15), 0.0, 1.0)
+                         * (meancap - 1.0 + 0.15) + coord, 0.0, 1.0)
 
         fired = (rng.random(K) < hazard) & (~done)
         if fired.any():

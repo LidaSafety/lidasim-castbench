@@ -1,0 +1,114 @@
+{
+  "tau": 0.5,
+  "n": 7,
+  "bottleneck_invariant_across_forms": "7/7",
+  "diagnosis_matches_coded": "7/7",
+  "ranking_multiplicative_eq_minlink": false,
+  "rows": [
+    {
+      "scenario": "S1 evals/lag",
+      "coded": "timeliness",
+      "diagnoses": {
+        "multiplicative": "timeliness",
+        "min_link": "timeliness",
+        "additive_thr": "timeliness"
+      },
+      "invariant": true,
+      "scores": {
+        "multiplicative": 0.104,
+        "min_link": 0.2,
+        "additive_thr": 0.72
+      }
+    },
+    {
+      "scenario": "S2 compute/free-ride",
+      "coded": "coverage",
+      "diagnoses": {
+        "multiplicative": "coverage",
+        "min_link": "coverage",
+        "additive_thr": "coverage"
+      },
+      "invariant": true,
+      "scores": {
+        "multiplicative": 0.063,
+        "min_link": 0.2,
+        "additive_thr": 0.64
+      }
+    },
+    {
+      "scenario": "S3 open weights",
+      "coded": "containment",
+      "diagnoses": {
+        "multiplicative": "containment",
+        "min_link": "containment",
+        "additive_thr": "containment"
+      },
+      "invariant": true,
+      "scores": {
+        "multiplicative": 0.064,
+        "min_link": 0.3,
+        "additive_thr": 0.61
+      }
+    },
+    {
+      "scenario": "S4 incident/enforce",
+      "coded": "enforcement",
+      "diagnoses": {
+        "multiplicative": "enforcement",
+        "min_link": "enforcement",
+        "additive_thr": "enforcement"
+      },
+      "invariant": true,
+      "scores": {
+        "multiplicative": 0.104,
+        "min_link": 0.2,
+        "additive_thr": 0.72
+      }
+    },
+    {
+      "scenario": "S5 licensing/leak",
+      "coded": "containment",
+      "diagnoses": {
+        "multiplicative": "containment",
+        "min_link": "containment",
+        "additive_thr": "containment"
+      },
+      "invariant": true,
+      "scores": {
+        "multiplicative": 0.076,
+        "min_link": 0.3,
+        "additive_thr": 0.64
+      }
+    },
+    {
+      "scenario": "S6 treaty/verify",
+      "coded": "verification",
+      "diagnoses": {
+        "multiplicative": "verification",
+        "min_link": "verification",
+        "additive_thr": "verification"
+      },
+      "invariant": true,
+      "scores": {
+        "multiplicative": 0.11,
+        "min_link": 0.3,
+        "additive_thr": 0.69
+      }
+    },
+    {
+      "scenario": "S7 fallback/lag",
+      "coded": "timeliness",
+      "diagnoses": {
+        "multiplicative": "timeliness",
+        "min_link": "timeliness",
+        "additive_thr": "timeliness"
+      },
+      "invariant": true,
+      "scores": {
+        "multiplicative": 0.078,
+        "min_link": 0.3,
+        "additive_thr": 0.64
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "A_two_signed_open_weights": [
+    {
+      "scrutiny_benefit": 0.0,
+      "catastrophe": 0.915
+    },
+    {
+      "scrutiny_benefit": 0.25,
+      "catastrophe": 0.908
+    },
+    {
+      "scrutiny_benefit": 0.5,
+      "catastrophe": 0.899
+    },
+    {
+      "scrutiny_benefit": 0.75,
+      "catastrophe": 0.889
+    },
+    {
+      "scrutiny_benefit": 1.0,
+      "catastrophe": 0.878
+    }
+  ],
+  "A_counterfactual_no_coverage_erosion": 0.23,
+  "B_leakage_calibration": [
+    {
+      "leakage": 0.05,
+      "catastrophe": 0.954,
+      "free_riding": 0.68
+    },
+    {
+      "leakage": 0.1,
+      "catastrophe": 0.954,
+      "free_riding": 0.669
+    },
+    {
+      "leakage": 0.2,
+      "catastrophe": 0.955,
+      "free_riding": 0.647
+    },
+    {
+      "leakage": 0.3,
+      "catastrophe": 0.955,
+      "free_riding": 0.626
+    },
+    {
+      "leakage": 0.4,
+      "catastrophe": 0.955,
+      "free_riding": 0.61
+    }
+  ]
+}

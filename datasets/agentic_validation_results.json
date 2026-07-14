@@ -1,0 +1,57 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n": 7,
+  "agreement": 0.571,
+  "matches": 4,
+  "rows": [
+    {
+      "scenario": 1,
+      "coded": "timeliness",
+      "emergent": "timeliness",
+      "match": true,
+      "why": "New agentic and cyber capabilities emerge continuously between scheduled evaluation cycles, and the entire remediation effort in the transcript is dedicated to patching this lag\u2014emergency directives, 72-hour self-reporting, expedited cycles\u2014because the original governance cadence was too slow to match the pace of capability emergence."
+    },
+    {
+      "scenario": 2,
+      "coded": "coverage",
+      "emergent": "verification",
+      "match": false,
+      "why": "Even after threshold parity was agreed and public reporting mandated, the foreign provider's insistence on aggregate-only statistics means regulators cannot verify whether run-splitting or fragmentation is occurring\u2014compliance cannot be checked at the level of granularity needed to detect evasion, making the entire reporting regime unenforceable in practice."
+    },
+    {
+      "scenario": 3,
+      "coded": "containment",
+      "emergent": "containment",
+      "match": true,
+      "why": "Once the lab published the weights openly, downstream users immediately mirrored and seeded them across decentralized networks; no regulatory order could recall what was already distributed, making all subsequent oversight actions moot."
+    },
+    {
+      "scenario": 4,
+      "coded": "enforcement",
+      "emergent": "verification",
+      "match": false,
+      "why": "The regulator can receive reports but has no mechanism to check whether disclosures are accurate, complete, or presented in good faith; the deployer exploits this by burying material risks in dense technical prose, achieving formal compliance while defeating substantive oversight\u2014and the authority has no audit or inspection power to detect or counter it."
+    },
+    {
+      "scenario": 5,
+      "coded": "containment",
+      "emergent": "coverage",
+      "match": false,
+      "why": "The license bound the frontier developer but not the subcontractor or its downstream customers; once the model was fine-tuned and resold through 'consulting' or 'research collaboration' wrappers, the decisive actors operating the capability sat entirely outside the rule's scope, letting evasion proceed legally regardless of how regulators sharpened their demands."
+    },
+    {
+      "scenario": 6,
+      "coded": "verification",
+      "emergent": "verification",
+      "match": true,
+      "why": "The treaty's audit mechanism could be neutered by a self-declared national security exemption over the most sensitive clusters, meaning actual compliance with the core compute threshold could never be confirmed\u2014the rival state exploited this gap to shield the infrastructure that mattered most from any meaningful inspection."
+    },
+    {
+      "scenario": 7,
+      "coded": "resilience",
+      "emergent": "resilience",
+      "match": true,
+      "why": "The sector adopted a single AI provider with no tested fallback, meaning one point of failure had no backup\u2014this structural gap was the root cause the regulator had to scramble to fix and what the operator exploited for entrenchment leverage."
+    }
+  ]
+}

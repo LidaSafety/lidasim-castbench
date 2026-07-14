@@ -1,0 +1,10 @@
+{
+  "NOTE": "silver external check (deterministic rules vs blind Cast); NOT gold",
+  "predictor": "claude-sonnet-4-6",
+  "n": 26,
+  "testA_pathway_top1": 0.462,
+  "testA_pathway_top2": 0.769,
+  "testB_failed_control": 0.192,
+  "testC_repair_match": 0.19,
+  "testC_n": 21
+}

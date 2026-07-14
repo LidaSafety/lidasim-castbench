@@ -1,0 +1,58 @@
+year,id,domain,pathway,bottleneck,summary
+1906,H21,geopolitics_analogue,rivalry_acceleration,verification,"Britain and Germany raced to build dreadnoughts before WWI, each matching the other to avoid falling behind."
+1949,H20,geopolitics_analogue,rivalry_acceleration,verification,"Rival superpowers raced to build nuclear arsenals to avoid falling behind, absent binding mutual restraint."
+1950,H26,export_control_analogue,foreign_free_riding,coverage,Shipowners register under lax foreign flags to escape their home country's stricter regulation.
+1957,H22,geopolitics_analogue,rivalry_acceleration,rivalry,Two superpowers raced for prestige-driven spaceflight firsts during the Cold War.
+1962,H28,geopolitics_analogue,rivalry_acceleration,verification,"Rivalry and distrust drove a 1962 escalation that nearly became nuclear war, defused via back-channel communication."
+1986,H17,disaster_response_analogue,governance_lag,timeliness,A reactor accident amid weak safety culture; authorities delayed public disclosure ~2 days.
+2001,H27,geopolitics_analogue,foreign_free_riding,coverage,"Major emitters were unbound (US non-ratification; no binding targets for developing countries), a coverage/free-riding gap."
+2003,H10,critical_infrastructure_analogue,systemic_dependency,resilience,A local grid fault cascaded into a regional collapse affecting 55 million; an alarm-software bug blocked operator response.
+2004,H09,export_control_analogue,capability_leakage,containment,"A proliferation network used intermediaries across many countries to move nuclear-enrichment tech to multiple states, evading export controls."
+2008,H08,financial_system_analogue,governance_lag,verification,High-risk lending/leverage grew unattended by regulators before the 2008 systemic collapse.
+2010,H14,cybersecurity_analogue,capability_leakage,containment,A state-built cyber weapon spread beyond its target and its code became downloadable and repurposable.
+2010,H15,financial_system_analogue,systemic_dependency,resilience,Automated high-frequency traders interacting amplified a disruption into a rapid market cascade; later controls stayed inadequate.
+2010,H29,cybersecurity_analogue,capability_leakage,containment,A 2009-2010 intrusion campaign stole intellectual property / source code from major technology firms.
+2011,H13,critical_infrastructure_analogue,systemic_dependency,resilience,A tsunami knocked out backup power (loss of cooling); investigations faulted risk-assessment and oversight lapses.
+2012,H23,financial_system_analogue,systemic_dependency,resilience,A faulty automated-trading deployment caused a ~$440M loss in about 45 minutes.
+2013,H19,cybersecurity_analogue,capability_leakage,containment,A trusted insider/contractor copied and exfiltrated a large volume of classified material.
+2015,H07,public_health_analogue,governance_lag,timeliness,"WHO's own panel found significant, unjustifiable delays in declaring the Ebola public-health emergency."
+2017,E06,AI_policy,rivalry_acceleration,verification,"Major powers frame AI leadership as decisive, driving competitive acceleration over restraint."
+2017,H18,cybersecurity_analogue,capability_leakage,containment,A state-built exploit (EternalBlue) leaked and was reused in a global ransomware outbreak.
+2019,E09,AI_model_release,open_proliferation,containment,"OpenAI staged the GPT-2 release over misuse concerns, then released the full model; release was developer-discretionary."
+2019,H11,nuclear_verification_analogue,rivalry_acceleration,verification,"A verified arms-control treaty collapsed amid a compliance dispute, removing reciprocal restraint."
+2019,H12,aviation_industrial_analogue,enforcement_gap,verification,Delegated self-certification weakened FAA oversight; a flawed system (MCAS) led to two crashes.
+2020,H30,cybersecurity_analogue,capability_leakage,containment,Attackers compromised a trusted software supplier's updates to reach thousands of downstream organizations.
+2021,H24,critical_infrastructure_analogue,systemic_dependency,resilience,"A ransomware attack forced the shutdown of a major fuel pipeline, disrupting critical supply."
+2021,H25,critical_infrastructure_analogue,systemic_dependency,resilience,Unwinterized equipment led to a cascading grid failure leaving millions without power.
+2022,E04,AI_model_release,open_proliferation,containment,An open image-generation model was released with public weights; permissive content raised misuse concerns.
+2022,E11,AI_model_release,open_proliferation,containment,A large multilingual LLM was released open-access with publicly available weights.
+2022,H16,export_control_analogue,foreign_free_riding,coverage,"Despite US export controls, a sanctioned firm continued advancing via indigenous substitution and domestic fabs."
+2023,E01,AI_model_release,open_proliferation,containment,Meta released frontier-grade Llama 2 weights openly for research and commercial use.
+2023,E10,AI_model_release,open_proliferation,containment,Mistral released a capable open-weight model via torrent and Hugging Face under an open license.
+2023,E12,AI_model_release,open_proliferation,containment,Llama's gated research weights leaked via torrent and spread---an unintended open proliferation (distinct from the later deliberate Llama 2 release).
+2023,G01,AI_policy,foreign_free_riding,coverage,Proposes licensure regimes for frontier AI models as a regulatory option.
+2023,G02,AI_policy,governance_lag,verification,Registration and reporting to give regulators visibility into frontier AI development.
+2023,G03,AI_policy,governance_lag,timeliness,Pre-deployment risk assessments as a frontier-AI safety standard.
+2023,G04,AI_policy,enforcement_gap,enforcement,Post-deployment monitoring of model capabilities and uses.
+2023,G05,AI_policy,governance_lag,timeliness,Dangerous-capability evaluations to identify extreme-risk capabilities.
+2023,G06,AI_policy,enforcement_gap,verification,Alignment evaluations of a model's propensity to apply capabilities for harm.
+2023,G13,AI_policy,enforcement_gap,enforcement,"A voluntary risk-management framework (Govern, Map, Measure, Manage)."
+2023,G14,AI_policy,rivalry_acceleration,verification,A voluntary international AI-safety declaration by 28 countries; cooperation rather than a binding treaty.
+2024,E05,capability_update,governance_lag,timeliness,"Frontier training compute grows ~5x/year, outpacing fixed governance thresholds."
+2024,E13,AI_incident,capability_leakage,containment,An insider exfiltrated Google AI trade secrets for foreign firms---the first US AI economic-espionage case (convicted 2026).
+2024,G07,AI_policy,foreign_free_riding,coverage,"Compute governance to provide regulatory visibility, allocate resources, and enforce restrictions."
+2024,G08,AI_policy,foreign_free_riding,coverage,GPAI providers must publish a training-data summary and technical documentation (transparency).
+2024,G09,AI_policy,governance_lag,timeliness,Systemic-risk GPAI models (>10^25 FLOP) must run model evaluations and adversarial testing.
+2024,G10,AI_policy,governance_lag,enforcement,GPAI systemic-risk providers must report serious incidents and ensure cybersecurity.
+2024,G11,AI_policy,enforcement_gap,verification,High-risk AI systems require conformity assessment before market and across the lifecycle.
+2024,H01,cybersecurity_analogue,foreign_free_riding,coverage,State-linked actors breached US telecom providers for espionage (Salt Typhoon).
+2024,H03,cybersecurity_analogue,capability_leakage,containment,A foreign actor breached a national defense system exposing personnel data.
+2024,H04,cybersecurity_analogue,foreign_free_riding,coverage,A foreign actor exfiltrated mass government data across many agencies.
+2025,E02,AI_model_release,foreign_free_riding,coverage,A Chinese developer released an open-weight frontier model (DeepSeek-R1) trained under US chip export controls.
+2025,E03,AI_incident,enforcement_gap,verification,A law firm's deployed AI generated fabricated legal citations in a court filing.
+2025,E07,AI_capability,governance_lag,verification,Deployed agentic AI systems are documented for capability but disclose little about safety/risk management.
+2025,E08,AI_incident,enforcement_gap,coverage,A candidate allegedly used AI to fabricate political endorsements and fake news during a 2025 campaign.
+2025,G12,AI_policy,enforcement_gap,verification,A standing US AI executive order (compute/red-team reporting) was rescinded in January 2025.
+2025,H02,cybersecurity_analogue,governance_lag,timeliness,A software vulnerability was exploited to breach government and critical infrastructure.
+2026,H05,cybersecurity_analogue,systemic_dependency,resilience,A coordinated attack hit critical energy-grid infrastructure.
+2026,H06,cybersecurity_analogue,enforcement_gap,verification,A months-long espionage campaign breached all major telecom providers in a country.

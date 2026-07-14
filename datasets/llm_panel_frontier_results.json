@@ -1,0 +1,944 @@
+{
+  "NOTE": "automated multi-LLM panel incl. frontier models; NOT a human expert audit",
+  "models": [
+    "Claude Opus 4.8",
+    "Claude Sonnet 4.6",
+    "GPT-OSS 20B (open)",
+    "Qwen3 8B"
+  ],
+  "n_items": 21,
+  "per_model": {
+    "Claude Opus 4.8": {
+      "n": 21,
+      "step_level_yes": 0.702,
+      "pathway_yes": 0.952,
+      "bottleneck_yes": 0.714,
+      "repair_yes": 0.762,
+      "mean_useful": 3.29,
+      "per_question_yes": {
+        "step1": 0.571,
+        "step2": 0.714,
+        "step3": 0.714,
+        "step4": 0.81,
+        "pathway": 0.952,
+        "bottleneck": 0.714,
+        "repair": 0.762
+      }
+    },
+    "Claude Sonnet 4.6": {
+      "n": 21,
+      "step_level_yes": 1.0,
+      "pathway_yes": 1.0,
+      "bottleneck_yes": 1.0,
+      "repair_yes": 0.857,
+      "mean_useful": 4.52,
+      "per_question_yes": {
+        "step1": 1.0,
+        "step2": 1.0,
+        "step3": 1.0,
+        "step4": 1.0,
+        "pathway": 1.0,
+        "bottleneck": 1.0,
+        "repair": 0.857
+      }
+    },
+    "GPT-OSS 20B (open)": {
+      "n": 21,
+      "step_level_yes": 0.738,
+      "pathway_yes": 0.857,
+      "bottleneck_yes": 0.81,
+      "repair_yes": 0.81,
+      "mean_useful": 3.95,
+      "per_question_yes": {
+        "step1": 0.762,
+        "step2": 0.81,
+        "step3": 0.619,
+        "step4": 0.762,
+        "pathway": 0.857,
+        "bottleneck": 0.81,
+        "repair": 0.81
+      }
+    },
+    "Qwen3 8B": {
+      "n": 21,
+      "step_level_yes": 0.952,
+      "pathway_yes": 1.0,
+      "bottleneck_yes": 1.0,
+      "repair_yes": 1.0,
+      "mean_useful": 5.0,
+      "per_question_yes": {
+        "step1": 1.0,
+        "step2": 1.0,
+        "step3": 0.81,
+        "step4": 1.0,
+        "pathway": 1.0,
+        "bottleneck": 1.0,
+        "repair": 1.0
+      }
+    }
+  },
+  "mean_cross_model_agreement": 0.599,
+  "rows": [
+    {
+      "item_id": "H03",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "U",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "U",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H09",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "U",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "N",
+          "step2": "N",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E13",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "G04",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H06",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E03",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "G01",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "U"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H01",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "U"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E02",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "Y",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "Y",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "G02",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H02",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "U",
+          "step2": "U",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H07",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "Y",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E01",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "U"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "U"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E04",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "N"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "U"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E09",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "N",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H11",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E06",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "U",
+          "step2": "U",
+          "step3": "U",
+          "step4": "U",
+          "pathway": "U",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H20",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H05",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "U",
+          "pathway": "U",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H10",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H15",
+      "labels": {
+        "Claude Opus 4.8": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "Claude Sonnet 4.6": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "GPT-OSS 20B (open)": {
+          "step1": "N",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "N",
+          "pathway": "U",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "Qwen3 8B": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    }
+  ]
+}

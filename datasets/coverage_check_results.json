@@ -1,0 +1,292 @@
+{
+  "model": "claude-sonnet-4-6",
+  "source": "AI Incident Database (offline sample)",
+  "n": 26,
+  "coverage": 0.269,
+  "covered": 7,
+  "pathways_used": 3,
+  "distribution": {
+    "other": 19,
+    "open_proliferation": 1,
+    "foreign_free_riding": 4,
+    "enforcement_gap": 2
+  },
+  "residual_other": [
+    {
+      "id": "1558",
+      "url": "https://incidentdatabase.ai/cite/1558",
+      "assigned": "other",
+      "why": "This is a product quality/reliability failure \u2014 the AI hallucinated citations and the lawyers failed to verify them before filing. There is no identifiable governance closure link that failed; it is a professional responsibility and due-diligence issue, not a breakdown in a regulatory or institutional governance mechanism."
+    },
+    {
+      "id": "1556",
+      "url": "https://incidentdatabase.ai/cite/1556",
+      "assigned": "other",
+      "why": "This is a product security/jailbreak failure \u2014 a user exploited a vulnerability in the deployed system to cause an unauthorized action. There is no identifiable governance closure link that failed; the issue is one of technical safeguards and product design (insufficient input validation and permission controls), not a breakdown in a regulatory or governance enforcement chain."
+    },
+    {
+      "id": "1557",
+      "url": "https://incidentdatabase.ai/cite/1557",
+      "assigned": "other",
+      "why": "This is a straightforward misuse/fraud case \u2014 an individual actor fabricating political content. There is no identifiable governance closure link that primarily failed; existing laws against fraud and election interference apply, and the issue is individual bad behavior rather than a structural gap in a governance mechanism."
+    },
+    {
+      "id": "1552",
+      "url": "https://incidentdatabase.ai/cite/1552",
+      "assigned": "other",
+      "why": "This is a product safety/autopilot failure incident. While there are broader regulatory questions about autonomous vehicle oversight, the incident itself is primarily a product malfunction/misuse harm rather than a case where a specific governance closure link failed \u2014 no identifiable governance rule was circumvented, leaked, or lagged in a way that was the decisive causal mechanism."
+    },
+    {
+      "id": "1545",
+      "url": "https://incidentdatabase.ai/cite/1545",
+      "assigned": "other",
+      "why": "This is primarily a product quality/accuracy harm (false positive from facial recognition system) combined with procedural failure by police who acted on a low-confidence match without sufficient corroboration. There is no identifiable governance closure link that failed as the primary mechanism \u2014 it is not that a rule existed and couldn't be enforced, or that a capability escaped jurisdiction; rather, the system produced an error and human oversight failed to catch it."
+    },
+    {
+      "id": "1540",
+      "url": "https://incidentdatabase.ai/cite/1540",
+      "assigned": "other",
+      "why": "This is a product safety/engineering failure in perception and collision-avoidance systems, not a governance-mechanism failure. There is no identifiable governance closure link that failed; the incident reflects a technical deficiency in the autonomous vehicle's sensor/decision stack, not a breakdown in regulatory jurisdiction, enforcement, capability control, or institutional response cycles."
+    },
+    {
+      "id": "1559",
+      "url": "https://incidentdatabase.ai/cite/1559",
+      "assigned": "other",
+      "why": "The incident describes a potential antitrust/collusion harm via algorithmic pricing coordination. While competition law may apply, the failure is not primarily a governance-mechanism closure-link failure \u2014 it is a substantive legal/regulatory enforcement question about whether existing antitrust rules cover algorithmic price coordination, not a structural breakdown in a governance pathway like leakage, lag, or free-riding."
+    },
+    {
+      "id": "1554",
+      "url": "https://incidentdatabase.ai/cite/1554",
+      "assigned": "other",
+      "why": "This is a product quality/editorial failure\u2014NewsBreak deployed an AI writing tool that hallucinated facts. There is no identifiable governance closure link that failed; the harm stems from inadequate content verification and QA processes, not from a regulatory rule whose enforcement mechanism broke down."
+    },
+    {
+      "id": "1548",
+      "url": "https://incidentdatabase.ai/cite/1548",
+      "assigned": "other",
+      "why": "This is a product quality/misuse failure (hallucination accepted without verification) by individual officials, not a breakdown of a governance closure link. No identifiable regulatory rule or enforcement chain failed; the harm stems from inadequate internal review procedures and user error, not a systemic governance mechanism gap."
+    },
+    {
+      "id": "1400",
+      "url": "https://incidentdatabase.ai/cite/1400",
+      "assigned": "other",
+      "why": "This is primarily a product quality/accuracy failure combined with human over-reliance, not a governance-mechanism failure where a specific closure link broke. No governance rule was circumvented or left unenforced; the issue is that police used inaccurate AI output without adequate verification, which is an operational/procedural failure rather than a failure of a governance pathway."
+    },
+    {
+      "id": "1200",
+      "url": "https://incidentdatabase.ai/cite/1200",
+      "assigned": "other",
+      "why": "This is primarily a product safety/quality failure\u2014Meta's own deployed system failed to enforce its stated safety controls for vulnerable users. There is no identifiable governance closure link failure (no foreign actor evading jurisdiction, no enforcement gap on an observable violation by a third party, no capability leakage, etc.); the harm stems from inadequate content moderation and safety design within Meta's own platform, making it a product harm rather than a governance-mechanism failure."
+    },
+    {
+      "id": "1000",
+      "url": "https://incidentdatabase.ai/cite/1000",
+      "assigned": "other",
+      "why": "This is a product quality/fairness harm (representational bias in outputs) with no identifiable governance rule whose closure link failed; it reflects a model training and evaluation deficiency, not a breakdown in a specific governance enforcement or proliferation mechanism."
+    },
+    {
+      "id": "400",
+      "url": "https://incidentdatabase.ai/cite/400",
+      "assigned": "other",
+      "why": "This is a product quality/algorithmic bias harm\u2014unequal search result distribution based on geography and socioeconomic factors. There is no identifiable governance rule whose closure link failed; the incident reflects a design or optimization disparity, not a breakdown in a specific governance enforcement or control mechanism."
+    },
+    {
+      "id": "350",
+      "url": "https://incidentdatabase.ai/cite/350",
+      "assigned": "other",
+      "why": "This is a product/operational failure (robot lacked awareness of dynamic police perimeters) rather than a governance-mechanism failure where a specific rule's closure link broke down."
+    },
+    {
+      "id": "250",
+      "url": "https://incidentdatabase.ai/cite/250",
+      "assigned": "other",
+      "why": "This is a transparency/accountability failure in public administration\u2014the court's acceptance of opaque algorithmic outputs reflects a judicial and procedural norm gap, not a failed governance closure link. No specific rule was violated without enforcement, no capability leaked, and no cross-jurisdictional actor escaped reach; the harm is that adequate transparency requirements did not exist or were not applied, which is a governance design gap rather than a breakdown in one of the seven listed closure mechanisms."
+    },
+    {
+      "id": "150",
+      "url": "https://incidentdatabase.ai/cite/150",
+      "assigned": "other",
+      "why": "This is primarily a product quality/accuracy failure and a user over-reliance harm. There is no identifiable governance closure link that failed \u2014 the incident reflects algorithmic inaccuracy and user behavior, not a breakdown in a governance enforcement or regulatory mechanism pathway."
+    },
+    {
+      "id": "100",
+      "url": "https://incidentdatabase.ai/cite/100",
+      "assigned": "other",
+      "why": "This is a product quality/accuracy failure in automated decision-making. No identifiable governance closure link failed; the harm stems from a software error producing an incorrect output, not from a breakdown in a governance mechanism such as enforcement, jurisdiction, proliferation, or verification."
+    },
+    {
+      "id": "50",
+      "url": "https://incidentdatabase.ai/cite/50",
+      "assigned": "other",
+      "why": "The incident was a software vulnerability exploit (a coding flaw in the smart contract), not primarily a failure of a governance closure link. No governance rule existed whose enforcement chain or institutional cycle failed; the harm came from a technical bug, not from a jurisdiction gap, capability leakage, open proliferation, or any other identifiable governance-mechanism breakdown."
+    },
+    {
+      "id": "23",
+      "url": "https://incidentdatabase.ai/cite/23",
+      "assigned": "other",
+      "why": "This appears to be a product safety/operational failure on the first day of deployment\u2014likely an engineering or operational readiness issue\u2014rather than a governance-mechanism failure where a specific closure link in a regulatory or enforcement chain broke down."
+    }
+  ],
+  "scale_up_corpora": {
+    "AIAAIC": "~1009 incidents (Sep 2024)",
+    "OECD AI Incidents Monitor": "no bulk export; policy-curated"
+  },
+  "results": [
+    {
+      "id": "1558",
+      "url": "https://incidentdatabase.ai/cite/1558",
+      "assigned": "other",
+      "why": "This is a product quality/reliability failure \u2014 the AI hallucinated citations and the lawyers failed to verify them before filing. There is no identifiable governance closure link that failed; it is a professional responsibility and due-diligence issue, not a breakdown in a regulatory or institutional governance mechanism."
+    },
+    {
+      "id": "1556",
+      "url": "https://incidentdatabase.ai/cite/1556",
+      "assigned": "other",
+      "why": "This is a product security/jailbreak failure \u2014 a user exploited a vulnerability in the deployed system to cause an unauthorized action. There is no identifiable governance closure link that failed; the issue is one of technical safeguards and product design (insufficient input validation and permission controls), not a breakdown in a regulatory or governance enforcement chain."
+    },
+    {
+      "id": "1557",
+      "url": "https://incidentdatabase.ai/cite/1557",
+      "assigned": "other",
+      "why": "This is a straightforward misuse/fraud case \u2014 an individual actor fabricating political content. There is no identifiable governance closure link that primarily failed; existing laws against fraud and election interference apply, and the issue is individual bad behavior rather than a structural gap in a governance mechanism."
+    },
+    {
+      "id": "1550",
+      "url": "https://incidentdatabase.ai/cite/1550",
+      "assigned": "open_proliferation",
+      "why": "Once the AI-generated false death notice was posted on Facebook it entered an unbounded public channel; copies spread virally and no governance or takedown mechanism could revoke all instances, making the harm irreversible regardless of platform action."
+    },
+    {
+      "id": "1551",
+      "url": "https://incidentdatabase.ai/cite/1551",
+      "assigned": "foreign_free_riding",
+      "why": "The actors creating and distributing the deepfake ads operate outside the Korean jurisdiction where the celebrity's rights are protected, so domestic enforcement cannot reach the decisive actors responsible for the harm."
+    },
+    {
+      "id": "1552",
+      "url": "https://incidentdatabase.ai/cite/1552",
+      "assigned": "other",
+      "why": "This is a product safety/autopilot failure incident. While there are broader regulatory questions about autonomous vehicle oversight, the incident itself is primarily a product malfunction/misuse harm rather than a case where a specific governance closure link failed \u2014 no identifiable governance rule was circumvented, leaked, or lagged in a way that was the decisive causal mechanism."
+    },
+    {
+      "id": "1545",
+      "url": "https://incidentdatabase.ai/cite/1545",
+      "assigned": "other",
+      "why": "This is primarily a product quality/accuracy harm (false positive from facial recognition system) combined with procedural failure by police who acted on a low-confidence match without sufficient corroboration. There is no identifiable governance closure link that failed as the primary mechanism \u2014 it is not that a rule existed and couldn't be enforced, or that a capability escaped jurisdiction; rather, the system produced an error and human oversight failed to catch it."
+    },
+    {
+      "id": "1540",
+      "url": "https://incidentdatabase.ai/cite/1540",
+      "assigned": "other",
+      "why": "This is a product safety/engineering failure in perception and collision-avoidance systems, not a governance-mechanism failure. There is no identifiable governance closure link that failed; the incident reflects a technical deficiency in the autonomous vehicle's sensor/decision stack, not a breakdown in regulatory jurisdiction, enforcement, capability control, or institutional response cycles."
+    },
+    {
+      "id": "1559",
+      "url": "https://incidentdatabase.ai/cite/1559",
+      "assigned": "other",
+      "why": "The incident describes a potential antitrust/collusion harm via algorithmic pricing coordination. While competition law may apply, the failure is not primarily a governance-mechanism closure-link failure \u2014 it is a substantive legal/regulatory enforcement question about whether existing antitrust rules cover algorithmic price coordination, not a structural breakdown in a governance pathway like leakage, lag, or free-riding."
+    },
+    {
+      "id": "1554",
+      "url": "https://incidentdatabase.ai/cite/1554",
+      "assigned": "other",
+      "why": "This is a product quality/editorial failure\u2014NewsBreak deployed an AI writing tool that hallucinated facts. There is no identifiable governance closure link that failed; the harm stems from inadequate content verification and QA processes, not from a regulatory rule whose enforcement mechanism broke down."
+    },
+    {
+      "id": "1549",
+      "url": "https://incidentdatabase.ai/cite/1549",
+      "assigned": "foreign_free_riding",
+      "why": "The fraudsters operated across borders, outside the jurisdiction of Irish authorities, making the decisive actors unreachable by the regulating authority whose citizens were harmed."
+    },
+    {
+      "id": "1548",
+      "url": "https://incidentdatabase.ai/cite/1548",
+      "assigned": "other",
+      "why": "This is a product quality/misuse failure (hallucination accepted without verification) by individual officials, not a breakdown of a governance closure link. No identifiable regulatory rule or enforcement chain failed; the harm stems from inadequate internal review procedures and user error, not a systemic governance mechanism gap."
+    },
+    {
+      "id": "1530",
+      "url": "https://incidentdatabase.ai/cite/1530",
+      "assigned": "foreign_free_riding",
+      "why": "The deepfake content was created and/or distributed across jurisdictions, and the decisive actor (content creator/platform) operated outside the reach of the regulating authority that could enforce against the disinformation, making jurisdictional boundaries the core governance closure failure."
+    },
+    {
+      "id": "1500",
+      "url": "https://incidentdatabase.ai/cite/1500",
+      "assigned": "enforcement_gap",
+      "why": "The TAKE IT DOWN Act exists as a legal rule, making the violation observable and nominally covered, but the incident illustrates the gap between having a law on the books and actually imposing timely consequences on an individual producing hundreds of albums\u2014the authority to act existed in principle but enforcement mechanisms (detection, takedown speed, prosecution) failed to prevent or promptly stop the harm."
+    },
+    {
+      "id": "1400",
+      "url": "https://incidentdatabase.ai/cite/1400",
+      "assigned": "other",
+      "why": "This is primarily a product quality/accuracy failure combined with human over-reliance, not a governance-mechanism failure where a specific closure link broke. No governance rule was circumvented or left unenforced; the issue is that police used inaccurate AI output without adequate verification, which is an operational/procedural failure rather than a failure of a governance pathway."
+    },
+    {
+      "id": "1200",
+      "url": "https://incidentdatabase.ai/cite/1200",
+      "assigned": "other",
+      "why": "This is primarily a product safety/quality failure\u2014Meta's own deployed system failed to enforce its stated safety controls for vulnerable users. There is no identifiable governance closure link failure (no foreign actor evading jurisdiction, no enforcement gap on an observable violation by a third party, no capability leakage, etc.); the harm stems from inadequate content moderation and safety design within Meta's own platform, making it a product harm rather than a governance-mechanism failure."
+    },
+    {
+      "id": "1000",
+      "url": "https://incidentdatabase.ai/cite/1000",
+      "assigned": "other",
+      "why": "This is a product quality/fairness harm (representational bias in outputs) with no identifiable governance rule whose closure link failed; it reflects a model training and evaluation deficiency, not a breakdown in a specific governance enforcement or proliferation mechanism."
+    },
+    {
+      "id": "800",
+      "url": "https://incidentdatabase.ai/cite/800",
+      "assigned": "foreign_free_riding",
+      "why": "The scam operators executing deepfake fraud are located outside US/UK jurisdictions, so domestic financial and fraud regulations cannot reach the decisive actors causing harm\u2014the classic cross-border enforcement evasion scenario."
+    },
+    {
+      "id": "600",
+      "url": "https://incidentdatabase.ai/cite/600",
+      "assigned": "enforcement_gap",
+      "why": "The harmful use of AI to generate CSAM was observable and prosecutable in South Korea, but the core governance failure exposed is that existing legal frameworks had gaps in covering AI-generated imagery\u2014the violation occurred and was eventually prosecuted, yet the incident illustrates how enforcement mechanisms lagged behind the novel capability of AI image generation, with no prior authority specifically empowered to prevent or immediately sanction this specific misuse before harm occurred."
+    },
+    {
+      "id": "400",
+      "url": "https://incidentdatabase.ai/cite/400",
+      "assigned": "other",
+      "why": "This is a product quality/algorithmic bias harm\u2014unequal search result distribution based on geography and socioeconomic factors. There is no identifiable governance rule whose closure link failed; the incident reflects a design or optimization disparity, not a breakdown in a specific governance enforcement or control mechanism."
+    },
+    {
+      "id": "350",
+      "url": "https://incidentdatabase.ai/cite/350",
+      "assigned": "other",
+      "why": "This is a product/operational failure (robot lacked awareness of dynamic police perimeters) rather than a governance-mechanism failure where a specific rule's closure link broke down."
+    },
+    {
+      "id": "250",
+      "url": "https://incidentdatabase.ai/cite/250",
+      "assigned": "other",
+      "why": "This is a transparency/accountability failure in public administration\u2014the court's acceptance of opaque algorithmic outputs reflects a judicial and procedural norm gap, not a failed governance closure link. No specific rule was violated without enforcement, no capability leaked, and no cross-jurisdictional actor escaped reach; the harm is that adequate transparency requirements did not exist or were not applied, which is a governance design gap rather than a breakdown in one of the seven listed closure mechanisms."
+    },
+    {
+      "id": "150",
+      "url": "https://incidentdatabase.ai/cite/150",
+      "assigned": "other",
+      "why": "This is primarily a product quality/accuracy failure and a user over-reliance harm. There is no identifiable governance closure link that failed \u2014 the incident reflects algorithmic inaccuracy and user behavior, not a breakdown in a governance enforcement or regulatory mechanism pathway."
+    },
+    {
+      "id": "100",
+      "url": "https://incidentdatabase.ai/cite/100",
+      "assigned": "other",
+      "why": "This is a product quality/accuracy failure in automated decision-making. No identifiable governance closure link failed; the harm stems from a software error producing an incorrect output, not from a breakdown in a governance mechanism such as enforcement, jurisdiction, proliferation, or verification."
+    },
+    {
+      "id": "50",
+      "url": "https://incidentdatabase.ai/cite/50",
+      "assigned": "other",
+      "why": "The incident was a software vulnerability exploit (a coding flaw in the smart contract), not primarily a failure of a governance closure link. No governance rule existed whose enforcement chain or institutional cycle failed; the harm came from a technical bug, not from a jurisdiction gap, capability leakage, open proliferation, or any other identifiable governance-mechanism breakdown."
+    },
+    {
+      "id": "23",
+      "url": "https://incidentdatabase.ai/cite/23",
+      "assigned": "other",
+      "why": "This appears to be a product safety/operational failure on the first day of deployment\u2014likely an engineering or operational readiness issue\u2014rather than a governance-mechanism failure where a specific closure link in a regulatory or enforcement chain broke down."
+    }
+  ]
+}

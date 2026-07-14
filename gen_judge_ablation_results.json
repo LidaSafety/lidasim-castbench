@@ -1,0 +1,63 @@
+{
+  "generator": "qwen3:8b",
+  "checker": "qwen3:8b",
+  "seeds": 4,
+  "metric": "mean candidate consistency (checker, full context)",
+  "per_seed": {
+    "L0_minimal": [
+      0.6203888888888889,
+      0.6315,
+      0.7111111111111111,
+      0.7138888888888889
+    ],
+    "L1_seed6": [
+      0.6278888888888888,
+      0.6703333333333334,
+      0.6297222222222222,
+      0.5463888888888888
+    ],
+    "L2_rag": [
+      0.6815,
+      0.7426111111111111,
+      0.7702777777777777,
+      0.7481666666666666
+    ],
+    "L3_fewshot": [
+      0.7601666666666667,
+      0.7898333333333333,
+      0.7787222222222222,
+      0.8278333333333333
+    ]
+  },
+  "levels": {
+    "L0_minimal": {
+      "mean": 0.669,
+      "std": 0.043,
+      "seeds": 4,
+      "lift_vs_L0": 0.0,
+      "exceeds_noise": false
+    },
+    "L1_seed6": {
+      "mean": 0.619,
+      "std": 0.045,
+      "seeds": 4,
+      "lift_vs_L0": -0.051,
+      "exceeds_noise": false
+    },
+    "L2_rag": {
+      "mean": 0.736,
+      "std": 0.033,
+      "seeds": 4,
+      "lift_vs_L0": 0.066,
+      "exceeds_noise": false
+    },
+    "L3_fewshot": {
+      "mean": 0.789,
+      "std": 0.025,
+      "seeds": 4,
+      "lift_vs_L0": 0.12,
+      "exceeds_noise": true
+    }
+  },
+  "raises_beyond_noise": true
+}

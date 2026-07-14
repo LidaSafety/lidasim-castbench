@@ -1,0 +1,95 @@
+{
+  "annotators": {
+    "A1": "gpt-oss:20b",
+    "A2": "qwen3:8b"
+  },
+  "n_measures": 26,
+  "partA_dataset_agreement": {
+    "measure_category": {
+      "kappa_author_A1": 0.453,
+      "kappa_author_A2": 0.616,
+      "kappa_A1_A2": 0.334,
+      "agreement_author_A1": 0.5
+    },
+    "catastrophe_family": {
+      "kappa_author_A1": 0.017,
+      "kappa_author_A2": 0.153,
+      "kappa_A1_A2": 0.078,
+      "agreement_author_A1": 0.385
+    },
+    "intended_pathway": {
+      "kappa_author_A1": 0.294,
+      "kappa_author_A2": 0.52,
+      "kappa_A1_A2": 0.332,
+      "agreement_author_A1": 0.5
+    },
+    "binding_level": {
+      "kappa_author_A1": 0.745,
+      "kappa_author_A2": 0.526,
+      "kappa_A1_A2": 0.65,
+      "agreement_author_A1": 0.846
+    },
+    "closure_link": {
+      "kappa_author_A1": 0.362,
+      "kappa_author_A2": 0.458,
+      "kappa_A1_A2": 0.358,
+      "agreement_author_A1": 0.538
+    }
+  },
+  "mean_kappa_author_A1": 0.374,
+  "partB_scenario_external": {
+    "rows": [
+      {
+        "scen": "S1",
+        "A1": "timeliness",
+        "A2": "timeliness",
+        "sim": "timeliness",
+        "code": "timeliness"
+      },
+      {
+        "scen": "S2",
+        "A1": "coverage",
+        "A2": "containment",
+        "sim": "coverage",
+        "code": "coverage"
+      },
+      {
+        "scen": "S3",
+        "A1": "containment",
+        "A2": "containment",
+        "sim": "containment",
+        "code": "containment"
+      },
+      {
+        "scen": "S4",
+        "A1": "enforcement",
+        "A2": "enforcement",
+        "sim": "enforcement",
+        "code": "enforcement"
+      },
+      {
+        "scen": "S5",
+        "A1": "containment",
+        "A2": "containment",
+        "sim": "enforcement",
+        "code": "containment"
+      },
+      {
+        "scen": "S6",
+        "A1": "verification",
+        "A2": "verification",
+        "sim": "verification",
+        "code": "verification"
+      },
+      {
+        "scen": "S7",
+        "A1": "timeliness",
+        "A2": "timeliness",
+        "sim": "timeliness",
+        "code": "timeliness"
+      }
+    ],
+    "A1_vs_sim": "6/7",
+    "A2_vs_sim": "5/7"
+  }
+}

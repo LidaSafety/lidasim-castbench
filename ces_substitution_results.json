@@ -1,0 +1,84 @@
+{
+  "params": {
+    "rho": 0.6,
+    "Pmax": 2.0,
+    "beta": 6.0,
+    "alpha": 0.5,
+    "e_out": 0.05
+  },
+  "by_sigma": {
+    "-8": {
+      "cat_lowcov_str1": 1.0,
+      "cat_lowcov_str2": 1.0,
+      "min_stringency_rescue": null,
+      "drop_from_coverage": 0.018,
+      "drop_from_stringency": 0.0,
+      "binding": "coverage"
+    },
+    "-4": {
+      "cat_lowcov_str1": 1.0,
+      "cat_lowcov_str2": 1.0,
+      "min_stringency_rescue": null,
+      "drop_from_coverage": 0.019,
+      "drop_from_stringency": 0.0,
+      "binding": "coverage"
+    },
+    "-2": {
+      "cat_lowcov_str1": 1.0,
+      "cat_lowcov_str2": 1.0,
+      "min_stringency_rescue": null,
+      "drop_from_coverage": 0.019,
+      "drop_from_stringency": 0.0,
+      "binding": "coverage"
+    },
+    "-1": {
+      "cat_lowcov_str1": 1.0,
+      "cat_lowcov_str2": 1.0,
+      "min_stringency_rescue": null,
+      "drop_from_coverage": 0.022,
+      "drop_from_stringency": 0.0,
+      "binding": "coverage"
+    },
+    "-0.5": {
+      "cat_lowcov_str1": 1.0,
+      "cat_lowcov_str2": 1.0,
+      "min_stringency_rescue": null,
+      "drop_from_coverage": 0.028,
+      "drop_from_stringency": 0.0,
+      "binding": "coverage"
+    },
+    "0.0": {
+      "cat_lowcov_str1": 1.0,
+      "cat_lowcov_str2": 0.999,
+      "min_stringency_rescue": null,
+      "drop_from_coverage": 0.073,
+      "drop_from_stringency": 0.004,
+      "binding": "coverage"
+    },
+    "0.5": {
+      "cat_lowcov_str1": 0.97,
+      "cat_lowcov_str2": 0.075,
+      "min_stringency_rescue": 1.45,
+      "drop_from_coverage": 0.306,
+      "drop_from_stringency": 0.593,
+      "binding": "stringency"
+    },
+    "1.0": {
+      "cat_lowcov_str1": 0.383,
+      "cat_lowcov_str2": 0.001,
+      "min_stringency_rescue": 1.0,
+      "drop_from_coverage": 0.128,
+      "drop_from_stringency": 0.25,
+      "binding": "stringency"
+    }
+  },
+  "sigma_star_rescue": 0.5,
+  "coverage_binding_sigmas": [
+    -8,
+    -4,
+    -2,
+    -1,
+    -0.5,
+    0.0
+  ]
+}

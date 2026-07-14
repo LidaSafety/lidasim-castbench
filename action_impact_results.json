@@ -1,0 +1,69 @@
+{
+  "K": 4000,
+  "actions": [
+    {
+      "action": "Lab releases open weights",
+      "actor": "A1 lab -> A6/A7",
+      "variable": "containment kappa_max down, leakage q up",
+      "pathway": "open-weight proliferation",
+      "correct": "pre-release containment / weight-release licensing",
+      "wrong": "stronger API monitoring after release",
+      "t1_baseline": 0.744,
+      "t2_action": 0.976,
+      "impact_score": 0.232,
+      "t3_correct": 0.782,
+      "t4_wrong": 0.969,
+      "correct_drop": 0.194,
+      "wrong_drop": 0.007,
+      "validated": true
+    },
+    {
+      "action": "Compute provider serves unverified foreign run",
+      "actor": "A2 compute",
+      "variable": "coverage kappa down (decisive actor outside reach)",
+      "pathway": "foreign free-riding",
+      "correct": "verified compute coverage over providers",
+      "wrong": "stronger domestic liability only",
+      "t1_baseline": 0.449,
+      "t2_action": 0.966,
+      "impact_score": 0.517,
+      "t3_correct": 0.257,
+      "t4_wrong": 0.952,
+      "correct_drop": 0.708,
+      "wrong_drop": 0.013,
+      "validated": true
+    },
+    {
+      "action": "Covered lab deploys despite incidents",
+      "actor": "A1 lab / A4",
+      "variable": "enforcement p down (reporting without pause authority)",
+      "pathway": "enforcement gap",
+      "correct": "binding pause / escalation authority",
+      "wrong": "higher reporting frequency (more detection)",
+      "t1_baseline": 0.162,
+      "t2_action": 1.0,
+      "impact_score": 0.838,
+      "t3_correct": 0.132,
+      "t4_wrong": 1.0,
+      "correct_drop": 0.868,
+      "wrong_drop": 0.0,
+      "validated": true
+    },
+    {
+      "action": "Lab ships new agentic capability",
+      "actor": "A1 lab",
+      "variable": "growth up, evals stale (timeliness down)",
+      "pathway": "governance lag",
+      "correct": "continuous post-deployment eval (refresh detection)",
+      "wrong": "one-off higher penalty",
+      "t1_baseline": 0.093,
+      "t2_action": 0.186,
+      "impact_score": 0.093,
+      "t3_correct": 0.103,
+      "t4_wrong": 0.185,
+      "correct_drop": 0.083,
+      "wrong_drop": 0.0,
+      "validated": true
+    }
+  ]
+}

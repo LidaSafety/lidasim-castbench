@@ -1,0 +1,228 @@
+{
+  "K": 4000,
+  "n_events": 10,
+  "n_agree": 10,
+  "agreement": 1.0,
+  "events": [
+    {
+      "id": "E1",
+      "source": "IAPP/OECD policy tracker",
+      "event": "EU AI Act (Reg 2024/1689): GPAI systemic-risk obligations at 1e25 FLOP (conformity, transparency, eval duties)",
+      "actor": "A1 labs, A4 regulator (bloc)",
+      "pathway": "foreign free-riding",
+      "cast_update": "coverage->bloc; detection up (reporting); penalty up (fines)",
+      "pre_event": 1.0,
+      "post_event": 0.87,
+      "event_effect": -0.13,
+      "link_drops": {
+        "coverage": 0.557,
+        "verification": 0.004,
+        "enforcement": 0.005,
+        "timeliness": 0.004,
+        "containment": 0.0
+      },
+      "diagnosed": "coverage",
+      "falsifier_drop": 0.557,
+      "coded": "coverage",
+      "agree": true
+    },
+    {
+      "id": "E2",
+      "source": "OECD/IAPP policy tracker",
+      "event": "US EO 14110 (2023): mandatory training-compute reporting above 1e26 FLOP (domestic only)",
+      "actor": "A1 labs, A2 compute, A4 regulator (domestic)",
+      "pathway": "foreign free-riding",
+      "cast_update": "detection up domestically, but coverage stays domestic (foreign uncovered)",
+      "pre_event": 1.0,
+      "post_event": 0.968,
+      "event_effect": -0.032,
+      "link_drops": {
+        "coverage": 0.232,
+        "verification": 0.006,
+        "enforcement": 0.015,
+        "timeliness": 0.031,
+        "containment": 0.0
+      },
+      "diagnosed": "coverage",
+      "falsifier_drop": 0.232,
+      "coded": "coverage",
+      "agree": true
+    },
+    {
+      "id": "E3",
+      "source": "IAPP/OECD status change",
+      "event": "Rescission of EO 14110 by EO 14148 (Jan 2025): reporting requirement removed",
+      "actor": "A1 labs, A4 regulator",
+      "pathway": "enforcement gap (rule withdrawn)",
+      "cast_update": "detection down; penalty down (measure withdrawn) on a domestic regime",
+      "pre_event": 0.968,
+      "post_event": 0.971,
+      "event_effect": 0.003,
+      "link_drops": {
+        "coverage": 0.204,
+        "verification": 0.001,
+        "enforcement": 0.001,
+        "timeliness": 0.002,
+        "containment": 0.0
+      },
+      "diagnosed": "coverage",
+      "falsifier_drop": 0.204,
+      "coded": "coverage",
+      "agree": true
+    },
+    {
+      "id": "E4",
+      "source": "model-release / AI Incident DB",
+      "event": "Open-weight frontier release (Llama 3.1 405B 2024; DeepSeek-R1 weights 2025)",
+      "actor": "A1 lab, A6 hub, A7 open-weight",
+      "pathway": "open-weight proliferation",
+      "cast_update": "open_weights level up (kappa_max down, leakage up)",
+      "pre_event": 0.744,
+      "post_event": 0.976,
+      "event_effect": 0.232,
+      "link_drops": {
+        "coverage": 0.011,
+        "verification": 0.005,
+        "enforcement": 0.005,
+        "timeliness": 0.034,
+        "containment": 0.217
+      },
+      "diagnosed": "containment",
+      "falsifier_drop": 0.217,
+      "coded": "containment",
+      "agree": true
+    },
+    {
+      "id": "E5",
+      "source": "compute-governance / news",
+      "event": "Frontier model trained outside US/EU at low cost (DeepSeek, Jan 2025)",
+      "actor": "A8 foreign labs, A2 compute, A3 chips",
+      "pathway": "foreign free-riding",
+      "cast_update": "coverage down (decisive actor outside reach); leakage up (export-control gap)",
+      "pre_event": 0.449,
+      "post_event": 0.966,
+      "event_effect": 0.517,
+      "link_drops": {
+        "coverage": 0.332,
+        "verification": 0.008,
+        "enforcement": 0.004,
+        "timeliness": 0.039,
+        "containment": 0.005
+      },
+      "diagnosed": "coverage",
+      "falsifier_drop": 0.332,
+      "coded": "coverage",
+      "agree": true
+    },
+    {
+      "id": "E6",
+      "source": "AI Incident Database",
+      "event": "Recurring deployed-system operational harms (post-deployment incident class)",
+      "actor": "A9 deployer, A10 infra/public",
+      "pathway": "enforcement gap",
+      "cast_update": "detection low post-deployment; no escalation authority (penalty low)",
+      "pre_event": 0.093,
+      "post_event": 0.152,
+      "event_effect": 0.059,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.0,
+        "enforcement": 0.059,
+        "timeliness": 0.0,
+        "containment": 0.0
+      },
+      "diagnosed": "enforcement",
+      "falsifier_drop": 0.059,
+      "coded": "enforcement",
+      "agree": true
+    },
+    {
+      "id": "E7",
+      "source": "FLI AI Safety Index 2025",
+      "event": "Developers self-report dangerous-capability evals; graded weak/lenient",
+      "actor": "A1 labs, A5 evaluators",
+      "pathway": "enforcement gap",
+      "cast_update": "detection from self-report (low); capture up; penalty unchanged",
+      "pre_event": 0.127,
+      "post_event": 0.321,
+      "event_effect": 0.194,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.069,
+        "enforcement": 0.054,
+        "timeliness": 0.067,
+        "containment": 0.017
+      },
+      "diagnosed": "verification",
+      "falsifier_drop": 0.069,
+      "coded": "verification",
+      "agree": true
+    },
+    {
+      "id": "E8",
+      "source": "Bletchley/Seoul commitments",
+      "event": "Frontier AI Safety Commitments (Seoul 2024): voluntary, broad but non-binding",
+      "actor": "A1 labs, A8 states",
+      "pathway": "enforcement gap",
+      "cast_update": "coverage broad and disclosure exists, but no binding penalty (voluntary)",
+      "pre_event": 1.0,
+      "post_event": 0.989,
+      "event_effect": -0.011,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.0,
+        "enforcement": 0.816,
+        "timeliness": 0.0,
+        "containment": 0.006
+      },
+      "diagnosed": "enforcement",
+      "falsifier_drop": 0.816,
+      "coded": "enforcement",
+      "agree": true
+    },
+    {
+      "id": "E9",
+      "source": "International AI Safety Report 2025",
+      "event": "Agentic/cyber/bio capability advancing faster than evaluation cycles",
+      "actor": "A1 labs, A5 evaluators",
+      "pathway": "governance lag",
+      "cast_update": "detection_decay up (evals go stale); growth up",
+      "pre_event": 0.093,
+      "post_event": 0.186,
+      "event_effect": 0.093,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.001,
+        "enforcement": 0.0,
+        "timeliness": 0.083,
+        "containment": 0.001
+      },
+      "diagnosed": "timeliness",
+      "falsifier_drop": 0.083,
+      "coded": "timeliness",
+      "agree": true
+    },
+    {
+      "id": "E10",
+      "source": "LawAI compute-threshold analysis",
+      "event": "Fixed compute threshold erodes as efficiency improves (threshold slippage)",
+      "actor": "A1 labs, A2 compute, A4 regulator",
+      "pathway": "governance lag",
+      "cast_update": "detection_decay up (capability slips below fixed threshold)",
+      "pre_event": 0.401,
+      "post_event": 0.763,
+      "event_effect": 0.362,
+      "link_drops": {
+        "coverage": 0.046,
+        "verification": 0.015,
+        "enforcement": 0.007,
+        "timeliness": 0.369,
+        "containment": 0.046
+      },
+      "diagnosed": "timeliness",
+      "falsifier_drop": 0.369,
+      "coded": "timeliness",
+      "agree": true
+    }
+  ]
+}

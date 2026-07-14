@@ -1,0 +1,133 @@
+{
+  "backend": "all-MiniLM-L6-v2",
+  "n": 57,
+  "n_pathways": 7,
+  "baselines": {
+    "random_1_of_7": 0.143,
+    "majority_class": {
+      "pathway": "governance_lag",
+      "acc": [
+        0.193,
+        0.111,
+        0.313
+      ]
+    },
+    "keyword_rule": [
+      0.544,
+      0.416,
+      0.666
+    ],
+    "embedding_knn_top1": [
+      0.509,
+      0.383,
+      0.634
+    ],
+    "embedding_knn_top2": [
+      0.772,
+      0.648,
+      0.862
+    ]
+  },
+  "calibration_abstention": [
+    {
+      "coverage": 1.0,
+      "n": 57,
+      "accuracy_on_covered": 0.509
+    },
+    {
+      "coverage": 0.81,
+      "n": 46,
+      "accuracy_on_covered": 0.543
+    },
+    {
+      "coverage": 0.6,
+      "n": 34,
+      "accuracy_on_covered": 0.529
+    },
+    {
+      "coverage": 0.4,
+      "n": 23,
+      "accuracy_on_covered": 0.652
+    }
+  ],
+  "lodo_per_domain": {
+    "AI_policy": {
+      "n": 15,
+      "acc": [
+        0.467,
+        0.248,
+        0.699
+      ]
+    },
+    "cybersecurity_analogue": {
+      "n": 11,
+      "acc": [
+        0.364,
+        0.152,
+        0.646
+      ]
+    },
+    "AI_model_release": {
+      "n": 7,
+      "acc": [
+        0.0,
+        0,
+        0.354
+      ]
+    },
+    "geopolitics_analogue": {
+      "n": 5,
+      "acc": [
+        0.6,
+        0.231,
+        0.882
+      ]
+    },
+    "critical_infrastructure_analogue": {
+      "n": 4,
+      "acc": [
+        0.0,
+        0,
+        0.49
+      ]
+    },
+    "financial_system_analogue": {
+      "n": 3,
+      "acc": [
+        0.333,
+        0.061,
+        0.792
+      ]
+    },
+    "export_control_analogue": {
+      "n": 3,
+      "acc": [
+        1.0,
+        0.438,
+        1
+      ]
+    },
+    "AI_incident": {
+      "n": 3,
+      "acc": [
+        0.333,
+        0.061,
+        0.792
+      ]
+    }
+  },
+  "historical_to_AI": {
+    "n_ai": 27,
+    "n_hist_reference": 30,
+    "top1": [
+      0.185,
+      0.082,
+      0.367
+    ],
+    "top2": [
+      0.37,
+      0.215,
+      0.558
+    ]
+  }
+}

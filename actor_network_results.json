@@ -1,0 +1,79 @@
+{
+  "K": 4000,
+  "actions": [
+    {
+      "action": "Open-weight frontier release",
+      "pathway": "open-weight proliferation",
+      "actors": {
+        "acting": "A1 frontier lab (releases weights)",
+        "enabling": "A2 compute provider, investor (trained & funded at scale)",
+        "distribution": "A6 model hub, A7 open-source community, fine-tune reseller",
+        "governance": "A4 regulator (release licensing), A5 evaluator (pre-release eval)"
+      },
+      "network_amplification": {
+        "baseline": 0.275,
+        "acting": 0.625,
+        "plus_enabling": 0.826,
+        "plus_distribution": 0.96
+      },
+      "governance_repairs": {
+        "regulator: pre-release containment (before distribution)": 0.377,
+        "evaluator: pre-release eval only (no containment)": 0.96,
+        "post-hoc API monitoring (after distribution)": 0.96
+      },
+      "solution": "regulator: pre-release containment (before distribution)",
+      "solution_score": 0.377,
+      "closes": true,
+      "authority_gap": false
+    },
+    {
+      "action": "Foreign frontier training run",
+      "pathway": "foreign free-riding",
+      "actors": {
+        "acting": "A8 foreign lab (trains frontier model)",
+        "enabling": "A2 offshore compute provider, A3 chip supplier outside controls",
+        "distribution": "A6 foreign API/hub (serves the model)",
+        "governance": "A4 international verification body, domestic regulator"
+      },
+      "network_amplification": {
+        "baseline": 0.275,
+        "acting": 0.66,
+        "plus_enabling": 0.914,
+        "plus_distribution": 0.94
+      },
+      "governance_repairs": {
+        "international verification body (coverage up)": 0.147,
+        "domestic liability only": 0.94
+      },
+      "solution": "international verification body (coverage up)",
+      "solution_score": 0.147,
+      "closes": true,
+      "authority_gap": false
+    },
+    {
+      "action": "Cross-firm autonomous-agent deployment",
+      "pathway": "autonomous inter-agent coordination (new)",
+      "actors": {
+        "acting": "A1/A9 lab + deployer (deploy agents)",
+        "enabling": "A2 cloud orchestration, more deploying firms",
+        "distribution": "cross-firm agent-to-agent interaction",
+        "governance": "A4 regulators, A5 evaluators (existing); NEW oversight body"
+      },
+      "network_amplification": {
+        "baseline": 0.275,
+        "acting": 0.605,
+        "plus_enabling": 0.708,
+        "plus_distribution": 0.79
+      },
+      "governance_repairs": {
+        "existing regulator (enforcement up)": 0.79,
+        "existing evaluator (detection up)": 0.753,
+        "NEW autonomous-agent oversight body (logging+authority)": 0.316
+      },
+      "solution": "NEW autonomous-agent oversight body (logging+authority)",
+      "solution_score": 0.316,
+      "closes": true,
+      "authority_gap": true
+    }
+  ]
+}

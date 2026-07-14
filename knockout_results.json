@@ -1,0 +1,42 @@
+{
+  "baseline": 0.955,
+  "all_closed": 0.0,
+  "reducible": 0.955,
+  "single_knockout_delta": {
+    "coverage": 0.397,
+    "leakage": 0.011,
+    "detection": 0.076
+  },
+  "shapley": {
+    "coverage": 0.652,
+    "leakage": 0.019,
+    "detection": 0.283
+  },
+  "shapley_share_of_reducible": {
+    "coverage": 0.683,
+    "leakage": 0.02,
+    "detection": 0.297
+  },
+  "link_to_pathway": {
+    "coverage": "P1 free-riding",
+    "leakage": "P2 leakage",
+    "detection": "enforcement gap"
+  },
+  "argmax_mechanism_shares": {
+    "enforcement_gap": 0.024,
+    "free_riding": 0.626,
+    "evasion": 0.349,
+    "capture": 0.0,
+    "racing": 0.0
+  },
+  "all_subsets": {
+    "(none)": 0.955,
+    "coverage": 0.558,
+    "leakage": 0.944,
+    "detection": 0.879,
+    "coverage,leakage": 0.464,
+    "coverage,detection": 0.0,
+    "detection,leakage": 0.879,
+    "coverage,detection,leakage": 0.0
+  }
+}

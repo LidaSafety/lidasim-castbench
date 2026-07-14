@@ -1,0 +1,99 @@
+{
+  "n": 57,
+  "grounding": {
+    "rows_missing_excerpt_url_or_date": [],
+    "rows_with_http_url": "57/57",
+    "distinct_sources": 45
+  },
+  "duplication": {
+    "distinct_excerpts": 57,
+    "duplicate_excerpts": 0
+  },
+  "split_determinism_mismatches": {
+    "random": 0,
+    "temporal": 0,
+    "domain_transfer": 0
+  },
+  "temporal_leakage": {
+    "n_train_le2022": 28,
+    "n_test_2023_2026": 29,
+    "shared_source_urls": [],
+    "shared_excerpts": 0
+  },
+  "pathway_balance": {
+    "temporal": {
+      "train": {
+        "governance_lag": 3,
+        "capability_leakage": 5,
+        "systemic_dependency": 4,
+        "rivalry_acceleration": 6,
+        "enforcement_gap": 1,
+        "open_proliferation": 1,
+        "foreign_free_riding": 2
+      },
+      "dev": {
+        "foreign_free_riding": 2,
+        "governance_lag": 3,
+        "enforcement_gap": 3,
+        "open_proliferation": 5,
+        "rivalry_acceleration": 1,
+        "systemic_dependency": 2,
+        "capability_leakage": 1
+      },
+      "test": {
+        "foreign_free_riding": 5,
+        "governance_lag": 5,
+        "enforcement_gap": 5,
+        "capability_leakage": 2,
+        "systemic_dependency": 1
+      }
+    },
+    "domain_transfer": {
+      "train": {
+        "foreign_free_riding": 5,
+        "governance_lag": 4,
+        "capability_leakage": 7,
+        "systemic_dependency": 7,
+        "enforcement_gap": 2,
+        "rivalry_acceleration": 5
+      },
+      "dev": {
+        "foreign_free_riding": 3,
+        "governance_lag": 5,
+        "enforcement_gap": 5,
+        "rivalry_acceleration": 2
+      },
+      "test": {
+        "open_proliferation": 6,
+        "foreign_free_riding": 1,
+        "enforcement_gap": 2,
+        "governance_lag": 2,
+        "capability_leakage": 1
+      }
+    },
+    "random": {
+      "train": {
+        "foreign_free_riding": 8,
+        "governance_lag": 8,
+        "enforcement_gap": 7,
+        "capability_leakage": 7,
+        "systemic_dependency": 4,
+        "open_proliferation": 5,
+        "rivalry_acceleration": 5
+      },
+      "dev": {
+        "governance_lag": 3,
+        "enforcement_gap": 2,
+        "capability_leakage": 1,
+        "rivalry_acceleration": 1,
+        "systemic_dependency": 2,
+        "open_proliferation": 1
+      },
+      "test": {
+        "foreign_free_riding": 1,
+        "rivalry_acceleration": 1,
+        "systemic_dependency": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,727 @@
+{
+  "NOTE": "automated multi-model panel; NOT a human expert audit",
+  "models": [
+    "qwen3:8b",
+    "gpt-oss:20b",
+    "huihui_ai/qwen3.5-abliterated:35b"
+  ],
+  "n_items": 22,
+  "pct_yes": {
+    "step1": 0.894,
+    "step2": 0.909,
+    "step3": 0.803,
+    "step4": 0.924,
+    "pathway": 0.97,
+    "bottleneck": 0.939,
+    "repair": 0.97
+  },
+  "step_level_pct_yes": 0.883,
+  "mean_useful": 4.7,
+  "mean_inter_model_agreement": 0.76,
+  "raw": [
+    {
+      "item_id": "E07",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "U",
+          "step2": "U",
+          "step3": "U",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H03",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "N",
+          "step2": "N",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H09",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E13",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "G04",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H06",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "N",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E03",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "G01",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H01",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E02",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "Y",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "G02",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H02",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "U",
+          "step2": "U",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "U",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H07",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E01",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E04",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "N",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E09",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "U",
+          "step3": "Y",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H11",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "E06",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H20",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "N",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "U"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H05",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "U",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "U",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H10",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    },
+    {
+      "item_id": "H15",
+      "labels": {
+        "qwen3:8b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "gpt-oss:20b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "U",
+          "step4": "U",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        },
+        "huihui_ai/qwen3.5-abliterated:35b": {
+          "step1": "Y",
+          "step2": "Y",
+          "step3": "Y",
+          "step4": "Y",
+          "pathway": "Y",
+          "bottleneck": "Y",
+          "repair": "Y"
+        }
+      }
+    }
+  ]
+}

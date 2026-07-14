@@ -1,0 +1,14 @@
+{
+  "BUNDLE_us_eu_domestic_stack": {
+    "p10": 0.91,
+    "p50": 0.946,
+    "p90": 0.974,
+    "draws": 200
+  },
+  "BUNDLE_international_verified": {
+    "p10": 0.068,
+    "p50": 0.301,
+    "p90": 0.444,
+    "draws": 200
+  }
+}

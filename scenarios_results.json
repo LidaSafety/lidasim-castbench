@@ -1,0 +1,148 @@
+{
+  "K": 4000,
+  "n_scenarios": 7,
+  "n_agree": 6,
+  "agreement": 0.857,
+  "scenarios": [
+    {
+      "name": "S1 Evals + licensing",
+      "family": "loss of control",
+      "measure": "dangerous-capability evals + licensing + safety case",
+      "pathway": "governance lag",
+      "coded_bottleneck": "timeliness",
+      "baseline": 0.168,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.001,
+        "enforcement": 0.0,
+        "timeliness": 0.075,
+        "containment": 0.0
+      },
+      "diagnosed_bottleneck": "timeliness",
+      "falsifier_drop": 0.075,
+      "neg_control_max_drop": 0.001,
+      "diagnosis_margin": 0.074,
+      "agree": true
+    },
+    {
+      "name": "S2 Compute reporting + KYC",
+      "family": "misuse / geopolitical",
+      "measure": "compute-threshold reporting + KYC-for-compute + domestic licensing",
+      "pathway": "foreign free-riding",
+      "coded_bottleneck": "coverage",
+      "baseline": 0.976,
+      "link_drops": {
+        "coverage": 0.343,
+        "verification": 0.006,
+        "enforcement": 0.003,
+        "timeliness": 0.027,
+        "containment": 0.003
+      },
+      "diagnosed_bottleneck": "coverage",
+      "falsifier_drop": 0.343,
+      "neg_control_max_drop": 0.027,
+      "diagnosis_margin": 0.316,
+      "agree": true
+    },
+    {
+      "name": "S3 API monitoring + revocation",
+      "family": "misuse / governance collapse",
+      "measure": "API monitoring + rate limits + revocation + audits",
+      "pathway": "open-weight proliferation",
+      "coded_bottleneck": "containment",
+      "baseline": 0.97,
+      "link_drops": {
+        "coverage": 0.005,
+        "verification": 0.006,
+        "enforcement": 0.006,
+        "timeliness": 0.039,
+        "containment": 0.26
+      },
+      "diagnosed_bottleneck": "containment",
+      "falsifier_drop": 0.26,
+      "neg_control_max_drop": 0.039,
+      "diagnosis_margin": 0.221,
+      "agree": true
+    },
+    {
+      "name": "S4 Incident reporting",
+      "family": "loss of control / systemic",
+      "measure": "incident reporting + internal monitoring + safety-institute notice",
+      "pathway": "enforcement gap",
+      "coded_bottleneck": "enforcement",
+      "baseline": 0.152,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.0,
+        "enforcement": 0.059,
+        "timeliness": 0.0,
+        "containment": 0.0
+      },
+      "diagnosed_bottleneck": "enforcement",
+      "falsifier_drop": 0.059,
+      "neg_control_max_drop": 0.0,
+      "diagnosis_margin": 0.059,
+      "agree": true
+    },
+    {
+      "name": "S5 Frontier licensing",
+      "family": "misuse / systemic",
+      "measure": "frontier licensing + audited deployment + approved-use restrictions",
+      "pathway": "capability leakage",
+      "coded_bottleneck": "containment",
+      "baseline": 0.111,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.001,
+        "enforcement": 0.005,
+        "timeliness": 0.0,
+        "containment": 0.003
+      },
+      "diagnosed_bottleneck": "enforcement",
+      "falsifier_drop": 0.005,
+      "neg_control_max_drop": 0.003,
+      "diagnosis_margin": 0.002,
+      "agree": false
+    },
+    {
+      "name": "S6 Treaty + reciprocal pause",
+      "family": "geopolitical",
+      "measure": "international agreement + reciprocal pause + joint standards",
+      "pathway": "rivalry acceleration",
+      "coded_bottleneck": "verification",
+      "baseline": 0.272,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.085,
+        "enforcement": 0.066,
+        "timeliness": 0.082,
+        "containment": 0.012
+      },
+      "diagnosed_bottleneck": "verification",
+      "falsifier_drop": 0.085,
+      "neg_control_max_drop": 0.082,
+      "diagnosis_margin": 0.003,
+      "agree": true
+    },
+    {
+      "name": "S7 Human fallback",
+      "family": "systemic destabilization",
+      "measure": "human-fallback requirement + resilience audits + sectoral safety cases",
+      "pathway": "governance lag (systemic)",
+      "coded_bottleneck": "timeliness",
+      "baseline": 0.199,
+      "link_drops": {
+        "coverage": 0.0,
+        "verification": 0.001,
+        "enforcement": 0.0,
+        "timeliness": 0.09,
+        "containment": 0.001
+      },
+      "diagnosed_bottleneck": "timeliness",
+      "falsifier_drop": 0.09,
+      "neg_control_max_drop": 0.001,
+      "diagnosis_margin": 0.089,
+      "agree": true
+    }
+  ]
+}

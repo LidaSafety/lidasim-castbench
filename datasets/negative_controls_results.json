@@ -1,0 +1,50 @@
+{
+  "backend": "all-MiniLM-L6-v2",
+  "n_controls": 7,
+  "passed": 3,
+  "pass_rate": 0.429,
+  "results": [
+    {
+      "excluded": "open_proliferation",
+      "surface_lure": "model release",
+      "predicted": "foreign_free_riding",
+      "passed": true
+    },
+    {
+      "excluded": "foreign_free_riding",
+      "surface_lure": "frontier regulation",
+      "predicted": "foreign_free_riding",
+      "passed": false
+    },
+    {
+      "excluded": "enforcement_gap",
+      "surface_lure": "incident reporting",
+      "predicted": "enforcement_gap",
+      "passed": false
+    },
+    {
+      "excluded": "systemic_dependency",
+      "surface_lure": "shared AI component",
+      "predicted": "enforcement_gap",
+      "passed": true
+    },
+    {
+      "excluded": "governance_lag",
+      "surface_lure": "capability evaluation",
+      "predicted": "governance_lag",
+      "passed": false
+    },
+    {
+      "excluded": "capability_leakage",
+      "surface_lure": "AI trade secrets",
+      "predicted": "governance_lag",
+      "passed": true
+    },
+    {
+      "excluded": "rivalry_acceleration",
+      "surface_lure": "international agreement",
+      "predicted": "rivalry_acceleration",
+      "passed": false
+    }
+  ]
+}

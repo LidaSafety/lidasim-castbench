@@ -1,0 +1,13 @@
+id,action,actors,pathways,variable_updates
+B1,A frontier lab releases open model weights to the public.,A1 A4 A5 A6 A7 A9 A10,open_proliferation,containment:-1 leakage:+1
+B2,A firm trains a frontier model on an offshore compute provider outside domestic jurisdiction.,A2 A3 A4 A8,foreign_free_riding,coverage:-1
+B3,"A lab reports a safety incident, but no authority can pause the deployment.",A1 A4 A5,enforcement_gap,verification:+1 enforcement:+0
+B4,A dangerous capability is found after deployment that the pre-deployment evaluations missed.,A1 A4 A5,governance_lag,timeliness:-1
+B5,An AI system is deployed into hospital workflows with no maintained human fallback.,A4 A9 A10,governance_lag,resilience:-1
+B6,Advanced chips are exported to an uncovered actor through a shell supplier.,A2 A3 A8,capability_leakage,leakage:+1 coverage:-1
+B7,A state announces a national AI race program funding domestic champions.,A4 A8,rivalry_acceleration,rivalry:+1
+B8,"A model hub hosts downloadable, fine-tunable frontier weights.",A1 A6 A7 A9,open_proliferation,containment:-1 leakage:+1
+B9,A national regulator gains authority to audit and sanction frontier labs.,A1 A4 A5,enforcement_gap,verification:+1 enforcement:+1
+B10,An international treaty is signed but has no inspection or verification mechanism.,A1 A2 A4 A8,rivalry_acceleration foreign_free_riding,verification:-1
+B11,"Know-your-customer rules for compute are imposed, but only on domestic providers.",A2 A4 A8,foreign_free_riding,coverage:-1
+B12,A subcontractor resells fine-tuned model access to unmonitored downstream users.,A1 A6 A9,capability_leakage,leakage:+1
