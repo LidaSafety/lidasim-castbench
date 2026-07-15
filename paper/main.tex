@@ -45,20 +45,42 @@ We introduce the \textsc{Governance Pathway Simulator} (GPS), a source-grounded 
 \node[box, below=of w] (a) {Actors: companies, citizens, politicians, regulators, foreign govs};
 \node[box, below=of a] (p) {Policy adoption \textbf{(Stage 1)}};
 \node[box, below=of p] (i) {Implementation \textbf{(Stage 2: \textsc{Cast})}};
-\node[box, below=of i] (s) {AI deployment $\to$ economy $\to$ society \textbf{(Stage 3)}};
+\node[box, below=of i] (s) {AI deployment $\to$ jobs, prices, safety \textbf{(Stage 3: policy consequences)}};
 \node[box, below=of s] (w2) {\textbf{World state $W_{t+1}$}};
 \draw[-{Latex}] (w)--(a); \draw[-{Latex}] (a)--(p); \draw[-{Latex}] (p)--(i);
 \draw[-{Latex}] (i)--(s); \draw[-{Latex}] (s)--(w2);
 \draw[-{Latex},dashed] (w2.east) .. controls +(0.75,2.4) and +(0.75,-2.4) .. (w.east)
   node[midway,right,font=\scriptsize] {\,feedback};
 \end{tikzpicture}
-\caption{GPS as a state-transition world model. A world state and proposed measure flow through adoption (Stage~1), implementation (\textsc{Cast}, Stage~2), and societal outcomes (Stage~3) to the next state. The hindcast validates one transition (adoption $0.88$ on real 2022--2025 history); the dashed feedback loop is prototyped.}
+\caption{GPS as a state-transition world model. A world state and proposed measure flow through adoption (Stage~1), implementation (\textsc{Cast}, Stage~2), and policy consequences (Stage~3) to the next state. The hindcast validates one transition (adoption $0.88$ on real 2022--2025 history); the dashed feedback loop is prototyped.}
 \label{fig:gps}
 \end{figure}
 
+\textbf{Why a policymaker would use GPS.} Existing AI-governance work mostly asks whether a policy would reduce risk \emph{if perfectly implemented}. Policy teams face a different optimization: choose measures that are politically achievable, implementable by existing institutions, economically sustainable, and effective at reducing AI harms. GPS is a \emph{decision-support} tool for this setting---used not by ministers but by their staff (legislative offices, ministries, regulators, analysts, think tanks) who prepare options. Rather than recommending the technically strongest policy, GPS scores measures by a decision objective, $\mbox{passage}\times\mbox{implementation}\times\mbox{risk-reduction}$, and its output is a \emph{policy brief} (Table~\ref{tab:brief}): likelihood of passage, the primary political obstacle, the modification that most raises the objective, expected consequences across the outcomes politicians balance (jobs, innovation, consumer safety, security), residual catastrophic risk, the likely failure pathway, and a targeted repair. Exposing the trade-off warns when the easy win is hollow---voluntary commitments pass most easily yet score near zero because they reduce no risk---and it turns policy design into a loop: propose, see why it fails politically, modify, check it still reduces risk, re-run.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
+\toprule
+\multicolumn{2}{l}{\emph{GPS policy brief} --- frontier-model training license} \\
+\midrule
+Likelihood of passage & 4\% \\
+Primary obstacle & AI-industry opposition (innovation, jobs) \\
+Most effective modification & phase in over 3 years + worker-transition support (objective $0.03\!\to\!0.19$) \\
+Expected consequences & $\uparrow$ fewer scams, $\uparrow$ cyber resilience, $\downarrow$ productivity, $\downarrow$ short-term jobs, $\downarrow$ innovation, $\uparrow$ oversight \\
+Residual catastrophic risk & High (frontier controls are the ones that address it, and are hard to pass) \\
+Likely failure pathway & capability leakage \\
+Recommended repair & cross-border compute reporting + provider know-your-customer \\
+\bottomrule
+\end{tabular}
+\caption{GPS output is a policy brief, assembled from the modules: passage (Stage 1), obstacle and modification search (the decision objective), consequences (Stage 3), residual risk, and the failure pathway + repair (Stage 2, Cast). The modification search finds that a phase-in redesign raises the objective $\sim$6$\times$ over the original by making a risk-reducing measure feasible; voluntary commitments pass more easily ($0.60$) but score near zero.}
+\label{tab:brief}
+\end{table}
+
 \textbf{Running example.} \emph{Capability leakage}---a capability held by a covered actor passing to an uncovered one that cannot then be recalled---has recurred for decades: the A.Q.\ Khan network (2004), Stuxnet becoming downloadable (2010), EternalBlue stolen and leaked into WannaCry (2017), and an engineer exfiltrating AI trade secrets from Google (2024). \textsc{Cast} records each as a mechanism chain (covered lab $\rightarrow$ insider transfer $\rightarrow$ controls cannot reach what has left $\rightarrow$ irreversible dual-use transfer $\rightarrow$ capability leakage $\rightarrow$ containment bottleneck $\rightarrow$ upstream access control). This is the unit: the \emph{same mechanism} across nuclear, cyber, and AI---new technology, old governance failure---every link tied to a verbatim source. We use ``causal'' in the policy-mechanism sense: each chain is a source-grounded, auditable hypothesis about how a measure could fail.
 
-\textbf{Contributions.} (1) \emph{GPS}, a source-grounded \emph{state-transition world model and benchmark} for AI-governance co-evolution: $(W_t,P_t)\rightarrow$ adoption, implementation, societal outcomes. (2) A \emph{Stage-1 adoption model} recovering real outcomes at $0.82$ (28-case neutral backtest; 8/8 synthetic, 5/5 counterfactual). (3) \textsc{Cast}, the \emph{implementation module}: 57 source-grounded mechanism chains over seven pathways, validated without gold labels (silver, edge certification, agentic simulation, official-inquiry gold anchor). (4) A \emph{hindcast} validating the coupled dynamic loop on 2022--2025 real history ($0.88$ adoption, reproducing the concern rise and the 2024 consumer-law surge), with 2026--2030 conditional scenario stress-tests. (5) The \emph{composite} (achievable $\times$ effective) and a \emph{Stage-3 societal pilot}; dynamic feedback at scale is the roadmap.
+\textbf{Contributions.} (1) \emph{GPS}, a source-grounded \emph{state-transition world model and decision-support benchmark} for AI-governance co-evolution: $(W_t,P_t)\rightarrow$ adoption, implementation, consequences, ranked by a decision objective (passage $\times$ implementation $\times$ risk-reduction) whose output is a policy brief. (2) A \emph{Stage-1 adoption model} recovering real outcomes at $0.82$ (28-case neutral backtest; 8/8 synthetic, 5/5 counterfactual). (3) \textsc{Cast}, the \emph{implementation module}: 57 source-grounded mechanism chains over seven pathways, validated without gold labels (silver, edge certification, agentic simulation, official-inquiry gold anchor). (4) A \emph{hindcast} validating the coupled dynamic loop on 2022--2025 real history ($0.88$ adoption, reproducing the concern rise and the 2024 consumer-law surge), with 2026--2030 conditional scenario stress-tests. (5) The \emph{composite} (achievable $\times$ effective) and a \emph{Stage-3 societal pilot}; dynamic feedback at scale is the roadmap.
 
 \textbf{Why this matters.} \textsc{Cast} fills a concrete gap---existing resources catalog incidents, risks, policies, or mitigations, but none provide source-grounded governance \emph{pathway chains} with bottleneck and repair labels---and is built to be trusted rather than taken on faith (verbatim sources, an explicit membership rule, leak-free splits, and layered automatic validation). Its benefit is a briefing-style diagnosis, produced \emph{before} harm, of where a measure will fail and which link to add.
 
@@ -832,7 +854,7 @@ Broad AI liability & 0.18 & low & 0.04 \\
 \label{tab:composite}
 \end{table}
 
-\textbf{Stage~3 pilot (societal outcomes).} To close the loop to Stage~1, a pilot translates each measure into the everyday outcomes voters weigh---employment, consumer safety (scams/deepfakes), prices, innovation, privacy (illustrative, not validated). Measures the public benefits from (deepfake and scam bans) are net-positive; frontier controls are net-negative on innovation and jobs. The net-positive measures are exactly the high-adoption ones---the societal outcomes are the public concerns that drive Stage~1---so a dynamic version in which outcomes reshape the next round's incentives is the natural extension.
+\textbf{Stage~3 pilot (policy consequences).} To close the loop to Stage~1, a pilot translates each measure into the everyday outcomes voters weigh---employment, consumer safety (scams/deepfakes), prices, innovation, privacy (illustrative, not validated). Measures the public benefits from (deepfake and scam bans) are net-positive; frontier controls are net-negative on innovation and jobs. The net-positive measures are exactly the high-adoption ones---the societal outcomes are the public concerns that drive Stage~1---so a dynamic version in which outcomes reshape the next round's incentives is the natural extension.
 
 \section{Appendix: Dynamic World Model}
 \label{app:world}

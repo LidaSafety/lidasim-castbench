@@ -1,0 +1,48 @@
+{
+  "policy": "Require a government license and safety testing to train frontier AI models",
+  "likelihood_of_passage": 0.04,
+  "primary_political_obstacle": "AI company opposition (stance -2): innovation/competitiveness and jobs",
+  "most_effective_modification": "Phase in over three years with worker-transition support",
+  "objective_gain": "0.03 -> 0.187",
+  "expected_policy_consequences": {
+    "AI-enabled scams": "+",
+    "cyber resilience": "+",
+    "productivity": "-",
+    "short-term employment": "-",
+    "innovation": "-",
+    "oversight": "+"
+  },
+  "residual_catastrophic_AI_risk": "High (frontier controls are the ones that address it and are hard to pass)",
+  "most_likely_failure_pathway": "capability leakage",
+  "recommended_repair": "cross-border compute reporting + provider know-your-customer",
+  "modification_search": [
+    {
+      "name": "(unchanged)",
+      "passage": 0.04,
+      "objective": 0.03,
+      "impl": 0.8,
+      "risk": 0.9
+    },
+    {
+      "name": "Narrow scope to only the largest models + provider KYC + reciprocal international reporting",
+      "passage": 0.28,
+      "objective": 0.166,
+      "impl": 0.7,
+      "risk": 0.85
+    },
+    {
+      "name": "Phase in over three years with worker-transition support",
+      "passage": 0.38,
+      "objective": 0.187,
+      "impl": 0.65,
+      "risk": 0.75
+    },
+    {
+      "name": "Replace the license with voluntary commitments",
+      "passage": 0.6,
+      "objective": 0.024,
+      "impl": 0.2,
+      "risk": 0.2
+    }
+  ]
+}
