@@ -1,0 +1,136 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n_sets": 4,
+  "gps_vs_panel_plurality_agreement": 1.0,
+  "sets_where_single_lens_experts_disagree": 3,
+  "note": "each expert is an LLM proxy reasoning from ONE discipline's lens (so they disagree); GPS is compared to the divided panel's plurality; a human study is future work",
+  "sets": [
+    {
+      "goal": "Govern frontier-AI compute and training",
+      "gps_top": "Compute-provider KYC + large-run reporting",
+      "gps_ranking": [
+        [
+          "Compute-provider KYC + large-run reporting",
+          0.151
+        ],
+        [
+          "Hard training license + safety testing",
+          0.03
+        ],
+        [
+          "Voluntary industry commitments",
+          0.024
+        ]
+      ],
+      "panel_plurality": "Compute-provider KYC + large-run reporting",
+      "panel_split": {
+        "Compute-provider KYC + large-run reporting": 3,
+        "Hard training license + safety testing": 2
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Compute-provider KYC + large-run reporting",
+        "a legislative-legal counsel": "Compute-provider KYC + large-run reporting",
+        "a national-security advisor": "Compute-provider KYC + large-run reporting",
+        "an AI-safety researcher": "Hard training license + safety testing",
+        "a political strategist": "Hard training license + safety testing"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Counter AI-generated election disinformation",
+      "gps_top": "Disclosure / labeling of AI election content",
+      "gps_ranking": [
+        [
+          "Disclosure / labeling of AI election content",
+          0.395
+        ],
+        [
+          "Platform liability for undisclosed deepfakes",
+          0.301
+        ],
+        [
+          "Full ban on political AI deepfakes",
+          0.159
+        ]
+      ],
+      "panel_plurality": "Disclosure / labeling of AI election content",
+      "panel_split": {
+        "Disclosure / labeling of AI election content": 3,
+        "Platform liability for undisclosed deepfakes": 2
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Disclosure / labeling of AI election content",
+        "a legislative-legal counsel": "Disclosure / labeling of AI election content",
+        "a national-security advisor": "Platform liability for undisclosed deepfakes",
+        "an AI-safety researcher": "Platform liability for undisclosed deepfakes",
+        "a political strategist": "Disclosure / labeling of AI election content"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Address AI-driven labor displacement",
+      "gps_top": "Funded worker-transition + reskilling",
+      "gps_ranking": [
+        [
+          "Funded worker-transition + reskilling",
+          0.15
+        ],
+        [
+          "Moratorium on workplace automation",
+          0.02
+        ],
+        [
+          "No action",
+          0.0
+        ]
+      ],
+      "panel_plurality": "Funded worker-transition + reskilling",
+      "panel_split": {
+        "Funded worker-transition + reskilling": 5
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Funded worker-transition + reskilling",
+        "a legislative-legal counsel": "Funded worker-transition + reskilling",
+        "a national-security advisor": "Funded worker-transition + reskilling",
+        "an AI-safety researcher": "Funded worker-transition + reskilling",
+        "a political strategist": "Funded worker-transition + reskilling"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Reduce frontier model-release risk",
+      "gps_top": "Mandatory pre-release evals + staged release",
+      "gps_ranking": [
+        [
+          "Mandatory pre-release evals + staged release",
+          0.162
+        ],
+        [
+          "Developer self-attestation",
+          0.054
+        ],
+        [
+          "Ban open-weight release of frontier models",
+          0.026
+        ]
+      ],
+      "panel_plurality": "Mandatory pre-release evals + staged release",
+      "panel_split": {
+        "Developer self-attestation": 1,
+        "Mandatory pre-release evals + staged release": 4
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Developer self-attestation",
+        "a legislative-legal counsel": "Mandatory pre-release evals + staged release",
+        "a national-security advisor": "Mandatory pre-release evals + staged release",
+        "an AI-safety researcher": "Mandatory pre-release evals + staged release",
+        "a political strategist": "Mandatory pre-release evals + staged release"
+      },
+      "match": 1
+    }
+  ]
+}
