@@ -1,0 +1,260 @@
+{
+  "n_sets": 15,
+  "gps_rankings": [
+    {
+      "goal": "Govern frontier-AI compute and training",
+      "ranking": [
+        [
+          "Compute-provider KYC + large-run reporting",
+          0.151
+        ],
+        [
+          "Hard training license + safety testing",
+          0.03
+        ],
+        [
+          "Voluntary industry commitments",
+          0.024
+        ]
+      ]
+    },
+    {
+      "goal": "Counter AI-generated election disinformation",
+      "ranking": [
+        [
+          "Disclosure / labeling of AI election content",
+          0.395
+        ],
+        [
+          "Platform liability for undisclosed deepfakes",
+          0.301
+        ],
+        [
+          "Full ban on political AI deepfakes",
+          0.159
+        ]
+      ]
+    },
+    {
+      "goal": "Address AI-driven labor displacement",
+      "ranking": [
+        [
+          "Funded worker-transition + reskilling",
+          0.15
+        ],
+        [
+          "Moratorium on workplace automation",
+          0.02
+        ],
+        [
+          "No action",
+          0.0
+        ]
+      ]
+    },
+    {
+      "goal": "Reduce frontier model-release risk",
+      "ranking": [
+        [
+          "Mandatory pre-release evals + staged release",
+          0.162
+        ],
+        [
+          "Developer self-attestation",
+          0.054
+        ],
+        [
+          "Ban open-weight release of frontier models",
+          0.026
+        ]
+      ]
+    },
+    {
+      "goal": "Address AI hiring / employment discrimination",
+      "ranking": [
+        [
+          "Mandatory bias audits + candidate disclosure",
+          0.15
+        ],
+        [
+          "Ban AI in hiring decisions",
+          0.028
+        ],
+        [
+          "Voluntary fairness guidelines",
+          0.024
+        ]
+      ]
+    },
+    {
+      "goal": "Govern public facial recognition",
+      "ranking": [
+        [
+          "Warrant requirement + independent audits",
+          0.15
+        ],
+        [
+          "Full ban on public facial recognition",
+          0.041
+        ],
+        [
+          "Police self-regulation",
+          0.021
+        ]
+      ]
+    },
+    {
+      "goal": "Govern AI in medical diagnosis",
+      "ranking": [
+        [
+          "Post-market monitoring + adverse-event reporting",
+          0.132
+        ],
+        [
+          "Voluntary clinical guidelines",
+          0.051
+        ],
+        [
+          "Pre-market approval like a medical device",
+          0.041
+        ]
+      ]
+    },
+    {
+      "goal": "Protect against AI voice-clone and scam fraud",
+      "ranking": [
+        [
+          "Provenance/watermark + disclosure duty",
+          0.31
+        ],
+        [
+          "Ban AI voice cloning outright",
+          0.09
+        ],
+        [
+          "Consumer-education campaign only",
+          0.056
+        ]
+      ]
+    },
+    {
+      "goal": "Govern AI training-data and copyright",
+      "ranking": [
+        [
+          "Opt-out register + compensation",
+          0.084
+        ],
+        [
+          "Opt-in licensing mandate for training data",
+          0.015
+        ],
+        [
+          "No new rules",
+          0.004
+        ]
+      ]
+    },
+    {
+      "goal": "Protect children from AI companion harms",
+      "ranking": [
+        [
+          "Age verification + safety-by-design code",
+          0.316
+        ],
+        [
+          "Platform liability for child harms",
+          0.103
+        ],
+        [
+          "Platform self-certification",
+          0.053
+        ]
+      ]
+    },
+    {
+      "goal": "Govern AI in credit and lending",
+      "ranking": [
+        [
+          "Explainability + adverse-action rights + audits",
+          0.15
+        ],
+        [
+          "Disclosure only",
+          0.057
+        ],
+        [
+          "Ban AI credit scoring",
+          0.014
+        ]
+      ]
+    },
+    {
+      "goal": "Control frontier-AI chip exports",
+      "ranking": [
+        [
+          "Licensing + end-use verification",
+          0.118
+        ],
+        [
+          "Hard export ban to rival states",
+          0.021
+        ],
+        [
+          "Voluntary exporter guidelines",
+          0.018
+        ]
+      ]
+    },
+    {
+      "goal": "Govern AI incident response",
+      "ranking": [
+        [
+          "Mandatory reporting, no pause power",
+          0.086
+        ],
+        [
+          "Mandatory reporting + regulator pause power",
+          0.049
+        ],
+        [
+          "Voluntary reporting",
+          0.024
+        ]
+      ]
+    },
+    {
+      "goal": "Ensure critical-infrastructure AI resilience",
+      "ranking": [
+        [
+          "Mandatory fallback + resilience standards",
+          0.188
+        ],
+        [
+          "One-time certification at deployment",
+          0.076
+        ],
+        [
+          "Best-practice guidance",
+          0.035
+        ]
+      ]
+    },
+    {
+      "goal": "Govern government use of AI in benefits decisions",
+      "ranking": [
+        [
+          "Impact assessment + human appeal rights",
+          0.197
+        ],
+        [
+          "Internal agency guidelines",
+          0.054
+        ],
+        [
+          "Ban automated benefits decisions",
+          0.019
+        ]
+      ]
+    }
+  ]
+}

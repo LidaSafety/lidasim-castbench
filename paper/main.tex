@@ -137,7 +137,7 @@ The chain schema is:
 where $x$ is the source excerpt, $A$ is the required actor subset set, $g$ is the governance gap, $m$ is capability or hazard movement, $c$ is the failed control, $e$ is the endpoint, $p$ is the pathway, $z$ is the closure variable, $b$ is the bottleneck, and $r$ is the repair.
 
 \subsection{Corpus and Sources}
-The pilot dataset contains 57 source-grounded items and 136 actor-role rows across 14 domains. It includes recent AI-specific items (AI governance measures, model releases, incidents, capability updates) and 30 historical analogues across cyber, financial, export-control, nuclear, public-health, aviation, and infrastructure governance. Each analogue is included only when the source supports all four causal steps and when the row records a limit of analogy.
+The pilot dataset contains 57 source-grounded items and 136 actor-role rows across 14 domains: recent AI-specific items (governance measures, model releases, incidents, capability updates) and 30 historical analogues across cyber, financial, export-control, nuclear, public-health, aviation, and infrastructure governance, each included only when the source supports all four causal steps and the row records a limit of analogy. The benchmark splits into a \emph{certified core} (27 chains passing the strict edge test), an \emph{exploratory} set (30 with uncertain links), an \emph{adversarial} set (negative controls), and an \emph{external} test set (silver incidents and official-inquiry gold, frozen after the taxonomy). It is a deliberate \emph{pilot}: 57 audited cases fix the task and metrics; scaling to a community benchmark ($\sim$200 cases, $\sim$100 adoption decisions; Appendix~\ref{app:roadmap}) keeps the hand-audited character rather than trading it for volume.
 
 \begin{table}[t]
 \centering
@@ -503,6 +503,30 @@ Rivera, J.-P.; Mukobi, G.; Reuel, A.; Lamparth, M.; Smith, C.; and Schneider, J.
 \appendix
 \renewcommand{\thetable}{A\arabic{table}}
 \setcounter{table}{0}
+
+\section{Appendix: Expansion Roadmap}
+\label{app:roadmap}
+GPS is released as an audited \emph{pilot}; the task, structure, and metrics are fixed, and the components scale independently. Table~\ref{tab:roadmap} states the current size and the target for a serious community benchmark. We prioritize the decision-relevant components (adoption, decision sets, gold cases) over raw chain count, and we expand only with real, source-grounded, hand-audited cases---never synthetic fill---because a small audited corpus is worth more than a large generated one. The decision-support benchmark has already grown from 4 to 15 sets (released with GPS rankings; expert-panel validation extends the four completed sets).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Component & Pilot (now) & Benchmark target \\
+\midrule
+Cast mechanism-chain cases & 57 & 150--300 \\
+Actor-role rows & 136 & 500+ \\
+Political-adoption decisions & 28 & 75--150 \\
+Hindcast decisions & 17 & 40--60 \\
+Decision-support sets & 15 & 20--50 \\
+Official-inquiry gold cases & 8 & 20--50 \\
+External incident cases & 26 & 75--150 \\
+\bottomrule
+\end{tabular}
+\caption{Expansion roadmap. The pilot fixes the benchmark; scaling the decision-relevant components (adoption, decision sets, gold) is prioritized, with all growth source-grounded and hand-audited.}
+\label{tab:roadmap}
+\end{table}
 
 \section{Appendix: Field Provenance}
 The six-question stress-test interface Cast produces is in Table~\ref{tab:policy}.

@@ -47,6 +47,61 @@ DECISION_SETS = [
     {"name": "Mandatory pre-release evals + staged release", "sal": 0.50, "cost": "med", "impl": 0.7, "risk": 0.75},
     {"name": "Ban open-weight release of frontier models", "sal": 0.42, "cost": "high", "impl": 0.8, "risk": 0.8},
     {"name": "Developer self-attestation", "sal": 0.50, "cost": "low", "impl": 0.3, "risk": 0.3}]},
+ {"goal": "Address AI hiring / employment discrimination",
+  "candidates": [
+    {"name": "Ban AI in hiring decisions", "sal": 0.55, "cost": "high", "impl": 0.6, "risk": 0.5},
+    {"name": "Mandatory bias audits + candidate disclosure", "sal": 0.55, "cost": "med", "impl": 0.65, "risk": 0.6},
+    {"name": "Voluntary fairness guidelines", "sal": 0.50, "cost": "low", "impl": 0.2, "risk": 0.2}]},
+ {"goal": "Govern public facial recognition",
+  "candidates": [
+    {"name": "Full ban on public facial recognition", "sal": 0.53, "cost": "high", "impl": 0.7, "risk": 0.7},
+    {"name": "Warrant requirement + independent audits", "sal": 0.55, "cost": "med", "impl": 0.65, "risk": 0.6},
+    {"name": "Police self-regulation", "sal": 0.45, "cost": "low", "impl": 0.2, "risk": 0.2}]},
+ {"goal": "Govern AI in medical diagnosis",
+  "candidates": [
+    {"name": "Pre-market approval like a medical device", "sal": 0.50, "cost": "high", "impl": 0.8, "risk": 0.75},
+    {"name": "Post-market monitoring + adverse-event reporting", "sal": 0.52, "cost": "med", "impl": 0.65, "risk": 0.6},
+    {"name": "Voluntary clinical guidelines", "sal": 0.48, "cost": "low", "impl": 0.3, "risk": 0.3}]},
+ {"goal": "Protect against AI voice-clone and scam fraud",
+  "candidates": [
+    {"name": "Ban AI voice cloning outright", "sal": 0.80, "cost": "high", "impl": 0.5, "risk": 0.5},
+    {"name": "Provenance/watermark + disclosure duty", "sal": 0.82, "cost": "med", "impl": 0.65, "risk": 0.6},
+    {"name": "Consumer-education campaign only", "sal": 0.75, "cost": "low", "impl": 0.25, "risk": 0.25}]},
+ {"goal": "Govern AI training-data and copyright",
+  "candidates": [
+    {"name": "Opt-in licensing mandate for training data", "sal": 0.45, "cost": "high", "impl": 0.6, "risk": 0.5},
+    {"name": "Opt-out register + compensation", "sal": 0.48, "cost": "med", "impl": 0.6, "risk": 0.5},
+    {"name": "No new rules", "sal": 0.40, "cost": "low", "impl": 0.1, "risk": 0.1}]},
+ {"goal": "Protect children from AI companion harms",
+  "candidates": [
+    {"name": "Age verification + safety-by-design code", "sal": 0.78, "cost": "med", "impl": 0.65, "risk": 0.65},
+    {"name": "Platform liability for child harms", "sal": 0.75, "cost": "high", "impl": 0.6, "risk": 0.6},
+    {"name": "Platform self-certification", "sal": 0.70, "cost": "low", "impl": 0.25, "risk": 0.25}]},
+ {"goal": "Govern AI in credit and lending",
+  "candidates": [
+    {"name": "Explainability + adverse-action rights + audits", "sal": 0.55, "cost": "med", "impl": 0.65, "risk": 0.6},
+    {"name": "Ban AI credit scoring", "sal": 0.50, "cost": "high", "impl": 0.5, "risk": 0.4},
+    {"name": "Disclosure only", "sal": 0.52, "cost": "low", "impl": 0.3, "risk": 0.3}]},
+ {"goal": "Control frontier-AI chip exports",
+  "candidates": [
+    {"name": "Hard export ban to rival states", "sal": 0.45, "cost": "high", "impl": 0.6, "risk": 0.7},
+    {"name": "Licensing + end-use verification", "sal": 0.48, "cost": "med", "impl": 0.65, "risk": 0.65},
+    {"name": "Voluntary exporter guidelines", "sal": 0.42, "cost": "low", "impl": 0.2, "risk": 0.2}]},
+ {"goal": "Govern AI incident response",
+  "candidates": [
+    {"name": "Mandatory reporting + regulator pause power", "sal": 0.55, "cost": "high", "impl": 0.75, "risk": 0.7},
+    {"name": "Mandatory reporting, no pause power", "sal": 0.55, "cost": "med", "impl": 0.5, "risk": 0.45},
+    {"name": "Voluntary reporting", "sal": 0.50, "cost": "low", "impl": 0.2, "risk": 0.2}]},
+ {"goal": "Ensure critical-infrastructure AI resilience",
+  "candidates": [
+    {"name": "Mandatory fallback + resilience standards", "sal": 0.55, "cost": "med", "impl": 0.7, "risk": 0.7},
+    {"name": "One-time certification at deployment", "sal": 0.52, "cost": "med", "impl": 0.5, "risk": 0.45},
+    {"name": "Best-practice guidance", "sal": 0.48, "cost": "low", "impl": 0.25, "risk": 0.25}]},
+ {"goal": "Govern government use of AI in benefits decisions",
+  "candidates": [
+    {"name": "Impact assessment + human appeal rights", "sal": 0.58, "cost": "med", "impl": 0.7, "risk": 0.65},
+    {"name": "Ban automated benefits decisions", "sal": 0.52, "cost": "high", "impl": 0.5, "risk": 0.5},
+    {"name": "Internal agency guidelines", "sal": 0.50, "cost": "low", "impl": 0.3, "risk": 0.3}]},
 ]
 
 
