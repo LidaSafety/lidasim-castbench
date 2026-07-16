@@ -1,0 +1,58 @@
+{
+  "model": "claude-sonnet-4-6",
+  "dimensions": [
+    "employment",
+    "consumer_safety",
+    "prices_cost",
+    "innovation",
+    "privacy"
+  ],
+  "note": "Stage-3 pilot: illustrative societal-outcome mapping; dynamic feedback is roadmap",
+  "rows": [
+    {
+      "measure": "Require disclosure of AI-generated content in election ads",
+      "employment": 0,
+      "consumer_safety": 2,
+      "prices_cost": 0,
+      "innovation": -1,
+      "privacy": 1,
+      "public_net": 2
+    },
+    {
+      "measure": "Ban AI-generated voices in unsolicited robocalls",
+      "employment": 1,
+      "consumer_safety": 2,
+      "prices_cost": 0,
+      "innovation": -1,
+      "privacy": 2,
+      "public_net": 4
+    },
+    {
+      "measure": "Require bias audits for AI in hiring, lending, and housing",
+      "employment": 1,
+      "consumer_safety": 1,
+      "prices_cost": -1,
+      "innovation": -1,
+      "privacy": 1,
+      "public_net": 1
+    },
+    {
+      "measure": "Require a government license to train frontier AI models",
+      "employment": -1,
+      "consumer_safety": 1,
+      "prices_cost": -1,
+      "innovation": -2,
+      "privacy": 1,
+      "public_net": -2
+    },
+    {
+      "measure": "Create broad private liability for a wide range of AI harms",
+      "employment": -1,
+      "consumer_safety": 2,
+      "prices_cost": -1,
+      "innovation": -2,
+      "privacy": 1,
+      "public_net": -1
+    }
+  ]
+}

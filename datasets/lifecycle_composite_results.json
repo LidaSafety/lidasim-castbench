@@ -1,0 +1,53 @@
+{
+  "composite": [
+    {
+      "measure": "Election-deepfake disclosure",
+      "p_adopt": 0.72,
+      "impl": "high",
+      "E_value": 0.576,
+      "zone": "achievable+effective"
+    },
+    {
+      "measure": "AI-voice robocall ban",
+      "p_adopt": 0.82,
+      "impl": "high",
+      "E_value": 0.656,
+      "zone": "achievable+effective"
+    },
+    {
+      "measure": "Anti-discrimination AI audits",
+      "p_adopt": 0.55,
+      "impl": "med",
+      "E_value": 0.275,
+      "zone": "achievable+effective"
+    },
+    {
+      "measure": "Voluntary firm commitments",
+      "p_adopt": 0.85,
+      "impl": "low",
+      "E_value": 0.17,
+      "zone": "adopted-but-weak"
+    },
+    {
+      "measure": "Frontier-model license",
+      "p_adopt": 0.08,
+      "impl": "high",
+      "E_value": 0.064,
+      "zone": "effective-but-unadoptable"
+    },
+    {
+      "measure": "Broad AI liability",
+      "p_adopt": 0.18,
+      "impl": "low",
+      "E_value": 0.036,
+      "zone": "neither"
+    }
+  ],
+  "enforcement_tiebreak": {
+    "codebook_vs_gold_old": 0.5,
+    "codebook_vs_gold_new": 0.625,
+    "rows_reassigned": 6,
+    "n": 8,
+    "note": "naive keyword tie-break over-applies (misfires on the coverage case); the blind LLM already matches gold at 0.75 -- LLM-assisted recoding is the fix, not a keyword rule"
+  }
+}

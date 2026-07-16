@@ -1,0 +1,170 @@
+{
+  "note": "PROTOTYPE co-evolution loop; forward is illustrative, not a validated forecast",
+  "runs": [
+    {
+      "label": "baseline",
+      "trajectory": [
+        {
+          "year": 2025,
+          "ai_capability": 9.0,
+          "ai_deployment": 0.4,
+          "unemployment": 0.042,
+          "incidents": 0.8,
+          "public_concern": 0.8,
+          "consumer_coverage": 0.5,
+          "frontier_coverage": 0.05
+        },
+        {
+          "year": 2026,
+          "ai_capability": 15.3,
+          "ai_deployment": 0.54,
+          "unemployment": 0.052,
+          "incidents": 0.52,
+          "public_concern": 0.68,
+          "consumer_coverage": 0.58,
+          "frontier_coverage": 0.05,
+          "adopted": [
+            "consumer_safety"
+          ]
+        },
+        {
+          "year": 2027,
+          "ai_capability": 26.0,
+          "ai_deployment": 0.69,
+          "unemployment": 0.056,
+          "incidents": 0.63,
+          "public_concern": 0.74,
+          "consumer_coverage": 0.66,
+          "frontier_coverage": 0.05,
+          "adopted": [
+            "consumer_safety",
+            "labor"
+          ]
+        },
+        {
+          "year": 2028,
+          "ai_capability": 44.2,
+          "ai_deployment": 0.84,
+          "unemployment": 0.073,
+          "incidents": 0.58,
+          "public_concern": 0.74,
+          "consumer_coverage": 0.74,
+          "frontier_coverage": 0.05,
+          "adopted": [
+            "consumer_safety"
+          ]
+        },
+        {
+          "year": 2029,
+          "ai_capability": 75.1,
+          "ai_deployment": 0.99,
+          "unemployment": 0.083,
+          "incidents": 0.54,
+          "public_concern": 0.74,
+          "consumer_coverage": 0.82,
+          "frontier_coverage": 0.05,
+          "adopted": [
+            "consumer_safety",
+            "labor"
+          ]
+        },
+        {
+          "year": 2030,
+          "ai_capability": 127.7,
+          "ai_deployment": 1.0,
+          "unemployment": 0.103,
+          "incidents": 0.49,
+          "public_concern": 0.73,
+          "consumer_coverage": 0.9,
+          "frontier_coverage": 0.05,
+          "adopted": [
+            "consumer_safety"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cyber-shock-2027-forces-frontier",
+      "trajectory": [
+        {
+          "year": 2025,
+          "ai_capability": 9.0,
+          "ai_deployment": 0.4,
+          "unemployment": 0.042,
+          "incidents": 0.8,
+          "public_concern": 0.8,
+          "consumer_coverage": 0.5,
+          "frontier_coverage": 0.05
+        },
+        {
+          "year": 2026,
+          "ai_capability": 15.3,
+          "ai_deployment": 0.54,
+          "unemployment": 0.052,
+          "incidents": 0.52,
+          "public_concern": 0.68,
+          "consumer_coverage": 0.58,
+          "frontier_coverage": 0.05,
+          "adopted": [
+            "consumer_safety"
+          ]
+        },
+        {
+          "year": 2027,
+          "ai_capability": 26.0,
+          "ai_deployment": 0.69,
+          "unemployment": 0.056,
+          "incidents": 0.95,
+          "public_concern": 0.9,
+          "consumer_coverage": 0.66,
+          "frontier_coverage": 0.13,
+          "adopted": [
+            "consumer_safety",
+            "labor",
+            "frontier_safety"
+          ]
+        },
+        {
+          "year": 2028,
+          "ai_capability": 44.2,
+          "ai_deployment": 0.84,
+          "unemployment": 0.063,
+          "incidents": 0.55,
+          "public_concern": 0.75,
+          "consumer_coverage": 0.74,
+          "frontier_coverage": 0.13,
+          "adopted": [
+            "consumer_safety",
+            "labor"
+          ]
+        },
+        {
+          "year": 2029,
+          "ai_capability": 75.1,
+          "ai_deployment": 0.99,
+          "unemployment": 0.083,
+          "incidents": 0.5,
+          "public_concern": 0.71,
+          "consumer_coverage": 0.82,
+          "frontier_coverage": 0.13,
+          "adopted": [
+            "consumer_safety"
+          ]
+        },
+        {
+          "year": 2030,
+          "ai_capability": 127.7,
+          "ai_deployment": 1.0,
+          "unemployment": 0.103,
+          "incidents": 0.46,
+          "public_concern": 0.71,
+          "consumer_coverage": 0.9,
+          "frontier_coverage": 0.13,
+          "adopted": [
+            "consumer_safety"
+          ]
+        }
+      ]
+    }
+  ]
+}

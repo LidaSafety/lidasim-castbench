@@ -1,0 +1,417 @@
+{
+  "benchmark": "X_t=(world_state, policy) -> (adoption, implementation, societal, risk)",
+  "hindcast_2022_2025": {
+    "n": 17,
+    "adoption_accuracy": 0.882,
+    "public_concern_trajectory": {
+      "2022": 0.41,
+      "2023": 0.52,
+      "2024": 0.69,
+      "2025": 0.8
+    },
+    "consumer_law_adoptions_by_year": {
+      "2022": {
+        "sim": 0,
+        "real": 0
+      },
+      "2023": {
+        "sim": 0,
+        "real": 0
+      },
+      "2024": {
+        "sim": 4,
+        "real": 6
+      },
+      "2025": {
+        "sim": 2,
+        "real": 2
+      }
+    },
+    "rows": [
+      {
+        "year": 2023,
+        "name": "US Executive Order 14110",
+        "class": "broad",
+        "political_support": 0.52,
+        "p_adopt": 0.85,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2023,
+        "name": "US voluntary commitments (binding)",
+        "class": "broad",
+        "political_support": 0.52,
+        "p_adopt": 0.04,
+        "pred": 0,
+        "actual": 0
+      },
+      {
+        "year": 2023,
+        "name": "China generative-AI measures",
+        "class": "broad",
+        "political_support": 0.52,
+        "p_adopt": 0.9,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2023,
+        "name": "UK binding frontier law",
+        "class": "frontier",
+        "political_support": 0.52,
+        "p_adopt": 0.02,
+        "pred": 0,
+        "actual": 0
+      },
+      {
+        "year": 2024,
+        "name": "EU AI Act",
+        "class": "broad",
+        "political_support": 0.69,
+        "p_adopt": 0.78,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2024,
+        "name": "California SB 1047 (frontier)",
+        "class": "frontier",
+        "political_support": 0.69,
+        "p_adopt": 0.04,
+        "pred": 0,
+        "actual": 0
+      },
+      {
+        "year": 2024,
+        "name": "Colorado SB24-205 (anti-discrim)",
+        "class": "consumer",
+        "political_support": 0.69,
+        "p_adopt": 0.38,
+        "pred": 0,
+        "actual": 1
+      },
+      {
+        "year": 2024,
+        "name": "Utah AI Policy Act",
+        "class": "consumer",
+        "political_support": 0.69,
+        "p_adopt": 0.59,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2024,
+        "name": "Tennessee ELVIS Act (likeness)",
+        "class": "consumer",
+        "political_support": 0.69,
+        "p_adopt": 0.93,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2024,
+        "name": "State election-deepfake laws",
+        "class": "consumer",
+        "political_support": 0.69,
+        "p_adopt": 0.94,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2024,
+        "name": "FCC AI robocall ban",
+        "class": "consumer",
+        "political_support": 0.69,
+        "p_adopt": 0.92,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2024,
+        "name": "California AB 2013 (training data)",
+        "class": "consumer",
+        "political_support": 0.69,
+        "p_adopt": 0.3,
+        "pred": 0,
+        "actual": 1
+      },
+      {
+        "year": 2025,
+        "name": "Federal TAKE IT DOWN Act",
+        "class": "consumer",
+        "political_support": 0.8,
+        "p_adopt": 0.96,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2025,
+        "name": "Virginia HB 2094 (high-risk AI)",
+        "class": "frontier",
+        "political_support": 0.8,
+        "p_adopt": 0.12,
+        "pred": 0,
+        "actual": 0
+      },
+      {
+        "year": 2025,
+        "name": "Texas TRAIGA",
+        "class": "consumer",
+        "political_support": 0.8,
+        "p_adopt": 0.54,
+        "pred": 1,
+        "actual": 1
+      },
+      {
+        "year": 2025,
+        "name": "Colorado rent-algorithm ban",
+        "class": "consumer",
+        "political_support": 0.8,
+        "p_adopt": 0.09,
+        "pred": 0,
+        "actual": 0
+      },
+      {
+        "year": 2025,
+        "name": "US federal AI moratorium",
+        "class": "anti-reg",
+        "political_support": 0.8,
+        "p_adopt": 0.02,
+        "pred": 0,
+        "actual": 0
+      }
+    ]
+  },
+  "forward_scenarios_2026_2030": {
+    "moderate": [
+      {
+        "year": 2026,
+        "public_concern": 0.77,
+        "unemployment": 0.043,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.52,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2027,
+        "public_concern": 0.77,
+        "unemployment": 0.044,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.52,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2028,
+        "public_concern": 0.72,
+        "unemployment": 0.045,
+        "policy_feasibility": {
+          "consumer_safety": 0.95,
+          "labor_redistribution": 0.48,
+          "frontier_safety": 0.04,
+          "intl_coordination": 0.05
+        }
+      },
+      {
+        "year": 2029,
+        "public_concern": 0.72,
+        "unemployment": 0.045,
+        "policy_feasibility": {
+          "consumer_safety": 0.95,
+          "labor_redistribution": 0.48,
+          "frontier_safety": 0.04,
+          "intl_coordination": 0.05
+        }
+      },
+      {
+        "year": 2030,
+        "public_concern": 0.72,
+        "unemployment": 0.046,
+        "policy_feasibility": {
+          "consumer_safety": 0.95,
+          "labor_redistribution": 0.48,
+          "frontier_safety": 0.04,
+          "intl_coordination": 0.05
+        }
+      }
+    ],
+    "cyber_incident": [
+      {
+        "year": 2026,
+        "public_concern": 0.77,
+        "unemployment": 0.043,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.52,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2027,
+        "public_concern": 0.88,
+        "unemployment": 0.045,
+        "policy_feasibility": {
+          "consumer_safety": 0.97,
+          "labor_redistribution": 0.61,
+          "frontier_safety": 0.06,
+          "intl_coordination": 0.07
+        }
+      },
+      {
+        "year": 2028,
+        "public_concern": 0.81,
+        "unemployment": 0.046,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.56,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2029,
+        "public_concern": 0.79,
+        "unemployment": 0.046,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.54,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2030,
+        "public_concern": 0.77,
+        "unemployment": 0.047,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.52,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      }
+    ],
+    "labor_displace": [
+      {
+        "year": 2026,
+        "public_concern": 0.77,
+        "unemployment": 0.05,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.52,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2027,
+        "public_concern": 0.82,
+        "unemployment": 0.07,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.56,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.07
+        }
+      },
+      {
+        "year": 2028,
+        "public_concern": 0.89,
+        "unemployment": 0.1,
+        "policy_feasibility": {
+          "consumer_safety": 0.97,
+          "labor_redistribution": 0.61,
+          "frontier_safety": 0.06,
+          "intl_coordination": 0.08
+        }
+      },
+      {
+        "year": 2029,
+        "public_concern": 0.95,
+        "unemployment": 0.13,
+        "policy_feasibility": {
+          "consumer_safety": 0.98,
+          "labor_redistribution": 0.67,
+          "frontier_safety": 0.07,
+          "intl_coordination": 0.09
+        }
+      },
+      {
+        "year": 2030,
+        "public_concern": 1.0,
+        "unemployment": 0.16,
+        "policy_feasibility": {
+          "consumer_safety": 0.98,
+          "labor_redistribution": 0.7,
+          "frontier_safety": 0.08,
+          "intl_coordination": 0.1
+        }
+      }
+    ],
+    "intl_race": [
+      {
+        "year": 2026,
+        "public_concern": 0.77,
+        "unemployment": 0.043,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.52,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2027,
+        "public_concern": 0.79,
+        "unemployment": 0.044,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.54,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2028,
+        "public_concern": 0.81,
+        "unemployment": 0.045,
+        "policy_feasibility": {
+          "consumer_safety": 0.96,
+          "labor_redistribution": 0.56,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.06
+        }
+      },
+      {
+        "year": 2029,
+        "public_concern": 0.83,
+        "unemployment": 0.046,
+        "policy_feasibility": {
+          "consumer_safety": 0.97,
+          "labor_redistribution": 0.57,
+          "frontier_safety": 0.05,
+          "intl_coordination": 0.07
+        }
+      },
+      {
+        "year": 2030,
+        "public_concern": 0.86,
+        "unemployment": 0.047,
+        "policy_feasibility": {
+          "consumer_safety": 0.97,
+          "labor_redistribution": 0.59,
+          "frontier_safety": 0.06,
+          "intl_coordination": 0.07
+        }
+      }
+    ]
+  },
+  "note": "hindcast validates the coupled loop on real history; forward is conditional scenario analysis, not prediction"
+}

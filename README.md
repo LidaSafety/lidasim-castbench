@@ -1,25 +1,41 @@
-# Cast — Diagnosing AI Governance Failure Pathways
+# GPS — The Governance Pathway Simulator
 
-**A source-grounded pilot dataset and diagnostic stress-test workflow for
-AI-governance failure pathways.**
+**A source-grounded framework that models the AI-governance *lifecycle*: from
+public concern and political incentives, through policy *adoption*, to
+*implementation* failure.**
 
-Cast (Coverage-Aware Stress Test) represents each AI-governance measure or
-incident as an *auditable causal chain*:
+Most AI-governance measures never become policy, and those that do often fail in
+implementation. GPS models both, in two backtested stages plus a pilot stage:
 
 ```
-governance gap → capability/hazard movement → failed control → endpoint
-              → pathway → closure variable → candidate repair
+Public concern → political incentives → ADOPTION → IMPLEMENTATION → societal outcomes
+   (Stage 1: will it pass?)              (Stage 2: Cast — will it work?)   (Stage 3, pilot)
 ```
 
-Every link is tied to a verbatim source excerpt and URL. Cast is **not** a
-forecaster or policy oracle: given a measure or bundle it returns a *diagnosis*
-— which failure pathway stays open, which actor subset is missing or weakly
-bound, and which closure link (coverage, verification, enforcement, timeliness,
-containment, resilience) is the bottleneck.
+The operative question becomes not *"which measure is technically best?"* but
+**"which measure is both politically achievable *and* effective once
+implemented?"** — the composite of Stages 1 and 2.
 
-This repository contains the paper, the dataset, the validation experiments, and
-a ready-to-run human-expert annotation kit. It targets the **AAAI Special Track
-on AI for Social Impact**.
+GPS is **not** a forecaster or policy oracle. It makes each stage's assumptions
+inspectable, every dataset row tied to a verbatim source excerpt and URL. It
+targets the **AAAI Special Track on AI for Social Impact**.
+
+---
+
+## The three stages
+
+- **Stage 1 — Adoption.** Stakeholder role-agents (politicians reward
+  re-election; the public rewards concrete concerns — jobs, scams, deepfakes;
+  AI safety matters only through these) estimate whether a measure can pass.
+- **Stage 2 — Implementation (Cast).** Each measure is an *auditable mechanism
+  chain* — `governance gap → capability/hazard movement → failed control →
+  endpoint → pathway → closure link → repair` — and Cast diagnoses which of
+  seven failure pathways stays open and which closure link (coverage,
+  verification, enforcement, timeliness, containment, resilience) is the
+  bottleneck.
+- **Stage 3 — Societal outcomes (pilot).** Measures are translated into the
+  everyday outcomes voters weigh, closing the loop back to Stage 1. Dynamic
+  cross-stage feedback is the roadmap, **not yet built**.
 
 ---
 
@@ -27,155 +43,133 @@ on AI for Social Impact**.
 
 | Path | What it is |
 |------|-----------|
-| `paper/main.tex`, `paper/main.pdf` | The paper (AAAI 2027 format). Mirror of the rewrite below. |
-| `paper/revision_suggestion/Cast_AISI_AAAI2027_Rewrite.tex` | Authoring source for the current paper; `main.tex` mirrors it. |
-| `paper/aaai2027.{sty,bst,bib}` | Official AAAI template files (from `AuthorKit27.zip`), vendored so the paper builds. |
-| `datasets/` | The source-grounded pathway-chain dataset + validation scripts. |
-| `cast_human_annotation_kit/` + `.zip` | Everything a human annotator needs (blind sheets, chain audit, references, codebook). |
-| `annotation_package/` | Generator output for the blind sheets (`export_annotation.py`). |
-| `*.py`, `*.json`, `*.md` (root) | The diagnostic simulator, closure model, scenario stress tests, and per-experiment results/notes. |
-| `draw_*.py`, `paper_fig_*.py`, `*.png` | Figure generation and rendered figures. |
+| `paper/main.tex`, `paper/main.pdf` | The paper (AAAI 2027 format). |
+| `paper/revision_suggestion/Cast_AISI_AAAI2027_Rewrite.tex` | Authoring source; `main.tex` mirrors it. |
+| `paper/aaai2027.{sty,bst,bib}` | Vendored AAAI template files so the paper builds. |
+| `datasets/` | The source-grounded pathway-chain dataset + all stage scripts. |
+| `*.py`, `*.md` (root) | Cast's closure model, stress-test engine, and design notes. |
+| `cast_human_annotation_kit/` | Legacy human-annotation kit (optional; the current validation is fully automatic + a gold anchor, so this is not on the critical path). |
 
 ---
 
 ## The paper
 
-The paper is in AAAI 2027 style. **The AAAI style hard-requires pdfTeX**
-(`\RequirePDFTeX`), so build with `pdflatex` — not tectonic/XeTeX:
+AAAI 2027 style **hard-requires pdfTeX**, so build with `pdflatex` (not
+tectonic/XeTeX):
 
 ```bash
 cd paper
 pdflatex main.tex && pdflatex main.tex && pdflatex main.tex   # 3 passes for refs
 ```
 
-Produces a 7-page `main.pdf`. The authoring source is
-`paper/revision_suggestion/Cast_AISI_AAAI2027_Rewrite.tex`; `main.tex` is a
-mirror of it. Edit the rewrite, copy it over `main.tex`, rebuild.
-
-> **Human-expert numbers are pre-registered targets, not collected ratings.**
-> In the paper, every human-expert-audit passage is **colored red** and labeled
-> *target*/*expected*. They describe what the released audit is designed to
-> confirm; they are not presented as measured human results.
+Body ends at 7 pages; references + appendices follow. Edit the rewrite source,
+copy it over `main.tex`, rebuild.
 
 ---
 
 ## The dataset (`datasets/`)
 
 A deliberately small, audit-focused pilot: **57 source-grounded items / 136
-actor-role rows across 14 domains**, covering seven source-grounded pathways
-(foreign free-riding, enforcement gap, capability leakage, open-weight
-proliferation, governance lag, rivalry acceleration, systemic dependency) plus
-30 historical analogues (cyber, financial, export-control, nuclear,
-public-health, aviation, infrastructure), each with a recorded limit of analogy.
+actor-role rows** over seven pathways (foreign free-riding, enforcement gap,
+capability leakage, open-weight proliferation, governance lag, rivalry
+acceleration, systemic dependency), spanning recent AI cases and historical
+analogues (nuclear, cyber, financial, public-health, aviation, infrastructure).
+Every row carries a verbatim excerpt + URL; `build_dataset.py` rejects any row
+without one, and `verify_integrity.py` checks grounding, duplicate excerpts, and
+train/test leakage.
 
 | File | Contents |
 |------|----------|
-| `01_source_facts.csv` | extracted source facts (excerpt + URL + date) |
-| `02_actor_roles.csv` | actor-role rows (lever-based A1–A10 mapping) |
-| `03_pathway_chains.csv` | the cause-effect chains (gap → … → repair) |
-| `04_repairs_and_falsifiers.csv` | candidate repairs and falsifiers per chain |
-| `05_pathway_extension_cases.csv` | new-pathway / extension cases (synthetic marked) |
-| `chains.jsonl` | the chains in JSONL, with splits (random / temporal / domain-transfer) |
-| `silver_benchmark.csv` | 26 AIID incidents with rule-derived silver pathway/bottleneck labels |
-| `build_dataset.py` | rebuilds the dataset; rejects any row without an excerpt + URL |
+| `chains.jsonl` | the mechanism chains, with splits (random / temporal / domain-transfer) |
+| `silver_benchmark.csv` | 26 AI Incident Database incidents with rule-derived *silver* pathway/bottleneck labels |
+| `build_dataset.py`, `verify_integrity.py` | rebuild + integrity checks |
 
 ---
 
-## Validation hierarchy
+## Stage 1 — Adoption (feasibility)
 
-Cast is validated through an explicit **hierarchy of evidence** (weakest →
-strongest). Each layer answers a different question; the scripts that produce
-each number are listed.
+Backtested against real 2023–25 AI-governance decisions with **web-verified
+outcomes**, described *neutrally* (no outcome-telegraphing) so the agents reason
+from incentives, not recall.
 
-| Layer | What it tests | Scripts | Headline |
-|-------|---------------|---------|----------|
-| **1 — Internal consistency** | the machinery behaves as specified on controlled cases | `closure_forms.py`, `scenarios.py`, `evaluation.py`, `robustness.py`, `run_knockouts.py` | bottleneck 0.94/κ0.93; repair 1.00; closure-form invariant 7/7 |
-| **2 — Automated reproducibility** | labels reproduce under independent coders | `annotation_agreement.py`, `datasets/evaluate_chains.py`, `datasets/llm_panel_frontier.py`, `datasets/expert_panel.py` | second-coder κ 0.08–0.65; zero-shot pathway 0.56/κ0.32; panel pathway 0.86–1.00 |
-| **3 — Silver-standard alignment** | labels agree with independent AIID incident attributes | `datasets/silver_benchmark.py` | pathway top-2 **0.77**; bottleneck **0.19** (preventive & response) |
-| **4 — Human expert audit** | plausibility/usefulness to domain experts | *(released kit; targets only)* | targets: pathway 0.88, bottleneck 0.63 |
+| Check | Script | Headline |
+|-------|--------|----------|
+| Hard neutral backtest | `datasets/feasibility_hardtest.py` | **0.82** (23/28); 1.0 clear, 0.74 hard; Brier 0.10 |
+| Leakage-free robustness | `datasets/backtest_robustness.py` | synthetic **8/8**, counterfactual flips **5/5** |
+| Shared-interest zone | `datasets/shared_interest.py` | high-salience+low-cost measures **3/3** adopted; expert-favored high-cost **4/5** failed |
+| Regime sweep | `datasets/political_feasibility.py`, `datasets/feasibility_backtest.py` | adoption probability by world-state regime |
 
-The consistent finding: **pathway labels reproduce substantially; the
-fine-grained bottleneck label is contested.** The 0.19 silver bottleneck splits
-into two different tasks — *preventive* (which upstream control would have
-stopped the incident, what Cast diagnoses) vs *response* (what the observed
-mitigation strengthened) — which disagree by construction.
+**Finding:** measures the *public* concretely cares about (deepfake, scam bans)
+pass; measures important to *experts* but not the public do not.
+
+---
+
+## Stage 2 — Implementation (Cast)
+
+Validated **without gold labels** through a stack of independent checks, plus a
+small **gold anchor** from official government inquiries.
+
+| Check | Script | Headline |
+|-------|--------|----------|
+| Internal consistency | `closure_forms.py` | bottleneck 0.94 / κ0.93; closure-form invariant 7/7 |
+| Automated reproducibility | `annotation_agreement.py`, `datasets/evaluate_chains.py`, `datasets/llm_panel_frontier.py` | second-coder κ 0.08–0.65; zero-shot pathway 0.56; panel 0.86–1.00 |
+| Pathway mapping | `datasets/pathway_accuracy.py`, `datasets/pathway_matcher.py` | contrastive few-shot top-1 **0.61** / top-2 0.83 (kNN 0.49) |
+| Chain certification (SECC) | `datasets/secc.py`, `datasets/chain_validity.py` | 0/57 bare → **27/57** certified |
+| Silver alignment | `datasets/silver_benchmark.py` | pathway top-2 **0.77**; bottleneck 0.19 (McNemar *p*=0.016) |
+| Agentic simulation | `datasets/agentic_validation.py` | emergent vs coded bottleneck **4/7** |
+| Gold anchor (official inquiries) | `datasets/gold_inquiry.py` | blind LLM **0.75** vs gold; our codebook 0.50 |
+| Coverage / external grounding | `datasets/coverage_check.py` | 7/26 incidents map to a pathway (rest are product harms — the taxonomy does not force-fit) |
+
+**Finding:** the pathway label reproduces substantially; the fine-grained
+**bottleneck is the contested label** — a paired test separates the two
+(*p*=0.016), and the gold anchor confirms it against authoritative inquiries
+(which also reveal that our pilot coding *under-weights enforcement*).
+
+---
+
+## Composite and Stage 3
+
+| Artifact | Script | What it produces |
+|----------|--------|------------------|
+| Composite (Stage 1 × Stage 2) | `datasets/lifecycle_composite.py` | the *achievable × effective* grid (E[value] = P(adopt) × impl. effectiveness) |
+| Stage 3 pilot | `datasets/stage3_societal.py` | policy → societal-outcome vectors (jobs, scams, prices, innovation, privacy) |
+
+The achievable-and-effective corner is dominated by low-cost, high-public-salience
+measures (deepfake disclosure, scam-robocall bans); voluntary commitments are
+*adopted-but-toothless*; a frontier-training license is *effective-but-unadoptable*.
+The Stage-3 net-positive measures are exactly the high-adoption ones — the
+societal outcomes are the public concerns that drive Stage 1.
 
 ### Reproduce the core numbers
 
 ```bash
-python3 closure_forms.py                 # Layer 1: bottleneck invariance 7/7
-python3 annotation_agreement.py          # Layer 2: second-coder Cohen's κ
-python3 datasets/evaluate_chains.py      # Layer 2: zero-shot chain labeling
-python3 datasets/llm_panel_frontier.py   # Layer 2: 4-LLM panel (needs ANTHROPIC_API_KEY + ollama)
-python3 datasets/silver_benchmark.py     # Layer 3: silver-standard AIID alignment
+# Deterministic (no API)
+python3 closure_forms.py                        # Stage 2: internal consistency
+python3 datasets/secc.py                         # Stage 2: SECC edge certification
+python3 datasets/verify_integrity.py             # dataset grounding + leakage checks
+python3 datasets/lifecycle_composite.py          # composite grid + enforcement tie-break check
+# Needs ANTHROPIC_API_KEY
+python3 datasets/silver_benchmark.py             # Stage 2: silver alignment
+python3 datasets/gold_inquiry.py                 # Stage 2: gold anchor (official inquiries)
+python3 datasets/feasibility_hardtest.py         # Stage 1: 28-case neutral backtest
+python3 datasets/backtest_robustness.py          # Stage 1: synthetic + counterfactual checks
+python3 datasets/stage3_societal.py              # Stage 3: societal-outcome pilot
 ```
 
----
-
-## Human-expert annotation kit
-
-The Layer-4 audit is released ready to run. **`cast_human_annotation_kit/`**
-(and `cast_human_annotation_kit.zip`) bundle everything an annotator needs,
-including the reference labels:
-
-```
-cast_human_annotation_kit/
-├── README.md            master guide — both tasks + the audit procedure
-├── codebook.md          label definitions (pathways, closure vars, A1–A10, families)
-├── blind_sheets/        code labels from scratch (codebook only, no author labels)
-│   ├── annotate_measures.csv          (26 measures)
-│   ├── annotate_scenarios.csv         (7 scenarios)
-│   ├── annotate_events.csv            (10 events)
-│   └── annotate_actions_benchmark.csv (12 actions)
-├── chain_audit/
-│   └── expert_audit_sample.csv        rate the proposed chains → paper Table 8
-└── author_reference/    reference labels (adjudication only)
-    ├── measures_author.csv, scenarios_author.csv,
-    │   events_author.csv, actions_benchmark_author.csv
-    ├── incidents_silver_reference.csv     silver AIID labels
-    └── full_pathway_chains_reference.csv  full source-grounded chains + excerpts/URLs
-```
-
-**Two tasks.** *Blind coding* (`blind_sheets/`): ≥2 annotators code each sheet
-from scratch using only the text + `codebook.md`. *Chain rating*
-(`chain_audit/`): annotators rate each step of the proposed cause-effect chains
-plus pathway/bottleneck/repair (Yes/No/Unsure) and usefulness (1–5). The minimal
-audit is **3 experts × 12 stratified rows**. Keep `author_reference/` away from
-annotators until coding is complete. From the returns, compute per-field
-inter-annotator κ and adjudicate disagreements into gold labels.
-
-Regenerate the blind sheets with `python3 export_annotation.py`.
-
----
-
-## Diagnostic simulator and extensions
-
-The root-level scripts implement the diagnostic engine the workflow uses:
-
-- **Closure model & stress test** — `scenarios.py`, `closure_forms.py`,
-  `evaluation.py`: single-link perturbation sweep that reports the bottleneck;
-  robust across multiplicative / min-link / additive-threshold aggregators.
-- **Actor model & extensions** — `actor_network.py`, `actor_pathways.py`,
-  `new_actors.py`, `pathway_extension.py`, `action_impact.py`: lever-based actor
-  onboarding, counterfactual action impact, and new-pathway discovery (presented
-  in the paper as *extensions*, validated only as controlled consistency checks).
-- **Robustness** — `robustness.py`, `run_knockouts.py`, `factor_shuffle.py`,
-  `ces_substitution.py`: knockout, substitutability, and factor-routing nulls.
-- **Figures** — `draw_*.py`, `paper_fig_*.py` regenerate the `*.png` figures.
-
-Each script writes a `*_results.json` next to it; design notes are in the
-top-level `*.md` files (`SIMULATION_ONTOLOGY.md`, `SCENARIOS.md`, etc.).
+Each script writes a `*_results.json` next to it.
 
 ---
 
 ## Provenance & integrity
 
 - **No fabricated evidence.** Every dataset row carries a verbatim source
-  excerpt and URL; rows without a source are rejected by `build_dataset.py`
-  ("no excerpt = no row").
-- **No fabricated human ratings.** The Layer-4 human numbers are pre-registered
-  *targets*, marked red in the paper. Real human results require running the
-  released kit.
-- **Honest results.** The contested bottleneck label (~0.19) is reported
-  consistently rather than hidden; perfect internal-consistency values are
-  labeled as unit-test outcomes, not generalization.
+  excerpt and URL; rows without a source are rejected by `build_dataset.py`.
+  Sources are upgraded to official channels where possible (e.g. DOJ, CISA, NTI
+  for the capability-leakage chain).
+- **No fabricated results.** Backtest outcomes are web-verified real decisions;
+  the gold anchor comes from named official inquiry reports (House T&I, the Diet's
+  Fukushima commission, the US–Canada blackout task force, FCIC, SEC–CFTC, WHO, …).
+- **Honest reporting.** The contested bottleneck (~0.19 silver / 0.50 codebook-vs-gold)
+  is reported plainly, not hidden; the neutral backtest (0.82) is the applicability
+  number, not the higher score a cued version would give; Stage 3 and cross-stage
+  feedback are labeled pilots/roadmap, not validated results.

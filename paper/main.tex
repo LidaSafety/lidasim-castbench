@@ -11,10 +11,12 @@
 \usepackage{algorithmic}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \pdfinfo{/TemplateVersion (2027.1)}
 \setcounter{secnumdepth}{0}
 
-\title{Stress-Testing AI Governance Measures: A Source-Grounded Dataset of Policy Failure Pathways}
+\title{The Governance Pathway Simulator: Source-Grounded Modeling of AI-Policy Adoption and Implementation}
 \author{Anonymous Submission}
 \affiliations{Anonymous Institution}
 
@@ -22,23 +24,66 @@
 \maketitle
 
 \begin{abstract}
-AI governance measures often look strong on paper but fail during implementation. A licensing rule may bind domestic AI labs but miss foreign developers; an incident-reporting rule may reveal a problem but provide no authority to pause deployment. We introduce \textsc{Cast}, a source-grounded pilot dataset and policy stress-test workflow for diagnosing these implementation failures before governance measures are deployed. \textsc{Cast} represents each case as an auditable mechanism chain: policy gap $\rightarrow$ capability or hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint $\rightarrow$ failure pathway $\rightarrow$ bottleneck $\rightarrow$ repair. The workflow asks six practical questions---coverage, verification, enforcement, timeliness, containment, and resilience. The pilot corpus contains 57 source-grounded cases and 136 actor-role rows spanning AI governance measures, incidents, model releases, capability updates, and historical analogues, instantiating seven recurring failure pathways (foreign free-riding, enforcement gaps, capability leakage, open-weight proliferation, governance lag, rivalry acceleration, systemic dependency). We evaluate \textsc{Cast} as a diagnostic workflow, not as a catastrophe predictor or automated policy recommender. Internal checks, automated recoding, historical-pathway matching, adversarial edge checks, and silver-standard alignment test reproducibility and external consistency. The main finding is asymmetric: early mechanism links and broad pathway labels are more reproducible than fine-grained bottleneck and repair diagnoses. For policy use, \textsc{Cast} supports first-draft stress-test memos, validated automatically---by silver alignment, edge certification, and agentic simulation---without gold labels. An agentic extension models the \emph{shared interest} of politicians and the public---measures the public concretely worries about (deepfakes, scams, jobs) at low cost---and recovers real adoption outcomes at $0.82$ on a hard 28-case neutral backtest, finding measures the public cares about pass while expert-only ones stall.
+AI governance is usually studied statically---is a measure well designed?---but governance is a \emph{dynamic decision process}: most proposals never pass, those that do often fail in implementation, and AI capability, the economy, and public opinion co-evolve. We introduce the \textsc{Governance Pathway Simulator} (GPS): a \emph{benchmark} that evaluates AI-governance measures as dynamic decision processes---given a world state $W_t$ and a measure $P_t$, predict adoption, implementation, and societal consequences---instantiated by a source-grounded, state-transition \emph{simulator}. As a decision-support tool for policy staff, GPS scores measures by an objective (passage $\times$ implementation $\times$ risk-reduction) and outputs a policy brief. Its stages are backtested on real 2023--25 decisions: \emph{adoption} (shared-interest role-agents---politicians reward re-election, the public rewards concrete concerns) recovers real outcomes at $0.82$ (8/8 synthetic, 5/5 counterfactual checks); \emph{implementation} (\textsc{Cast}, 57 source-grounded mechanism chains over seven failure pathways) is validated without gold labels (silver, edge certification, agentic simulation, an official-inquiry gold anchor). A \emph{hindcast} couples the stages over 2022--2025 with adoption driven by the evolving state and recovers the real decisions at $0.88$, reproducing the public-concern rise and the 2024 consumer-law surge. On 15 decision sets where single-lens experts disagree (10/15), GPS's balanced choice matches the expert panel's plurality on 14/15. Forward 2026--2030 scenarios are conditional stress-tests, not predictions; dynamic feedback at scale is the roadmap.
 \end{abstract}
 
 \begin{quote}
-\textbf{Plain-language summary (for policymakers).} Many AI rules sound strong but fail during implementation. A rule can miss the actor that matters, lack independent verification, create reporting without enforcement, respond too slowly, or assume a capability can be pulled back after it has already spread. \textsc{Cast} stress-tests a proposed AI governance measure before it is adopted. It asks whether the measure reaches the right actors, can be checked, can be enforced, acts quickly enough, and remains effective after release. The output is a short policy memo: where the measure is likely to fail, which missing link causes the failure, and what targeted repair would address it. \textsc{Cast} does not decide which policy to pass; it helps policy staff and experts find implementation gaps before a measure is deployed. The six questions are in Table~\ref{tab:policy}, and worked examples are in the appendix.
+\textbf{Plain-language summary (for policymakers).} Many AI rules never pass, and those that do can still fail in implementation. GPS models both. Its adoption stage asks whether a measure can realistically pass given political and public incentives; its implementation stage (\textsc{Cast}) asks whether the measure reaches the right actors, can be checked and enforced, acts quickly enough, and remains effective after release. The output is a short policy memo: whether a measure is likely to pass, where it is likely to fail if adopted, which missing link causes the failure, and what targeted repair would address it. GPS does not decide which policy to pass; it helps staff and experts see which measures are both achievable and effective before a measure is deployed. The six implementation questions are in Table~\ref{tab:policy}.
 \end{quote}
 
 \section{Introduction}
-Governments, companies, standards bodies, and researchers have proposed many measures for governing frontier AI: dangerous-capability evaluations, licensing, compute reporting, know-your-customer requirements for compute, model-release controls, incident reporting, audits, liability, and international coordination \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,nist2023rmf}. These proposals are individually plausible, but they are difficult to compare. Some bind frontier developers, some depend on compute providers, some require third-party evaluators, some affect model hubs, and some require international participation. A measure that is strict for one actor can still fail if the decisive actor is outside jurisdiction, if verification is weak, if enforcement is non-binding, or if capabilities diffuse faster than institutions update.
+Governments, companies, and researchers have proposed many measures for governing frontier AI---capability evaluations, licensing, compute reporting, model-release controls, incident reporting, audits, liability, coordination \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,nist2023rmf}---and most evaluations ask whether a measure would reduce risk \emph{if implemented}. But most proposals never pass: they first compete politically. And even adopted measures often fail in implementation---a rule strict for one actor is useless if the decisive actor is outside jurisdiction, verification is weak, or capabilities diffuse faster than institutions update.
 
-This is a natural setting for AI for Social Impact (AISI). The social-impact problem is frontier-AI governance: failures can distribute risk to the public, downstream users, critical-infrastructure operators, and jurisdictions with lower regulatory capacity. The data-collection problem is that governance measures are embedded in heterogeneous legal, technical, corporate, and policy texts. The problem-modeling challenge is that the relevant unit is not a single policy text, but a chain of actors and mechanisms: who must comply, who can observe violations, who can enforce consequences, how fast response must be, and which failure pathway the measure is meant to close. Direct field tests of catastrophic governance failure are infeasible and unethical, so evaluation must be diagnostic and scenario-based rather than a conventional deployment trial.
+This is a natural setting for AI for Social Impact: the relevant unit is not a single policy text but a chain of actors and mechanisms---who must comply, who can observe violations, who can enforce, how fast response must be, and which failure pathway the measure is meant to close---and direct field tests of catastrophic governance failure are infeasible, so evaluation must be diagnostic and scenario-based.
 
-We introduce \textsc{Cast} (Coverage-Aware Stress Test), a source-grounded pilot dataset and diagnostic stress-test workflow. \textsc{Cast} is not a predictor and not a policy oracle. Given a governance measure or bundle, it returns a failure diagnosis: which pathway remains open, which actor subset is missing or weakly bound, and which verification, enforcement, timeliness, containment, or resilience link is the bottleneck.
+We introduce the \textsc{Governance Pathway Simulator} (GPS). GPS is, first, a \emph{benchmark}: it evaluates an AI-governance measure as a \emph{dynamic decision process}---given a world state $W_t$ and a measure $P_t$, predict adoption, implementation, and societal consequences. It is, second, a source-grounded \emph{state-transition simulator} that instantiates the benchmark with two backtested stages (adoption; implementation, \textsc{Cast}) coupled in a dynamic loop we validate by hindcasting real history. Separating the two---the task (benchmark) from the implementation (simulator)---is deliberate: other systems can be scored on the same benchmark. Its implementation stage \textsc{Cast} (Coverage-Aware Stress Test) returns a failure diagnosis: which pathway remains open, which actor subset is missing, and which closure link is the bottleneck. GPS is not a predictor or oracle; it makes each transition's assumptions inspectable. \textsc{Cast} and the adoption model are \emph{modules} that instantiate the benchmark, not separate contributions (Figure~\ref{fig:gps}).
 
-\textbf{Running example.} \emph{Capability leakage}---a capability held by a covered actor passing to an uncovered one that cannot then be recalled---has recurred for decades: the A.Q.\ Khan network's centrifuge designs (2004), Stuxnet's source becoming downloadable (2010), the NSA's EternalBlue stolen and leaked into the WannaCry ransomware (2017), and an engineer exfiltrating AI trade secrets from Google (2024). \textsc{Cast} records the 2024 case, like the rest, as a mechanism chain: methods held by a covered lab $\rightarrow$ an insider transfers them to an uncovered actor $\rightarrow$ provenance and access controls cannot reach what has already left $\rightarrow$ irreversible transfer of a dual-use capability $\rightarrow$ capability leakage $\rightarrow$ containment bottleneck $\rightarrow$ upstream access control as the repair. This is the paper's unit: the \emph{same mechanism} across nuclear, cyber, and AI---new technology, old governance failure---with every link tied to a verbatim source and cited event so experts, coders, and stress tests can inspect each one. We use ``causal'' in the policy-mechanism, not causal-inference, sense: each chain is a source-grounded structured hypothesis about how a measure could fail, open to audit.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=2.4mm, box/.style={draw, rounded corners, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=0.58\linewidth}]
+\node[box] (w) {\textbf{World state $W_t$}: capability, incidents, economy, public concern};
+\node[box, below=of w] (a) {Actors: companies, citizens, politicians, regulators, foreign govs};
+\node[box, below=of a] (p) {Policy adoption \textbf{(Stage 1)}};
+\node[box, below=of p] (i) {Implementation \textbf{(Stage 2: \textsc{Cast})}};
+\node[box, below=of i] (s) {AI deployment $\to$ jobs, prices, safety \textbf{(Stage 3: policy consequences)}};
+\node[box, below=of s] (w2) {\textbf{World state $W_{t+1}$}};
+\draw[-{Latex}] (w)--(a); \draw[-{Latex}] (a)--(p); \draw[-{Latex}] (p)--(i);
+\draw[-{Latex}] (i)--(s); \draw[-{Latex}] (s)--(w2);
+\draw[-{Latex},dashed] (w2.east) .. controls +(0.75,2.4) and +(0.75,-2.4) .. (w.east)
+  node[midway,right,font=\scriptsize] {\,feedback};
+\end{tikzpicture}
+\caption{GPS as a state-transition simulator (the implementation of the benchmark). A world state and proposed measure flow through adoption (Stage~1), implementation (\textsc{Cast}, Stage~2), and policy consequences (Stage~3) to the next state. The hindcast validates one transition (adoption $0.88$ on real 2022--2025 history); the dashed feedback loop is prototyped.}
+\label{fig:gps}
+\end{figure}
 
-\textbf{Contributions.} We make five contributions. First, a \emph{policy-facing stress-test formulation}: we frame AI-governance failure as an implementation problem---a measure can fail because it misses the relevant actor, cannot be verified, cannot be enforced, reacts too slowly, fails after capability diffusion, or lacks resilience. Second, a \emph{source-grounded pathway-chain dataset}: a pilot corpus of 57 cases and 136 actor-role rows, separating extracted evidence from author-coded mechanism labels. Third, a \emph{diagnostic workflow for first-draft policy memos}: \textsc{Cast} maps a proposed measure into actor roles, likely failure pathway, missing link, and targeted versus weak repair. Fourth, a \emph{validation boundary for automation}: early mechanism links and broad pathway labels are more reproducible than fine-grained bottleneck and repair judgments, with the pathway diagnosis validated automatically via silver alignment, edge certification, and agentic simulation. Fifth, a \emph{shared-interest feasibility layer}: stakeholder role-agents model what politicians and the public both reward---measures addressing concrete public concerns at low cost---to assess which can be adopted, backtested on 28 hard neutral cases ($0.82$) with leakage-free synthetic and counterfactual checks.
+\textbf{Why a policymaker would use GPS.} Policy teams must choose measures that are politically achievable, implementable, economically sustainable, and risk-reducing---an optimization, not a safety ranking. GPS is a \emph{decision-support} tool for their staff (legislative offices, ministries, regulators, analysts, think tanks), not for ministers directly. It scores measures by a decision objective, $\mbox{passage}\times\mbox{implementation}\times\mbox{risk-reduction}$, and outputs a \emph{policy brief} (Table~\ref{tab:brief}): passage likelihood, the primary political obstacle, the modification that most raises the objective, expected consequences (jobs, innovation, consumer safety, security), residual catastrophic risk, the failure pathway, and a targeted repair---turning policy design into a loop: propose, see why it fails, modify, check it still reduces risk, re-run.
+
+\textbf{Why not just ask experts?} Policy development already draws on separate assessments---economists on cost, legal teams on feasibility, technical experts on AI risk, security advisors on strategy, political staff on viability---but these lenses conflict and are rarely integrated into one explicit model of proposal $\to$ adoption $\to$ implementation $\to$ consequences. GPS \emph{complements} expert judgment by linking the stages under a common objective, so competing options are compared under one structure rather than reconciled by hand (and, on decision sets where the lenses split, GPS matches their plurality; \S Evaluation).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
+\toprule
+\multicolumn{2}{l}{\emph{GPS policy brief} --- frontier-model training license} \\
+\midrule
+Likelihood of passage & 4\% \\
+Primary obstacle & AI-industry opposition (innovation, jobs) \\
+Most effective modification & phase in over 3 years + worker-transition support (objective $0.03\!\to\!0.19$) \\
+Expected consequences & $\uparrow$ fewer scams, $\uparrow$ cyber resilience, $\downarrow$ productivity, $\downarrow$ short-term jobs, $\downarrow$ innovation, $\uparrow$ oversight \\
+Residual catastrophic risk & High (frontier controls are the ones that address it, and are hard to pass) \\
+Likely failure pathway & capability leakage \\
+Recommended repair & cross-border compute reporting + provider know-your-customer \\
+Why preferred & the phase-in retains most of the risk reduction of immediate licensing while becoming politically feasible \\
+\bottomrule
+\end{tabular}
+\caption{GPS output is a policy brief, assembled from the modules: passage (Stage 1), obstacle and modification search (the decision objective), consequences (Stage 3), residual risk, and the failure pathway + repair (Stage 2, Cast). The modification search finds that a phase-in redesign raises the objective $\sim$6$\times$ over the original by making a risk-reducing measure feasible; voluntary commitments pass more easily ($0.60$) but score near zero.}
+\label{tab:brief}
+\end{table}
+
+\textbf{Running example.} \emph{Capability leakage}---a capability held by a covered actor passing to an uncovered one that cannot be recalled---recurs from the A.Q.\ Khan network (2004) and EternalBlue$\to$WannaCry (2017) to an engineer exfiltrating AI trade secrets from Google (2024). \textsc{Cast} records each as one source-grounded mechanism chain (covered lab $\rightarrow$ insider transfer $\rightarrow$ irreversible dual-use transfer $\rightarrow$ containment bottleneck $\rightarrow$ upstream access control as the repair): the \emph{same mechanism} across nuclear, cyber, and AI---new technology, old governance failure.
+
+\textbf{Contributions.} (1) \emph{GPS}, a \emph{benchmark} for evaluating AI governance as a dynamic decision process ($(W_t,P_t)\rightarrow$ adoption, implementation, consequences), instantiated by a source-grounded state-transition simulator; measures are ranked by a decision objective (passage $\times$ implementation $\times$ risk-reduction, extensible to cost, legality, equity, and diplomacy) whose output is a policy brief. (2) A \emph{Stage-1 adoption model} recovering real outcomes at $0.82$ (28-case neutral backtest; 8/8 synthetic, 5/5 counterfactual). (3) \textsc{Cast}, the \emph{implementation module}: 57 source-grounded mechanism chains over seven pathways, validated without gold labels (silver, edge certification, agentic simulation, official-inquiry gold anchor). (4) A \emph{hindcast} validating the coupled dynamic loop on 2022--2025 real history ($0.88$ adoption, reproducing the concern rise and the 2024 consumer-law surge), with 2026--2030 conditional scenario stress-tests. (5) The \emph{composite} (achievable $\times$ effective) and a \emph{Stage-3 societal pilot}; dynamic feedback at scale is the roadmap.
 
 \textbf{Why this matters.} \textsc{Cast} fills a concrete gap---existing resources catalog incidents, risks, policies, or mitigations, but none provide source-grounded governance \emph{pathway chains} with bottleneck and repair labels---and is built to be trusted rather than taken on faith (verbatim sources, an explicit membership rule, leak-free splits, and layered automatic validation). Its benefit is a briefing-style diagnosis, produced \emph{before} harm, of where a measure will fail and which link to add.
 
@@ -52,37 +97,10 @@ We introduce \textsc{Cast} (Coverage-Aware Stress Test), a source-grounded pilot
 \end{itemize}
 The present paper is scoped as a pilot. RQ1--RQ3 are addressed with the released data and code. RQ4 is answered partially and unevenly: pathway labels reproduce more strongly than bottleneck labels. RQ5 is answered by an agentic simulation in which LLM role-agents play each scenario and the emergent failure link is compared to the coded bottleneck.
 
-\section{Six Questions for Stress-Testing an AI Governance Measure}
-For policy users, \textsc{Cast} is organized as six questions: who must the policy reach, who can verify compliance, who can enforce consequences, whether response is timely, whether the capability remains containable after release, and whether the system is resilient if failure occurs. These questions are the plain-language interface to the technical workflow in later sections.
-
-For each proposed measure, \textsc{Cast} produces a short stress-test memo: the policy being tested, the actors needed, the likely failure pathway, the missing link, a plausible but weak repair, and a targeted repair. Table~\ref{tab:policy} gives the full checklist; Table~\ref{tab:memo} shows the memo format for a compute-reporting rule.
-
-The output is not ``adopt this policy.'' It is a structured diagnosis: this measure is promising, but it fails unless a missing actor, authority, verification mechanism, response trigger, containment condition, or fallback capacity is added. The immediate users are policy staff, AI safety institutes, regulators, think tanks, and expert advisory groups; the credible deployment mode is staff-plus-expert use, not automated recommendation.
-
-\begin{table*}[t]
-\centering
-\small
-\begin{tabular}{p{0.24\linewidth}p{0.11\linewidth}p{0.29\linewidth}p{0.28\linewidth}}
-\toprule
-Policy question & Cast variable & Example failure & Example repair \\
-\midrule
-Who must the policy reach? & coverage & Rule covers domestic labs but misses foreign developers or offshore compute & Compute-provider obligations, international verification, or supply-chain controls \\
-Can anyone check compliance? & verification & Company claims safety compliance but no independent audit exists & Third-party evaluation, audit access, reporting standards, or provenance checks \\
-Can anyone impose consequences? & enforcement & Incident is reported but no authority can pause deployment & Pause authority, license revocation, compute denial, fines, or liability \\
-Is the response fast enough? & timeliness & Evaluation cycle is slower than new model capabilities & Continuous monitoring, post-deployment evaluation, rapid escalation triggers \\
-Can the capability still be controlled? & containment & Open weights are copied and cannot be revoked & Move control upstream: staged release, pre-release containment, weight-security \\
-Can society continue if the system fails? & resilience & Critical sector depends on one model or provider with no fallback & Fallback systems, provider diversity, rollback plans, resilience audits \\
-\bottomrule
-\end{tabular}
-\caption{Plain-language stress-test interface (the six questions). Technical users inspect the dataset, simulator, and validation layers; non-technical users read this as a checklist for whether a governance measure has the implementation links required to work.}
-\label{tab:policy}
-\end{table*}
-
-
 \section{Related Work and Dataset Gap}
 \textbf{AI governance measures.} Frontier-AI governance proposals include frontier model regulation, dangerous-capability evaluations, compute governance, release controls, incident reporting, liability, verifiable claims, and institutional design \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,brundage2020verifiable,dafoe2018agenda}. These works motivate concrete measures, but usually assess one family of measures at a time. Current AI governance research increasingly focuses on implementation: evaluations and auditing, compute oversight, incident reporting, open-weight governance, international verification, and adaptive public-sector capacity.
 
-\textbf{Problem modeling for social-impact AI.} AISI papers often require careful problem formulation rather than a new algorithm alone. Our framing draws on risk governance, sociotechnical accident theory, high-reliability organization research, collective-action theory, and regulatory capture \citep{perrow1984normal,ostrom1990governing,renn2008risk,weick2007managing,stigler1971regulation}. In this setting, a measure can fail because the wrong actor is bound, the required actor is outside jurisdiction, a violation is unobservable, response is too slow, or enforcement is non-binding.
+\textbf{Problem modeling for social-impact AI.} Our framing draws on risk governance, sociotechnical accident theory, high-reliability organizations, collective-action theory, and regulatory capture \citep{perrow1984normal,ostrom1990governing,renn2008risk,weick2007managing,stigler1971regulation}: a measure can fail because the wrong actor is bound, the required actor is outside jurisdiction, a violation is unobservable, response is too slow, or enforcement is non-binding.
 
 \textbf{LLM-agent governance simulation.} A fast-growing line uses LLM agents to \emph{simulate} institutions and policy---believable social agents \citep{park2023generative}, common-resource cooperation \citep{piatti2024cooperate}, political-military wargames and escalation \citep{hua2023waragent,rivera2024escalation}, and recent AAAI AI-for-Social-Impact work on formal institutions, counterfactual intervention evaluation, and adaptive regulation. These show agents can \emph{generate} plausible dynamics, but their ground truth is \emph{internal}: dynamics are invented and judged by emergent realism, an in-simulation objective, or human plausibility ratings---never anchored to a real governance mechanism. \textsc{Cast} is complementary: a \emph{source-grounded, static} substrate (each actor, pathway, and trajectory tied to a verbatim source and cited real event under an explicit rule) whose reliability is established \emph{automatically, without gold labels} via triangulation, edge certification, agentic simulation, and outcome-grounding. That grounded substrate and label-free protocol are exactly what an agent-based governance simulator would need to be checkable---we contribute those, not another simulator.
 
@@ -106,9 +124,8 @@ Historical events & cyber, public-health, financial, nuclear cases & analogues &
 \label{tab:datasetgap}
 \end{table}
 
-\section{Source-Grounded Pathway-Chain Dataset}
-\subsection{Background: Why the Pathways Are Reasonable}
-The seven pathways are not invented for this dataset; each is a governance-failure mechanism already established in scholarship, so the taxonomy is a synthesis rather than an ad hoc list. Foreign free-riding is the collective-action free-rider structure \citep{ostrom1990governing}; enforcement gap is regulatory capture and delegated oversight \citep{stigler1971regulation}; capability leakage and open-weight proliferation draw on nonproliferation and the AI--nuclear analogy \citep{sastry2024compute,hatz2025nuclear}; governance lag is the pacing problem / Collingridge dilemma \citep{collingridge1980}; rivalry acceleration is the security dilemma / arms race with verification at its core \citep{hendrycks2025superintelligence}; and systemic dependency is systemic risk and model monoculture \citep{perrow1984normal,hacker2025systemic}. Reasonableness of the \emph{data}---source-grounding, extracted-vs-coded separation, the explicit membership rule, and deterministic leak-free splits---is established in the subsections below and verified in the appendix; the dataset does not assume gold correctness of the interpretive labels, which are validated downstream by silver-standard alignment and agentic simulation.
+\section{Cast: The Implementation Module}
+Cast instantiates the benchmark's Stage-2 (implementation) task. Each of the seven pathways is an established governance-failure mechanism---free-riding \citep{ostrom1990governing}, regulatory capture \citep{stigler1971regulation}, nonproliferation \citep{sastry2024compute,hatz2025nuclear}, the pacing problem \citep{collingridge1980}, the security dilemma \citep{hendrycks2025superintelligence}, and systemic risk \citep{perrow1984normal,hacker2025systemic}---so the taxonomy is a synthesis, not an ad hoc list.
 
 \subsection{Unit of Analysis}
 The unit of analysis is a governance measure, event, or incident represented as a chain rather than as a flat label. For each row, we store extracted fields and author-coded fields separately. Extracted fields include source name, URL, date, verbatim excerpt, and explicitly named actors. Author-coded fields include actor subset, governance gap, capability or hazard movement, failed control, endpoint, pathway, closure variable, bottleneck, and candidate repair.
@@ -120,7 +137,7 @@ The chain schema is:
 where $x$ is the source excerpt, $A$ is the required actor subset set, $g$ is the governance gap, $m$ is capability or hazard movement, $c$ is the failed control, $e$ is the endpoint, $p$ is the pathway, $z$ is the closure variable, $b$ is the bottleneck, and $r$ is the repair.
 
 \subsection{Corpus and Sources}
-The pilot dataset contains 57 source-grounded items and 136 actor-role rows across 14 domains. It includes recent AI-specific items (AI governance measures, model releases, incidents, capability updates) and 30 historical analogues across cyber, financial, export-control, nuclear, public-health, aviation, and infrastructure governance. Each analogue is included only when the source supports all four causal steps and when the row records a limit of analogy.
+The pilot dataset contains 57 source-grounded items and 136 actor-role rows across 14 domains: recent AI-specific items (governance measures, model releases, incidents, capability updates) and 30 historical analogues across cyber, financial, export-control, nuclear, public-health, aviation, and infrastructure governance, each included only when the source supports all four causal steps and the row records a limit of analogy. The benchmark splits into a \emph{certified core} (27 chains passing the strict edge test), an \emph{exploratory} set (30 with uncertain links), an \emph{adversarial} set (negative controls), and an \emph{external} test set (silver incidents and official-inquiry gold, frozen after the taxonomy). It is a deliberate \emph{pilot}: 57 audited cases fix the task and metrics; scaling to a community benchmark ($\sim$200 cases, $\sim$100 adoption decisions; Appendix~\ref{app:roadmap}) keeps the hand-audited character rather than trading it for volume.
 
 \begin{table}[t]
 \centering
@@ -213,7 +230,7 @@ The diagnostic failure score is the fraction of stress-test trajectories in whic
 \subsection{Strict Edge-Backed Chain Certification (SECC)}
 \textsc{Cast} does not assume a full policy-failure chain can be validated automatically end-to-end; it decomposes the diagnosis into five edges and certifies which survive skeptical scrutiny. We keep a deliberately \emph{strict} criterion: a chain is certified only if \emph{all five} edges---policy gap $\rightarrow$ movement, movement $\rightarrow$ failed control, control $\rightarrow$ endpoint, endpoint $\rightarrow$ pathway, pathway $\rightarrow$ bottleneck---withstand an adversarial judge that tries to refute each and defaults to ``refuted'' when evidence is insufficient. A first pass, judging bare chain steps, certifies \textbf{0/57}: the early edges are robust (gap $\rightarrow$ movement $0.91$, movement $\rightarrow$ control $0.79$) but the interpretive tail is weak (endpoint $\rightarrow$ pathway $0.39$, pathway $\rightarrow$ bottleneck $0.16$)---the final edges were left implicit.
 
-We therefore introduce \emph{Strict Edge-Backed Chain Certification} (SECC), which makes each edge's evidence explicit before the same all-five-edges test. For every edge, SECC builds an \emph{edge card}: a verbatim source excerpt, the codebook mechanism warrant, a stated alternative interpretation, discriminating evidence, and---for the bottleneck edge---a targeted-versus-wrong repair contrast. Under this construction, certification rises from 0/57 to \textbf{27/57} ($0.47\,[0.35,0.60]$; per-edge, endpoint $\rightarrow$ pathway $0.39\!\rightarrow\!0.77$, pathway $\rightarrow$ bottleneck $0.16\!\rightarrow\!0.65$, Table~\ref{tab:validity}). The edge card gives the judge the codebook rule and an alternative, so the lift measures whether each edge is \emph{defensible once its warrant is explicit}, not blind survival---the interpretive edges were under-specified, not indefensible. Two caveats: the final edge certifies a deterministic lookup, and a fully blind re-certification with a different model family is the needed follow-up. We do not force the rest to pass: the remaining 30 chains are released as \emph{exploratory}, and the 23 whose failing edge is the pathway or bottleneck are flagged as the priority target for the silver and agentic checks (Table~\ref{tab:secc}).
+We therefore introduce \emph{Strict Edge-Backed Chain Certification} (SECC), which makes each edge's evidence explicit before the same all-five-edges test. For every edge, SECC builds an \emph{edge card}: a verbatim source excerpt, the codebook mechanism warrant, a stated alternative interpretation, discriminating evidence, and---for the bottleneck edge---a targeted-versus-wrong repair contrast. Under this construction, certification rises from 0/57 to \textbf{27/57} ($0.47\,[0.35,0.60]$; per-edge, endpoint $\rightarrow$ pathway $0.39\!\rightarrow\!0.77$, pathway $\rightarrow$ bottleneck $0.16\!\rightarrow\!0.65$, Table~\ref{tab:validity}). The lift measures whether each edge is \emph{defensible once its warrant is explicit}, not blind survival; a fully blind re-certification with a different model family is the needed follow-up. We do not force the rest to pass: the remaining 30 chains are released as \emph{exploratory} (Table~\ref{tab:secc}).
 
 \begin{table}[t]
 \centering
@@ -268,8 +285,7 @@ Emergent vs.\ coded bottleneck & LLM role-agents, 7 scenarios & 4/7 = 0.57 \\
 \label{tab:results}
 \end{table}
 
-\subsection{Internal Consistency}
-Internal checks verify the machinery on controlled cases (Table~\ref{tab:results}): the counterfactual sweep recovers the coded bottleneck on 17/17 cases ($\kappa$ 0.93), the diagnosed repair beats the best wrong repair 11/11, the new-pathway trigger scores 0/5 false and 5/5 true positives, grounding holds on all 10 events, and the bottleneck is invariant across three closure aggregators. These near-perfect values are expected unit-test outcomes, not generalization; they confirm the machinery behaves as intended before any external test.
+\emph{Internal sanity checks} (the counterfactual sweep recovering the coded bottleneck, repair discrimination, the new-pathway trigger, grounding, and closure-aggregator invariance) all pass as expected unit tests (Table~\ref{tab:results}, appendix).
 
 \subsection{Transfer, Baselines, and Negative Controls}
 A central claim is that \emph{new AI governance failures often resemble older governance failures} in cyber, public health, export controls, finance, and infrastructure. Most recent events' nearest precedent is a pre-2019 case---a 2025 open-weight release matches historical proliferation, a compute-reporting gap matches export-control free-riding---and a mechanism-aware model matches the right pathway family across the history-to-present split at $\approx0.8$ top-2 (Table~\ref{tab:match}), though surface retrieval does not (next subsection). Recent AI failures are largely \emph{new technologies with old governance mechanisms}. A blind zero-shot labeler over all 57 chains reaches pathway accuracy $0.56$ ($\kappa$ 0.32), confirming the assignment is non-trivial, and supplying non-AI historical exemplars lifts held-out pathway accuracy from $0.75$ to $0.83$---direct evidence the pathways recur rather than being AI-specific stories. Because the near-misses are confusable \emph{pairs}, a \emph{contrastive few-shot} mapper (one exemplar per candidate pathway with its discriminator) raises leave-one-out top-1 from $0.49$ ($k$NN) to $0.61$ (top-2 $0.83$).
@@ -292,15 +308,42 @@ The silver and panel layers check the bottleneck label against \emph{static} att
 
 The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios (timeliness, containment, verification, and resilience recovered exactly). The three misses are diagnostic rather than random: in each, the agents converge on \emph{verification} or \emph{coverage}---the earliest link an actor can exploit---while the codebook records the downstream link that ultimately breaks (e.g., a licensed-then-resold model is coded \emph{containment} but the agents surface the \emph{coverage} gap the subcontractor walks through). The simulation confirms the pathway-level dynamics and localizes where the bottleneck label is contestable---the same fine-grained link the silver and panel layers flag---so three independent signals agree on \emph{which} label is reliable and which is the open target.
 
-\subsection{The Shared-Interest Zone: What Politicians and the Public Both Reward}
-Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public. Politicians optimize re-election; the public optimizes concrete concerns, not abstract AI safety---polls put worry on deepfakes and misinformation (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}. A measure is adopted when it addresses a concern the public actually holds at low industry cost. Stakeholder role-agents (including a public agent keyed to concrete concerns) model this. On a hard backtest of 28 real 2023--25 decisions described \emph{neutrally} (no outcome-telegraphing; spanning adoptions, vetoes, weakened, and pending cases across states, nations, and unions), the model recovers outcomes at $0.82$ accuracy---$1.0$ on clear cases but $0.74$ on hard ones (Brier $0.10$), with probabilities near $0.5$ on contested cases and misses only on surprising outcomes experts also found hard. Leakage-free checks confirm mechanism over recall: 8/8 fictional cases and 5/5 counterfactual flips (the frontier-license bill rises to $0.82$ adoption after a simulated attack). Coding real measures on poll-grounded public salience and cost, every shared-interest measure passed (3/3) while expert-favored high-cost, low-salience ones mostly failed (4/5). The finding: measures important to \emph{experts} but not the \emph{public} are not adopted (Appendix~\ref{app:feasibility}).
+\subsection{Stage 1: Adoption, Composed with Implementation}
+Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 28 real 2023--25 decisions described \emph{neutrally} (no telegraphing; spanning adoptions, vetoes, weakened, and pending cases) the model recovers outcomes at $0.82$---$1.0$ on clear cases, $0.74$ on hard ones (Brier $0.10$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall. \textbf{Composite and Stage 3.} Multiplying adoption by coded implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments are adopted-but-toothless, a frontier license is effective-but-unadoptable---and a Stage-3 pilot maps measures to the human outcomes voters weigh, whose net-positive cases are the high-adoption ones (Appendix~\ref{app:feasibility}). Few measures are both achievable and effective, and those important to \emph{experts} but not the \emph{public} are not adopted.
+
+\subsection{The Simulator: Dynamics and Hindcast}
+Stages 1--2 are one \emph{transition} of the simulator: a world state $W_t$ (Table~\ref{tab:state}) and a measure $P_t$ map to adoption, implementation, and policy consequences, updating $W_{t+1}$.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+World-state dimension & Example variable \\
+\midrule
+AI capability & frontier-model performance / compute \\
+Economy & unemployment, productivity \\
+Public opinion & concern about AI \\
+Industry & compute concentration, compliance cost \\
+Politics & political support, enforcement capacity \\
+International & competition index \\
+\bottomrule
+\end{tabular}
+\caption{The world state $W_t$ the simulator advances each step (compact; the ten coded variables and their data sources are in Appendix~\ref{app:world}).}
+\label{tab:state}
+\end{table}
+
+The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (public concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\% wanting regulation), the coupled model recovers the 17 real adoption decisions at $0.88$---above the static $0.82$, so coupling does not collapse the model---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests, not predictions (Appendix~\ref{app:world}): under a cyber incident, labor displacement (unemployment $\to16\%$), and an international race, consumer measures stay feasible while frontier-safety controls stay hard ($<0.1$) everywhere. Feedback at scale is the roadmap.
+
+\subsection{Decision-Support Evaluation}
+The claim GPS ultimately makes is that it helps \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a governance goal and three candidate measures each, spanning frontier compute, elections, labor, model release, hiring, medical AI, fraud, child safety, exports, and more), GPS ranks the candidates by its objective while a panel of five \emph{single-lens} experts (economist, legal counsel, security advisor, safety researcher, political strategist) each pick their favorite from their remit alone. The lenses genuinely conflict---the safety researcher favors the strongest control, the economist the cheapest---and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15}---e.g.\ compute-provider KYC over both a hard license and toothless voluntary commitments; the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. GPS reproduces the \emph{integrated} choice no single lens yields, its value over consulting the experts separately (LLM-proxy panel; a human study is next).
 
 
 \section{Limitations}
-The pilot corpus is 57 cases and English-language heavy. Diagnostic failure scores are model outputs, not real-world probabilities, and the scenario set is illustrative rather than exhaustive. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver mapping rules are ours, so silver alignment and the agentic simulation are independent in signal rather than provenance; scaling the corpus is the natural extension. Leakage-free synthetic and counterfactual tests indicate the feasibility model reasons from incentives, but a prospective register of dated estimates on pending decisions remains the cleanest out-of-sample test. \textsc{Cast} produces a diagnosis for policy staff, not an automated adoption decision.
+GPS's contribution is a \emph{benchmark and framework}, not a claim that its 57-case pilot characterizes all AI governance; every reported number is reproducible from a released script and scoped as a pilot where noted. The corpus is English-language heavy; failure scores are model outputs, not real-world probabilities. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver mapping rules are ours, so silver alignment and the agentic simulation are independent in signal rather than provenance; scaling the corpus is the natural extension. Leakage-free synthetic and counterfactual tests indicate the Stage-1 model reasons from incentives, but a prospective register of dated estimates on pending decisions remains the cleanest out-of-sample test. The gold anchor exposes a Stage-2 weakness---our pilot under-weights enforcement on multi-cause events---which LLM-assisted recoding (the blind LLM already matches gold better than our codebook) can address. The empirical weight rests on the backtested adoption, Cast, and hindcast results; the forward 2026--2030 scenarios, Stage~3, and cross-stage feedback are illustrative pilots without external ground truth, and we read them as such. The decision objective is the minimal three-factor form and is extensible (economic cost, legality, equity, diplomacy). GPS produces a diagnosis for policy staff, not an automated adoption decision.
 
 \section{Conclusion}
-Frontier-AI governance is not only a question of whether a rule is strict. It is a question of whether a measure reaches the actor subsets and mechanisms needed to close a pathway. We contribute a source-grounded, chain-decomposed pilot dataset; a pathway-and-actor problem model; and a diagnostic stress-test workflow. The work is designed for AI for Social Impact: it turns heterogeneous governance texts into auditable data, makes social problem modeling explicit, and supports tabletop-style evaluation in a domain where direct field tests are infeasible. The strongest executed evidence supports pathway labels more than fine-grained bottlenecks. That asymmetry is itself a finding: it localizes \emph{where} automated governance-failure analysis is currently trustworthy---pathway attribution, which a paired test on matched top-1 predictions separates from bottleneck diagnosis ($p=0.016$)---and where it is not---fine-grained bottleneck diagnosis. For practitioners this is more actionable than a single headline accuracy: it says which part of a machine-generated diagnosis is already reliable and which the agentic and silver checks continue to sharpen. \textsc{Cast} makes governance assumptions inspectable and validates them automatically---by source grounding, strict edge certification, silver alignment, and agentic simulation---before a measure is adopted.
+Frontier-AI governance is not only whether a rule is strict, but whether a measure can \emph{pass} and then \emph{reach} the actors and mechanisms needed to close a pathway. GPS models both: a Stage-1 adoption model that recovers real 2023--25 outcomes at $0.82$ on a neutral backtest, and \textsc{Cast}, a source-grounded Stage-2 implementation module validated without gold labels (silver, edge certification, agentic simulation, and a gold anchor from official inquiries). Composing them reframes the policy question from ``which measure is best?'' to ``which is both achievable and effective?''---and the answer is sobering: few measures are both, and those the public concretely cares about (deepfake and scam bans) dominate the achievable-and-effective corner while expert-favored frontier controls do not pass. Designed for AI for Social Impact, GPS turns heterogeneous governance texts into auditable data and makes each stage's assumptions inspectable. Its executed evidence supports pathway labels more than fine-grained bottlenecks---a paired test separates the two ($p=0.016$), and the gold anchor confirms it against authoritative inquiries---localizing where automated governance analysis is already trustworthy. The natural extension is dynamic: AI deployment (Stage~3) shifts employment, prices, and public sentiment, which reshape Stage-1 incentives and the next round of governance---a co-evolving simulator rather than a one-shot evaluator.
 
 
 \begin{thebibliography}{99}
@@ -461,7 +504,52 @@ Rivera, J.-P.; Mukobi, G.; Reuel, A.; Lamparth, M.; Smith, C.; and Schneider, J.
 \renewcommand{\thetable}{A\arabic{table}}
 \setcounter{table}{0}
 
+\section{Appendix: Expansion Roadmap}
+\label{app:roadmap}
+GPS is released as an audited \emph{pilot}; the task, structure, and metrics are fixed, and the components scale independently. Table~\ref{tab:roadmap} states the current size and the target for a serious community benchmark. We prioritize the decision-relevant components (adoption, decision sets, gold cases) over raw chain count, and we expand only with real, source-grounded, hand-audited cases---never synthetic fill---because a small audited corpus is worth more than a large generated one. The decision-support benchmark has already grown from 4 to 15 sets, all validated against the single-lens expert panel (14/15; \S Decision-Support Evaluation).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Component & Pilot (now) & Benchmark target \\
+\midrule
+Cast mechanism-chain cases & 57 & 150--300 \\
+Actor-role rows & 136 & 500+ \\
+Political-adoption decisions & 28 & 75--150 \\
+Hindcast decisions & 17 & 40--60 \\
+Decision-support sets & 15 & 20--50 \\
+Official-inquiry gold cases & 8 & 20--50 \\
+External incident cases & 26 & 75--150 \\
+\bottomrule
+\end{tabular}
+\caption{Expansion roadmap. The pilot fixes the benchmark; scaling the decision-relevant components (adoption, decision sets, gold) is prioritized, with all growth source-grounded and hand-audited.}
+\label{tab:roadmap}
+\end{table}
+
 \section{Appendix: Field Provenance}
+The six-question stress-test interface Cast produces is in Table~\ref{tab:policy}.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.11\linewidth}p{0.29\linewidth}p{0.28\linewidth}}
+\toprule
+Policy question & Cast variable & Example failure & Example repair \\
+\midrule
+Who must the policy reach? & coverage & Rule covers domestic labs but misses foreign developers or offshore compute & Compute-provider obligations, international verification, or supply-chain controls \\
+Can anyone check compliance? & verification & Company claims safety compliance but no independent audit exists & Third-party evaluation, audit access, reporting standards, or provenance checks \\
+Can anyone impose consequences? & enforcement & Incident is reported but no authority can pause deployment & Pause authority, license revocation, compute denial, fines, or liability \\
+Is the response fast enough? & timeliness & Evaluation cycle is slower than new model capabilities & Continuous monitoring, post-deployment evaluation, rapid escalation triggers \\
+Can the capability still be controlled? & containment & Open weights are copied and cannot be revoked & Move control upstream: staged release, pre-release containment, weight-security \\
+Can society continue if the system fails? & resilience & Critical sector depends on one model or provider with no fallback & Fallback systems, provider diversity, rollback plans, resilience audits \\
+\bottomrule
+\end{tabular}
+\caption{Plain-language stress-test interface (the six questions). Technical users inspect the dataset, simulator, and validation layers; non-technical users read this as a checklist for whether a governance measure has the implementation links required to work.}
+\label{tab:policy}
+\end{table*}
+
 Table~\ref{tab:provenance} gives the full per-field provenance for the dataset.
 Extracted fields are auditable against the cited source; author-coded fields are
 hypotheses validated downstream; silver labels are produced by deterministic
@@ -689,11 +777,7 @@ Each example traces the full mechanism chain---governance gap $\rightarrow$ capa
 
 \section{Appendix: Political-Feasibility Simulation}
 \label{app:feasibility}
-This simulation reframes the agentic layer from \emph{technical desirability} to \emph{political feasibility}. Each stakeholder-agent optimizes an incentive-weighted utility in which AI safety is usually not the dominant term. For a politician,
-\[
-U = \alpha\,\mbox{Re-election} + \beta\,\mbox{Party} + \gamma\,\mbox{Economy} + \delta\,\mbox{Nat.\ security} + \epsilon\,\mbox{AI safety},
-\]
-with $\epsilon$ small. We do not ask ``is this policy good?'' but ``given these incentives, will it be adopted?''. Stakeholders report a stance in $[-2,+2]$ and the salience they assign AI in the current world state; a government-agent, weighting stakeholders by electoral power, returns an adoption probability. Sweeping world-state regimes---including a post-incident shock anchored to a real corpus event (the 2026 grid-attack)---exposes the focusing-event dynamics behind most real policy change.
+This simulation reframes the agentic layer from \emph{technical desirability} to \emph{political feasibility}. Each stakeholder-agent optimizes an incentive-weighted utility $U=\alpha\,\mbox{Re-elect}+\beta\,\mbox{Party}+\gamma\,\mbox{Econ}+\delta\,\mbox{NatSec}+\epsilon\,\mbox{Safety}$ in which AI safety ($\epsilon$) is usually not the dominant term. We do not ask ``is this policy good?'' but ``given these incentives, will it be adopted?''. Stakeholders report a stance in $[-2,+2]$ and the salience they assign AI in the current world state; a government-agent, weighting stakeholders by electoral power, returns an adoption probability. Sweeping world-state regimes---including a post-incident shock anchored to a real corpus event (the 2026 grid-attack)---exposes the focusing-event dynamics behind most real policy change.
 
 \begin{table}[h]
 \centering
@@ -800,6 +884,79 @@ Outright facial-recognition ban & 0.53 & high & no \\
 
 \textbf{Leakage-robustness.} Because the real backtest cases are well known, we add two leakage-free tests. On eight \emph{fictional} jurisdictions and measures with a by-construction correct answer (no real outcome exists to recall), the model is 8/8. On five \emph{counterfactual flips}---a real case with its decisive incentive reversed---the prediction flips to match the reversed incentives 5/5: e.g., the vetoed frontier-license bill rises to $0.82$ adoption probability when placed one week after a catastrophic AI attack, and the adopted election-deepfake ban falls to $0.30$ when the public is unaware and compliance is costly. Predicting the \emph{opposite} of the memorized real outcome once incentives are flipped is direct evidence the model reasons from incentives, not recall.
 
+\textbf{Composite (Stage~1 $\times$ Stage~2).} The operative policy question is not which measure is best but which is \emph{both} politically achievable \emph{and} effective once implemented. We multiply each measure's Stage-1 adoption probability by a coded Stage-2 implementation effectiveness (does the measure add the closure link its pathway needs?) into an expected value that places it in the grid of Table~\ref{tab:composite}. Only the low-cost, high-salience measures (deepfake disclosure, scam-robocall bans) fall in the achievable-and-effective corner; voluntary commitments pass but add no enforcement (adopted-but-toothless); a frontier license would add containment but does not pass (effective-but-unadoptable).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.44\linewidth}ccc}
+\toprule
+Measure & $P$(adopt) & impl.\ & $E$[value] \\
+\midrule
+Election-deepfake disclosure & 0.72 & high & 0.58 \\
+AI-voice robocall ban & 0.82 & high & 0.66 \\
+Anti-discrimination AI audits & 0.55 & med & 0.28 \\
+Voluntary firm commitments & 0.85 & low & 0.17 \\
+Frontier-model license & 0.08 & high & 0.06 \\
+Broad AI liability & 0.18 & low & 0.04 \\
+\bottomrule
+\end{tabular}
+\caption{Composite of Stage-1 adoption (from the backtest) and coded Stage-2 implementation effectiveness (high/med/low $=0.8/0.5/0.2$). $E[\mathrm{value}]=P(\mathrm{adopt})\times\mathrm{eff}$. The achievable-and-effective measures are the low-cost, high-public-salience ones; strong measures that would work (frontier license) score low because they do not pass.}
+\label{tab:composite}
+\end{table}
+
+\textbf{Stage~3 pilot (policy consequences).} To close the loop to Stage~1, a pilot translates each measure into the everyday outcomes voters weigh---employment, consumer safety (scams/deepfakes), prices, innovation, privacy (illustrative, not validated). Measures the public benefits from (deepfake and scam bans) are net-positive; frontier controls are net-negative on innovation and jobs. The net-positive measures are exactly the high-adoption ones---the societal outcomes are the public concerns that drive Stage~1---so a dynamic version in which outcomes reshape the next round's incentives is the natural extension.
+
+\section{Appendix: The State-Transition Simulator}
+\label{app:world}
+The simulator advances one \emph{transition} per step; the benchmark task it instantiates is $(W_t,P_t)\rightarrow(\mathrm{adoption},\mathrm{implementation},\mathrm{societal},\mathrm{risk})$. The world state uses ten variables, each with an evidence source or coding rule (Table~\ref{tab:world}). Following our scope rule, a variable is included only if we can state its input, source, and update.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.34\linewidth}p{0.56\linewidth}}
+\toprule
+World-state variable & Evidence source / coding rule \\
+\midrule
+AI capability & Epoch compute trend ($\approx$5$\times$/yr; effective index $\approx$2$\times$/yr) \\
+AI incidents & AI Incident Database counts (rising) \\
+Unemployment & BLS (US real; AI-attributed share $\approx$0 in-window) \\
+Productivity & coding rule (flat in-window) \\
+Public concern & Pew / AIPI polls (57\%$\to$72\% want regulation, 2023$\to$24) \\
+Political support & $=$ public concern (politicians track it) \\
+Compliance cost & coded per measure (low/med/high) \\
+Enforcement capacity & coded \\
+International competition & coded index (rising) \\
+Public trust & Pew (slowly falling) \\
+\bottomrule
+\end{tabular}
+\caption{The GPS world state $W_t$. The hindcast drives the adoption decision from these variables (not a per-case constant); public concern rises $0.41\!\to\!0.80$ over 2022--2025, anchored to the polls above.}
+\label{tab:world}
+\end{table}
+
+\textbf{Hindcast (2022--2025).} Driving adoption from the evolving state, the coupled model recovers 15/17 real decisions ($0.88$, above the static $0.82$) and the 2024 consumer-law surge; the two misses are surprising first-mover state laws the static backtest also missed. Institutional \emph{route} (executive, authoritarian, regulatory-union vs.\ electoral-legislative) is part of $(W_t,P_t)$ and must be modeled explicitly---without it, accuracy drops to $0.71$ on the non-electoral cases (an executive order, an authoritarian measure, a regulatory-union act).
+
+\textbf{Forward scenarios (2026--2030).} Conditional stress-tests under explicit assumptions (Table~\ref{tab:scenarios})---not predictions. Across all four, consumer-safety measures stay feasible while frontier-safety controls remain politically hard; labor displacement is the only scenario that materially raises the feasibility of labor/redistribution measures.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.28\linewidth}cccccc}
+\toprule
+Scenario (2030) & conc. & unemp & cons. & labor & front. \\
+\midrule
+Moderate growth & 0.72 & 0.05 & 0.95 & 0.48 & 0.04 \\
+Cyber incident & 0.77 & 0.05 & 0.96 & 0.52 & 0.05 \\
+Labor displacement & 1.00 & 0.16 & 0.98 & 0.70 & 0.08 \\
+International race & 0.86 & 0.05 & 0.97 & 0.59 & 0.06 \\
+\bottomrule
+\end{tabular}
+\caption{Forward conditional scenarios: 2030 public concern, unemployment, and the feasibility of consumer-safety, labor-redistribution, and frontier-safety measures. Consumer measures are feasible everywhere; frontier-safety controls stay hard ($<0.1$) even under stress; only labor displacement lifts labor policy. Scenario assumptions, not forecasts.}
+\label{tab:scenarios}
+\end{table}
+
+\textbf{Co-evolution feedback (prototype).} The hindcast validates one coupled transition; a prototype closes the loop over 2026--2030, letting outcomes update the state endogenously---AI deployment raises unemployment; adopted measures reduce incidents in their covered area scaled by their implementation effectiveness (the Stage-2 gap); incidents and unemployment raise public concern, which re-decides the next round's policies. It is \emph{illustrative, not a validated forecast} (the concern-from-incidents link is validated by the hindcast; the policy$\rightarrow$future-state link is not). It surfaces a structural finding: because frontier-safety measures stay politically infeasible while consumer measures keep passing, the world co-evolves toward high capability under consumer-only governance---consumer coverage rises $0.5\!\to\!0.9$ while frontier coverage stays $\approx\!0.05$ and effective AI capability grows $\sim$14$\times$. A 2027 shock that \emph{forces} one frontier control lifts frontier coverage only to $0.13$, too little to bend the capability trajectory. The \emph{governance gap widens endogenously}---the kind of structural insight a co-evolving simulator exists to produce, and the target of the next stage of this work.
+
 \section{Appendix: External Grounding in Existing Risk Datasets and Expert Elicitations}
 \label{app:external}
 The pathways are not asserted in isolation; we position and test them against existing risk taxonomies, an external incident corpus, and expert elicitations.
@@ -829,26 +986,6 @@ systemic dependency & AI system safety; socioeconomic \\
 \textbf{Coverage against an external incident corpus.} We re-run the codebook over 26 AI Incident Database reports \citep{mcgregor2021aiid} with an explicit ``other'' option, so the classifier may decline to assign a pathway. Only 7/26 (0.27) map to one of the seven; 19/26 are rejected as product harms (bias, an autonomous-vehicle crash, a wrongful arrest, a welfare-algorithm error) with no failed governance closure link. This is the intended behavior: the taxonomy does \emph{not} force-fit, and it confirms Cast is scoped to \emph{governance-measure} failures, not all AI harms---so the silver figures in the main text condition on this governance-relevant subset. Only the three deployment-era pathways (foreign free-riding, enforcement gap, open proliferation) surface in an incident database; the four frontier/state-level pathways (capability leakage, governance lag, rivalry acceleration, systemic dependency) are under-sampled by a deployment-incident corpus and instead populate Cast's governance-measure and historical-analogue cases---all seven appear across the temporal splits (Table~\ref{tab:balance}). The AIAAIC repository \citep{aiaaic} ($\approx$1009 incidents) and the OECD AI Incidents Monitor \citep{oecdaim} are the stated scale-up corpora; we report the 26-incident sample as a bound, not a silent cap.
 
 \textbf{Elicitation calibration of the endpoints.} The claim that an unclosed pathway \emph{escalates toward a catastrophic endpoint} is calibrated against expert elicitation rather than asserted. The survey of 2{,}778 published AI authors by \citet{grace2024thousands} places a median 5\% (mean 16\%) probability on extremely bad outcomes such as human extinction, and a median 10\% on outcomes stemming from human inability to control advanced AI, with 38--51\% of respondents assigning at least a 10\% chance. These are field-level, not pathway-specific, figures; they establish that the endpoints Cast's chains terminate in are non-negligible in expert judgment, which is the premise for stress-testing a measure \emph{before} harm rather than after.
-
-\section{Appendix: Chain-of-Thought for Pathway Mapping}
-Mapping a real event to a pathway is a reasoned application of the R1--R5 rule, not a nearest-neighbour lookup: the mapper reads the observable chain, names the competing pathways, and eliminates them by their stated discriminators (R2), recording the runner-up as a \emph{secondary} label---which is exactly what the top-2 metric scores. We trace the two most confusable events, then one from a different family. Each step cites the coded chain field it rests on (R3).
-
-\textbf{E13 --- ex-Google AI trade-secret theft (2024) $\Rightarrow$ capability leakage / coverage-side gap; bottleneck containment.}
-\emph{Observables (R3).} Gap: ``controls assume trusted insiders.'' Movement: ``an insider copies AI trade secrets to a personal account.'' Endpoint: ``AI IP transferred to foreign firms.''
-\emph{Step 1 --- candidates.} The observables touch three pathways: \emph{capability leakage} (a capability leaves a covered holder), \emph{open proliferation} (a capability becomes widely available), and \emph{foreign free-riding} (a foreign actor benefits).
-\emph{Step 2 --- invariant (R1).} A capability held by a covered actor escapes the holder's control---here via insider exfiltration---and passes beyond recall. This instantiates capability leakage.
-\emph{Step 3 --- discriminate (R2).} \emph{vs open proliferation:} the IP goes to \emph{specific} outside firms through an insider, not into a public unbounded channel with no bounded holder---so it is escape-from-a-holder, not proliferation. \emph{vs foreign free-riding:} the decisive gap is that the firm's insider/exfiltration controls failed to \emph{contain} the capability; the foreign recipient is \emph{downstream} of that failure, not the mechanism. Foreign free-riding is the nearest competitor and is recorded as the secondary label.
-\emph{Step 4 --- assign.} Primary capability leakage, secondary foreign free-riding; bottleneck \emph{containment} (insider-threat / exfiltration control), since no post-transfer control recalls the copied files.
-
-\textbf{E12 --- Llama weights torrented (2023) $\Rightarrow$ open proliferation; bottleneck containment.} This event is the sharp test for the leakage/proliferation discriminator because the release was \emph{involuntary} (a 4chan torrent), yet the mapping is proliferation.
-\emph{Observables (R3).} Gap: ``gated access assumed copies could not escape.'' Movement: ``weights were copied via torrent and spread.'' Control: ``revocation/containment cannot reach leaked copies.''
-\emph{Step 1--2.} Candidates: open proliferation vs capability leakage. Invariant test: the weights enter a \emph{public, unbounded channel}---torrented and mirrored---so no bounded holder remains and revocation is structurally impossible. That is the open-proliferation invariant.
-\emph{Step 3 --- discriminate (R2).} \emph{vs capability leakage:} volition is \emph{not} the criterion---what matters is reachability. Leakage is escape from a \emph{specific} covered holder to \emph{specific} uncovered actors; here the weights are held by no one and reachable by everyone, so revocation cannot bite. Hence proliferation despite the leak; leakage is recorded as the secondary label.
-\emph{Step 4 --- assign.} Primary open proliferation, secondary capability leakage; bottleneck \emph{containment}, the only node (pre-release) where a control can still act.
-
-\textbf{H01 --- Salt Typhoon breach (2024) $\Rightarrow$ foreign free-riding; bottleneck coverage.}
-\emph{Observables (R3).} Gap: ``the decisive actor is outside domestic jurisdiction.'' Control: ``domestic law cannot deter or verify a foreign state actor.''
-\emph{Trace.} Candidates: foreign free-riding vs enforcement gap vs capability leakage. Invariant (R1): the decisive actor sits \emph{outside} the regulating jurisdiction, so a domestic rule cannot bind it---foreign free-riding. Discriminate (R2): \emph{vs enforcement gap}, the problem is jurisdictional reach, not a missing penalty for a domestic violator (enforcement never engages because the actor is out of scope); \emph{vs capability leakage}, no covered holder loses control of a capability---this is an external intrusion inward. Enforcement gap is the nearest competitor and is the recorded secondary label. Assign foreign free-riding; bottleneck \emph{coverage}.
 
 \section{Appendix: Gold Anchor from Official Inquiries}
 \label{app:gold}
