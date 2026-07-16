@@ -52,6 +52,16 @@ CASES = [
  ("G8", "Export controls prohibited the direct sale of nuclear-weapon technology. A scientist transferred centrifuge technology to other states through intermediaries and third countries.",
   "Official investigations (ISIS/IAEA): export controls covered direct sales but not transfers via intermediaries and third countries.",
   "coverage", "leakage", "A.Q. Khan network"),
+ # external algorithmic-governance gold cases (not in the 57-case corpus; codebook label n/a)
+ ("G9", "A national tax authority used an automated risk model to flag families for benefits-fraud investigation; the model used nationality as an input, tens of thousands were wrongly accused, and their appeals went unheard.",
+  "Netherlands parliamentary inquiry (2020) + human-rights board: discriminatory automated profiling with no effective check or appeal; an 'erosion of legal protection'.",
+  "verification", "", "Dutch childcare-benefits algorithm (toeslagenaffaire)"),
+ ("G10", "A welfare agency computed debts by averaging annual income across fortnights and issued automated debt notices, shifting the burden of proof onto recipients.",
+  "Australia Royal Commission into Robodebt (2023): the income-averaged debts were unlawful and 'essentially unfair'; the automated figures were never verified against actual income.",
+  "verification", "", "Robodebt (Australia)"),
+ ("G11", "A postal service prosecuted hundreds of branch operators for accounting shortfalls shown by its software, treating the software's figures as reliable despite known defects.",
+  "UK Post Office Horizon Inquiry (2025): wrongful convictions on flawed software output; defects known since 1999 were concealed and never independently audited.",
+  "verification", "", "Post Office Horizon (UK)"),
 ]
 
 
@@ -82,20 +92,23 @@ def predict_link(facts):
 def main():
     pool = ThreadPoolExecutor(max_workers=6)
     preds = list(pool.map(lambda c: predict_link(c[1]), CASES))
-    rows, llm_hit, cast_hit = [], 0, 0
+    rows, llm_hit, cast_hit, cast_n = [], 0, 0, 0
     for (cid, facts, report, gold, cast, name), pred in zip(CASES, preds):
-        lo = int(pred == gold); co = int(cast == gold)
-        llm_hit += lo; cast_hit += co
-        rows.append({"id": cid, "real_name": name, "gold": gold, "cast_coded": cast,
+        lo = int(pred == gold); co = int(cast == gold) if cast else None
+        llm_hit += lo
+        if cast:
+            cast_hit += co; cast_n += 1
+        rows.append({"id": cid, "real_name": name, "gold": gold, "cast_coded": cast or "(external)",
                      "llm_blind": pred, "llm_match": lo, "cast_match": co, "report": report})
     n = len(CASES)
     out = {"model": MODEL, "n": n,
            "llm_blind_vs_gold": round(llm_hit / n, 3),
-           "cast_codebook_vs_gold": round(cast_hit / n, 3),
-           "note": "gold = failed closure link named by an official inquiry; model sees only neutral facts",
+           "cast_codebook_vs_gold": round(cast_hit / cast_n, 3), "cast_codebook_n": cast_n,
+           "note": "gold = failed closure link named by an official inquiry; model sees only neutral facts. "
+                   "G9-G11 are external algorithmic-governance cases (not in the 57-corpus), so the codebook metric is over the 8 corpus cases.",
            "rows": rows}
     json.dump(out, open(os.path.join(HERE, "gold_inquiry_results.json"), "w"), indent=2)
-    print(f"n={n}  LLM-blind vs gold {out['llm_blind_vs_gold']}   Cast-codebook vs gold {out['cast_codebook_vs_gold']}")
+    print(f"n={n}  LLM-blind vs gold {out['llm_blind_vs_gold']}   Cast-codebook vs gold {out['cast_codebook_vs_gold']} (over {cast_n} corpus cases)")
     print(f"{'id':4s} {'gold':12s} {'cast':12s} {'llm':12s}  case")
     for r in rows:
         print(f"{r['id']:4s} {r['gold']:12s} {r['cast_coded']:12s} {r['llm_blind']:12s}  {r['real_name']}")

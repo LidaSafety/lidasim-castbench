@@ -1,9 +1,10 @@
 {
   "model": "claude-sonnet-4-6",
-  "n": 8,
-  "llm_blind_vs_gold": 0.75,
+  "n": 11,
+  "llm_blind_vs_gold": 0.727,
   "cast_codebook_vs_gold": 0.5,
-  "note": "gold = failed closure link named by an official inquiry; model sees only neutral facts",
+  "cast_codebook_n": 8,
+  "note": "gold = failed closure link named by an official inquiry; model sees only neutral facts. G9-G11 are external algorithmic-governance cases (not in the 57-corpus), so the codebook metric is over the 8 corpus cases.",
   "rows": [
     {
       "id": "G1",
@@ -60,8 +61,8 @@
       "real_name": "2010 flash crash",
       "gold": "resilience",
       "cast_coded": "resilience",
-      "llm_blind": "resilience",
-      "llm_match": 1,
+      "llm_blind": "containment",
+      "llm_match": 0,
       "cast_match": 1,
       "report": "SEC-CFTC joint report (2010): a market so fragmented and fragile a single trade cascaded; the fix adopted was cross-market circuit breakers."
     },
@@ -84,6 +85,36 @@
       "llm_match": 1,
       "cast_match": 0,
       "report": "Official investigations (ISIS/IAEA): export controls covered direct sales but not transfers via intermediaries and third countries."
+    },
+    {
+      "id": "G9",
+      "real_name": "Dutch childcare-benefits algorithm (toeslagenaffaire)",
+      "gold": "verification",
+      "cast_coded": "(external)",
+      "llm_blind": "verification",
+      "llm_match": 1,
+      "cast_match": null,
+      "report": "Netherlands parliamentary inquiry (2020) + human-rights board: discriminatory automated profiling with no effective check or appeal; an 'erosion of legal protection'."
+    },
+    {
+      "id": "G10",
+      "real_name": "Robodebt (Australia)",
+      "gold": "verification",
+      "cast_coded": "(external)",
+      "llm_blind": "verification",
+      "llm_match": 1,
+      "cast_match": null,
+      "report": "Australia Royal Commission into Robodebt (2023): the income-averaged debts were unlawful and 'essentially unfair'; the automated figures were never verified against actual income."
+    },
+    {
+      "id": "G11",
+      "real_name": "Post Office Horizon (UK)",
+      "gold": "verification",
+      "cast_coded": "(external)",
+      "llm_blind": "verification",
+      "llm_match": 1,
+      "cast_match": null,
+      "report": "UK Post Office Horizon Inquiry (2025): wrongful convictions on flawed software output; defects known since 1999 were concealed and never independently audited."
     }
   ]
 }

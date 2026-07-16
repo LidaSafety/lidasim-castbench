@@ -301,7 +301,7 @@ Under these pre-specified rules the pathway label receives silver support: \text
 
 \textbf{External grounding.} The pathways are a governance-mechanism taxonomy orthogonal to harm-type catalogs \citep{mcgregor2021aiid,slattery2024riskrepo}; re-coding 26 incidents with an ``other'' option maps only 7/26 (the rest are product harms), so it does not force-fit, and endpoints are calibrated against expert elicitation \citep{grace2024thousands} (Appendix~\ref{app:external}).
 
-\textbf{Gold anchor.} For the eight corpus cases with an authoritative official inquiry (the 737~MAX congressional report, the Diet's Fukushima commission, the US--Canada blackout task force, and others), we take the failed link the \emph{inquiry} names as gold: a blind LLM given only neutral facts matches it on 6/8 ($0.75$) and our codebook on 4/8. The mismatches are multi-cause events where inquiries foreground the \emph{enforcement} fix our coding recorded as a structural link---so even against gold the fine-grained bottleneck stays the contested label, with enforcement under-weighted (Appendix~\ref{app:gold}).
+\textbf{Gold anchor.} For 11 governance failures with an authoritative official inquiry, we take the inquiry's named failure as gold. A blind LLM matches it on 8/11 ($0.73$); our codebook on 4/8 of the corpus cases. Historical failures split on \emph{enforcement} (under-weighted by our coding, so the bottleneck stays contested even against gold); three algorithmic scandals (Dutch childcare algorithm, Robodebt, Post Office Horizon) are all \emph{verification} failures the model recovers (Appendix~\ref{app:gold}).
 
 \subsection{Agentic-Simulation Validation}
 The silver and panel layers check the bottleneck label against \emph{static} attributes and \emph{re-coders}. The strongest independent test asks a different question: when the actors actually \emph{play out} the scenario, does the same failure link emerge on its own? We run a short LLM multi-agent simulation for each of seven governance scenarios. Role-agents---a frontier developer (deploy fast while appearing compliant), a regulator (prevent harm using only the powers the measure actually grants), and a scenario-specific third actor (a foreign compute provider, a subcontractor, a rival state, $\ldots$)---each take a concrete action over two rounds, given \emph{only} the situation and their incentive, never the coded bottleneck. A separate extractor then reads the transcript and names the single closure link whose failure drove the bad outcome. Agreement with the independently coded bottleneck is a behavioral, label-free check that the diagnosed link is what the incentives actually produce, not merely our annotation.
@@ -520,7 +520,7 @@ Actor-role rows & 136 & 500+ \\
 Political-adoption decisions & 28 & 75--150 \\
 Hindcast decisions & 17 & 40--60 \\
 Decision-support sets & 15 & 20--50 \\
-Official-inquiry gold cases & 8 & 20--50 \\
+Official-inquiry gold cases & 11 & 20--50 \\
 External incident cases & 26 & 75--150 \\
 \bottomrule
 \end{tabular}
@@ -989,7 +989,7 @@ systemic dependency & AI system safety; socioeconomic \\
 
 \section{Appendix: Gold Anchor from Official Inquiries}
 \label{app:gold}
-For eight corpus cases with an authoritative government inquiry or root-cause report, we take the failed governance link the \emph{report} names as a gold label---independent of our codebook (Table~\ref{tab:gold}). A blind LLM given only neutral facts (never the report's conclusion) recovers the official link on 6/8 ($0.75$); our codebook matches on 4/8 ($0.50$). Notably the blind model agrees with the inquiries \emph{more} than our hand-coded labels do: on the blackout and Fukushima, official inquiries foreground \emph{enforcement} (unenforceable voluntary standards; regulatory capture) where our pilot coding recorded the structural \emph{resilience} link. This is a gold anchor, not a benchmark ($n{=}8$, the corpus cases that have authoritative inquiries), but it confirms against gold what silver and the panel show---the pathway is more robust than the contested bottleneck---and flags enforcement as an under-weighted link.
+For 11 governance failures with an authoritative government inquiry or root-cause report, we take the failed governance link the \emph{report} names as a gold label---independent of our codebook (Table~\ref{tab:gold}). A blind LLM given only neutral facts (never the report's conclusion) recovers the official link on 8/11 ($0.73$); on the 8 that are also in the 57-case corpus, our hand-coded label matches on 4/8. Two findings. On the corpus cases the blind model agrees with the inquiries \emph{more} than our hand-coded labels do: on the blackout and Fukushima, inquiries foreground \emph{enforcement} (unenforceable voluntary standards; regulatory capture) where our pilot coding recorded the structural \emph{resilience} link---so enforcement is an under-weighted link and the fine-grained bottleneck stays contested even against gold. The three external algorithmic-governance scandals (the Dutch childcare-benefits algorithm, Robodebt, Post Office Horizon) are all \emph{verification} failures---automated outputs treated as reliable with no independent audit or appeal---a pattern distinct from the enforcement-heavy historical cases, and one the model recovers on all three. This is a gold anchor, not a full benchmark, but it confirms against gold what silver and the panel show: the pathway is more robust than the contested bottleneck.
 
 \begin{table}[h]
 \centering
@@ -1003,12 +1003,17 @@ Fukushima & Diet NAIIC & enforce & resil. & verif. \\
 Blackout 2003 & US--Canada TF & enforce & resil. & enforce \\
 Ebola PHEIC & WHO panel & timely & timely & timely \\
 2008 crisis & FCIC & enforce & verif. & cover. \\
-Flash crash 2010 & SEC--CFTC & resil. & resil. & resil. \\
+Flash crash 2010 & SEC--CFTC & resil. & resil. & contain. \\
 Salt Typhoon & CISA & cover. & cover. & cover. \\
 A.Q.\ Khan & ISIS/IAEA & cover. & leak. & cover. \\
+\midrule
+\multicolumn{5}{l}{\emph{external algorithmic-governance scandals (not corpus-coded)}}\\
+Dutch childcare algo. & NL parl.\ inquiry & verif. & --- & verif. \\
+Robodebt & AU Royal Comm. & verif. & --- & verif. \\
+Post Office Horizon & UK inquiry & verif. & --- & verif. \\
 \bottomrule
 \end{tabular}
-\caption{Gold anchor: the failed closure link named by an official inquiry, vs.\ Cast's codebook label and a blind LLM given only neutral facts. LLM-vs-gold $0.75$; codebook-vs-gold $0.50$. Disagreements cluster on multi-cause events where inquiries foreground enforcement.}
+\caption{Gold anchor: the failed closure link named by an official inquiry, vs.\ Cast's codebook label and a blind LLM on neutral facts. LLM-vs-gold 8/11 ($0.73$); codebook-vs-gold 4/8 on the corpus cases (---: external, not corpus-coded). Historical cases split on \emph{enforcement} (under-weighted by our coding); the three algorithmic scandals are \emph{verification} failures the model recovers.}
 \label{tab:gold}
 \end{table}
 
