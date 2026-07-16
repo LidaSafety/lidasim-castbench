@@ -40,25 +40,23 @@ We introduce the \textsc{Governance Pathway Simulator} (GPS). GPS is, first, a \
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=2.4mm, box/.style={draw, rounded corners, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=0.58\linewidth}]
-\node[box] (w) {\textbf{World state $W_t$}: capability, incidents, economy, public concern};
-\node[box, below=of w] (a) {Actors: companies, citizens, politicians, regulators, foreign govs};
-\node[box, below=of a] (p) {Policy adoption \textbf{(Stage 1)}};
-\node[box, below=of p] (i) {Implementation \textbf{(Stage 2: \textsc{Cast})}};
-\node[box, below=of i] (s) {AI deployment $\to$ jobs, prices, safety \textbf{(Stage 3: policy consequences)}};
+\begin{tikzpicture}[node distance=2mm, box/.style={draw, rounded corners, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=0.60\linewidth}]
+\node[box] (w) {\textbf{World state $W_t$}: AI capability, economy, public concern};
+\node[box, below=of w] (a) {Companies act $\to$ citizens respond $\to$ governments negotiate \textbf{(Stage 1)}};
+\node[box, below=of a] (i) {Implementation \textbf{(Stage 2: \textsc{Cast})}};
+\node[box, below=of i] (s) {AI deployment $\to$ economy \textbf{(Stage 3)}};
 \node[box, below=of s] (w2) {\textbf{World state $W_{t+1}$}};
-\draw[-{Latex}] (w)--(a); \draw[-{Latex}] (a)--(p); \draw[-{Latex}] (p)--(i);
-\draw[-{Latex}] (i)--(s); \draw[-{Latex}] (s)--(w2);
-\draw[-{Latex},dashed] (w2.east) .. controls +(0.75,2.4) and +(0.75,-2.4) .. (w.east)
+\draw[-{Latex}] (w)--(a); \draw[-{Latex}] (a)--(i); \draw[-{Latex}] (i)--(s); \draw[-{Latex}] (s)--(w2);
+\draw[-{Latex},dashed] (w2.east) .. controls +(0.7,2.4) and +(0.7,-2.4) .. (w.east)
   node[midway,right,font=\scriptsize] {\,feedback};
 \end{tikzpicture}
-\caption{GPS as a state-transition simulator (the implementation of the benchmark). A world state and proposed measure flow through adoption (Stage~1), implementation (\textsc{Cast}, Stage~2), and policy consequences (Stage~3) to the next state. The hindcast validates one transition (adoption $0.88$ on real 2022--2025 history); the dashed feedback loop is prototyped.}
+\caption{GPS as a state-transition simulator. Each step advances a world state through company agents, five citizen groups, and governments that negotiate adoption (Stage~1), then implementation (\textsc{Cast}, Stage~2) and AI deployment/economy (Stage~3), to the next state. The hindcast validates one transition (adoption $0.88$); the dashed feedback loop is prototyped.}
 \label{fig:gps}
 \end{figure}
 
 \textbf{Why a policymaker would use GPS.} Policy teams must choose measures that are politically achievable, implementable, economically sustainable, and risk-reducing---an optimization, not a safety ranking. GPS is a \emph{decision-support} tool for their staff (legislative offices, ministries, regulators, analysts, think tanks), not for ministers directly. It scores measures by a decision objective, $\mbox{passage}\times\mbox{implementation}\times\mbox{risk-reduction}$, and outputs a \emph{policy brief} (Table~\ref{tab:brief}): passage likelihood, the primary political obstacle, the modification that most raises the objective, expected consequences (jobs, innovation, consumer safety, security), residual catastrophic risk, the failure pathway, and a targeted repair---turning policy design into a loop: propose, see why it fails, modify, check it still reduces risk, re-run.
 
-\textbf{Why not just ask experts?} Policy development already draws on separate assessments---economists on cost, legal teams on feasibility, technical experts on AI risk, security advisors on strategy, political staff on viability---but these lenses conflict and are rarely integrated into one explicit model of proposal $\to$ adoption $\to$ implementation $\to$ consequences. GPS \emph{complements} expert judgment by linking the stages under a common objective, so competing options are compared under one structure rather than reconciled by hand (and, on decision sets where the lenses split, GPS matches their plurality; \S Evaluation).
+\textbf{Why not just ask experts?} Governments already consult economists, lawyers, technical, security, and political advisors---but those lenses conflict and are rarely integrated into one explicit proposal$\to$adoption$\to$implementation$\to$consequences model. GPS \emph{complements} them by comparing options under one objective; where the lenses split, GPS matches their plurality (\S Evaluation).
 
 \begin{table}[t]
 \centering
@@ -309,41 +307,22 @@ The silver and panel layers check the bottleneck label against \emph{static} att
 The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios (timeliness, containment, verification, and resilience recovered exactly). The three misses are diagnostic rather than random: in each, the agents converge on \emph{verification} or \emph{coverage}---the earliest link an actor can exploit---while the codebook records the downstream link that ultimately breaks (e.g., a licensed-then-resold model is coded \emph{containment} but the agents surface the \emph{coverage} gap the subcontractor walks through). The simulation confirms the pathway-level dynamics and localizes where the bottleneck label is contestable---the same fine-grained link the silver and panel layers flag---so three independent signals agree on \emph{which} label is reliable and which is the open target.
 
 \subsection{Stage 1: Adoption, Composed with Implementation}
-Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions described \emph{neutrally} (no telegraphing; spanning adoptions, vetoes, weakened, and pending cases across US states, national governments, and unions) the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall. \textbf{Composite and Stage 3.} Multiplying adoption by coded implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments are adopted-but-toothless, a frontier license is effective-but-unadoptable---and a Stage-3 pilot maps measures to the human outcomes voters weigh, whose net-positive cases are the high-adoption ones (Appendix~\ref{app:feasibility}). Few measures are both achievable and effective, and those important to \emph{experts} but not the \emph{public} are not adopted.
+Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions described \emph{neutrally} (no telegraphing; spanning adoptions, vetoes, weakened, and pending cases across US states, national governments, and unions) the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall. \textbf{Composite and Stage 3.} Multiplying adoption by coded implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable; a Stage-3 pilot maps measures to the outcomes voters weigh (Appendix~\ref{app:feasibility}). Few measures are both, and those important to \emph{experts} but not the \emph{public} are not adopted.
 
 \subsection{The Simulator: Dynamics and Hindcast}
-Stages 1--2 are one \emph{transition} of the simulator: a world state $W_t$ (Table~\ref{tab:state}) and a measure $P_t$ map to adoption, implementation, and policy consequences, updating $W_{t+1}$.
+Stages 1--2 are one \emph{transition} of the simulator: a world state $W_t$---spanning AI capability, the economy (deployment, unemployment, productivity), public opinion, industry, politics, and international competition (ten coded variables with data sources, Appendix~\ref{app:world})---and a measure $P_t$ map to adoption, implementation, and policy consequences, updating $W_{t+1}$. The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (public concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\% wanting regulation), the coupled model recovers the 17 real adoption decisions at $0.88$---above the static $0.77$, so coupling does not collapse the model---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests (Appendix~\ref{app:world}): under a cyber incident, labor displacement, or an international race, consumer measures stay feasible while frontier-safety controls stay hard everywhere.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{ll}
-\toprule
-World-state dimension & Example variable \\
-\midrule
-AI capability & frontier-model performance / compute \\
-Economy & unemployment, productivity \\
-Public opinion & concern about AI \\
-Industry & compute concentration, compliance cost \\
-Politics & political support, enforcement capacity \\
-International & competition index \\
-\bottomrule
-\end{tabular}
-\caption{The world state $W_t$ the simulator advances each step (compact; the ten coded variables and their data sources are in Appendix~\ref{app:world}).}
-\label{tab:state}
-\end{table}
-
-The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (public concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\% wanting regulation), the coupled model recovers the 17 real adoption decisions at $0.88$---above the static $0.77$, so coupling does not collapse the model---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests, not predictions (Appendix~\ref{app:world}): under a cyber incident, labor displacement (unemployment $\to16\%$), and an international race, consumer measures stay feasible while frontier-safety controls stay hard ($<0.1$) everywhere. Feedback at scale is the roadmap.
+\textbf{Richer state (agents).} Figure~\ref{fig:gps}'s agents---five citizen groups (population-weighted opinion), four company archetypes (industry pressure), and three interacting jurisdictions (democratic, authoritarian, regulatory union)---advance the state; in the full 2026--2030 loop they \emph{explain} the governance gap (tech-worker/business opposition, frontier-lab lobbying, and international competition block frontier measures) rather than merely observing it (Appendix~\ref{app:agents}).
 
 \subsection{Decision-Support Evaluation}
 The claim GPS ultimately makes is that it helps \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a governance goal and three candidate measures each, spanning frontier compute, elections, labor, model release, hiring, medical AI, fraud, child safety, exports, and more), GPS ranks the candidates by its objective while a panel of five \emph{single-lens} experts (economist, legal counsel, security advisor, safety researcher, political strategist) each pick their favorite from their remit alone. The lenses genuinely conflict---the safety researcher favors the strongest control, the economist the cheapest---and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15}---e.g.\ compute-provider KYC over both a hard license and toothless voluntary commitments; the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. GPS reproduces the \emph{integrated} choice no single lens yields, its value over consulting the experts separately (LLM-proxy panel; a human study is next).
 
 
 \section{Limitations}
-GPS's contribution is a \emph{benchmark and framework}, not a claim that its 57-case pilot characterizes all AI governance; every reported number is reproducible from a released script and scoped as a pilot where noted. The corpus is English-language heavy; failure scores are model outputs, not real-world probabilities. The current stress tests operationalize misuse, governance collapse, and dependency failure more directly than loss of control or geopolitical conflict. The silver mapping rules are ours, so silver alignment and the agentic simulation are independent in signal rather than provenance; scaling the corpus is the natural extension. Leakage-free synthetic and counterfactual tests indicate the Stage-1 model reasons from incentives, but a prospective register of dated estimates on pending decisions remains the cleanest out-of-sample test. The gold anchor exposes a Stage-2 weakness---our pilot under-weights enforcement on multi-cause events---which LLM-assisted recoding (the blind LLM already matches gold better than our codebook) can address. The empirical weight rests on the backtested adoption, Cast, and hindcast results; the forward 2026--2030 scenarios, Stage~3, and cross-stage feedback are illustrative pilots without external ground truth, and we read them as such. The decision objective is the minimal three-factor form and is extensible (economic cost, legality, equity, diplomacy). GPS produces a diagnosis for policy staff, not an automated adoption decision.
+GPS's contribution is a \emph{benchmark and framework}, not a claim that its 57-case pilot characterizes all AI governance; every reported number is reproducible from a released script. The corpus is English-heavy and failure scores are model outputs, not real-world probabilities. The empirical weight rests on the backtested adoption ($0.77$), Cast, and hindcast ($0.88$) results; the forward scenarios, Stage~3, richer-agent loop, and cross-stage feedback are illustrative pilots without external ground truth, and a prospective register of dated estimates is the cleanest out-of-sample test. The gold anchor exposes a Stage-2 weakness (our pilot under-weights enforcement), which LLM-assisted recoding can address. The decision objective is a minimal three-factor form, extensible to cost, legality, equity, and diplomacy. GPS produces a diagnosis for policy staff, not an automated adoption decision.
 
 \section{Conclusion}
-Frontier-AI governance is not only whether a rule is strict, but whether a measure can \emph{pass} and then \emph{reach} the actors and mechanisms needed to close a pathway. GPS models both: a Stage-1 adoption model that recovers real 2023--25 outcomes at $0.77$ on a 48-case neutral backtest, and \textsc{Cast}, a source-grounded Stage-2 implementation module validated without gold labels (silver, edge certification, agentic simulation, and a gold anchor from official inquiries). Composing them reframes the policy question from ``which measure is best?'' to ``which is both achievable and effective?''---and the answer is sobering: few measures are both, and those the public concretely cares about (deepfake and scam bans) dominate the achievable-and-effective corner while expert-favored frontier controls do not pass. Designed for AI for Social Impact, GPS turns heterogeneous governance texts into auditable data and makes each stage's assumptions inspectable. Its executed evidence supports pathway labels more than fine-grained bottlenecks---a paired test separates the two ($p=0.016$), and the gold anchor confirms it against authoritative inquiries---localizing where automated governance analysis is already trustworthy. The natural extension is dynamic: AI deployment (Stage~3) shifts employment, prices, and public sentiment, which reshape Stage-1 incentives and the next round of governance---a co-evolving simulator rather than a one-shot evaluator.
+GPS reframes AI governance from ``is this measure well designed?'' to ``can it \emph{pass} and then \emph{work}?''---a benchmark that scores measures as dynamic decision processes, instantiated by a source-grounded simulator whose adoption ($0.77$) and hindcast ($0.88$) stages are backtested and whose implementation module (\textsc{Cast}) is validated without gold labels. The recurring finding is sobering and policy-relevant: few measures are both achievable and effective, and those the public concretely cares about dominate that corner while expert-favored frontier controls do not pass. Designed for AI for Social Impact, GPS makes each stage's assumptions inspectable; its natural extension is the co-evolving loop in which AI deployment reshapes the next round's incentives.
 
 
 \begin{thebibliography}{99}
@@ -956,6 +935,30 @@ International race & 0.86 & 0.05 & 0.97 & 0.59 & 0.06 \\
 \end{table}
 
 \textbf{Co-evolution feedback (prototype).} The hindcast validates one coupled transition; a prototype closes the loop over 2026--2030, letting outcomes update the state endogenously---AI deployment raises unemployment; adopted measures reduce incidents in their covered area scaled by their implementation effectiveness (the Stage-2 gap); incidents and unemployment raise public concern, which re-decides the next round's policies. It is \emph{illustrative, not a validated forecast} (the concern-from-incidents link is validated by the hindcast; the policy$\rightarrow$future-state link is not). It surfaces a structural finding: because frontier-safety measures stay politically infeasible while consumer measures keep passing, the world co-evolves toward high capability under consumer-only governance---consumer coverage rises $0.5\!\to\!0.9$ while frontier coverage stays $\approx\!0.05$ and effective AI capability grows $\sim$14$\times$. A 2027 shock that \emph{forces} one frontier control lifts frontier coverage only to $0.13$, too little to bend the capability trajectory. The \emph{governance gap widens endogenously}---the kind of structural insight a co-evolving simulator exists to produce, and the target of the next stage of this work.
+
+\section{Appendix: Richer World State --- Agents and Jurisdictions}
+\label{app:agents}
+The Phase-1 world state is advanced by heterogeneous agents; each is minimal and earns its place by changing an adoption outcome. \textbf{Five citizen groups} (Table~\ref{tab:citizens}) weight concerns differently and aggregate to a population-weighted opinion, replacing a single concern number. \textbf{Four company archetypes} (frontier lab, cloud provider, open-source community, application company) optimize profit/market-share/compliance-cost and respond to a measure by lobbying, complying, or offshoring; their clout-weighted exposure is the \emph{industry pressure} term. \textbf{Three governance jurisdictions}---democratic (citizen-weighted), authoritarian (state-priority-weighted), regulatory union (regulatory-culture prior)---decide adoption and interact: when the union or the authoritarian state adopts, the democratic one faces added ``falling-behind'' pressure. Economy variables (AI deployment, productivity, unemployment) update each step.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+Citizen group & pop. & jobs & cost & safety & innov. \\
+\midrule
+Workers & 0.35 & 0.9 & 0.6 & 0.3 & 0.1 \\
+Consumers & 0.30 & 0.3 & 0.7 & 0.9 & 0.2 \\
+Parents & 0.10 & 0.3 & 0.4 & 1.0 & 0.1 \\
+Tech workers & 0.15 & 0.5 & 0.3 & 0.3 & 0.9 \\
+Small business & 0.10 & 0.4 & 0.6 & 0.4 & 0.7 \\
+\bottomrule
+\end{tabular}
+\caption{Five citizen groups (population share + concern weights). Public opinion on a measure is the population-weighted sum of each group's net support; a frontier license nets slightly negative (tech workers/business oppose on innovation) while a deepfake ban nets positive (parents/consumers).}
+\label{tab:citizens}
+\end{table}
+
+\textbf{Full loop (democratic jurisdiction, 2026--2030).} Chaining world state $\to$ companies act $\to$ citizens respond $\to$ governments negotiate $\to$ policy $\to$ implementation $\to$ AI deployment $\to$ economy $\to$ next state, consumer measures pass every year while frontier measures never do; consumer coverage rises $0.50\!\to\!0.90$, frontier coverage stays $0.05$, effective capability grows $9\!\to\!128$ and AI-attributed unemployment $5\%\!\to\!13\%$. The gap is now \emph{mechanistically explained} by tech-worker/business citizen opposition, frontier-lab lobbying, and international competition---not asserted. Illustrative prototype, not a forecast.
 
 \section{Appendix: External Grounding in Existing Risk Datasets and Expert Elicitations}
 \label{app:external}

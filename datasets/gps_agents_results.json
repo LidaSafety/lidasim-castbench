@@ -1,0 +1,115 @@
+{
+  "citizen_groups": 5,
+  "company_archetypes": 4,
+  "jurisdiction_archetypes": 3,
+  "measures": {
+    "frontier_license": {
+      "public_opinion": -0.052,
+      "citizen_breakdown": {
+        "workers": -0.12,
+        "consumers": 0.11,
+        "parents": 0.22,
+        "tech_workers": -0.32,
+        "small_business": -0.2
+      },
+      "industry_pressure": 0.71,
+      "company_responses": {
+        "frontier_lab": "lobby/offshore",
+        "cloud_provider": "comply",
+        "open_source": "lobby/offshore",
+        "application_company": "neutral"
+      },
+      "adoption_round1": {
+        "democratic": 0.17,
+        "authoritarian": 0.53,
+        "regulatory_union": 0.38
+      },
+      "democratic_after_intl_feedback": 0.11
+    },
+    "deepfake_ban": {
+      "public_opinion": 0.222,
+      "citizen_breakdown": {
+        "workers": 0.13,
+        "consumers": 0.37,
+        "parents": 0.49,
+        "tech_workers": 0.04,
+        "small_business": 0.1
+      },
+      "industry_pressure": 0.245,
+      "company_responses": {
+        "frontier_lab": "neutral",
+        "cloud_provider": "neutral",
+        "open_source": "neutral",
+        "application_company": "comply"
+      },
+      "adoption_round1": {
+        "democratic": 0.53,
+        "authoritarian": 0.77,
+        "regulatory_union": 0.72
+      },
+      "democratic_after_intl_feedback": 0.41
+    }
+  },
+  "full_loop_democratic_2026_2030": [
+    {
+      "year": 2026,
+      "cap": 15.3,
+      "unemp": 0.061,
+      "productivity": 1.028,
+      "concern": 0.62,
+      "cov_consumer": 0.58,
+      "cov_frontier": 0.05,
+      "adopted": [
+        "consumer"
+      ]
+    },
+    {
+      "year": 2027,
+      "cap": 26.0,
+      "unemp": 0.075,
+      "productivity": 1.064,
+      "concern": 0.63,
+      "cov_consumer": 0.66,
+      "cov_frontier": 0.05,
+      "adopted": [
+        "consumer"
+      ]
+    },
+    {
+      "year": 2028,
+      "cap": 44.2,
+      "unemp": 0.092,
+      "productivity": 1.109,
+      "concern": 0.65,
+      "cov_consumer": 0.74,
+      "cov_frontier": 0.05,
+      "adopted": [
+        "consumer"
+      ]
+    },
+    {
+      "year": 2029,
+      "cap": 75.2,
+      "unemp": 0.112,
+      "productivity": 1.164,
+      "concern": 0.66,
+      "cov_consumer": 0.82,
+      "cov_frontier": 0.05,
+      "adopted": [
+        "consumer"
+      ]
+    },
+    {
+      "year": 2030,
+      "cap": 127.8,
+      "unemp": 0.132,
+      "productivity": 1.222,
+      "concern": 0.66,
+      "cov_consumer": 0.9,
+      "cov_frontier": 0.05,
+      "adopted": [
+        "consumer"
+      ]
+    }
+  ]
+}
