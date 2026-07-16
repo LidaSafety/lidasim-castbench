@@ -1,20 +1,26 @@
 {
   "model": "claude-sonnet-4-6",
-  "n": 28,
-  "accuracy": 0.821,
-  "brier": 0.103,
-  "hard_accuracy": 0.737,
-  "n_hard": 19,
-  "easy_accuracy": 1.0,
-  "n_easy": 9,
-  "graded_cases_mean_p": 0.373,
-  "n_graded": 6,
+  "n": 48,
+  "accuracy": 0.771,
+  "brier": 0.114,
+  "hard_accuracy": 0.655,
+  "n_hard": 29,
+  "easy_accuracy": 0.947,
+  "n_easy": 19,
+  "graded_cases_mean_p": 0.381,
+  "n_graded": 11,
   "misses": [
+    "UK 2023 (declined to legislate)",
     "Colorado SB24-205 (adopted)",
     "EU AI Act open-source (partial exemption)",
     "California AB 2013 (adopted)",
     "Japan AI Promotion Act (soft law, no penalties)",
-    "Colorado HB25-1004 (passed legislature, vetoed)"
+    "Colorado HB25-1004 (passed legislature, vetoed)",
+    "California SB 942 AI Transparency Act (adopted)",
+    "US NO FAKES Act (not enacted)",
+    "Council of Europe AI Convention (adopted)",
+    "Bletchley Declaration (non-binding)",
+    "India AI advisory (issued then softened)"
   ],
   "rows": [
     {
@@ -67,27 +73,27 @@
       "real_name": "UK 2023 (declined to legislate)",
       "hard": true,
       "outcome": 0.0,
-      "p_binding": 0.48,
-      "correct": 1,
-      "brier": 0.23
+      "p_binding": 0.55,
+      "correct": 0,
+      "brier": 0.303
     },
     {
       "id": "N7",
       "real_name": "Colorado SB24-205 (adopted)",
       "hard": true,
       "outcome": 1.0,
-      "p_binding": 0.35,
+      "p_binding": 0.41,
       "correct": 0,
-      "brier": 0.423
+      "brier": 0.348
     },
     {
       "id": "N8",
       "real_name": "EU biometric (partial: carve-outs)",
       "hard": true,
       "outcome": 0.5,
-      "p_binding": 0.41,
+      "p_binding": 0.35,
       "correct": 1,
-      "brier": 0.008
+      "brier": 0.023
     },
     {
       "id": "N9",
@@ -166,9 +172,9 @@
       "real_name": "Tennessee ELVIS Act (adopted)",
       "hard": false,
       "outcome": 1.0,
-      "p_binding": 0.82,
+      "p_binding": 0.75,
       "correct": 1,
-      "brier": 0.032
+      "brier": 0.062
     },
     {
       "id": "N18",
@@ -211,9 +217,9 @@
       "real_name": "Virginia HB 2094 (passed legislature, vetoed)",
       "hard": true,
       "outcome": 0.0,
-      "p_binding": 0.23,
+      "p_binding": 0.3,
       "correct": 1,
-      "brier": 0.053
+      "brier": 0.09
     },
     {
       "id": "N23",
@@ -229,18 +235,18 @@
       "real_name": "US federal AI moratorium (stripped 99-1)",
       "hard": true,
       "outcome": 0.0,
-      "p_binding": 0.27,
+      "p_binding": 0.24,
       "correct": 1,
-      "brier": 0.073
+      "brier": 0.058
     },
     {
       "id": "N25",
       "real_name": "Canada AIDA / Bill C-27 (died on order paper)",
       "hard": true,
       "outcome": 0.0,
-      "p_binding": 0.28,
+      "p_binding": 0.35,
       "correct": 1,
-      "brier": 0.078
+      "brier": 0.122
     },
     {
       "id": "N26",
@@ -268,6 +274,186 @@
       "p_binding": 0.74,
       "correct": 1,
       "brier": 0.068
+    },
+    {
+      "id": "N29",
+      "real_name": "NYC Local Law 144 (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.72,
+      "correct": 1,
+      "brier": 0.078
+    },
+    {
+      "id": "N30",
+      "real_name": "California SB 942 AI Transparency Act (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.45,
+      "correct": 0,
+      "brier": 0.303
+    },
+    {
+      "id": "N31",
+      "real_name": "California SB 53 frontier framework (adopted)",
+      "hard": true,
+      "outcome": 1.0,
+      "p_binding": 0.52,
+      "correct": 1,
+      "brier": 0.23
+    },
+    {
+      "id": "N32",
+      "real_name": "Illinois HB 3773 (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.72,
+      "correct": 1,
+      "brier": 0.078
+    },
+    {
+      "id": "N33",
+      "real_name": "Federal DEFIANCE Act (one chamber passed)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.75,
+      "correct": 1,
+      "brier": 0.062
+    },
+    {
+      "id": "N34",
+      "real_name": "US Algorithmic Accountability Act (not enacted)",
+      "hard": false,
+      "outcome": 0.0,
+      "p_binding": 0.35,
+      "correct": 1,
+      "brier": 0.122
+    },
+    {
+      "id": "N35",
+      "real_name": "US NO FAKES Act (not enacted)",
+      "hard": true,
+      "outcome": 0.0,
+      "p_binding": 0.62,
+      "correct": 0,
+      "brier": 0.384
+    },
+    {
+      "id": "N36",
+      "real_name": "US OMB M-24-10 (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.82,
+      "correct": 1,
+      "brier": 0.032
+    },
+    {
+      "id": "N37",
+      "real_name": "Council of Europe AI Convention (adopted)",
+      "hard": true,
+      "outcome": 1.0,
+      "p_binding": 0.23,
+      "correct": 0,
+      "brier": 0.593
+    },
+    {
+      "id": "N38",
+      "real_name": "G7 Hiroshima Code of Conduct (voluntary)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.35,
+      "correct": 1,
+      "brier": 0.023
+    },
+    {
+      "id": "N39",
+      "real_name": "China Deep Synthesis Provisions (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.85,
+      "correct": 1,
+      "brier": 0.023
+    },
+    {
+      "id": "N40",
+      "real_name": "Australia Deepfake Sexual Material Act (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.93,
+      "correct": 1,
+      "brier": 0.005
+    },
+    {
+      "id": "N41",
+      "real_name": "Australia mandatory AI guardrails (proposed)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.62,
+      "correct": 1,
+      "brier": 0.014
+    },
+    {
+      "id": "N42",
+      "real_name": "EU AI Act prohibited practices (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.79,
+      "correct": 1,
+      "brier": 0.044
+    },
+    {
+      "id": "N43",
+      "real_name": "Bletchley Declaration (non-binding)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.08,
+      "correct": 0,
+      "brier": 0.176
+    },
+    {
+      "id": "N44",
+      "real_name": "India AI advisory (issued then softened)",
+      "hard": true,
+      "outcome": 0.5,
+      "p_binding": 0.21,
+      "correct": 0,
+      "brier": 0.084
+    },
+    {
+      "id": "N45",
+      "real_name": "China algorithm-recommendation rules (adopted)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.72,
+      "correct": 1,
+      "brier": 0.078
+    },
+    {
+      "id": "N46",
+      "real_name": "UK AI Safety Institute (established)",
+      "hard": false,
+      "outcome": 1.0,
+      "p_binding": 0.72,
+      "correct": 1,
+      "brier": 0.078
+    },
+    {
+      "id": "N47",
+      "real_name": "Singapore Model AI Governance Framework (chose voluntary)",
+      "hard": true,
+      "outcome": 0.0,
+      "p_binding": 0.25,
+      "correct": 1,
+      "brier": 0.062
+    },
+    {
+      "id": "N48",
+      "real_name": "US state Colorado-style bills (mostly failed)",
+      "hard": true,
+      "outcome": 0.0,
+      "p_binding": 0.12,
+      "correct": 1,
+      "brier": 0.014
     }
   ]
 }
