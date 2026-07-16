@@ -16,7 +16,7 @@
 \pdfinfo{/TemplateVersion (2027.1)}
 \setcounter{secnumdepth}{0}
 
-\title{The Governance Pathway Simulator: Source-Grounded Modeling of AI-Policy Adoption and Implementation}
+\title{The Governance Pathway Simulator: A Source-Grounded Benchmark for Dynamic AI Governance}
 \author{Anonymous Submission}
 \affiliations{Anonymous Institution}
 
@@ -40,17 +40,20 @@ We introduce the \textsc{Governance Pathway Simulator} (GPS). GPS is, first, a \
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=2mm, box/.style={draw, rounded corners, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=0.60\linewidth}]
+\begin{tikzpicture}[node distance=1.6mm, box/.style={draw, rounded corners, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=0.72\linewidth}]
 \node[box] (w) {\textbf{World state $W_t$}: AI capability, economy, public concern};
-\node[box, below=of w] (a) {Companies act $\to$ citizens respond $\to$ governments negotiate \textbf{(Stage 1)}};
-\node[box, below=of a] (i) {Implementation \textbf{(Stage 2: \textsc{Cast})}};
-\node[box, below=of i] (s) {AI deployment $\to$ economy \textbf{(Stage 3)}};
+\node[box, below=of w] (a) {Companies act \& \emph{compete} \emph{(profit, market share, compliance)}};
+\node[box, below=of a] (c) {Citizens respond \emph{(jobs, safety, innovation)}};
+\node[box, below=of c] (g) {Governments negotiate \emph{(votes, national priority, industry)} \textbf{(Stage 1)}};
+\node[box, below=of g] (i) {Policy $\to$ Implementation: \textsc{Cast} \textbf{(Stage 2)}};
+\node[box, below=of i] (s) {AI deployment $\to$ capability $\to$ economy \textbf{(Stage 3)}};
 \node[box, below=of s] (w2) {\textbf{World state $W_{t+1}$}};
-\draw[-{Latex}] (w)--(a); \draw[-{Latex}] (a)--(i); \draw[-{Latex}] (i)--(s); \draw[-{Latex}] (s)--(w2);
-\draw[-{Latex},dashed] (w2.east) .. controls +(0.7,2.4) and +(0.7,-2.4) .. (w.east)
+\draw[-{Latex}] (w)--(a);\draw[-{Latex}] (a)--(c);\draw[-{Latex}] (c)--(g);\draw[-{Latex}] (g)--(i);\draw[-{Latex}] (i)--(s);\draw[-{Latex}] (s)--(w2);
+\draw[-{Latex}] (a.west) .. controls +(-0.55,0.3) and +(-0.55,-0.3) .. (a.west) node[midway,left,font=\tiny]{compete};
+\draw[-{Latex},dashed] (w2.east) .. controls +(0.85,3.4) and +(0.85,-3.4) .. (w.east)
   node[midway,right,font=\scriptsize] {\,feedback};
 \end{tikzpicture}
-\caption{GPS as a state-transition simulator. Each step advances a world state through company agents, five citizen groups, and governments that negotiate adoption (Stage~1), then implementation (\textsc{Cast}, Stage~2) and AI deployment/economy (Stage~3), to the next state. The hindcast validates one transition (adoption $0.88$); the dashed feedback loop is prototyped.}
+\caption{GPS as a state-transition simulator, $W_{t+1}=f(W_t,A_t,P_t)$. Each step advances the world state through company agents (which act on policy \emph{and compete with each other}), five citizen groups, and governments that negotiate adoption (Stage~1); then implementation (\textsc{Cast}, Stage~2) and AI deployment, which drives capability and the economy (Stage~3), to the next state. Each actor's objectives are shown beside its node. The hindcast validates one transition (adoption $0.88$); the dashed feedback loop is prototyped.}
 \label{fig:gps}
 \end{figure}
 
@@ -305,26 +308,14 @@ The silver and panel layers check the bottleneck label against \emph{static} att
 The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios (timeliness, containment, verification, and resilience recovered exactly). The three misses are diagnostic rather than random: in each, the agents converge on \emph{verification} or \emph{coverage}---the earliest link an actor can exploit---while the codebook records the downstream link that ultimately breaks (e.g., a licensed-then-resold model is coded \emph{containment} but the agents surface the \emph{coverage} gap the subcontractor walks through). The simulation confirms the pathway-level dynamics and localizes where the bottleneck label is contestable---the same fine-grained link the silver and panel layers flag---so three independent signals agree on \emph{which} label is reliable and which is the open target.
 
 \subsection{Stage 1: Adoption, Composed with Implementation}
-\begin{center}
-\small
-\begin{tabular}{@{}p{1.55cm}p{2.7cm}p{2.55cm}@{}}
-\toprule
-Actor & Objective & Actions / strategy \\
-\midrule
-Companies (4 types) & profit, market share, low compliance cost & lobby, delay, deploy, offshore, open-source \\[2pt]
-Citizens (5 groups) & group welfare: jobs, safety, cost, innovation & support / oppose (population-weighted) \\[2pt]
-Governments (3 regimes) & political support + national priority & adopt, weaken, delay, negotiate \\
-\bottomrule
-\end{tabular}
-\captionof{table}{The actors that advance the world state, their objectives, and their action sets. Company action follows exposure to the measure; the five citizen groups disagree (workers weight jobs, parents/consumers safety, tech workers innovation), so opinion is a population-weighted balance; three government regimes (democratic, authoritarian, regulatory union) weight citizen vs.\ industry vs.\ state priority differently and negotiate under international competition.}
-\label{tab:actors}
-\end{center}
 Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} (no telegraphing; spanning adoptions, vetoes, weakened, and pending cases across US states, national governments, and unions) the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall. \textbf{Composite and Stage 3.} Multiplying adoption by coded implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable; a Stage-3 pilot maps measures to the outcomes voters weigh (Appendix~\ref{app:feasibility}).
 
 \subsection{The Simulator: Dynamics and Hindcast}
-Stages 1--2 are one \emph{transition}: a world state $W_t$ (ten coded variables with data sources---AI capability, the economy, public opinion, industry, politics, international competition; Appendix~\ref{app:world}) and a measure $P_t$ map to adoption, implementation, and consequences, updating $W_{t+1}$. The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\%), the coupled model recovers the 17 real decisions at $0.88$---above the static $0.77$---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests (Appendix~\ref{app:world}): under a cyber incident, labor displacement, or an international race, consumer measures stay feasible while frontier-safety controls stay hard.
+The simulator is a dynamical system,
+\[ W_{t+1}=f(W_t,\,A_t,\,P_t), \]
+where $W_t$ is the world state, $A_t$ the agent actions (company, citizen, and government moves), and $P_t$ the policy; each stage computes one component of $f$. Stages 1--2 are one \emph{transition}: a world state $W_t$ (ten coded variables with data sources---AI capability, the economy, public opinion, industry, politics, international competition; Appendix~\ref{app:world}) and a measure $P_t$ map to adoption, implementation, and consequences, updating $W_{t+1}$. The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\%), the coupled model recovers the 17 real decisions at $0.88$---above the static $0.77$---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests (Appendix~\ref{app:world}): under a cyber incident, labor displacement, or an international race, consumer measures stay feasible while frontier-safety controls stay hard.
 
-\textbf{Actors and economic feedback.} The agents that advance the state (Table~\ref{tab:actors}) make the loop mechanistic, not descriptive. \emph{Companies} act by their exposure to a measure---a frontier lab facing a training license lobbies, delays, or offshores while an application company facing a consumer rule complies---so industry pressure is endogenous. \emph{Citizens} split by group (workers weight jobs, parents/consumers safety, tech workers innovation), so public support is a population-weighted balance that shifts as unemployment or incidents rise. \emph{Governments} weight citizen opinion, industry, and state priority differently across three regimes and negotiate under international competition---a rival's adoption raises ``falling behind'' pressure on the others. The economy closes the loop: AI deployment $\rightarrow$ productivity $\rightarrow$ unemployment $\rightarrow$ public concern $\rightarrow$ political support. In the full 2026--2030 loop these agents \emph{explain} the governance gap: tech-worker/business opposition, frontier-lab lobbying, and international competition keep frontier measures infeasible while consumer measures keep passing (consumer coverage $0.5\!\to\!0.9$, frontier $\approx\!0.05$; Appendix~\ref{app:agents}).
+\textbf{Actors and economic feedback.} The agents that advance the state (Figure~\ref{fig:gps}) make the loop mechanistic, not descriptive. \emph{Companies} act by their exposure to a measure---a frontier lab facing a training license lobbies, delays, or offshores while an application firm facing a consumer rule complies---and react to \emph{each other}: when weak frontier governance lets an open-weight model out, the frontier lab accelerates to stay ahead, cloud providers expand, and application firms adopt downstream, so \emph{capability growth is endogenous} (companies $\rightarrow$ deployment $\rightarrow$ capability $\rightarrow$ economy), not an input. \emph{Citizens} split by group (workers weight jobs, parents/consumers safety, tech workers innovation), so public support is a population-weighted balance that shifts as unemployment or incidents rise. \emph{Governments} negotiate concretely: Country A proposes a compute treaty, B rejects on competitiveness, frontier compute relocates to B, competition rises, and A softens its measure---the channel by which international competition blocks frontier controls. In the full 2026--2030 loop these agents \emph{explain} the governance gap: consumer measures keep passing while frontier measures never do (consumer coverage $0.5\!\to\!0.9$, frontier $\approx\!0.05$, capability $9\!\to\!110$; Appendix~\ref{app:agents}).
 
 \subsection{Decision-Support Evaluation}
 GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a governance goal and three candidate measures each, spanning frontier compute, elections, labor, model release, hiring, medical AI, and more), GPS ranks candidates by its objective while five \emph{single-lens} experts (economist, legal counsel, security advisor, safety researcher, political strategist) each pick from their remit alone. The lenses conflict---safety favors the strongest control, the economist the cheapest---and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15} (e.g.\ compute-provider KYC over both a hard license and toothless commitments); the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. GPS reproduces the \emph{integrated} choice no single lens yields (LLM-proxy panel; a human study is next).
@@ -935,7 +926,7 @@ International race & 0.86 & 0.05 & 0.97 & 0.59 & 0.06 \\
 
 \section{Appendix: Richer World State --- Agents and Jurisdictions}
 \label{app:agents}
-The Phase-1 world state is advanced by heterogeneous agents; each is minimal and earns its place by changing an adoption outcome. \textbf{Five citizen groups} (Table~\ref{tab:citizens}) weight concerns differently and aggregate to a population-weighted opinion, replacing a single concern number. \textbf{Four company archetypes} (frontier lab, cloud provider, open-source community, application company) optimize profit/market-share/compliance-cost and respond to a measure by lobbying, complying, or offshoring; their clout-weighted exposure is the \emph{industry pressure} term. \textbf{Three governance jurisdictions}---democratic (citizen-weighted), authoritarian (state-priority-weighted), regulatory union (regulatory-culture prior)---decide adoption and interact: when the union or the authoritarian state adopts, the democratic one faces added ``falling-behind'' pressure. Economy variables (AI deployment, productivity, unemployment) update each step.
+The Phase-1 world state is advanced by heterogeneous agents; each is minimal and earns its place by changing an adoption outcome. \textbf{Five citizen groups} (Table~\ref{tab:citizens}) weight concerns differently and aggregate to a population-weighted opinion, replacing a single concern number. \textbf{Four company archetypes} (frontier lab, cloud provider, open-source community, application company) optimize profit/market-share/compliance-cost and respond to a measure by lobbying, complying, or offshoring; their clout-weighted exposure is the \emph{industry pressure} term. \textbf{Three governance jurisdictions}---democratic (citizen-weighted), authoritarian (state-priority-weighted), regulatory union (regulatory-culture prior)---decide adoption and negotiate concretely: A proposes a compute-reporting treaty, B rejects on competitiveness, frontier compute relocates to B, competition rises, and A softens its frontier stringency (intl.\ competition $+0.15$, A's stringency $-0.20$). Companies also interact \emph{horizontally}: an open-weight release (which proceeds whenever frontier coverage is weak, $<\!0.3$) lowers the capability barrier, so rival labs accelerate, cloud providers expand, and application firms adopt downstream---making AI capability an \emph{endogenous} output of company deployment (companies $\to$ deployment $\to$ capability $\to$ economy) rather than an exogenous input. Economy variables (AI deployment, productivity, unemployment) then update each step.
 
 \begin{table}[h]
 \centering
@@ -955,7 +946,7 @@ Small business & 0.10 & 0.4 & 0.6 & 0.4 & 0.7 \\
 \label{tab:citizens}
 \end{table}
 
-\textbf{Full loop (democratic jurisdiction, 2026--2030).} Chaining world state $\to$ companies act $\to$ citizens respond $\to$ governments negotiate $\to$ policy $\to$ implementation $\to$ AI deployment $\to$ economy $\to$ next state, consumer measures pass every year while frontier measures never do; consumer coverage rises $0.50\!\to\!0.90$, frontier coverage stays $0.05$, effective capability grows $9\!\to\!128$ and AI-attributed unemployment $5\%\!\to\!13\%$. The gap is now \emph{mechanistically explained} by tech-worker/business citizen opposition, frontier-lab lobbying, and international competition---not asserted. Illustrative prototype, not a prediction.
+\textbf{Full loop (democratic jurisdiction, 2026--2030).} Chaining world state $\to$ companies act \& compete $\to$ citizens respond $\to$ governments negotiate $\to$ policy $\to$ implementation $\to$ AI deployment $\to$ capability $\to$ economy $\to$ next state, consumer measures pass every year while frontier measures never do; consumer coverage rises $0.50\!\to\!0.90$, frontier coverage stays $0.05$, endogenous capability grows $9\!\to\!110$ (company deployment reaches saturation by 2028) and AI-attributed unemployment $5\%\!\to\!14\%$. The gap is now \emph{mechanistically explained} by tech-worker/business citizen opposition, frontier-lab lobbying, the inter-company acceleration race, and international competition---not asserted. Illustrative prototype, not a prediction.
 
 \section{Appendix: External Grounding in Existing Risk Datasets and Expert Elicitations}
 \label{app:external}

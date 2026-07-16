@@ -50,66 +50,100 @@
       "democratic_after_intl_feedback": 0.41
     }
   },
-  "full_loop_democratic_2026_2030": [
-    {
-      "year": 2026,
-      "cap": 15.3,
-      "unemp": 0.061,
-      "productivity": 1.028,
-      "concern": 0.62,
-      "cov_consumer": 0.58,
-      "cov_frontier": 0.05,
-      "adopted": [
-        "consumer"
-      ]
-    },
-    {
-      "year": 2027,
-      "cap": 26.0,
-      "unemp": 0.075,
-      "productivity": 1.064,
-      "concern": 0.63,
-      "cov_consumer": 0.66,
-      "cov_frontier": 0.05,
-      "adopted": [
-        "consumer"
-      ]
-    },
-    {
-      "year": 2028,
-      "cap": 44.2,
-      "unemp": 0.092,
-      "productivity": 1.109,
-      "concern": 0.65,
-      "cov_consumer": 0.74,
-      "cov_frontier": 0.05,
-      "adopted": [
-        "consumer"
-      ]
-    },
-    {
-      "year": 2029,
-      "cap": 75.2,
-      "unemp": 0.112,
-      "productivity": 1.164,
-      "concern": 0.66,
-      "cov_consumer": 0.82,
-      "cov_frontier": 0.05,
-      "adopted": [
-        "consumer"
-      ]
-    },
-    {
-      "year": 2030,
-      "cap": 127.8,
-      "unemp": 0.132,
-      "productivity": 1.222,
-      "concern": 0.66,
-      "cov_consumer": 0.9,
-      "cov_frontier": 0.05,
-      "adopted": [
-        "consumer"
-      ]
+  "full_loop_democratic_2026_2030": {
+    "trajectory": [
+      {
+        "year": 2026,
+        "cap": 14.8,
+        "unemp": 0.062,
+        "productivity": 1.029,
+        "concern": 0.62,
+        "deploy": 0.59,
+        "cov_consumer": 0.58,
+        "cov_frontier": 0.05,
+        "accel": 1.4,
+        "open_release": true,
+        "adopted": [
+          "consumer"
+        ]
+      },
+      {
+        "year": 2027,
+        "cap": 24.5,
+        "unemp": 0.078,
+        "productivity": 1.07,
+        "concern": 0.65,
+        "deploy": 0.8,
+        "cov_consumer": 0.66,
+        "cov_frontier": 0.05,
+        "accel": 1.4,
+        "open_release": true,
+        "adopted": [
+          "consumer"
+        ]
+      },
+      {
+        "year": 2028,
+        "cap": 40.4,
+        "unemp": 0.098,
+        "productivity": 1.124,
+        "concern": 0.67,
+        "deploy": 1.0,
+        "cov_consumer": 0.74,
+        "cov_frontier": 0.05,
+        "accel": 1.4,
+        "open_release": true,
+        "adopted": [
+          "consumer"
+        ]
+      },
+      {
+        "year": 2029,
+        "cap": 66.7,
+        "unemp": 0.118,
+        "productivity": 1.18,
+        "concern": 0.67,
+        "deploy": 1.0,
+        "cov_consumer": 0.82,
+        "cov_frontier": 0.05,
+        "accel": 1.4,
+        "open_release": true,
+        "adopted": [
+          "consumer"
+        ]
+      },
+      {
+        "year": 2030,
+        "cap": 110.1,
+        "unemp": 0.138,
+        "productivity": 1.239,
+        "concern": 0.67,
+        "deploy": 1.0,
+        "cov_consumer": 0.9,
+        "cov_frontier": 0.05,
+        "accel": 1.4,
+        "open_release": true,
+        "adopted": [
+          "consumer"
+        ]
+      }
+    ],
+    "company_cascade": [
+      "open-source release lowers the capability barrier",
+      "frontier lab accelerates to stay ahead",
+      "cloud provider expands capacity",
+      "application firms adopt downstream"
+    ],
+    "negotiation": {
+      "trajectory": [
+        "Country A proposes a compute-reporting treaty",
+        "Country B rejects (prioritizes competitiveness)",
+        "frontier compute relocates toward B",
+        "international competition pressure rises",
+        "Country A softens its measure to avoid falling behind"
+      ],
+      "intl_comp_delta": 0.15,
+      "A_stringency_delta": 0.2
     }
-  ]
+  }
 }
