@@ -1,0 +1,554 @@
+{
+  "coder_model": "claude-sonnet-4-6",
+  "judge_model": "claude-opus-4-8",
+  "blind": true,
+  "n": 57,
+  "edge_survival_blind_xmodel": {
+    "gap->movement": [
+      0.895,
+      0.789,
+      0.951
+    ],
+    "movement->control": [
+      0.877,
+      0.768,
+      0.939
+    ],
+    "control->endpoint": [
+      0.86,
+      0.747,
+      0.927
+    ],
+    "endpoint->pathway": [
+      0.807,
+      0.687,
+      0.889
+    ],
+    "pathway->bottleneck": [
+      0.772,
+      0.648,
+      0.862
+    ]
+  },
+  "strict_certified_blind_xmodel": [
+    0.632,
+    0.502,
+    0.745
+  ],
+  "n_certified": 36,
+  "rows": [
+    {
+      "id": "G01",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "G02",
+      "e4": true,
+      "e5": false,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "G03",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "timeliness"
+    },
+    {
+      "id": "G04",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "enforcement_gap",
+      "judge_bottleneck": "enforcement",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "enforcement"
+    },
+    {
+      "id": "G05",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "timeliness"
+    },
+    {
+      "id": "G06",
+      "e4": false,
+      "e5": true,
+      "judge_pathway": "rivalry_acceleration",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "G07",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "G08",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "G09",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "timeliness"
+    },
+    {
+      "id": "G10",
+      "e4": true,
+      "e5": false,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "enforcement"
+    },
+    {
+      "id": "G11",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "enforcement_gap",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "G12",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "enforcement_gap",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "G13",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "enforcement_gap",
+      "judge_bottleneck": "enforcement",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "enforcement"
+    },
+    {
+      "id": "H01",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "H02",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "timeliness"
+    },
+    {
+      "id": "H03",
+      "e4": false,
+      "e5": false,
+      "judge_pathway": "",
+      "judge_bottleneck": "",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H04",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "H05",
+      "e4": false,
+      "e5": false,
+      "judge_pathway": "",
+      "judge_bottleneck": "",
+      "coded_pathway": "systemic_dependency",
+      "coded_bottleneck": "resilience"
+    },
+    {
+      "id": "H06",
+      "e4": false,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H07",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "timeliness"
+    },
+    {
+      "id": "H08",
+      "e4": true,
+      "e5": false,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H09",
+      "e4": true,
+      "e5": false,
+      "judge_pathway": "capability_leakage",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H10",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "systemic_dependency",
+      "judge_bottleneck": "resilience",
+      "coded_pathway": "systemic_dependency",
+      "coded_bottleneck": "resilience"
+    },
+    {
+      "id": "E01",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "open_proliferation",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "E02",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "E03",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "enforcement_gap",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H11",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "rivalry_acceleration",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "rivalry_acceleration",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H12",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "enforcement_gap",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H13",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "systemic_dependency",
+      "judge_bottleneck": "resilience",
+      "coded_pathway": "systemic_dependency",
+      "coded_bottleneck": "resilience"
+    },
+    {
+      "id": "H14",
+      "e4": false,
+      "e5": false,
+      "judge_pathway": "",
+      "judge_bottleneck": "",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "E04",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "open_proliferation",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "E05",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "timeliness"
+    },
+    {
+      "id": "E06",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "rivalry_acceleration",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "rivalry_acceleration",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "E07",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H15",
+      "e4": false,
+      "e5": false,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "systemic_dependency",
+      "coded_bottleneck": "resilience"
+    },
+    {
+      "id": "H16",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "H17",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "governance_lag",
+      "coded_bottleneck": "timeliness"
+    },
+    {
+      "id": "G14",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "rivalry_acceleration",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "rivalry_acceleration",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "E08",
+      "e4": true,
+      "e5": false,
+      "judge_pathway": "enforcement_gap",
+      "judge_bottleneck": "enforcement",
+      "coded_pathway": "enforcement_gap",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "E09",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "open_proliferation",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "E10",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "open_proliferation",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H18",
+      "e4": false,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H19",
+      "e4": false,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H20",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "rivalry_acceleration",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "rivalry_acceleration",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H21",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "rivalry_acceleration",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "rivalry_acceleration",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "H22",
+      "e4": true,
+      "e5": false,
+      "judge_pathway": "rivalry_acceleration",
+      "judge_bottleneck": "verification",
+      "coded_pathway": "rivalry_acceleration",
+      "coded_bottleneck": "rivalry"
+    },
+    {
+      "id": "H23",
+      "e4": false,
+      "e5": false,
+      "judge_pathway": "governance_lag",
+      "judge_bottleneck": "timeliness",
+      "coded_pathway": "systemic_dependency",
+      "coded_bottleneck": "resilience"
+    },
+    {
+      "id": "H24",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "systemic_dependency",
+      "judge_bottleneck": "resilience",
+      "coded_pathway": "systemic_dependency",
+      "coded_bottleneck": "resilience"
+    },
+    {
+      "id": "H25",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "systemic_dependency",
+      "judge_bottleneck": "resilience",
+      "coded_pathway": "systemic_dependency",
+      "coded_bottleneck": "resilience"
+    },
+    {
+      "id": "H26",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "H27",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "foreign_free_riding",
+      "judge_bottleneck": "coverage",
+      "coded_pathway": "foreign_free_riding",
+      "coded_bottleneck": "coverage"
+    },
+    {
+      "id": "E11",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "open_proliferation",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H28",
+      "e4": false,
+      "e5": false,
+      "judge_pathway": "",
+      "judge_bottleneck": "",
+      "coded_pathway": "rivalry_acceleration",
+      "coded_bottleneck": "verification"
+    },
+    {
+      "id": "E12",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "open_proliferation",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "open_proliferation",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H29",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "capability_leakage",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "H30",
+      "e4": false,
+      "e5": false,
+      "judge_pathway": "systemic_dependency",
+      "judge_bottleneck": "resilience",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    },
+    {
+      "id": "E13",
+      "e4": true,
+      "e5": true,
+      "judge_pathway": "capability_leakage",
+      "judge_bottleneck": "containment",
+      "coded_pathway": "capability_leakage",
+      "coded_bottleneck": "containment"
+    }
+  ]
+}

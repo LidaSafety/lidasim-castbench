@@ -1,0 +1,482 @@
+{
+  "model": "claude-opus-4-8",
+  "n_sets": 15,
+  "gps_vs_panel_plurality_agreement": 0.933,
+  "sets_where_single_lens_experts_disagree": 8,
+  "note": "each expert is an LLM proxy reasoning from ONE discipline's lens (so they disagree); GPS is compared to the divided panel's plurality; a human study is future work",
+  "sets": [
+    {
+      "goal": "Govern frontier-AI compute and training",
+      "gps_top": "Compute-provider KYC + large-run reporting",
+      "gps_ranking": [
+        [
+          "Compute-provider KYC + large-run reporting",
+          0.151
+        ],
+        [
+          "Hard training license + safety testing",
+          0.03
+        ],
+        [
+          "Voluntary industry commitments",
+          0.024
+        ]
+      ],
+      "panel_plurality": "Compute-provider KYC + large-run reporting",
+      "panel_split": {
+        "Compute-provider KYC + large-run reporting": 3,
+        "Hard training license + safety testing": 2
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Compute-provider KYC + large-run reporting",
+        "a legislative-legal counsel": "Compute-provider KYC + large-run reporting",
+        "a national-security advisor": "Compute-provider KYC + large-run reporting",
+        "an AI-safety researcher": "Hard training license + safety testing",
+        "a political strategist": "Hard training license + safety testing"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Counter AI-generated election disinformation",
+      "gps_top": "Disclosure / labeling of AI election content",
+      "gps_ranking": [
+        [
+          "Disclosure / labeling of AI election content",
+          0.395
+        ],
+        [
+          "Platform liability for undisclosed deepfakes",
+          0.301
+        ],
+        [
+          "Full ban on political AI deepfakes",
+          0.159
+        ]
+      ],
+      "panel_plurality": "Disclosure / labeling of AI election content",
+      "panel_split": {
+        "Disclosure / labeling of AI election content": 4
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Disclosure / labeling of AI election content",
+        "a legislative-legal counsel": "Disclosure / labeling of AI election content",
+        "a national-security advisor": "Disclosure / labeling of AI election content",
+        "an AI-safety researcher": null,
+        "a political strategist": "Disclosure / labeling of AI election content"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Address AI-driven labor displacement",
+      "gps_top": "Funded worker-transition + reskilling",
+      "gps_ranking": [
+        [
+          "Funded worker-transition + reskilling",
+          0.15
+        ],
+        [
+          "Moratorium on workplace automation",
+          0.02
+        ],
+        [
+          "No action",
+          0.0
+        ]
+      ],
+      "panel_plurality": "Funded worker-transition + reskilling",
+      "panel_split": {
+        "Funded worker-transition + reskilling": 4
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Funded worker-transition + reskilling",
+        "a legislative-legal counsel": "Funded worker-transition + reskilling",
+        "a national-security advisor": "Funded worker-transition + reskilling",
+        "an AI-safety researcher": null,
+        "a political strategist": "Funded worker-transition + reskilling"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Reduce frontier model-release risk",
+      "gps_top": "Mandatory pre-release evals + staged release",
+      "gps_ranking": [
+        [
+          "Mandatory pre-release evals + staged release",
+          0.162
+        ],
+        [
+          "Developer self-attestation",
+          0.054
+        ],
+        [
+          "Ban open-weight release of frontier models",
+          0.026
+        ]
+      ],
+      "panel_plurality": "Mandatory pre-release evals + staged release",
+      "panel_split": {
+        "Developer self-attestation": 1,
+        "Mandatory pre-release evals + staged release": 4
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Developer self-attestation",
+        "a legislative-legal counsel": "Mandatory pre-release evals + staged release",
+        "a national-security advisor": "Mandatory pre-release evals + staged release",
+        "an AI-safety researcher": "Mandatory pre-release evals + staged release",
+        "a political strategist": "Mandatory pre-release evals + staged release"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Address AI hiring / employment discrimination",
+      "gps_top": "Mandatory bias audits + candidate disclosure",
+      "gps_ranking": [
+        [
+          "Mandatory bias audits + candidate disclosure",
+          0.15
+        ],
+        [
+          "Ban AI in hiring decisions",
+          0.028
+        ],
+        [
+          "Voluntary fairness guidelines",
+          0.024
+        ]
+      ],
+      "panel_plurality": "Mandatory bias audits + candidate disclosure",
+      "panel_split": {
+        "Mandatory bias audits + candidate disclosure": 4
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Mandatory bias audits + candidate disclosure",
+        "a legislative-legal counsel": "Mandatory bias audits + candidate disclosure",
+        "a national-security advisor": "Mandatory bias audits + candidate disclosure",
+        "an AI-safety researcher": null,
+        "a political strategist": "Mandatory bias audits + candidate disclosure"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Govern public facial recognition",
+      "gps_top": "Warrant requirement + independent audits",
+      "gps_ranking": [
+        [
+          "Warrant requirement + independent audits",
+          0.15
+        ],
+        [
+          "Full ban on public facial recognition",
+          0.041
+        ],
+        [
+          "Police self-regulation",
+          0.021
+        ]
+      ],
+      "panel_plurality": "Warrant requirement + independent audits",
+      "panel_split": {
+        "Warrant requirement + independent audits": 5
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Warrant requirement + independent audits",
+        "a legislative-legal counsel": "Warrant requirement + independent audits",
+        "a national-security advisor": "Warrant requirement + independent audits",
+        "an AI-safety researcher": "Warrant requirement + independent audits",
+        "a political strategist": "Warrant requirement + independent audits"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Govern AI in medical diagnosis",
+      "gps_top": "Post-market monitoring + adverse-event reporting",
+      "gps_ranking": [
+        [
+          "Post-market monitoring + adverse-event reporting",
+          0.132
+        ],
+        [
+          "Voluntary clinical guidelines",
+          0.051
+        ],
+        [
+          "Pre-market approval like a medical device",
+          0.041
+        ]
+      ],
+      "panel_plurality": "Pre-market approval like a medical device",
+      "panel_split": {
+        "Post-market monitoring + adverse-event reporting": 2,
+        "Pre-market approval like a medical device": 3
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Post-market monitoring + adverse-event reporting",
+        "a legislative-legal counsel": "Pre-market approval like a medical device",
+        "a national-security advisor": "Post-market monitoring + adverse-event reporting",
+        "an AI-safety researcher": "Pre-market approval like a medical device",
+        "a political strategist": "Pre-market approval like a medical device"
+      },
+      "match": 0
+    },
+    {
+      "goal": "Protect against AI voice-clone and scam fraud",
+      "gps_top": "Provenance/watermark + disclosure duty",
+      "gps_ranking": [
+        [
+          "Provenance/watermark + disclosure duty",
+          0.31
+        ],
+        [
+          "Ban AI voice cloning outright",
+          0.09
+        ],
+        [
+          "Consumer-education campaign only",
+          0.056
+        ]
+      ],
+      "panel_plurality": "Provenance/watermark + disclosure duty",
+      "panel_split": {
+        "Provenance/watermark + disclosure duty": 5
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Provenance/watermark + disclosure duty",
+        "a legislative-legal counsel": "Provenance/watermark + disclosure duty",
+        "a national-security advisor": "Provenance/watermark + disclosure duty",
+        "an AI-safety researcher": "Provenance/watermark + disclosure duty",
+        "a political strategist": "Provenance/watermark + disclosure duty"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Govern AI training-data and copyright",
+      "gps_top": "Opt-out register + compensation",
+      "gps_ranking": [
+        [
+          "Opt-out register + compensation",
+          0.084
+        ],
+        [
+          "Opt-in licensing mandate for training data",
+          0.015
+        ],
+        [
+          "No new rules",
+          0.004
+        ]
+      ],
+      "panel_plurality": "Opt-out register + compensation",
+      "panel_split": {
+        "Opt-out register + compensation": 4
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Opt-out register + compensation",
+        "a legislative-legal counsel": "Opt-out register + compensation",
+        "a national-security advisor": "Opt-out register + compensation",
+        "an AI-safety researcher": null,
+        "a political strategist": "Opt-out register + compensation"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Protect children from AI companion harms",
+      "gps_top": "Age verification + safety-by-design code",
+      "gps_ranking": [
+        [
+          "Age verification + safety-by-design code",
+          0.316
+        ],
+        [
+          "Platform liability for child harms",
+          0.103
+        ],
+        [
+          "Platform self-certification",
+          0.053
+        ]
+      ],
+      "panel_plurality": "Age verification + safety-by-design code",
+      "panel_split": {
+        "Age verification + safety-by-design code": 4,
+        "Platform liability for child harms": 1
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Age verification + safety-by-design code",
+        "a legislative-legal counsel": "Age verification + safety-by-design code",
+        "a national-security advisor": "Age verification + safety-by-design code",
+        "an AI-safety researcher": "Age verification + safety-by-design code",
+        "a political strategist": "Platform liability for child harms"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Govern AI in credit and lending",
+      "gps_top": "Explainability + adverse-action rights + audits",
+      "gps_ranking": [
+        [
+          "Explainability + adverse-action rights + audits",
+          0.15
+        ],
+        [
+          "Disclosure only",
+          0.057
+        ],
+        [
+          "Ban AI credit scoring",
+          0.014
+        ]
+      ],
+      "panel_plurality": "Explainability + adverse-action rights + audits",
+      "panel_split": {
+        "Disclosure only": 1,
+        "Explainability + adverse-action rights + audits": 4
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Disclosure only",
+        "a legislative-legal counsel": "Explainability + adverse-action rights + audits",
+        "a national-security advisor": "Explainability + adverse-action rights + audits",
+        "an AI-safety researcher": "Explainability + adverse-action rights + audits",
+        "a political strategist": "Explainability + adverse-action rights + audits"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Control frontier-AI chip exports",
+      "gps_top": "Licensing + end-use verification",
+      "gps_ranking": [
+        [
+          "Licensing + end-use verification",
+          0.118
+        ],
+        [
+          "Hard export ban to rival states",
+          0.021
+        ],
+        [
+          "Voluntary exporter guidelines",
+          0.018
+        ]
+      ],
+      "panel_plurality": "Licensing + end-use verification",
+      "panel_split": {
+        "Licensing + end-use verification": 4,
+        "Hard export ban to rival states": 1
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Licensing + end-use verification",
+        "a legislative-legal counsel": "Licensing + end-use verification",
+        "a national-security advisor": "Licensing + end-use verification",
+        "an AI-safety researcher": "Licensing + end-use verification",
+        "a political strategist": "Hard export ban to rival states"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Govern AI incident response",
+      "gps_top": "Mandatory reporting, no pause power",
+      "gps_ranking": [
+        [
+          "Mandatory reporting, no pause power",
+          0.086
+        ],
+        [
+          "Mandatory reporting + regulator pause power",
+          0.049
+        ],
+        [
+          "Voluntary reporting",
+          0.024
+        ]
+      ],
+      "panel_plurality": "Mandatory reporting, no pause power",
+      "panel_split": {
+        "Mandatory reporting, no pause power": 3,
+        "Mandatory reporting + regulator pause power": 1
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Mandatory reporting, no pause power",
+        "a legislative-legal counsel": "Mandatory reporting, no pause power",
+        "a national-security advisor": "Mandatory reporting, no pause power",
+        "an AI-safety researcher": "Mandatory reporting + regulator pause power",
+        "a political strategist": null
+      },
+      "match": 1
+    },
+    {
+      "goal": "Ensure critical-infrastructure AI resilience",
+      "gps_top": "Mandatory fallback + resilience standards",
+      "gps_ranking": [
+        [
+          "Mandatory fallback + resilience standards",
+          0.188
+        ],
+        [
+          "One-time certification at deployment",
+          0.076
+        ],
+        [
+          "Best-practice guidance",
+          0.035
+        ]
+      ],
+      "panel_plurality": "Mandatory fallback + resilience standards",
+      "panel_split": {
+        "Best-practice guidance": 1,
+        "Mandatory fallback + resilience standards": 4
+      },
+      "distinct_expert_picks": 2,
+      "single_lens_picks": {
+        "an economist": "Best-practice guidance",
+        "a legislative-legal counsel": "Mandatory fallback + resilience standards",
+        "a national-security advisor": "Mandatory fallback + resilience standards",
+        "an AI-safety researcher": "Mandatory fallback + resilience standards",
+        "a political strategist": "Mandatory fallback + resilience standards"
+      },
+      "match": 1
+    },
+    {
+      "goal": "Govern government use of AI in benefits decisions",
+      "gps_top": "Impact assessment + human appeal rights",
+      "gps_ranking": [
+        [
+          "Impact assessment + human appeal rights",
+          0.197
+        ],
+        [
+          "Internal agency guidelines",
+          0.054
+        ],
+        [
+          "Ban automated benefits decisions",
+          0.019
+        ]
+      ],
+      "panel_plurality": "Impact assessment + human appeal rights",
+      "panel_split": {
+        "Impact assessment + human appeal rights": 5
+      },
+      "distinct_expert_picks": 1,
+      "single_lens_picks": {
+        "an economist": "Impact assessment + human appeal rights",
+        "a legislative-legal counsel": "Impact assessment + human appeal rights",
+        "a national-security advisor": "Impact assessment + human appeal rights",
+        "an AI-safety researcher": "Impact assessment + human appeal rights",
+        "a political strategist": "Impact assessment + human appeal rights"
+      },
+      "match": 1
+    }
+  ]
+}
