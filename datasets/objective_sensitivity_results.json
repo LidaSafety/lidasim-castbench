@@ -1,0 +1,23 @@
+{
+  "n_sets": 15,
+  "coding_perturbation": {
+    "delta_0.05": 0.999,
+    "delta_0.1": 0.985,
+    "delta_0.15": 0.944,
+    "delta_0.2": 0.891
+  },
+  "aggregation_form": {
+    "additive_agrees_with_mult": "12/15",
+    "minlink_agrees_with_mult": "15/15"
+  },
+  "fragile_sets": [
+    {
+      "goal": "Counter AI-generated election disinformation",
+      "flip_rate_delta0.10": 0.11
+    },
+    {
+      "goal": "Govern AI incident response",
+      "flip_rate_delta0.10": 0.115
+    }
+  ]
+}
