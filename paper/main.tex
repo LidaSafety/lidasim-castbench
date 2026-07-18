@@ -34,25 +34,22 @@ Most proposed AI rules never become law, and many that do fail in practice---the
 \section{Introduction}
 Governments, companies, and researchers have proposed many measures for governing frontier AI---capability evaluations, licensing, compute reporting, model-release controls, incident reporting, audits, liability \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,nist2023rmf}---and most evaluations ask whether a measure would reduce risk \emph{if implemented}. But governance is not static. Most proposals never pass; they compete politically first. And even adopted measures fail when the decisive actor is outside jurisdiction, verification is weak, or capability diffuses faster than institutions update. Evaluating a measure therefore means asking two things: can it \emph{pass}, and will it then \emph{work}?
 
-We introduce the \textsc{Governance Pathway Simulator} (GPS). Give GPS a proposed measure and it returns a one-page \emph{policy brief} (Table~\ref{tab:brief}): how likely the measure is to pass, its main political obstacle, the change that would most improve it, its likely consequences, and---if adopted---which failure pathway would stop it from working, with a candidate repair. The brief for a frontier-model training license, for instance, shows a measure that is highly effective but nearly unpassable, together with a phase-in redesign that makes it feasible.
+We introduce the \textsc{Governance Pathway Simulator} (GPS). Give GPS a proposed measure and it answers four questions and returns a one-page \emph{policy brief} (Figure~\ref{fig:gps}, Table~\ref{tab:brief}): how likely the measure is to pass, its main political obstacle, the change that would most improve it, its likely consequences, and---if adopted---which failure pathway would stop it from working, with a candidate repair. The brief for a frontier-model training license, for instance, shows a measure that is highly effective but nearly unpassable, together with a phase-in redesign that makes it feasible.
 
-GPS produces the brief by modeling governance as a loop (Figure~\ref{fig:gps}): companies act and compete, citizens respond, governments negotiate and decide, the measure is implemented, AI is deployed, and the economy and capability shift---feeding the next round. Cast as a benchmark, this is the task of scoring a proposed measure from the current state of the world, on which other systems can also be scored; here we instantiate it with a source-grounded \emph{simulator}.
+GPS produces the brief by modeling governance as a loop (Figure~\ref{fig:arch}, Appendix~\ref{app:world}): companies act and compete, citizens respond, governments negotiate and decide, the measure is implemented, AI is deployed, and the economy and capability shift---feeding the next round. Cast as a benchmark, this is the task of scoring a proposed measure from the current state of the world, on which other systems can also be scored; here we instantiate it with a source-grounded \emph{simulator}.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=2mm, box/.style={draw, rounded corners, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=0.62\linewidth}]
-\node[box] (w) {\textbf{World state $W_t$}: capability, economy, public concern};
-\node[box, below=of w] (a) {Companies act \& compete};
-\node[box, below=of a] (c) {Citizens respond};
-\node[box, below=of c] (g) {Governments negotiate \textbf{(Stage 1)}};
-\node[box, below=of g] (i) {Implementation: \textsc{Cast} \textbf{(Stage 2)}};
-\node[box, below=of i] (s) {AI deployment $\to$ capability $\to$ economy \textbf{(Stage 3)}};
-\node[box, below=of s] (w2) {\textbf{World state $W_{t+1}$}};
-\draw[-{Latex}] (w)--(a);\draw[-{Latex}] (a)--(c);\draw[-{Latex}] (c)--(g);\draw[-{Latex}] (g)--(i);\draw[-{Latex}] (i)--(s);\draw[-{Latex}] (s)--(w2);
-\draw[-{Latex},dashed] (w2.east) .. controls +(0.8,3.0) and +(0.8,-3.0) .. (w.east)
-  node[midway,right,font=\scriptsize] {\,feedback};
+\begin{tikzpicture}[node distance=3mm, box/.style={draw, rounded corners, align=center, inner sep=3pt, font=\small, minimum width=0.60\linewidth}]
+\node[box] (p) {\textbf{Policy proposal} \\ \footnotesize(e.g., a frontier training license)};
+\node[box, below=of p] (q1) {\textbf{1. Will it pass?} \; \footnotesize adoption model};
+\node[box, below=of q1] (q2) {\textbf{2. If so, will it work?} \; \footnotesize \textsc{Cast}};
+\node[box, below=of q2] (q3) {\textbf{3. Where does it fail; how to fix it?}};
+\node[box, below=of q3] (r) {\textbf{Redesigned proposal} \; \footnotesize (re-run)};
+\draw[-{Latex}] (p)--(q1);\draw[-{Latex}] (q1)--(q2);\draw[-{Latex}] (q2)--(q3);\draw[-{Latex}] (q3)--(r);
+\draw[-{Latex},dashed] (r.east) .. controls +(1.0,2.7) and +(1.0,-2.7) .. (p.east);
 \end{tikzpicture}
-\caption{Reading GPS as a policymaker: a proposed rule asks \emph{will it pass?} (companies, citizens, and governments negotiate---Stage~1), \emph{will it work?} (implementation---\textsc{Cast}, Stage~2), and \emph{what follows?} (deployment and economy---Stage~3), then the world updates for the next round. Formally a state transition $W_{t+1}=f(W_t,A_t,P_t)$; actor objectives in Table~\ref{tab:actors}. Adoption is backtested ($0.88$); the dashed feedback loop is prototyped.}
+\caption{What GPS does, from a policymaker's chair: it takes a proposed rule and answers four questions---will it pass, will it then work, where would it fail, and how to redesign it---returning a one-page policy brief (Table~\ref{tab:brief}). Design becomes a loop: propose, see why it fails, redesign, re-run. The state-transition machinery that produces these answers is in Appendix~\ref{app:world} (Figure~\ref{fig:arch}).}
 \label{fig:gps}
 \end{figure}
 
@@ -294,7 +291,7 @@ Citizens (5 groups) & group welfare: jobs, safety, cost, innovation & support / 
 Governments (3 regimes) & political support + national priority & adopt, weaken, delay, negotiate \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The actors that advance the world state (Figure~\ref{fig:gps}), their objectives, and their action sets. The five citizen groups disagree (workers weight jobs, parents/consumers safety, tech workers innovation), so opinion is a population-weighted balance; three government regimes weight citizen vs.\ industry vs.\ state priority differently and negotiate under international competition.}
+\captionof{table}{The actors that advance the world state (Figure~\ref{fig:arch}), their objectives, and their action sets. The five citizen groups disagree (workers weight jobs, parents/consumers safety, tech workers innovation), so opinion is a population-weighted balance; three government regimes weight citizen vs.\ industry vs.\ state priority differently and negotiate under international competition.}
 \label{tab:actors}
 \end{center}
 
@@ -939,6 +936,25 @@ Broad AI liability & 0.18 & low & 0.04 \\
 
 \section{Appendix: The State-Transition Simulator}
 \label{app:world}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2mm, box/.style={draw, rounded corners, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=0.62\linewidth}]
+\node[box] (w) {\textbf{World state $W_t$}: capability, economy, public concern};
+\node[box, below=of w] (a) {Companies act \& compete};
+\node[box, below=of a] (c) {Citizens respond};
+\node[box, below=of c] (g) {Governments negotiate \textbf{(Stage 1)}};
+\node[box, below=of g] (i) {Implementation: \textsc{Cast} \textbf{(Stage 2)}};
+\node[box, below=of i] (s) {AI deployment $\to$ capability $\to$ economy \textbf{(Stage 3)}};
+\node[box, below=of s] (w2) {\textbf{World state $W_{t+1}$}};
+\draw[-{Latex}] (w)--(a);\draw[-{Latex}] (a)--(c);\draw[-{Latex}] (c)--(g);\draw[-{Latex}] (g)--(i);\draw[-{Latex}] (i)--(s);\draw[-{Latex}] (s)--(w2);
+\draw[-{Latex},dashed] (w2.east) .. controls +(0.8,3.0) and +(0.8,-3.0) .. (w.east)
+  node[midway,right,font=\scriptsize] {\,feedback};
+\end{tikzpicture}
+\caption{The machinery behind the four questions of Figure~\ref{fig:gps}: a state transition $W_{t+1}=f(W_t,A_t,P_t)$ in which companies, citizens, and governments advance the world state through adoption (Stage~1), implementation (\textsc{Cast}, Stage~2), and deployment/economy (Stage~3), then feed the next round. Actor objectives are in Table~\ref{tab:actors}; the dashed feedback loop is a prototype.}
+\label{fig:arch}
+\end{figure}
+
 The simulator advances one \emph{transition} per step; the benchmark task it instantiates is $(W_t,P_t)\rightarrow(\mathrm{adoption},\mathrm{implementation},\mathrm{societal},\mathrm{risk})$. The world state uses ten variables, each with an evidence source or coding rule (Table~\ref{tab:world}). Following our scope rule, a variable is included only if we can state its input, source, and update.
 
 \begin{table}[h]
