@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-Most proposed AI rules never become law, and many that do fail in practice---they miss the company that matters, cannot be checked, carry no penalty, or move too slowly. We introduce the \textsc{Governance Pathway Simulator} (GPS), a decision-support tool that helps governments avoid adopting AI policies that cannot \emph{pass} or cannot \emph{work}. Given a proposed measure, GPS returns a one-page policy brief: how likely it is to pass, its main political obstacle, where it would fail in implementation, and how to redesign it to work. Underneath, GPS is a source-grounded benchmark instantiated by a state-transition simulator, backtested on real decisions so its advice is trustworthy: it correctly predicts whether real 2023--25 AI policies were adopted in \textbf{77\%} of cases (calibrated; Brier $0.11$); it reproduces \textbf{15 of 17} major 2022--2025 governance decisions when the political and implementation stages are coupled; its failure diagnoses agree with independent incident records and official government inquiries at the level of the failure \emph{type} (the fine-grained repair link is the one contested result, which GPS flags for expert review); and its recommendations match a divided expert panel's plurality on \textbf{14 of 15} decisions. The validated core is these backtests---the implementation module (\textsc{Cast}: 57 source-grounded failure chains) needs no gold labels and survives a blind cross-model re-check; the forward scenarios and co-evolution loop are illustrative prototypes, not predictions. GPS reframes AI-governance evaluation from ``is this measure well designed?'' to ``can it pass, and will it then work?''
+Most proposed AI rules never become law, and many that do fail in practice---they miss the company that matters, cannot be checked, carry no penalty, or move too slowly. We introduce the \textsc{Governance Pathway Simulator} (GPS), a decision-support platform that helps governments avoid adopting AI policies that cannot \emph{pass} or cannot \emph{work}, across the domains they must manage---economic transformation, security, international competition, and public welfare. Given a proposed measure, GPS returns a one-page policy brief: how likely it is to pass, its main political obstacle, where it would fail in implementation, and how to redesign it to work. Underneath, GPS is a source-grounded benchmark instantiated by a state-transition simulator, backtested on real decisions so its advice is trustworthy: it correctly predicts whether real 2023--25 AI policies were adopted in \textbf{77\%} of cases (calibrated; Brier $0.11$); it reproduces \textbf{15 of 17} major 2022--2025 governance decisions when the political and implementation stages are coupled; its failure diagnoses agree with independent incident records and official government inquiries at the level of the failure \emph{type} (the fine-grained repair link is the one contested result, which GPS flags for expert review); and its recommendations match a divided expert panel's plurality on \textbf{14 of 15} decisions. The validated core is these backtests---the implementation module (\textsc{Cast}: 57 source-grounded failure chains) needs no gold labels and survives a blind cross-model re-check; the forward scenarios and co-evolution loop are illustrative prototypes, not predictions. GPS reframes AI-governance evaluation from ``is this measure well designed?'' to ``can it pass, and will it then work?''
 \end{abstract}
 
 \begin{quote}
@@ -55,22 +55,6 @@ GPS produces the brief by modeling governance as a loop (Figure~\ref{fig:arch}, 
 
 \textbf{Who benefits.} GPS supports the staff who prepare governance decisions (Table~\ref{tab:whobenefits}), helping them (i) spot which proposals are politically feasible, (ii) find implementation bottlenecks \emph{before} a rule is deployed, (iii) redesign weak rules so they can work, and (iv) compare alternatives under one framework. It complements the economists, lawyers, and security advisors governments already consult---where those lenses split, GPS matches their plurality (\S~How We Evaluate GPS).
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}p{0.30\linewidth}p{0.60\linewidth}@{}}
-\toprule
-User & Decision GPS supports \\
-\midrule
-Legislators / their staff & Which proposal is most likely to pass? \\
-Regulators & Where will enforcement or verification fail? \\
-Ministries & What are the likely economic and safety consequences? \\
-International bodies & Which governance gaps remain across borders? \\
-\bottomrule
-\end{tabular}
-\caption{GPS is built for the institutions that prepare AI-governance decisions; each row is a concrete decision the policy brief informs.}
-\label{tab:whobenefits}
-\end{table}
 
 
 \textbf{How to read this paper.} We follow \emph{one} real proposal---a \textbf{frontier-model training license}---through the four questions GPS answers; every section returns to this example, and each answer is validated (Table~\ref{tab:enables}). That table is also the paper's map: the questions are the sections, the components are the contributions, and the last column is the evidence.
@@ -255,22 +239,22 @@ The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios
 \subsection{Question 1: Will the Proposal Become Law? (Adoption)}
 Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} (adoptions, vetoes, weakened, and pending cases across US states, nations, and unions) the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall, and accuracy stable ($0.78\!\pm\!0.035$; $4/48$ flips) across neutral paraphrases by a different model (Appendix~\ref{app:sensitivity}). \textbf{Composite.} Multiplying adoption by implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable; a Stage-3 pilot maps measures to the outcomes voters weigh (Appendix~\ref{app:feasibility}). \emph{\textbf{Policy takeaway:}} public support and industry cost jointly decide whether an effective AI rule becomes law---so rules aimed at a felt harm (scams, deepfakes) are both more passable and more impactful.
 
-\textbf{GPS across high-stakes scenarios.} Table~\ref{tab:highstakes} runs the four questions on four socially urgent cases. The pattern is policy-relevant: the publicly felt harm (deepfake scams) passes, while labor- and security-facing controls (job loss, AI chips, military AI) are hard to pass \emph{and} would fail in a nameable way if forced through---so GPS returns the feasible measure and the fix.
+\textbf{Four decision domains.} GPS is a platform for the high-stakes domains governments must manage---\emph{economic transformation}, \emph{security \& resilience}, \emph{international governance}, and \emph{public welfare}. Table~\ref{tab:highstakes} runs the four questions on one urgent case from each (the pilot's 15 decision sets span all four): the publicly felt harm (scams) passes, while economic-, security-, and competition-facing controls are hard to pass \emph{and} would fail in a nameable way---so GPS returns the feasible measure and the fix. Scaling each domain into a flagship suite is the roadmap.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}p{0.15\linewidth}p{0.28\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.26\linewidth}p{0.21\linewidth}p{0.21\linewidth}@{}}
 \toprule
-Scenario & GPS recommends (pass prob.) & Strong version fails via & Targeted fix \\
+Domain / scenario & GPS recommends (pass prob.) & Strong version fails via & Targeted fix \\
 \midrule
-Job loss & funded reskilling + phase-in ($0.50$) & moratorium: governance lag (too slow) & funding tied to displacement data \\[2pt]
-GPU / AI chips & export licensing + end-use checks ($0.28$) & hard ban: capability leakage (rerouting) & third-country routing + on-site checks \\[2pt]
-Military AI (war) & human-control + verification ($0.31$) & weapons treaty: rivalry, unverifiable & inspection regime before any pledge \\[2pt]
-Deepfake scams & provenance + disclosure ($0.77$) & full ban: enforcement gap & platform liability + takedown \\
+Economic: job loss & funded reskilling + phase-in ($0.50$) & moratorium: governance lag (too slow) & funding tied to displacement data \\[2pt]
+International: GPU / AI chips & export licensing + end-use checks ($0.28$) & hard ban: capability leakage (rerouting) & third-country routing + on-site checks \\[2pt]
+Security: military AI (war) & human-control + verification ($0.31$) & weapons treaty: rivalry, unverifiable & inspection regime before any pledge \\[2pt]
+Public welfare: deepfake scams & provenance + disclosure ($0.77$) & full ban: enforcement gap & platform liability + takedown \\
 \bottomrule
 \end{tabular}
-\caption{GPS applied to four high-stakes scenarios: the ``obvious'' strong measure is hard to pass \emph{and} would fail as shown, so GPS recommends a feasible measure (with adoption probability) and the fix. Deterministic model outputs on author-coded measures, not real-world probabilities.}
+\caption{GPS applied to one high-stakes scenario from each of its four decision domains: the ``obvious'' strong measure is hard to pass \emph{and} would fail as shown, so GPS recommends a feasible measure (with adoption probability) and the fix. Deterministic model outputs on author-coded measures, not real-world probabilities.}
 \label{tab:highstakes}
 \end{table}
 
@@ -304,7 +288,7 @@ GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end
 GPS is a pilot, not a claim that 57 cases characterize all AI governance; every number is reproducible from a released script. The corpus is English-heavy; failure scores are model outputs, not real-world probabilities; and the automatic checks use a different Claude \emph{model}, not a different \emph{family}---a non-Anthropic skeptic and a prospective register of dated estimates are the cleanest remaining out-of-sample tests. The gold anchor exposes a Stage-2 weakness (under-weighted enforcement) that recoding can address. \textbf{Whose values, and misuse.} The objective encodes a value choice---it rewards \emph{passable and implementable} risk reduction and is silent on equity and on \emph{who bears} the residual risk; a measure that is hard to pass is not thereby less just. Because GPS ranks partly by feasibility, it could be misused to \emph{justify killing} an effective-but-hard measure. We therefore report feasibility and effectiveness \emph{separately} (the composite never hides low risk-reduction behind high passage), keep GPS advisory, and recommend its weights be set and published by the deploying office, not us.
 
 \section{Conclusion}
-The recurring finding: few measures are both achievable and effective, and those the public concretely cares about dominate that corner while expert-favored frontier controls do not pass. With GPS, a government can evaluate whether an AI proposal is politically feasible, practically enforceable, and socially beneficial \emph{before} introducing legislation---turning AI-governance design from guesswork into evidence.
+The recurring finding: few measures are both achievable and effective, and those the public concretely cares about dominate that corner while expert-favored frontier controls do not pass. With GPS, a government can evaluate whether an AI proposal is politically feasible, practically enforceable, and socially beneficial \emph{before} introducing legislation---across economic, security, international, and welfare decisions---turning AI-governance design from guesswork into evidence. The four flagship suites it points to---Future of Work, Global AI Competition, AI Security, Societal Governance---aim toward an integrated assessment model for AI policy.
 
 
 \begin{thebibliography}{99}
@@ -748,6 +732,24 @@ Human-review note & The pathway label is relatively stable; the exact repair sho
 \end{table}
 
 \section{Appendix: Worked Policy Diagnoses}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.60\linewidth}@{}}
+\toprule
+User & Decision GPS supports \\
+\midrule
+Legislators / their staff & Which proposal is most likely to pass? \\
+Regulators & Where will enforcement or verification fail? \\
+Ministries & What are the likely economic and safety consequences? \\
+International bodies & Which governance gaps remain across borders? \\
+\bottomrule
+\end{tabular}
+\caption{GPS is built for the institutions that prepare AI-governance decisions; each row is a concrete decision the policy brief informs.}
+\label{tab:whobenefits}
+\end{table}
+
 
 \begin{table}[t]
 \centering
