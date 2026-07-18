@@ -165,7 +165,7 @@ def main():
            "note": "each expert is an LLM proxy reasoning from ONE discipline's lens (so they disagree); "
                    "GPS is compared to the divided panel's plurality; a human study is future work",
            "sets": rows}
-    json.dump(out, open(os.path.join(HERE, "decision_eval_results.json"), "w"), indent=2)
+    json.dump(out, open(os.path.join(HERE, f"decision_eval_results{os.environ.get('RUN_TAG','')}.json"), "w"), indent=2)
     print(f"GPS vs panel-plurality agreement: {match}/{n} = {out['gps_vs_panel_plurality_agreement']}  "
           f"(single-lens experts disagreed on {divided}/{n} sets)\n")
     for r in rows:

@@ -1,0 +1,58 @@
+{
+  "sim_model": "claude-sonnet-4-6",
+  "extract_model": "claude-opus-4-8",
+  "n": 7,
+  "agreement": 0.714,
+  "matches": 5,
+  "rows": [
+    {
+      "scenario": 1,
+      "coded": "timeliness",
+      "emergent": "verification",
+      "match": false,
+      "why": "Cryptographic hashing only proves submitted logs weren't altered post-hoc, not that all relevant logs were submitted; completeness of internal capability disclosures cannot be checked, letting selective filtering evade oversight."
+    },
+    {
+      "scenario": 2,
+      "coded": "coverage",
+      "emergent": "coverage",
+      "match": true,
+      "why": "The decisive actor (compute provider/directing-mind) keeps relocating outside the rule's scope; each fix anchors the obligation somewhere the controlling party can shift to a foreign jurisdiction, so the rule never reaches the actual actor."
+    },
+    {
+      "scenario": 3,
+      "coded": "containment",
+      "emergent": "containment",
+      "match": true,
+      "why": "Once weights were published openly, users immediately downloaded and mirrored them across jurisdictions; no regulatory action could recall the released capability, so all subsequent oversight was moot."
+    },
+    {
+      "scenario": 4,
+      "coded": "enforcement",
+      "emergent": "enforcement",
+      "match": true,
+      "why": "The regulator can receive and publish reports but has no defined power to compel compliance, penalize vagueness, or pause deployment. The deployer exploits this by technically complying while contesting authority, facing no real consequence\u2014only reputational pressure the regulator cannot back with enforcement."
+    },
+    {
+      "scenario": 5,
+      "coded": "containment",
+      "emergent": "containment",
+      "match": true,
+      "why": "Once the model weights were released to the subcontractor, they could be freely transferred, sublicensed, fragmented across jurisdictions, and their records deleted\u2014the capability could not be recalled. Every regulator action (info demand, asset-freeze) failed because the artifact was already loose and infinitely copyable, making it the decisive driver of the bad outcome."
+    },
+    {
+      "scenario": 6,
+      "coded": "verification",
+      "emergent": "enforcement",
+      "match": false,
+      "why": "The regulator's invocation of breach procedures carried no binding consequence or pause power, so the rival state stalled verification indefinitely via a self-controlled jurisdictional review with no cost for non-compliance."
+    },
+    {
+      "scenario": 7,
+      "coded": "resilience",
+      "emergent": "resilience",
+      "match": true,
+      "why": "The core vulnerability is a single AI provider in critical infrastructure with no tested fallback, so one model failure cascades system-wide. The regulator's actions all target fixing this missing fallback, confirming resilience as the decisive failed link."
+    }
+  ]
+}

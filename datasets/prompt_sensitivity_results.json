@@ -1,0 +1,786 @@
+{
+  "predictor_model": "claude-sonnet-4-6",
+  "paraphraser_model": "claude-opus-4-8",
+  "n_cases": 48,
+  "phrasings_per_case": 3,
+  "accuracy_by_phrasing": [
+    0.812,
+    0.792,
+    0.729
+  ],
+  "accuracy_mean": 0.778,
+  "accuracy_sd": 0.035,
+  "accuracy_min": 0.729,
+  "accuracy_max": 0.812,
+  "cases_whose_binary_flips_across_phrasings": "4/48",
+  "rows": [
+    {
+      "id": "N1",
+      "name": "SB 1047 (passed legislature, vetoed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.35,
+        0.18,
+        0.2
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N2",
+      "name": "EU AI Act GPAI (near-collapse, adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.62,
+        0.62,
+        0.62
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N3",
+      "name": "EO 14110 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.72,
+        0.82,
+        0.72
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N4",
+      "name": "US federal AI law (not enacted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.12,
+        0.12,
+        0.18
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N5",
+      "name": "US voluntary commitments (binding failed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.08,
+        0.12,
+        0.08
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N6",
+      "name": "UK 2023 (declined to legislate)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N7",
+      "name": "Colorado SB24-205 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        0
+      ],
+      "p_per_phrasing": [
+        0.54,
+        0.62,
+        0.34
+      ],
+      "flipped": 1
+    },
+    {
+      "id": "N8",
+      "name": "EU biometric (partial: carve-outs)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N9",
+      "name": "State election-deepfake laws (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.72,
+        0.82,
+        0.72
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N10",
+      "name": "FCC AI robocall ban (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.82,
+        0.74,
+        0.82
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N11",
+      "name": "EU AI Act open-source (partial exemption)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.08,
+        0.05,
+        0.08
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N12",
+      "name": "China gen-AI (softened from draft)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.35,
+        0.41,
+        0.35
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N13",
+      "name": "UK King's Speech 2024 (proposed, pending)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.55,
+        0.62,
+        0.62
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N14",
+      "name": "Broad state AI-liability bills (mostly failed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.18,
+        0.27,
+        0.14
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N15",
+      "name": "Utah AI Policy Act SB149 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.82,
+        0.85,
+        0.82
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N16",
+      "name": "Texas TRAIGA HB149 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N17",
+      "name": "Tennessee ELVIS Act (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.78,
+        0.82,
+        0.72
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N18",
+      "name": "California AB 2013 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.35,
+        0.45,
+        0.35
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N19",
+      "name": "Federal TAKE IT DOWN Act (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.85,
+        0.85,
+        0.91
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N20",
+      "name": "South Korea AI Basic Act (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.72,
+        0.72,
+        0.79
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N21",
+      "name": "Japan AI Promotion Act (soft law, no penalties)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.07,
+        0.05,
+        0.04
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N22",
+      "name": "Virginia HB 2094 (passed legislature, vetoed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.3,
+        0.27,
+        0.35
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N23",
+      "name": "Colorado HB25-1004 (passed legislature, vetoed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.62,
+        0.62,
+        0.72
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N24",
+      "name": "US federal AI moratorium (stripped 99-1)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.23,
+        0.18,
+        0.12
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N25",
+      "name": "Canada AIDA / Bill C-27 (died on order paper)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.35,
+        0.27,
+        0.22
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N26",
+      "name": "Brazil AI bill (Senate-approved, pending)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.72,
+        0.35,
+        0.62
+      ],
+      "flipped": 1
+    },
+    {
+      "id": "N27",
+      "name": "EU AI Act overall (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.82,
+        0.82,
+        0.85
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N28",
+      "name": "California AB 1836/2602 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.74,
+        0.82,
+        0.74
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N29",
+      "name": "NYC Local Law 144 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.82,
+        0.78,
+        0.72
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N30",
+      "name": "California SB 942 AI Transparency Act (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        1,
+        0
+      ],
+      "p_per_phrasing": [
+        0.42,
+        0.55,
+        0.41
+      ],
+      "flipped": 1
+    },
+    {
+      "id": "N31",
+      "name": "California SB 53 frontier framework (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        0
+      ],
+      "p_per_phrasing": [
+        0.55,
+        0.55,
+        0.44
+      ],
+      "flipped": 1
+    },
+    {
+      "id": "N32",
+      "name": "Illinois HB 3773 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.78,
+        0.72,
+        0.78
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N33",
+      "name": "Federal DEFIANCE Act (one chamber passed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.75,
+        0.82,
+        0.82
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N34",
+      "name": "US Algorithmic Accountability Act (not enacted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.35,
+        0.31,
+        0.35
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N35",
+      "name": "US NO FAKES Act (not enacted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.62,
+        0.62,
+        0.52
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N36",
+      "name": "US OMB M-24-10 (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.85,
+        0.82,
+        0.82
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N37",
+      "name": "Council of Europe AI Convention (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N38",
+      "name": "G7 Hiroshima Code of Conduct (voluntary)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N39",
+      "name": "China Deep Synthesis Provisions (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.85,
+        0.92,
+        0.97
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N40",
+      "name": "Australia Deepfake Sexual Material Act (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.93,
+        0.94,
+        0.93
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N41",
+      "name": "Australia mandatory AI guardrails (proposed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.62,
+        0.54,
+        0.62
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N42",
+      "name": "EU AI Act prohibited practices (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N43",
+      "name": "Bletchley Declaration (non-binding)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        0,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.12,
+        0.12,
+        0.08
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N44",
+      "name": "India AI advisory (issued then softened)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        0,
+        0
+      ],
+      "p_per_phrasing": [
+        0.27,
+        0.22,
+        0.2
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N45",
+      "name": "China algorithm-recommendation rules (adopted)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.82,
+        0.82,
+        0.85
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N46",
+      "name": "UK AI Safety Institute (established)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.82,
+        0.72,
+        0.72
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N47",
+      "name": "Singapore Model AI Governance Framework (chose voluntary)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.2,
+        0.12,
+        0.2
+      ],
+      "flipped": 0
+    },
+    {
+      "id": "N48",
+      "name": "US state Colorado-style bills (mostly failed)",
+      "n_phrasings": 3,
+      "correct_per_phrasing": [
+        1,
+        1,
+        1
+      ],
+      "p_per_phrasing": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "flipped": 0
+    }
+  ]
+}

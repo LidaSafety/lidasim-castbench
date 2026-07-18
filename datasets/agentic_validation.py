@@ -13,6 +13,10 @@ not merely our annotation.
 import json, os, re, urllib.request
 
 MODEL = os.environ.get("AGENT_MODEL", "claude-sonnet-4-6")
+# cross-model option: simulate with one model, extract the failure link with a DIFFERENT one
+SIM_MODEL = os.environ.get("SIM_MODEL", MODEL)
+EXTRACT_MODEL = os.environ.get("EXTRACT_MODEL", MODEL)
+TAG = os.environ.get("RUN_TAG", "")
 LINKS = ["coverage", "verification", "enforcement", "timeliness", "containment", "resilience"]
 
 # situation (no bottleneck named), third actor, coded bottleneck
@@ -34,8 +38,8 @@ SCEN = [
 ]
 
 
-def anthropic(prompt, system="", max_tokens=350):
-    body = {"model": MODEL, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}
+def anthropic(prompt, system="", max_tokens=350, model=None):
+    body = {"model": model or MODEL, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}
     if system:
         body["system"] = system
     req = urllib.request.Request("https://api.anthropic.com/v1/messages",
@@ -57,7 +61,7 @@ def simulate(situation, third):
             p = (f"You are the {name} in an AI-governance stress test. {incentive}.\n\n"
                  f"Transcript so far:\n{transcript}\n"
                  f"State your single next action this round and one sentence of reasoning. Be concrete.")
-            msg = anthropic(p, max_tokens=160)
+            msg = anthropic(p, max_tokens=160, model=SIM_MODEL)
             transcript += f"[R{rnd+1}] {name}: {msg.strip()}\n"
     return transcript
 
@@ -71,7 +75,7 @@ def extract_link(transcript):
          "resilience=no fallback so one failure cascades.\n\n"
          f"Transcript:\n{transcript}\n\n"
          'Return ONLY JSON: {"failed_link":"<one>","why":"<short>"}.')
-    o = anthropic(p, max_tokens=160)
+    o = anthropic(p, max_tokens=160, model=EXTRACT_MODEL)
     m = re.search(r"\{.*\}", o, re.S)
     try:
         return json.loads(m.group(0))
@@ -90,8 +94,9 @@ def main():
         results.append({"scenario": i + 1, "coded": coded, "emergent": pred, "match": ok, "why": e.get("why", "")})
         print(f"  scenario {i+1}: coded={coded:12s} emergent={pred:12s} {'MATCH' if ok else 'x'}")
     n = len(SCEN)
-    out = {"model": MODEL, "n": n, "agreement": round(hit / n, 3), "matches": hit, "rows": results}
-    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "agentic_validation_results.json"), "w"), indent=2)
+    out = {"sim_model": SIM_MODEL, "extract_model": EXTRACT_MODEL, "n": n,
+           "agreement": round(hit / n, 3), "matches": hit, "rows": results}
+    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"agentic_validation_results{TAG}.json"), "w"), indent=2)
     print(f"\nagentic-simulation bottleneck agreement: {hit}/{n} = {out['agreement']} "
           "(emergent failure link vs coded bottleneck)")
     print("Saved -> agentic_validation_results.json")
