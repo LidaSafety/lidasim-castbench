@@ -167,6 +167,25 @@ The multiplicative form is a conservative bottleneck model, not a probability mo
 \section{Question 3: Where Will It Fail, and How to Fix It?}
 Applied to the license, the workflow converts its labels into closure factors and performs a \emph{counterfactual sweep}: holding the scenario fixed, it strengthens one closure link at a time and measures the change in the diagnostic failure score (the fraction of stress-test trajectories in which the endpoint stays open, read only for relative diagnosis, not as a catastrophe probability). For the license the link whose repair helps most is \emph{containment}, so the fix is upstream---cross-border compute reporting and provider know-your-customer, not a stricter domestic rule---exactly what the policy brief recommends (Table~\ref{tab:output} gives the worked chain). This is counterfactual-intervention evaluation on a source-grounded, not synthetic, substrate.
 
+\textbf{Mapping the consequences.} For every measure GPS also maps \emph{who} could cause the failure, \emph{who} is affected, and \emph{how much}, positive and negative (Table~\ref{tab:impactmap})---so a policymaker sees not just \emph{whether} a rule works but \emph{who wins and who loses}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.40\linewidth}p{0.18\linewidth}@{}}
+\toprule
+Frontier license & Who / what & Impact \\
+\midrule
+Causes the failure & insider/subcontractor moves weights to an uncovered actor abroad & capability leakage \\[2pt]
+Harmed if it fails & national security, allied states, the lab's own IP & strongly $-$ \\[2pt]
+Helped if it works & consumers, parents (safety); public oversight & $+0.1$ to $+0.2$ \\[2pt]
+Bears the cost & tech workers, small firms (innovation); workers (jobs) & $-0.2$ to $-0.3$ \\
+\bottomrule
+\end{tabular}
+\caption{GPS's \emph{consequence map} for the running example: who could cause the failure (from \textsc{Cast}'s actor + pathway), who is affected, and the signed magnitude (per-group net impact from the citizen model). Every policy gets one, so the trade-off---who wins, who loses---is explicit, not buried.}
+\label{tab:impactmap}
+\end{table}
+
 \section{How We Evaluate GPS}
 ``Is GPS good?'' has one structured answer, not a scattered list: GPS is evaluated along \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation---and every experiment below maps to exactly one (Table~\ref{tab:evalframe}). A fifth, \emph{policy-ranking} validity (did GPS pick the option that later performed better?), is the true long-run target and not yet measurable; the prospective register (Appendix~\ref{app:roadmap}) is the path to it. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals, not powered estimates.
 
@@ -241,22 +260,6 @@ A government proposes the frontier training license. Will it pass? GPS predicts 
 
 \textbf{Four decision domains.} GPS is a platform for the high-stakes domains governments must manage---\emph{economic transformation}, \emph{security \& resilience}, \emph{international governance}, and \emph{public welfare}. Table~\ref{tab:highstakes} runs the four questions on one urgent case from each (the pilot's 15 decision sets span all four): the publicly felt harm (scams) passes, while economic-, security-, and competition-facing controls are hard to pass \emph{and} would fail in a nameable way---so GPS returns the feasible measure and the fix. Scaling each domain into a flagship suite is the roadmap.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}p{0.17\linewidth}p{0.26\linewidth}p{0.21\linewidth}p{0.21\linewidth}@{}}
-\toprule
-Domain / scenario & GPS recommends (pass prob.) & Strong version fails via & Targeted fix \\
-\midrule
-Economic: job loss & funded reskilling + phase-in ($0.50$) & moratorium: governance lag (too slow) & funding tied to displacement data \\[2pt]
-International: GPU / AI chips & export licensing + end-use checks ($0.28$) & hard ban: capability leakage (rerouting) & third-country routing + on-site checks \\[2pt]
-Security: military AI (war) & human-control + verification ($0.31$) & weapons treaty: rivalry, unverifiable & inspection regime before any pledge \\[2pt]
-Public welfare: deepfake scams & provenance + disclosure ($0.77$) & full ban: enforcement gap & platform liability + takedown \\
-\bottomrule
-\end{tabular}
-\caption{GPS applied to one high-stakes scenario from each of its four decision domains: the ``obvious'' strong measure is hard to pass \emph{and} would fail as shown, so GPS recommends a feasible measure (with adoption probability) and the fix. Deterministic model outputs on author-coded measures, not real-world probabilities.}
-\label{tab:highstakes}
-\end{table}
 
 \subsection{Does GPS Reproduce Governance History? (Hindcast)}
 The simulator is a dynamical system,
@@ -732,6 +735,24 @@ Human-review note & The pathway label is relatively stable; the exact repair sho
 \end{table}
 
 \section{Appendix: Worked Policy Diagnoses}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.17\linewidth}p{0.26\linewidth}p{0.21\linewidth}p{0.21\linewidth}@{}}
+\toprule
+Domain / scenario & GPS recommends (pass prob.) & Strong version fails via & Targeted fix \\
+\midrule
+Economic: job loss & funded reskilling + phase-in ($0.50$) & moratorium: governance lag (too slow) & funding tied to displacement data \\[2pt]
+International: GPU / AI chips & export licensing + end-use checks ($0.28$) & hard ban: capability leakage (rerouting) & third-country routing + on-site checks \\[2pt]
+Security: military AI (war) & human-control + verification ($0.31$) & weapons treaty: rivalry, unverifiable & inspection regime before any pledge \\[2pt]
+Public welfare: deepfake scams & provenance + disclosure ($0.77$) & full ban: enforcement gap & platform liability + takedown \\
+\bottomrule
+\end{tabular}
+\caption{GPS applied to one high-stakes scenario from each of its four decision domains: the ``obvious'' strong measure is hard to pass \emph{and} would fail as shown, so GPS recommends a feasible measure (with adoption probability) and the fix. Deterministic model outputs on author-coded measures, not real-world probabilities.}
+\label{tab:highstakes}
+\end{table}
+
 
 \begin{table}[t]
 \centering
