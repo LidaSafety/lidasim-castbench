@@ -72,26 +72,6 @@ International bodies & Which governance gaps remain across borders? \\
 \label{tab:whobenefits}
 \end{table}
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
-\toprule
-\multicolumn{2}{l}{\emph{GPS policy brief} --- frontier-model training license} \\
-\midrule
-Likelihood of passage & 4\% \\
-Primary obstacle & AI-industry opposition (innovation, jobs) \\
-Most effective modification & phase in over 3 years + worker-transition support (objective $0.03\!\to\!0.19$) \\
-Expected consequences & $\uparrow$ fewer scams, $\uparrow$ cyber resilience, $\downarrow$ productivity, $\downarrow$ short-term jobs, $\downarrow$ innovation, $\uparrow$ oversight \\
-Residual catastrophic risk & High (frontier controls are the ones that address it, and are hard to pass) \\
-Likely failure pathway & capability leakage \\
-Recommended repair & cross-border compute reporting + provider know-your-customer \\
-Why preferred & the phase-in retains most of the risk reduction of immediate licensing while becoming politically feasible \\
-\bottomrule
-\end{tabular}
-\caption{GPS's output is a policy brief assembled from its modules (passage, main obstacle, best modification, consequences, residual risk, and the failure pathway + repair). Here a phase-in redesign raises the objective $\sim$6$\times$ by making a risk-reducing measure feasible, while voluntary commitments pass easily ($0.60$) but score near zero.}
-\label{tab:brief}
-\end{table}
 
 \textbf{How to read this paper.} We follow \emph{one} real proposal---a \textbf{frontier-model training license}---through the four questions GPS answers; every section returns to this example, and each answer is validated (Table~\ref{tab:enables}). That table is also the paper's map: the questions are the sections, the components are the contributions, and the last column is the evidence.
 
@@ -274,6 +254,25 @@ The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios
 
 \subsection{Question 1: Will the Proposal Become Law? (Adoption)}
 Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} (adoptions, vetoes, weakened, and pending cases across US states, nations, and unions) the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall, and accuracy stable ($0.78\!\pm\!0.035$; $4/48$ flips) across neutral paraphrases by a different model (Appendix~\ref{app:sensitivity}). \textbf{Composite.} Multiplying adoption by implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable; a Stage-3 pilot maps measures to the outcomes voters weigh (Appendix~\ref{app:feasibility}). \emph{\textbf{Policy takeaway:}} public support and industry cost jointly decide whether an effective AI rule becomes law---so rules aimed at a felt harm (scams, deepfakes) are both more passable and more impactful.
+
+\textbf{GPS across high-stakes scenarios.} Table~\ref{tab:highstakes} runs the four questions on four socially urgent cases. The pattern is policy-relevant: the publicly felt harm (deepfake scams) passes, while labor- and security-facing controls (job loss, AI chips, military AI) are hard to pass \emph{and} would fail in a nameable way if forced through---so GPS returns the feasible measure and the fix.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.15\linewidth}p{0.28\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Scenario & GPS recommends (pass prob.) & Strong version fails via & Targeted fix \\
+\midrule
+Job loss & funded reskilling + phase-in ($0.50$) & moratorium: governance lag (too slow) & funding tied to displacement data \\[2pt]
+GPU / AI chips & export licensing + end-use checks ($0.28$) & hard ban: capability leakage (rerouting) & third-country routing + on-site checks \\[2pt]
+Military AI (war) & human-control + verification ($0.31$) & weapons treaty: rivalry, unverifiable & inspection regime before any pledge \\[2pt]
+Deepfake scams & provenance + disclosure ($0.77$) & full ban: enforcement gap & platform liability + takedown \\
+\bottomrule
+\end{tabular}
+\caption{GPS applied to four high-stakes scenarios: the ``obvious'' strong measure is hard to pass \emph{and} would fail as shown, so GPS recommends a feasible measure (with adoption probability) and the fix. Deterministic model outputs on author-coded measures, not real-world probabilities.}
+\label{tab:highstakes}
+\end{table}
 
 \subsection{Does GPS Reproduce Governance History? (Hindcast)}
 The simulator is a dynamical system,
@@ -749,6 +748,28 @@ Human-review note & The pathway label is relatively stable; the exact repair sho
 \end{table}
 
 \section{Appendix: Worked Policy Diagnoses}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
+\toprule
+\multicolumn{2}{l}{\emph{GPS policy brief} --- frontier-model training license} \\
+\midrule
+Likelihood of passage & 4\% \\
+Primary obstacle & AI-industry opposition (innovation, jobs) \\
+Most effective modification & phase in over 3 years + worker-transition support (objective $0.03\!\to\!0.19$) \\
+Expected consequences & $\uparrow$ fewer scams, $\uparrow$ cyber resilience, $\downarrow$ productivity, $\downarrow$ short-term jobs, $\downarrow$ innovation, $\uparrow$ oversight \\
+Residual catastrophic risk & High (frontier controls are the ones that address it, and are hard to pass) \\
+Likely failure pathway & capability leakage \\
+Recommended repair & cross-border compute reporting + provider know-your-customer \\
+Why preferred & the phase-in retains most of the risk reduction of immediate licensing while becoming politically feasible \\
+\bottomrule
+\end{tabular}
+\caption{GPS's output is a policy brief assembled from its modules (passage, main obstacle, best modification, consequences, residual risk, and the failure pathway + repair). Here a phase-in redesign raises the objective $\sim$6$\times$ by making a risk-reducing measure feasible, while voluntary commitments pass easily ($0.60$) but score near zero.}
+\label{tab:brief}
+\end{table}
+
 
 \begin{table}[t]
 \centering
