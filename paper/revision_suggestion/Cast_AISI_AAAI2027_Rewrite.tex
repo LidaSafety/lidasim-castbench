@@ -96,22 +96,22 @@ Why preferred & the phase-in retains most of the risk reduction of immediate lic
 \label{tab:brief}
 \end{table}
 
-\textbf{What GPS enables.} GPS turns a proposed rule into four decisions a government can act on, each backed by a validated component (Table~\ref{tab:enables}).
+\textbf{How to read this paper.} We follow \emph{one} real proposal---a \textbf{frontier-model training license}---through the four questions GPS answers; every section returns to this example, and each answer is validated (Table~\ref{tab:enables}). That table is also the paper's map: the questions are the sections, the components are the contributions, and the last column is the evidence.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}p{0.34\linewidth}p{0.24\linewidth}p{0.30\linewidth}@{}}
+\begin{tabular}{@{}p{0.31\linewidth}p{0.29\linewidth}p{0.28\linewidth}@{}}
 \toprule
-GPS helps a government\ldots & Component & Evidence it works \\
+Question (traced on a frontier training license) & GPS's answer here & Validated by \\
 \midrule
-judge whether a proposal will pass & adoption model & $77\%$ on a 48-case backtest \\
-find where it will fail if adopted & \textsc{Cast} & 57 source-grounded chains, no gold labels \\
-redesign and compare proposals & decision objective + brief & matches expert plurality $14/15$ \\
-stress-test governance over time & state-transition simulator & hindcast $15/17$ \\
+1. Will it pass? & $4\%$---industry opposition & adoption model, 48-case backtest ($77\%$) \\
+2. If it passes, will it work? & no---capability leaks abroad & \textsc{Cast}, no gold labels \\
+3. Where does it fail; how to fix it? & add compute reporting + KYC & counterfactual repair \\
+4. Which version to choose? & a 3-year phase-in & decision objective, panel $14/15$ \\
 \bottomrule
 \end{tabular}
-\caption{GPS's contributions, stated as decisions it supports. Each row pairs a policy use with the component that provides it and the evidence that it is trustworthy (details in \S~How We Evaluate GPS).}
+\caption{\textbf{How to read this paper.} One proposal---a frontier-model training license---traced through the four questions GPS answers. The questions are the sections; the middle column is what GPS concludes for this example; the right column is how each answer is validated (\S~How We Evaluate GPS).}
 \label{tab:enables}
 \end{table}
 
@@ -308,10 +308,10 @@ GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end
 
 
 \section{Limitations}
-GPS's contribution is a \emph{benchmark and framework}, not a claim that its 57-case pilot characterizes all AI governance; every reported number is reproducible from a released script. The corpus is English-heavy and failure scores are model outputs, not real-world probabilities; the automatic checks use a different Claude \emph{model} (opus-4-8 vs.\ sonnet-4-6), not a different \emph{family}, so a non-Anthropic skeptic is the cleanest cross-family test and remains future work. A prospective register of dated estimates is the cleanest out-of-sample test for the prototype stages. The gold anchor exposes a Stage-2 weakness (under-weighted enforcement) that LLM-assisted recoding can address; the three-factor objective extends to cost, legality, equity, and diplomacy. \textbf{Whose values, and misuse.} The objective encodes a value choice---it rewards \emph{passable and implementable} risk reduction and is silent on equity and on \emph{who bears} the residual risk; a measure that is hard to pass is not thereby less just. Because GPS ranks partly by feasibility, it could be misused to \emph{justify killing} an effective-but-hard measure. We therefore report feasibility and effectiveness \emph{separately} (the composite never hides low risk-reduction behind high passage), keep GPS advisory, and recommend its weights be set and published by the deploying office, not us.
+GPS is a pilot, not a claim that 57 cases characterize all AI governance; every number is reproducible from a released script. The corpus is English-heavy; failure scores are model outputs, not real-world probabilities; and the automatic checks use a different Claude \emph{model}, not a different \emph{family}---a non-Anthropic skeptic and a prospective register of dated estimates are the cleanest remaining out-of-sample tests. The gold anchor exposes a Stage-2 weakness (under-weighted enforcement) that recoding can address. \textbf{Whose values, and misuse.} The objective encodes a value choice---it rewards \emph{passable and implementable} risk reduction and is silent on equity and on \emph{who bears} the residual risk; a measure that is hard to pass is not thereby less just. Because GPS ranks partly by feasibility, it could be misused to \emph{justify killing} an effective-but-hard measure. We therefore report feasibility and effectiveness \emph{separately} (the composite never hides low risk-reduction behind high passage), keep GPS advisory, and recommend its weights be set and published by the deploying office, not us.
 
 \section{Conclusion}
-GPS gives governments a way to see, before a bill is introduced, whether an AI rule can \emph{pass} and then \emph{work}, and how to redesign it if not---backed by stages that predict real adoption (77\%), reproduce recent history (15/17), and diagnose failures without gold labels. The recurring finding: few measures are both achievable and effective, and the ones the public concretely cares about dominate that corner while expert-favored frontier controls do not pass.
+The recurring finding: few measures are both achievable and effective, and those the public concretely cares about dominate that corner while expert-favored frontier controls do not pass. With GPS, a government can evaluate whether an AI proposal is politically feasible, practically enforceable, and socially beneficial \emph{before} introducing legislation---turning AI-governance design from guesswork into evidence.
 
 
 \begin{thebibliography}{99}
