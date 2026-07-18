@@ -165,46 +165,32 @@ where $r$ is relevance, $a$ is actor coverage, $v$ is verification, $e$ is enfor
 The multiplicative form is a conservative bottleneck model, not a probability model; we read only relative diagnosis, and the diagnosed bottleneck is invariant across min-link and additive-with-threshold aggregators on the seven scenario factor vectors. \emph{\textbf{Policy takeaway:}} most implementation failures trace to a few recurring mechanisms, so a government can screen a proposal against seven known failure modes before harm, not after.
 
 \section{Question 3: Where Will It Fail, and How to Fix It?}
-Applied to the license, the workflow converts its labels into closure factors and performs a \emph{counterfactual sweep}: holding the scenario fixed, it strengthens one closure link at a time and measures the change in the diagnostic failure score (the fraction of stress-test trajectories in which the endpoint stays open, read only for relative diagnosis, not as a catastrophe probability). For the license the link whose repair helps most is \emph{containment}, so the fix is upstream---cross-border compute reporting and provider know-your-customer, not a stricter domestic rule---exactly what the policy brief recommends (Table~\ref{tab:output} gives the worked chain). This is counterfactual-intervention evaluation on a source-grounded, not synthetic, substrate.
+Applied to the license, the workflow converts its labels into closure factors and performs a \emph{counterfactual sweep}: holding the scenario fixed, it strengthens one closure link at a time and measures the change in the diagnostic failure score (the fraction of stress-test trajectories in which the endpoint stays open, read only for relative diagnosis, not as a catastrophe probability). For the license the link whose repair helps most is \emph{containment}, so the fix is upstream---cross-border compute reporting and provider know-your-customer, not a stricter domestic rule---exactly what the policy brief recommends (Table~\ref{tab:output} gives the worked chain).
 
-\textbf{Mapping the consequences.} For every measure GPS also maps \emph{who} could cause the failure, \emph{who} is affected, and \emph{how much}, positive and negative (Table~\ref{tab:impactmap})---so a policymaker sees not just \emph{whether} a rule works but \emph{who wins and who loses}.
+\textbf{Mapping the consequences.} For every measure GPS also maps \emph{who} could cause the failure, \emph{who} is affected, and \emph{how much}, positive and negative (Table~\ref{tab:impactmap})---so a policymaker sees not just \emph{whether} a rule works but \emph{who wins and who loses}. We evaluate this map's coverage: a blind model asked to list a policy's affected parties recovers an author-coded stakeholder key at $0.63$ ($19/30$)---strong on the primary, most-affected actors, weaker on secondary and tertiary ripples (Appendix~\ref{app:sensitivity}).
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}p{0.24\linewidth}p{0.40\linewidth}p{0.18\linewidth}@{}}
-\toprule
-Frontier license & Who / what & Impact \\
-\midrule
-Causes the failure & insider/subcontractor moves weights to an uncovered actor abroad & capability leakage \\[2pt]
-Harmed if it fails & national security, allied states, the lab's own IP & strongly $-$ \\[2pt]
-Helped if it works & consumers, parents (safety); public oversight & $+0.1$ to $+0.2$ \\[2pt]
-Bears the cost & tech workers, small firms (innovation); workers (jobs) & $-0.2$ to $-0.3$ \\
-\bottomrule
-\end{tabular}
-\caption{GPS's \emph{consequence map} for the running example: who could cause the failure (from \textsc{Cast}'s actor + pathway), who is affected, and the signed magnitude (per-group net impact from the citizen model). Every policy gets one, so the trade-off---who wins, who loses---is explicit, not buried.}
-\label{tab:impactmap}
-\end{table}
 
 \section{How We Evaluate GPS}
-``Is GPS good?'' has one structured answer, not a scattered list: GPS is evaluated along \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation---and every experiment below maps to exactly one (Table~\ref{tab:evalframe}). A fifth, \emph{policy-ranking} validity (did GPS pick the option that later performed better?), is the true long-run target and not yet measurable; the prospective register (Appendix~\ref{app:roadmap}) is the path to it. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals, not powered estimates.
+``Is GPS good?'' has one structured answer: GPS is a pipeline whose every stage is a concrete decision question with its own test and data (Table~\ref{tab:evalframe}), each mapping to one of \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals, not powered estimates.
+
+\textbf{Modular \emph{and} end-to-end.} Because each stage's output feeds the next, we evaluate GPS two ways. \emph{Modularly}, each stage is scored in isolation (Table~\ref{tab:evalframe}), showing which module works. \emph{End-to-end}, the final recommendation is scored against a divided expert panel ($14/15$), showing whether the whole system can be trusted. We deliberately do \emph{not} multiply stage accuracies into one chain number: errors are correlated and a later stage can recover from upstream uncertainty (a recommendation can be sound even when the exact bottleneck label is debatable). Instead we run a \emph{sensitivity analysis}---perturbing upstream codings and adoption probabilities and checking whether the recommendation changes. It is stable in $98.5\%$ of $\pm0.10$ trials (Appendix~\ref{app:sensitivity}); the $2/15$ sets whose choice flips under small perturbation are flagged for human review rather than given false confidence. Reporting both levels avoids attributing upstream errors to later modules.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}p{0.15\linewidth}p{0.35\linewidth}p{0.35\linewidth}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.155\linewidth}p{0.15\linewidth}p{0.16\linewidth}p{0.16\linewidth}p{0.20\linewidth}@{}}
 \toprule
-Dimension & Question & Result \\
+Stage (validity) & Input & Output & Evaluation & Validation data \\
 \midrule
-Predictive & Did GPS predict real policy outcomes? & adoption $0.77$ (Brier $0.11$) \\
-Diagnostic & Did GPS identify the failure mechanism? & pathway $0.77$--$0.81$, gold $8/11$; bottleneck contested \\
-Decision & Does GPS recommend good policies? & expert-panel plurality $14/15$ \\
-Simulation & Does GPS reproduce historical evolution? & hindcast $0.88$ (concern rise, 2024 surge) \\
-\midrule
-\emph{Policy-rank.} (future) & Did GPS pick the option that later performed better? & prospective register; not yet measurable \\
+Adoption (predictive) & policy + world state & passage prediction & historical backtest & 48 real 2023--25 decisions \\[2pt]
+\textsc{Cast} / implementation (diagnostic) & adopted policy & failure pathway + bottleneck & silver / gold / SECC & 57 chains; 26 AIID; 11 inquiries \\[2pt]
+Repair & failure pathway & policy modification & objective gain; expert review (future) & 7-scenario sweep; human study (future) \\[2pt]
+Decision (decision) & candidate policies & ranked recommendation & expert-panel plurality & 15 decision sets \\[2pt]
+Simulation (simulation) & world state + policy & future trajectory & hindcast & 17 real 2022--25 decisions \\
 \bottomrule
 \end{tabular}
-\caption{The four validity dimensions GPS is evaluated on (plus the long-run target). Every experiment in this section maps to one row; the fine-grained repair link is the one contested result, so diagnostic validity holds at the pathway level and is honestly weaker at the exact-link level.}
+\caption{GPS as a pipeline: each stage's input, output, how it is evaluated, and on what data---so every ``ML component'' is a concrete decision question with its own test. Each maps to one validity dimension; the long-run \emph{policy-ranking} target (did the chosen option later perform better?) awaits the prospective register. Headline results appear in the subsections below.}
 \label{tab:evalframe}
 \end{table}
 
@@ -258,7 +244,7 @@ The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios
 \subsection{Question 1: Will the Proposal Become Law? (Adoption)}
 A government proposes the frontier training license. Will it pass? GPS predicts only \textbf{4\%}---the AI industry opposes it and the public feels no urgent harm. The reason is that adoption turns not on technical merit but on the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall, and accuracy stable ($0.78\!\pm\!0.035$; $4/48$ flips) across neutral paraphrases by a different model (Appendix~\ref{app:sensitivity}). \textbf{Composite.} Multiplying adoption by implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable (Appendix~\ref{app:feasibility}). \emph{\textbf{Policy takeaway:}} public support and industry cost jointly decide whether an effective AI rule becomes law---so rules aimed at a felt harm (scams, deepfakes) are both more passable and more impactful.
 
-\textbf{Four decision domains.} GPS is a platform for the high-stakes domains governments must manage---\emph{economic transformation}, \emph{security \& resilience}, \emph{international governance}, and \emph{public welfare}. Table~\ref{tab:highstakes} runs the four questions on one urgent case from each (the pilot's 15 decision sets span all four): the publicly felt harm (scams) passes, while economic-, security-, and competition-facing controls are hard to pass \emph{and} would fail in a nameable way---so GPS returns the feasible measure and the fix. Scaling each domain into a flagship suite is the roadmap.
+\textbf{Four decision domains.} GPS is a platform for the high-stakes domains governments must manage---\emph{economic transformation}, \emph{security \& resilience}, \emph{international governance}, and \emph{public welfare}. Table~\ref{tab:highstakes} runs the four questions on one urgent case from each (the pilot's 15 decision sets span all four): the publicly felt harm (scams) passes, while economic-, security-, and competition-facing controls are hard to pass \emph{and} would fail in a nameable way---so GPS returns the feasible measure and the fix.
 
 
 \subsection{Does GPS Reproduce Governance History? (Hindcast)}
@@ -284,7 +270,7 @@ Governments (3 regimes) & political support + national priority & adopt, weaken,
 \textbf{Actors and economic feedback.} The agents that advance the state (Table~\ref{tab:actors}) make the loop mechanistic, not descriptive. \emph{Companies} act by their exposure to a measure---a frontier lab facing a training license lobbies, delays, or offshores while an application firm facing a consumer rule complies---and react to \emph{each other}: when weak frontier governance lets an open-weight model out, the frontier lab accelerates to stay ahead, cloud providers expand, and application firms adopt downstream, so \emph{capability growth is endogenous} (companies $\rightarrow$ deployment $\rightarrow$ capability $\rightarrow$ economy), not an input. \emph{Citizens} split by group (workers weight jobs, parents/consumers safety, tech workers innovation), so public support is a population-weighted balance that shifts as unemployment or incidents rise. \emph{Governments} negotiate concretely: Country A proposes a compute treaty, B rejects on competitiveness, frontier compute relocates to B, competition rises, and A softens its measure---the channel by which international competition blocks frontier controls. In the full 2026--2030 loop these agents \emph{explain} the governance gap: consumer measures keep passing while frontier measures never do (consumer coverage $0.5\!\to\!0.9$, frontier $\approx\!0.05$, capability $9\!\to\!110$; Appendix~\ref{app:agents}).
 
 \subsection{Does GPS Recommend Sensible Policies?}
-GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a goal and three candidate measures each, across frontier compute, elections, labor, model release, hiring, medical AI, and more), GPS ranks candidates by its objective while five \emph{single-lens} experts (economist, legal counsel, security advisor, safety researcher, political strategist) each pick from their remit alone. The lenses conflict---safety favors the strongest control, the economist the cheapest---and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15} ($0.93\,[0.70,0.99]$; e.g.\ compute-provider KYC over both a hard license and toothless commitments); the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. We do \emph{not} claim GPS matches \emph{human} experts: both sides are LLMs, so the honest reading is narrow---a deterministic aggregator is internally consistent with the plurality of LLM single-lens agents. That consistency is at least not an artifact of one model (a different panel model still yields $14/15$) or of the coding ($\pm0.10$ input noise leaves the top choice unchanged in $98.5\%$ of trials; Appendix~\ref{app:sensitivity}). Whether it tracks \emph{human} judgment needs a human study we have not run---the result's central limitation. \emph{\textbf{Policy takeaway:}} GPS helps identify rules that balance feasibility with effectiveness, steering scarce political effort toward measures that can both pass and cut real harm.
+GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a goal and three candidate measures each, across frontier compute, elections, labor, model release, hiring, medical AI, and more), GPS ranks candidates by its objective while five \emph{single-lens} experts (economist, legal counsel, security advisor, safety researcher, political strategist) each pick from their remit alone. The lenses conflict---safety favors the strongest control, the economist the cheapest---and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15} ($0.93\,[0.70,0.99]$; e.g.\ compute-provider KYC over both a hard license and toothless commitments); the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. We do \emph{not} claim GPS matches \emph{human} experts: both sides are LLMs, so the honest reading is narrow---a deterministic aggregator internally consistent with the plurality of LLM single-lens agents, robust to the panel model and coding (the modular/end-to-end analysis above). Whether it tracks \emph{human} judgment needs a human study we have not run---the result's central limitation. \emph{\textbf{Policy takeaway:}} GPS helps identify rules that balance feasibility with effectiveness, steering scarce political effort toward measures that can both pass and cut real harm.
 
 
 \section{Limitations}
@@ -664,6 +650,8 @@ The decision objective multiplies three hand-coded quantities, so we test whethe
 
 \textbf{Adoption prompt-sensitivity.} A benchmark others run must not swing on phrasing, so we re-run the 48-case adoption backtest across three \emph{neutral} phrasings of each case: the original plus two paraphrases generated by a \emph{different} model (\textsc{claude-opus-4-8}) that preserve every fact and add no outcome cue. Accuracy is $0.78\pm0.035$ (by phrasing $0.81/0.79/0.73$), and only $4/48$ cases change their binary prediction across phrasings---so the score is stable to neutral rewording. (A separate, non-neutral ``cued'' phrasing does score higher; we report the neutral number precisely because cueing is what a usable benchmark must avoid.)
 
+\textbf{Stakeholder coverage.} GPS's consequence map is only useful if it names the \emph{right} affected parties. For four policies (GPU export, worker retraining, frontier license, deepfake liability) we author-code the expected stakeholders in three tiers (primary/secondary/tertiary) and ask a blind model to list a policy's affected parties; it recovers the key at $0.63$ ($19/30$), and the errors are structured: primary, most-affected actors are found reliably while secondary and tertiary ripples are missed more often. The key is author-coded (an anchor, not gold), so this bounds coverage rather than certifying it; scaling to a graded, independently-built stakeholder key is future work.
+
 \section{Appendix: Pathways as Chains of Real Events}
 A pathway is not a single event but a \emph{recurring mechanism} that shows up across many real events and, left unclosed, escalates toward a catastrophic endpoint. Table~\ref{tab:realevents} traces each pathway as a time-ordered chain of real, cited events drawn from the released dataset, ending in the endpoint the pathway produces. These are repeated instances of one mechanism, not a single causal line; the bottleneck is the link whose closure would break the chain, and the recent AI event sits at the end of a long historical series.
 
@@ -735,6 +723,24 @@ Human-review note & The pathway label is relatively stable; the exact repair sho
 \end{table}
 
 \section{Appendix: Worked Policy Diagnoses}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.40\linewidth}p{0.18\linewidth}@{}}
+\toprule
+Frontier license & Who / what & Impact \\
+\midrule
+Causes the failure & insider/subcontractor moves weights to an uncovered actor abroad & capability leakage \\[2pt]
+Harmed if it fails & national security, allied states, the lab's own IP & strongly $-$ \\[2pt]
+Helped if it works & consumers, parents (safety); public oversight & $+0.1$ to $+0.2$ \\[2pt]
+Bears the cost & tech workers, small firms (innovation); workers (jobs) & $-0.2$ to $-0.3$ \\
+\bottomrule
+\end{tabular}
+\caption{GPS's \emph{consequence map} for the running example: who could cause the failure (from \textsc{Cast}'s actor + pathway), who is affected, and the signed magnitude (per-group net impact from the citizen model). Every policy gets one, so the trade-off---who wins, who loses---is explicit, not buried.}
+\label{tab:impactmap}
+\end{table}
+
 
 \begin{table}[t]
 \centering
