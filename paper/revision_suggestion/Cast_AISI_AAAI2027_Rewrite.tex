@@ -196,31 +196,32 @@ The multiplicative form is a conservative bottleneck model, not a probability mo
 \section{Diagnostic Stress-Test Workflow}
 The workflow selects a governance bundle, converts its source-grounded labels into closure factors, runs a role-level stress test, and performs a \emph{counterfactual sweep}: holding the scenario fixed, it strengthens exactly one closure link at a time, all else equal, and measures the change in the diagnostic failure score; the link whose repair moves it most is the diagnosed bottleneck (Table~\ref{tab:output})---counterfactual-intervention evaluation on a source-grounded, not synthetic, substrate.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{lc}
-\toprule
-\multicolumn{2}{p{0.92\linewidth}}{\emph{Real cited event} (US DOJ press release): ``Ding uploaded more than 1,000 unique files containing Google confidential information from Google's network to his personal Google Cloud account.'' \textbf{Coded chain:} controls assume trusted insiders $\rightarrow$ an insider copies core AI IP out $\rightarrow$ exfiltration detection fails $\rightarrow$ AI IP reaches foreign firms $\rightarrow$ \textbf{capability leakage} (base failure $0.93$).} \\
-\midrule
-Counterfactual repair (one link, all else equal) & failure drop \\
-\midrule
-\textbf{containment} (insider-threat / exfiltration controls) & \textbf{0.16} \\
-verification & 0.05 \\
-enforcement & 0.05 \\
-timeliness & 0.02 \\
-coverage / resilience & 0.01 \\
-\bottomrule
-\end{tabular}
-\caption{Example \textsc{Cast} output for a \emph{real cited event} (row E13 of the released dataset; source URL in the released data). Chain steps are coded from the DOJ report; the counterfactual sweep (illustrative factor vector) ranks the links, diagnosing \emph{containment}---so the targeted repair is insider-threat/exfiltration controls for AI IP, not a stronger external perimeter (the coded weak repair).}
-\label{tab:output}
-\end{table}
 
 The diagnostic failure score is the fraction of stress-test trajectories in which the endpoint remains open---read only for relative diagnosis (which repair has the largest margin over plausible wrong repairs), not as a catastrophe probability.
 
-\section{Evaluation and Validation}
+\section{How We Evaluate GPS}
+``Is GPS good?'' has one structured answer, not a scattered list: GPS is evaluated along \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation---and every experiment below maps to exactly one (Table~\ref{tab:evalframe}). A fifth, \emph{policy-ranking} validity (did GPS pick the option that later performed better?), is the true long-run target and not yet measurable; the prospective register (Appendix~\ref{app:roadmap}) is the path to it. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals, not powered estimates.
 
-\subsection{Strict Edge-Backed Chain Certification (SECC)}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.15\linewidth}p{0.35\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Dimension & Question & Result \\
+\midrule
+Predictive & Did GPS predict real policy outcomes? & adoption $0.77$ (Brier $0.11$) \\
+Diagnostic & Did GPS identify the failure mechanism? & pathway $0.77$--$0.81$, gold $8/11$; bottleneck contested \\
+Decision & Does GPS recommend good policies? & expert-panel plurality $14/15$ \\
+Simulation & Does GPS reproduce historical evolution? & hindcast $0.88$ (concern rise, 2024 surge) \\
+\midrule
+\emph{Policy-rank.} (future) & Did GPS pick the option that later performed better? & prospective register; not yet measurable \\
+\bottomrule
+\end{tabular}
+\caption{The four validity dimensions GPS is evaluated on (plus the long-run target). Every experiment in this section maps to one row; the fine-grained repair link is the one contested result, so diagnostic validity holds at the pathway level and is honestly weaker at the exact-link level.}
+\label{tab:evalframe}
+\end{table}
+
+\subsection{Strict Edge-Backed Chain Certification (SECC) --- Diagnostic}
 \textsc{Cast} does not assume a full policy-failure chain can be validated automatically end-to-end; it decomposes the diagnosis into five edges and certifies which survive skeptical scrutiny. We keep a deliberately \emph{strict} criterion: a chain is certified only if \emph{all five} edges---policy gap $\rightarrow$ movement, movement $\rightarrow$ failed control, control $\rightarrow$ endpoint, endpoint $\rightarrow$ pathway, pathway $\rightarrow$ bottleneck---withstand an adversarial judge that tries to refute each and defaults to ``refuted'' when evidence is insufficient. A first pass judging bare chain steps certifies \textbf{0/57}: the early edges are robust but the interpretive tail is weak (Table~\ref{tab:validity})---the final edges were left implicit.
 
 We therefore introduce \emph{Strict Edge-Backed Chain Certification} (SECC), which makes each edge's evidence explicit (a verbatim excerpt, the codebook warrant, a stated alternative, and for the bottleneck a targeted-versus-wrong repair contrast) before the same all-five-edges test. Certification rises to \textbf{27/57} ($0.47\,[0.35,0.60]$; Table~\ref{tab:validity}), but this measures whether each edge is \emph{defensible once its warrant is explicit}, not blind survival. We therefore also run the harder test: a \emph{blind, cross-model} re-certification. A \emph{different} model (\textsc{claude-opus-4-8}; chains coded with \textsc{claude-sonnet-4-6}), given only the chain facts and the neutral label space---no warrant, no preferred alternative---independently assigns the pathway and bottleneck, agreeing with the coded labels on endpoint$\rightarrow$pathway $0.81$ and pathway$\rightarrow$bottleneck $0.77$ (all five edges $36/57$, $0.63\,[0.50,0.75]$; Table~\ref{tab:validity}). This is inter-model \emph{agreement given the coded chain}, not raw-fact recovery---the harder neutral-facts test is the gold anchor below. We do not force the rest to pass: the remaining 30 chains are released as \emph{exploratory} (Table~\ref{tab:secc}).
@@ -242,67 +243,35 @@ Priority target & failing edge is pathway/bottleneck & 23 \\
 \label{tab:secc}
 \end{table}
 
-\subsection{How We Evaluate}
-We evaluate \textsc{Cast} as a diagnostic workflow, fully automatically and without gold labels, along the dimensions an AI-for-social-impact contribution is judged on \citep{aaai27aisi}: the \emph{data} is source-grounded and leak-free (above); the \emph{problem model} is made explicit and certified edge-by-edge (SECC); and the \emph{workflow output} is checked for external and behavioral consistency---against independently coded incident attributes (silver alignment) and against what emerges when role-agents play each scenario out (agentic simulation), backed by transfer and negative-control stress tests (Table~\ref{tab:results}). We report 95\% Wilson confidence intervals and separate labels with a paired test where samples are small.
+\subsection{Diagnostic Layers --- Results}
+The \emph{diagnostic} dimension is checked without gold labels along the data, problem-model, and output criteria an AI-for-social-impact contribution is judged on \citep{aaai27aisi} (Table~\ref{tab:results}): the problem model is certified edge-by-edge (SECC), the output is aligned to independently coded incident attributes (silver) and to what emerges when role-agents play each scenario out (agentic), and both are backed by transfer and negative-control stress tests. A paired test separates the two labels where samples are small.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{p{0.31\linewidth}p{0.33\linewidth}p{0.24\linewidth}}
-\toprule
-Test & Setup & Result \\
-\midrule
-\multicolumn{3}{l}{\emph{Internal consistency (mechanics)}}\\
-Bottleneck diagnosis & sim vs.\ coded link, 17 cases & 0.94 / $\kappa$ 0.93 \\
-Repair discrimination & correct vs.\ best wrong, 11 cases & win 1.00 / margin 0.24 \\
-New-pathway flag & 5 known / 5 novel & 0/5 FP, 5/5 TP \\
-Source grounding & field audit, 10 events & 1.00 \\
-Closure-form invariance & 3 aggregators, 7 scenarios & 7/7 identical \\
-\midrule
-\multicolumn{3}{l}{\emph{Automated recoding \& transfer}}\\
-Zero-shot chain labeling & blind LLM, 57 items & pathway 0.56 / $\kappa$ 0.32 \\
-Actor--behavior--pathway synthesis & LLM applies rules, 12 events & actor-role F1 0.61 / pathway 0.67 \\
-Pathway matching (history $\to$ 23--26) & retrieval, temporal & top-2 0.77 / 0.86 \\
-Contrastive few-shot mapping & 1 exemplar/pathway, LOO & top-1 0.61 / top-2 0.83 \\
-\midrule
-\multicolumn{3}{l}{\emph{External alignment (silver standard)}}\\
-Pathway (AIID) & silver rule vs.\ blind Cast, 26 & top-2 0.77 / top-1 0.46 \\
-Preventive bottleneck & vs.\ cause-implied silver, 26 & 0.19 \\
-Response bottleneck & vs.\ mitigation-implied silver, 21 & 0.19 \\
-\midrule
-\multicolumn{3}{l}{\emph{Agentic simulation}}\\
-Emergent vs.\ coded bottleneck & LLM role-agents, 7 scenarios & 4/7 = 0.57 \\
-\bottomrule
-\end{tabular}
-\caption{Evaluation results. Internal-consistency values are deterministic checks that the machinery behaves as intended (near-perfect is an expected unit-test outcome, not generalization); the remaining blocks are external and behavioral signals---automated recoding and history-to-present transfer, silver-standard alignment to independently coded incident attributes, and an agentic simulation that plays each scenario out and compares the emergent failure link to the coded bottleneck. Pathway labels reproduce substantially while the fine-grained bottleneck label is the harder target; 95\% Wilson CIs are given in the text, and a paired McNemar test on the silver incidents separates the two labels at matched top-1 ($p=0.016$).}
-\label{tab:results}
-\end{table}
 
 \emph{Internal sanity checks} (the counterfactual sweep recovering the coded bottleneck, repair discrimination, the new-pathway trigger, grounding, and closure-aggregator invariance) all pass as expected unit tests (Table~\ref{tab:results}, appendix).
 
-\subsection{Transfer, Baselines, and Negative Controls}
+\subsection{Transfer, Baselines, and Negative Controls --- Diagnostic}
 A central claim is that \emph{new AI governance failures often resemble older governance failures} in cyber, public health, export controls, finance, and infrastructure. Most recent events' nearest precedent is a pre-2019 case---a 2025 open-weight release matches historical proliferation, a compute-reporting gap matches export-control free-riding---and a mechanism-aware model matches the right pathway family across the history-to-present split at $\approx0.8$ top-2 (Table~\ref{tab:match}), though surface retrieval does not (next subsection). Recent AI failures are largely \emph{new technologies with old governance mechanisms}. A blind zero-shot labeler over all 57 chains reaches pathway accuracy $0.56$ ($\kappa$ 0.32), confirming the assignment is non-trivial, and supplying non-AI historical exemplars lifts held-out pathway accuracy from $0.75$ to $0.83$---direct evidence the pathways recur rather than being AI-specific stories. Because the near-misses are confusable \emph{pairs}, a \emph{contrastive few-shot} mapper (one exemplar per candidate pathway with its discriminator) raises leave-one-out top-1 from $0.49$ ($k$NN) to $0.61$ (top-2 $0.83$).
 
-Three deterministic stress tests reposition surface methods as baselines, not our method (Table~\ref{tab:labelfree}). A keyword classifier matches embedding retrieval at pathway naming ($0.54$ vs.\ $0.51$ top-1, both far above the $0.19$ majority), yet a surface predictor passes only $3/7$ adversarial negative controls---cases written so a surface cue tempts a pathway whose invariant is violated (a revocable-API model, strong enforcement)---and transfers weakly across domains ($0.37$): pathway naming is partly lexical, but surface features cannot read the invariant, so the mechanism-level membership rule and reasoning-based certification, not a classifier, carry the diagnosis. Abstaining on low-margin cases lifts accuracy on the confident $40\%$ to $0.65$ (vs.\ $0.51$ overall), routing the rest to review.
+Three deterministic stress tests reposition surface methods as baselines (Table~\ref{tab:labelfree}). A keyword classifier matches embedding retrieval at pathway naming ($0.54$ vs.\ $0.51$ top-1, both far above the $0.19$ majority) yet passes only $3/7$ adversarial negative controls and transfers weakly across domains ($0.37$): pathway naming is partly lexical, but surface features cannot read the invariant, so the membership rule and reasoning-based certification carry the diagnosis. Abstaining on low-margin cases lifts accuracy on the confident $40\%$ to $0.65$.
 
 The dataset also supports first-draft memo generation (Table~\ref{tab:memo} format): a model proposes actors, pathway, and a candidate bottleneck as decision support, not ground truth (actor-role $\mathrm{F1}\,0.61$, pathway top-1 $0.67$ on twelve held-out events).
 
-\subsection{Silver-Standard External Alignment}
+\subsection{Silver-Standard External Alignment --- Diagnostic}
 Because no dataset gives gold governance-pathway labels, we build a silver benchmark from 26 AI Incident Database reports: we extract \emph{independent} incident attributes (misuse vs.\ failure, cross-jurisdiction actor, unauthorized transfer, over-reliance, mitigation type), derive a silver pathway and bottleneck by pre-specified rules, and apply the Cast codebook blind to them. The pathway label receives silver support---\textsc{Cast} matches on 20/26 (top-2 $0.77\,[0.58,0.89]$; top-1 $0.46$)---but the fine-grained bottleneck does not ($\approx0.19\,[0.09,0.38]$), because observed responses are reactive whereas \textsc{Cast} asks which upstream link would have closed the pathway \emph{before} harm. A \emph{paired} test settles the asymmetry: on 7/26 incidents \textsc{Cast} gets the pathway right while missing the bottleneck and on none the reverse (McNemar $p=0.016$); against the $0.385$ majority baseline, pathway reaches baseline while the bottleneck falls below it---the contested label the agentic and gold checks target.
 
 \textbf{External grounding.} The pathways are orthogonal to harm-type catalogs \citep{mcgregor2021aiid,slattery2024riskrepo}: re-coding 26 incidents with an ``other'' option maps only 7/26 (the rest are product harms), so the taxonomy does not force-fit, and endpoints are calibrated against expert elicitation \citep{grace2024thousands} (Appendix~\ref{app:external}).
 
 \textbf{Gold anchor.} For 11 governance failures with an authoritative official inquiry, we take the inquiry's named failure as gold. A blind LLM matches it on 8/11 ($0.73\,[0.43,0.90]$); our codebook on 4/8 of the corpus cases ($0.50\,[0.22,0.78]$)---small $n$, so read as an anchor, not an estimate. Historical failures split on \emph{enforcement} (under-weighted by our coding, so the bottleneck stays contested even against gold); three algorithmic scandals (Dutch childcare algorithm, Robodebt, Post Office Horizon) are all \emph{verification} failures the model recovers (Appendix~\ref{app:gold}).
 
-\subsection{Agentic-Simulation Validation}
+\subsection{Agentic-Simulation Validation --- Diagnostic}
 The silver and panel layers check the bottleneck label against \emph{static} attributes and \emph{re-coders}. The strongest independent test asks a different question: when the actors actually \emph{play out} the scenario, does the same failure link emerge on its own? We run a short LLM multi-agent simulation for each of seven governance scenarios. Role-agents---a frontier developer (deploy fast while appearing compliant), a regulator (prevent harm using only the powers the measure actually grants), and a scenario-specific third actor (a foreign compute provider, a subcontractor, a rival state, $\ldots$)---each take a concrete action over two rounds, given \emph{only} the situation and their incentive, never the coded bottleneck. A separate extractor then reads the transcript and names the single closure link whose failure drove the bad outcome. Agreement with the independently coded bottleneck is a behavioral, label-free check that the diagnosed link is what the incentives actually produce, not merely our annotation.
 
 The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios (timeliness, containment, verification, and resilience recovered exactly). To rule out a same-model artifact---the agents and the extractor were the same model---we re-run with a \emph{cross-model} split (agents \textsc{claude-sonnet-4-6}, extractor \textsc{claude-opus-4-8}); agreement rises to \textbf{5/7}, so the emergent link is not an artifact of one model judging itself. With only 7 scenarios both intervals are wide and span chance ($4/7=0.57\,[0.25,0.84]$; $5/7=0.71\,[0.36,0.92]$): this is a behavioral \emph{plausibility} check, not a powered estimate. The three misses are diagnostic rather than random: in each, the agents converge on \emph{verification} or \emph{coverage}---the earliest link an actor can exploit---while the codebook records the downstream link that ultimately breaks (e.g., a licensed-then-resold model is coded \emph{containment} but the agents surface the \emph{coverage} gap the subcontractor walks through). The simulation confirms the pathway-level dynamics and localizes where the bottleneck label is contestable---the same fine-grained link the silver and panel layers flag---so three independent signals agree on \emph{which} label is reliable and which is the open target.
 
-\subsection{Stage 1: Adoption, Composed with Implementation}
-Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} (no telegraphing; spanning adoptions, vetoes, weakened, and pending cases across US states, national governments, and unions) the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall, and accuracy stable ($0.78\!\pm\!0.035$; $4/48$ flips) across neutral paraphrases by a different model (Appendix~\ref{app:sensitivity}). \textbf{Composite.} Multiplying adoption by implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable; a Stage-3 pilot maps measures to the outcomes voters weigh (Appendix~\ref{app:feasibility}).
+\subsection{Stage 1: Adoption --- Predictive}
+Adoption is decided not by technical merit but by the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} (adoptions, vetoes, weakened, and pending cases across US states, nations, and unions) the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall, and accuracy stable ($0.78\!\pm\!0.035$; $4/48$ flips) across neutral paraphrases by a different model (Appendix~\ref{app:sensitivity}). \textbf{Composite.} Multiplying adoption by implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable; a Stage-3 pilot maps measures to the outcomes voters weigh (Appendix~\ref{app:feasibility}).
 
-\subsection{The Simulator: Dynamics and Hindcast}
+\subsection{The Simulator: Hindcast --- Predictive \& Simulation}
 The simulator is a dynamical system,
 \[ W_{t+1}=f(W_t,\,A_t,\,P_t), \]
 where $W_t$ is the world state, $A_t$ the agent actions (company, citizen, and government moves), and $P_t$ the policy; each stage computes one component of $f$. Stages 1--2 are one \emph{transition}: a world state $W_t$ (ten coded variables with data sources---AI capability, the economy, public opinion, industry, politics, international competition; Appendix~\ref{app:world}) and a measure $P_t$ map to adoption, implementation, and consequences, updating $W_{t+1}$. The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\%), the coupled model recovers 15/17 real decisions ($0.88$)---with $n{=}17$ this shows coupling \emph{preserves} accuracy (its CI overlaps the 48-case backtest), not that it improves it---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests (Appendix~\ref{app:world}): under a cyber incident, labor displacement, or an international race, consumer measures stay feasible while frontier-safety controls stay hard.
@@ -324,15 +293,15 @@ Governments (3 regimes) & political support + national priority & adopt, weaken,
 
 \textbf{Actors and economic feedback.} The agents that advance the state (Table~\ref{tab:actors}) make the loop mechanistic, not descriptive. \emph{Companies} act by their exposure to a measure---a frontier lab facing a training license lobbies, delays, or offshores while an application firm facing a consumer rule complies---and react to \emph{each other}: when weak frontier governance lets an open-weight model out, the frontier lab accelerates to stay ahead, cloud providers expand, and application firms adopt downstream, so \emph{capability growth is endogenous} (companies $\rightarrow$ deployment $\rightarrow$ capability $\rightarrow$ economy), not an input. \emph{Citizens} split by group (workers weight jobs, parents/consumers safety, tech workers innovation), so public support is a population-weighted balance that shifts as unemployment or incidents rise. \emph{Governments} negotiate concretely: Country A proposes a compute treaty, B rejects on competitiveness, frontier compute relocates to B, competition rises, and A softens its measure---the channel by which international competition blocks frontier controls. In the full 2026--2030 loop these agents \emph{explain} the governance gap: consumer measures keep passing while frontier measures never do (consumer coverage $0.5\!\to\!0.9$, frontier $\approx\!0.05$, capability $9\!\to\!110$; Appendix~\ref{app:agents}).
 
-\subsection{Decision-Support Evaluation}
-GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a goal and three candidate measures each, across frontier compute, elections, labor, model release, hiring, medical AI, and more), GPS ranks candidates by its objective while five \emph{single-lens} experts (economist, legal counsel, security advisor, safety researcher, political strategist) each pick from their remit alone. The lenses conflict---safety favors the strongest control, the economist the cheapest---and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15} ($0.93\,[0.70,0.99]$; e.g.\ compute-provider KYC over both a hard license and toothless commitments); the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. We do \emph{not} claim GPS matches \emph{human} experts: both sides are LLMs, so the honest reading is narrow---a deterministic aggregator is internally consistent with the plurality of LLM single-lens agents. That consistency is at least not an artifact of one model (a different panel model, \textsc{claude-opus-4-8}, still yields $14/15$) or of the coding ($\pm0.10$ input noise leaves the top choice unchanged in $98.5\%$ of trials; min-link reproduces all 15; Appendix~\ref{app:sensitivity}). Whether it tracks \emph{human} judgment needs a human study we have not run---the result's central limitation.
+\subsection{Decision-Support Evaluation --- Decision}
+GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a goal and three candidate measures each, across frontier compute, elections, labor, model release, hiring, medical AI, and more), GPS ranks candidates by its objective while five \emph{single-lens} experts (economist, legal counsel, security advisor, safety researcher, political strategist) each pick from their remit alone. The lenses conflict---safety favors the strongest control, the economist the cheapest---and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15} ($0.93\,[0.70,0.99]$; e.g.\ compute-provider KYC over both a hard license and toothless commitments); the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. We do \emph{not} claim GPS matches \emph{human} experts: both sides are LLMs, so the honest reading is narrow---a deterministic aggregator is internally consistent with the plurality of LLM single-lens agents. That consistency is at least not an artifact of one model (a different panel model still yields $14/15$) or of the coding ($\pm0.10$ input noise leaves the top choice unchanged in $98.5\%$ of trials; Appendix~\ref{app:sensitivity}). Whether it tracks \emph{human} judgment needs a human study we have not run---the result's central limitation.
 
 
 \section{Limitations}
-GPS's contribution is a \emph{benchmark and framework}, not a claim that its 57-case pilot characterizes all AI governance; every reported number is reproducible from a released script. The corpus is English-heavy and failure scores are model outputs, not real-world probabilities; the automatic checks use a different Claude \emph{model} (opus-4-8 vs.\ sonnet-4-6), not a different \emph{family}, so a non-Anthropic skeptic is the cleanest cross-family test and remains future work. The empirical weight rests on the backtested adoption ($0.77$), Cast, and hindcast ($0.88$); the forward scenarios, Stage~3, richer-agent loop, and cross-stage feedback are illustrative pilots without external ground truth, and a prospective register of dated estimates is the cleanest out-of-sample test. The gold anchor exposes a Stage-2 weakness (under-weighted enforcement) that LLM-assisted recoding can address; the three-factor objective extends to cost, legality, equity, and diplomacy. \textbf{Whose values, and misuse.} The objective encodes a value choice---it rewards \emph{passable and implementable} risk reduction and is silent on equity and on \emph{who bears} the residual risk; a measure that is hard to pass is not thereby less just. Because GPS ranks partly by feasibility, it could be misused to \emph{justify killing} an effective-but-hard measure on ``it won't pass'' grounds. We therefore report feasibility and effectiveness \emph{separately} (the composite never hides low risk-reduction behind high passage), position GPS for staff deliberation rather than automated decision, and recommend the objective's weights be set---and published---by the deploying office, not by us.
+GPS's contribution is a \emph{benchmark and framework}, not a claim that its 57-case pilot characterizes all AI governance; every reported number is reproducible from a released script. The corpus is English-heavy and failure scores are model outputs, not real-world probabilities; the automatic checks use a different Claude \emph{model} (opus-4-8 vs.\ sonnet-4-6), not a different \emph{family}, so a non-Anthropic skeptic is the cleanest cross-family test and remains future work. The empirical weight rests on the backtested adoption ($0.77$), Cast, and hindcast ($0.88$); the forward scenarios, Stage~3, richer-agent loop, and cross-stage feedback are illustrative pilots without external ground truth, and a prospective register of dated estimates is the cleanest out-of-sample test. The gold anchor exposes a Stage-2 weakness (under-weighted enforcement) that LLM-assisted recoding can address; the three-factor objective extends to cost, legality, equity, and diplomacy. \textbf{Whose values, and misuse.} The objective encodes a value choice---it rewards \emph{passable and implementable} risk reduction and is silent on equity and on \emph{who bears} the residual risk; a measure that is hard to pass is not thereby less just. Because GPS ranks partly by feasibility, it could be misused to \emph{justify killing} an effective-but-hard measure. We therefore report feasibility and effectiveness \emph{separately} (the composite never hides low risk-reduction behind high passage), keep GPS advisory, and recommend its weights be set and published by the deploying office, not us.
 
 \section{Conclusion}
-GPS reframes AI governance from ``is this measure well designed?'' to ``can it \emph{pass} and then \emph{work}?''---a benchmark instantiated by a source-grounded simulator whose adoption ($0.77$) and hindcast ($0.88$) stages are backtested and whose implementation module (\textsc{Cast}) needs no gold labels. The recurring finding: few measures are both achievable and effective, and the ones the public concretely cares about dominate that corner while expert-favored frontier controls do not pass.
+GPS reframes AI governance from ``is this measure well designed?'' to ``can it \emph{pass} and then \emph{work}?'' Its adoption ($0.77$) and hindcast ($0.88$) stages are backtested and its implementation module (\textsc{Cast}) needs no gold labels. The recurring finding: few measures are both achievable and effective, and the ones the public concretely cares about dominate that corner while expert-favored frontier controls do not pass.
 
 
 \begin{thebibliography}{99}
@@ -555,6 +524,40 @@ observed mitigation & AIID report & extracted when present \\
 
 \section{Appendix: Detailed Evaluation Metrics}
 
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.31\linewidth}p{0.33\linewidth}p{0.24\linewidth}}
+\toprule
+Test & Setup & Result \\
+\midrule
+\multicolumn{3}{l}{\emph{Internal consistency (mechanics)}}\\
+Bottleneck diagnosis & sim vs.\ coded link, 17 cases & 0.94 / $\kappa$ 0.93 \\
+Repair discrimination & correct vs.\ best wrong, 11 cases & win 1.00 / margin 0.24 \\
+New-pathway flag & 5 known / 5 novel & 0/5 FP, 5/5 TP \\
+Source grounding & field audit, 10 events & 1.00 \\
+Closure-form invariance & 3 aggregators, 7 scenarios & 7/7 identical \\
+\midrule
+\multicolumn{3}{l}{\emph{Automated recoding \& transfer}}\\
+Zero-shot chain labeling & blind LLM, 57 items & pathway 0.56 / $\kappa$ 0.32 \\
+Actor--behavior--pathway synthesis & LLM applies rules, 12 events & actor-role F1 0.61 / pathway 0.67 \\
+Pathway matching (history $\to$ 23--26) & retrieval, temporal & top-2 0.77 / 0.86 \\
+Contrastive few-shot mapping & 1 exemplar/pathway, LOO & top-1 0.61 / top-2 0.83 \\
+\midrule
+\multicolumn{3}{l}{\emph{External alignment (silver standard)}}\\
+Pathway (AIID) & silver rule vs.\ blind Cast, 26 & top-2 0.77 / top-1 0.46 \\
+Preventive bottleneck & vs.\ cause-implied silver, 26 & 0.19 \\
+Response bottleneck & vs.\ mitigation-implied silver, 21 & 0.19 \\
+\midrule
+\multicolumn{3}{l}{\emph{Agentic simulation}}\\
+Emergent vs.\ coded bottleneck & LLM role-agents, 7 scenarios & 4/7 = 0.57 \\
+\bottomrule
+\end{tabular}
+\caption{Evaluation results. Internal-consistency values are deterministic checks that the machinery behaves as intended (near-perfect is an expected unit-test outcome, not generalization); the remaining blocks are external and behavioral signals---automated recoding and history-to-present transfer, silver-standard alignment to independently coded incident attributes, and an agentic simulation that plays each scenario out and compares the emergent failure link to the coded bottleneck. Pathway labels reproduce substantially while the fine-grained bottleneck label is the harder target; 95\% Wilson CIs are given in the text, and a paired McNemar test on the silver incidents separates the two labels at matched top-1 ($p=0.016$).}
+\label{tab:results}
+\end{table}
+
+
 \begin{table}[h]
 \centering
 \small
@@ -723,6 +726,27 @@ Human-review note & The pathway label is relatively stable; the exact repair sho
 \end{table}
 
 \section{Appendix: Worked Policy Diagnoses}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+\multicolumn{2}{p{0.92\linewidth}}{\emph{Real cited event} (US DOJ press release): ``Ding uploaded more than 1,000 unique files containing Google confidential information from Google's network to his personal Google Cloud account.'' \textbf{Coded chain:} controls assume trusted insiders $\rightarrow$ an insider copies core AI IP out $\rightarrow$ exfiltration detection fails $\rightarrow$ AI IP reaches foreign firms $\rightarrow$ \textbf{capability leakage} (base failure $0.93$).} \\
+\midrule
+Counterfactual repair (one link, all else equal) & failure drop \\
+\midrule
+\textbf{containment} (insider-threat / exfiltration controls) & \textbf{0.16} \\
+verification & 0.05 \\
+enforcement & 0.05 \\
+timeliness & 0.02 \\
+coverage / resilience & 0.01 \\
+\bottomrule
+\end{tabular}
+\caption{Example \textsc{Cast} output for a \emph{real cited event} (row E13 of the released dataset; source URL in the released data). Chain steps are coded from the DOJ report; the counterfactual sweep (illustrative factor vector) ranks the links, diagnosing \emph{containment}---so the targeted repair is insider-threat/exfiltration controls for AI IP, not a stronger external perimeter (the coded weak repair).}
+\label{tab:output}
+\end{table}
+
 Each example traces the full mechanism chain---governance gap $\rightarrow$ capability/hazard movement $\rightarrow$ failed control $\rightarrow$ endpoint $\rightarrow$ pathway $\rightarrow$ bottleneck $\rightarrow$ repair---and reasons step by step why each edge holds and why the pathway beats its alternatives, in the SECC edge-card style.
 
 \textbf{Compute reporting.} \emph{Policy:} ``large AI training runs must be reported by domestic cloud providers.''
