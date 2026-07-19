@@ -1,0 +1,9 @@
+{
+  "is_seed": true,
+  "n_cases": 10,
+  "metrics": {
+    "scorable": 0,
+    "note": "no case has both an observed status and a GPS prediction yet"
+  },
+  "note": "harness only; seed=identifiers, not results"
+}

@@ -149,6 +149,54 @@ industry–size panels, not firm-level); exposure indices are treatment risk, no
 observed loss; MAUDE/AIID are passive/incomplete (no incidence or causality from
 counts alone); prices are hardest to attribute (need clean treatment + control).
 
+## 12. GPSBench v1: a benchmark of real legislative proposals (the adoption/decision core)
+
+The strongest, most defensible adoption benchmark is built from **real proposals
+that were introduced but mostly not enacted** — answering the question a government
+actually has: *"if this bill had been scored before the floor debate, would GPS
+have predicted what happened?"* No synthetic proposals; most bills never become
+law, which is exactly the label distribution GPS needs.
+
+**Sources (all public):**
+- **Congress.gov** (Library of Congress API) — per bill: full text, sponsor,
+  committee, amendments, actions, introduced date, latest action, **final status**.
+- **GovInfo** — exact introduced/committee/amended bill text and reports.
+- **Committee sites** (e.g. House Science) — curated AI-bill lists.
+
+**Outcome taxonomy (the label):** passed / failed / withdrawn / vetoed /
+never-voted / amended / weakened. GPS's adoption stage predicts this (and its
+probability); its decision stage ranks among a bill's variants/amendments.
+
+**Per-proposal record:** proposal text → sponsor & committee → stakeholders →
+support / opposition → **final status** → (if enacted) implementation outcome →
+(where measurable) economic and safety outcome. This links Stages 1--3 on one
+real object.
+
+**Composition (v1 target ~120--180 cases):**
+- **75--100 U.S. federal proposals** (Congress.gov, passed *and* failed) — the
+  bulk, for label variation;
+- **20--30 AI-specific proposals** — the primary AI benchmark (seed list below);
+- **20--30 implementation case studies** linked to historical outcomes;
+- **10--20 major policy shocks** (export controls, CHIPS Act rollout, AI executive
+  orders) for the Stage-3 downstream tests (§11).
+
+**Breadth beyond AI bills** (more historical variation, same mechanisms):
+semiconductor/CHIPS policy, export controls, cybersecurity, privacy, critical
+infrastructure, workforce retraining, autonomous vehicles, medical-AI oversight.
+
+**AI seed list (real bills, to verify + code on Congress.gov/GovInfo):** Workforce
+for AI Trust Act (H.R.9334); AI Labeling Act (S.4915); Future of AI Innovation Act
+(S.3952); AWARE Act (H.R.5360); AI Security and Innovation Act; AI Flaw Reporting
+and Security Enhancement Act; AI-Ready Federal Data Guidelines Act; CREATE AI Act;
+LIFT AI Act; Protecting Consumers from Deceptive AI Act. (Identifiers from the
+sources above; each bill's status, stakeholders, and GPS prediction are fields to
+populate — a released harness defines the schema and scoring.)
+
+**Why it is publishable on its own:** no existing dataset pairs 100+ real AI-
+relevant policy proposals with stakeholders, debate, final status, and (where
+available) implementation/economic/safety outcomes. That, not the 57 pathways, is
+GPSBench's unique contribution.
+
 ### Suggested next concrete steps (in order)
 
 1. Freeze GPS (paper 1) at its current 7-page form.
