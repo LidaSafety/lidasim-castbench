@@ -336,6 +336,104 @@ inquiries (failure gold) · UN Comtrade + WDI (international). **Download order:
 Congress.gov → GovInfo → Fed.Register/Regulations.gov → LDA/EDGAR → BTOS/QCEW →
 PatentsView/AIPD → BLS/BEA → AIID/AIM+inquiries → Comtrade/WDI → NHTSA/FDA/UCDP/COW/EM-DAT.
 
+## 15. Temporal design, leakage control, and the scoring hierarchy
+
+**Core sequence (the whole benchmark, one line):** real historical data → construct
+observable actor states → learn actor actions + world-state transitions → validate
+every component independently → reconstruct historical episodes through 2024 →
+insert a real bill → simulate actor responses if proposed & approved → trace effects
+across the whole world state → test on 2025+ proposals → compare with later outcomes
+and expert analysis.
+
+**One time boundary.** *Develop* on the record through **31 Dec 2024**; *freeze* and
+test on proposals from **1 Jan 2025** onward. Do NOT train on everything pre-2025 and
+report on the same span. Internal split for development:
+
+| Dataset role | Time period |
+| --- | --- |
+| Training | earliest available year – 2021 |
+| Development / validation | 2022 – 2023 |
+| Historical integration test | 2024 |
+| Frozen external test | 2025 onward |
+
+→ three evidence levels: (1) component learning, (2) pre-2025 reconstruction,
+(3) genuinely later policy testing.
+
+**Frozen 2025+ register (prospective-style).** For every test proposal store, *before
+outcomes are inspected*: proposal text at cutoff; actors + world state known then;
+model prediction; predicted actor responses / adoption trajectory / implementation
+pathway / affected stakeholders / outcome direction; prediction date + model version.
+Later compare vs committee actions, amendments, votes, approval/failure, enforcement,
+firm responses, employment & price movements, incidents, expert assessment. Keep
+recent unresolved proposals **censored** (not labeled "failed").
+
+**Leakage caution — three versions of every 2025+ case** (models may already know
+famous 2025 events, so title-and-ask fails): (i) **original** — actual text + metadata
+at cutoff; (ii) **outcome-masked** — remove final status, post-cutoff dates,
+retrospective summaries, wording like "failed bill"/"landmark law"; (iii)
+**neutralized** — replace identifying info ("in a federal democratic legislature,
+lawmakers propose requiring compute providers above a threshold to report training
+runs…"), testing reasoning from world-state not recall. Retrieval restricted to
+docs published **before** the cutoff.
+
+**Pathways = auditable, not "all."** GPS traces each proposal across a *predefined*
+set of pathways — never a claim that all consequences are captured. Five stages, each
+arrow carrying an observed transition / independently-validated relationship /
+documented analogue / explicit *unvalidated-hypothesis* label:
+1. **Institutional:** proposal → sponsor → committee → chamber → executive/agency → approved form.
+2. **Implementation:** approved rule → covered actors → compliance → verification → enforcement → evasion/adaptation.
+3. **Actor-response:** policy → company actions → worker responses → public response → foreign-government actions → regulator adaptation.
+4. **World-state:** actor actions → employment → wages → productivity → prices → innovation → safety → opinion → international competition.
+5. **Failure/catastrophic:** unclosed governance link → repeated failure → incident propagation → systemic/catastrophic endpoint.
+
+History-through-2024 serves two purposes: (a) learn *ordinary* behavior (cosponsor?
+committee progress? firm lobby/adopt? worker moves? regulator enforces? concern
+shifts?), and (b) learn *rare failure mechanisms* from AI + analogous domains
+(jurisdictional escape, verification failure, weak enforcement, institutional delay,
+diffusion, supply-chain dependence, arms-race, cascading failure). **A historical case
+supplies a mechanism + transition pattern; proposal-specific evidence decides whether
+it applies** — analogues are not direct forecasts, and catastrophes give evidence
+about escalation *mechanism and severity*, never a label that a new proposal will
+cause a catastrophe.
+
+**Evaluation hierarchy (6 levels).** L1 Actor validity (each agent reproduces held-out
+real behavior — vote, committee progression, lobbying stance, firm adoption, public
+support, regulator action, worker transition) → L2 Transition validity (predict changes
+in observed world-state variables) → L3 Pathway validity (edge-by-edge match to
+documented mechanisms) → L4 Historical-episode validity (from pre-decision info only,
+reproduce passage/amendment/implementation/responses/world-state change) → L5 2025+
+frozen test → L6 Expert usefulness. **Only actors meeting a minimum L1 validation
+threshold enter the coupled simulation.**
+
+**Evidence hierarchy for scoring (strongest first):** (1) observed real-world outcome;
+(2) official inquiry / administrative record; (3) credible causal estimate from
+existing research; (4) independent expert judgment; (5) LLM evaluator. Experts are
+decisive *only* where real outcomes cannot yet settle it (unresolved outcome,
+contested causality, incomplete evidence, counterfactual repair, multiple plausible
+pathways) and each judges **one layer** (actor completeness · actor response ·
+adoption obstacle · implementation edge · stakeholder set · outcome direction ·
+analogy validity · bottleneck · repair · overall usefulness) with the relevant
+specialist (economist / legal / security / labor / industry / IR) — never a single
+"do you agree with GPS?", and never overwriting a clear vote, enforcement event, or
+statistic.
+
+**Revised paper outline (12 sections):** 1 Intro (*why simulated actors must be
+validated first* + state temporal design immediately) · 2 Problem definition · 3
+Real-proposal benchmark · 4 Constructing actors from real data (central, not appendix)
+· 5 Validating actors independently (table: actor | historical inputs | predicted
+action | held-out result) · 6 Learning world-state transitions (source/unit/interval/
+learner/target/error per variable) · 7 Historical pathways & catastrophe mechanisms ·
+8 Composing validated actors (simulator introduced *here*) · 9 Historical
+reconstruction through 2024 · 10 Frozen 2025+ evaluation (masked + neutralized +
+family-transfer + abstention) · 11 Expert evaluation · 12 Limitations + prospective
+registry.
+
+**Scope discipline (first submission):** most defensible empirical core = real
+proposals + validated government/company/public/regulator actors + adoption &
+implementation pathways + a limited set of observed economic & safety transitions.
+The global all-domain simulator is the *architecture enabled by* this foundation;
+only components actually backtested by submission are claimed as validated.
+
 **Strongest paper claim (paper 2):** *a benchmark that reconstructs governance
 episodes from real proposals, observable actor states, historical actor actions,
 world-state variables and documented failures; each actor and transition is
