@@ -1,6 +1,11 @@
 {
-  "principle": "every trajectory variable has a public real-data source, an exact field spec, a panel unit, a validation target, a frozen snapshot rule, and a classification concordance; no data is fabricated and no result is produced until real files are present",
-  "n_sources": 11,
+  "benchmark": "Governance Trajectory Benchmark (GTB)",
+  "principle": "the GTB is CONSTRUCTED by linking authoritative sources (Congress.gov + BTOS + QCEW + PatentsView + PPI + AIID + Comtrade + ...), not an existing download; every trajectory variable has a public source, exact field spec, panel unit, validation target, frozen-snapshot rule, and concordance; nothing is fabricated and no result is produced until real files are present",
+  "label_paths": {
+    "A_raw": "raw panels -> own DiD/event-study -> trajectory (expensive)",
+    "B_published": "harvested published causal estimate -> trajectory label (easier; Tier-3; requires citation)"
+  },
+  "n_outcome_sources": 12,
   "trajectories": {
     "employment": [
       "qcew",
@@ -24,6 +29,33 @@
       "bea_io"
     ]
   },
+  "treatments": [
+    "btos"
+  ],
+  "literature_orgs": {
+    "nber": "NBER working papers",
+    "aea": "AEA journals (AER/AEJ)",
+    "worldbank": "World Bank policy research",
+    "oecd": "OECD economics/STI",
+    "brookings": "Brookings",
+    "rand": "RAND",
+    "imf": "IMF working papers",
+    "cbo": "US Congressional Budget Office"
+  },
+  "published_estimate_schema": [
+    "intervention",
+    "outcome",
+    "population",
+    "method",
+    "value",
+    "unit",
+    "ci",
+    "horizon",
+    "org",
+    "citation",
+    "url",
+    "human_verified"
+  ],
   "phases": {
     "1": [
       "qcew",
@@ -52,6 +84,28 @@
     "comtrade"
   ],
   "sources": {
+    "btos": {
+      "name": "Census Business Trends and Outlook Survey (AI-use supplement)",
+      "agency": "Census",
+      "tier": 2,
+      "role": "treatment",
+      "retrieve": [
+        "state",
+        "sector_naics",
+        "period",
+        "ai_use_rate",
+        "ai_use_planned",
+        "firm_size_class"
+      ],
+      "unit": "state x NAICS x size class x period",
+      "targets": [
+        "ai_adoption_treatment_intensity"
+      ],
+      "output_file": "adoption_treatment.parquet",
+      "concordance": "policy_provision -> NAICS sector",
+      "caveat": "aggregate (state-industry-size), not firm-level; adoption exposure = treatment risk, not observed job loss",
+      "access": "Census BTOS AI-use supplement tables"
+    },
     "qcew": {
       "name": "BLS Quarterly Census of Employment and Wages",
       "agency": "BLS",

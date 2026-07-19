@@ -24,6 +24,7 @@
     ]
   },
   "source_states": {
+    "btos": null,
     "qcew": null,
     "qwi_j2j": null,
     "patentsview": null,
@@ -37,30 +38,14 @@
     "bea_io": null
   },
   "n_source_ready": 0,
-  "n_episodes": 1,
+  "n_episodes": 0,
   "tally": {
     "SOURCE_READY": 0,
     "EPISODE_READY": 0,
     "SCORABLE": 0,
     "EXPERT_REVIEWED": 0,
-    "below_SOURCE": 1
+    "below_SOURCE": 0
   },
-  "episodes": [
-    {
-      "episode_id": "TEST_full_but_no_xwalk",
-      "reached": null,
-      "checks": {
-        "has_cutoff": true,
-        "has_exposure": true,
-        "has_controls": true,
-        "crosswalks_verified": false,
-        "has_scorable_cell": true,
-        "expert_reviewed": false
-      },
-      "blocked_by": [
-        "EPISODE_READY needs crosswalks_verified (['bill_to_naics'])"
-      ]
-    }
-  ],
+  "episodes": [],
   "note": "monotone ladder; no data -> all episodes None. SOURCE_READY never implies EPISODE_READY or SCORABLE."
 }

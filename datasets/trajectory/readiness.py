@@ -49,12 +49,15 @@ def _xwalks_verified(names):
 
 
 def _cell_scorable(cell):
-    """A causal estimate with uncertainty AND an identification diagnostic."""
+    """An admissible causal estimate: method + uncertainty + either an identification
+    diagnostic (Dataset A, own DiD) or a verifiable citation (Dataset B, published)."""
     est = cell.get("estimate") if isinstance(cell, dict) else None
     if not est:
         return False
     has_method = bool(est.get("method"))
     has_uncertainty = (est.get("ci") is not None) or (est.get("se") is not None)
+    if est.get("source_type") == "published_estimate":
+        return has_method and has_uncertainty and bool(est.get("citation"))
     has_diagnostic = est.get("pretrend_ok") is not None or est.get("placebo_ok") is not None
     return has_method and has_uncertainty and has_diagnostic
 

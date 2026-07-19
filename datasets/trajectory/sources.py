@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""trajectory/sources.py -- the SOURCE REGISTRY for GPS-Bench's flagship
-historical-trajectory reconstruction (employment, innovation, prices, safety,
-trade + worker mobility + domestic supply chain). This is a SPECIFICATION: for
-each public source it fixes the exact fields to retrieve, the recommended panel
-unit, the validation targets, the output panel file, the evidence tier, the
-frozen-snapshot / dedup rule, and the classification concordance needed to join
-it to policy text. It contains NO data and produces NO results --- it tells the
-ingestion layer (trajectory/ingest.py) what a valid real file must look like.
+"""trajectory/sources.py -- the SOURCE REGISTRY for the Governance Trajectory
+Benchmark (GTB), GPS-Bench's flagship asset. The GTB does NOT exist as a download:
+there is no dataset that already contains policy -> actors -> world state ->
+outcomes. It is CONSTRUCTED by linking authoritative public sources (Congress.gov +
+BTOS + QCEW + PatentsView + PPI + AIID + Comtrade + ...) -- building that linked
+asset is the contribution.
 
-Nothing here is fabricated: every entry is a description of a publicly accessible
-dataset and the columns it exposes. Emits trajectory_sources.json.
+This registry is a SPECIFICATION: for each source it fixes the exact fields to
+retrieve, the panel unit, the validation targets, the output panel, the evidence
+tier, the frozen-snapshot / dedup rule, and the concordance needed to join it to
+policy text. Trajectory labels come by two paths: A = own DiD/event-study on raw
+panels (expensive); B = a harvested published causal estimate from the economics /
+policy-evaluation literature (easier; Tier-3; citation required). Contains NO data
+and produces NO results. Emits trajectory_sources.json.
 """
 import os, json
 
@@ -17,6 +20,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # tier 1 = official admin statistic / register; tier 2 = government survey / DB
 SOURCES = {
+ # ---------------- AI-adoption treatment (links proposal -> outcome) ----------------
+ "btos": {
+   "name": "Census Business Trends and Outlook Survey (AI-use supplement)", "agency": "Census", "tier": 2,
+   "role": "treatment",
+   "retrieve": ["state", "sector_naics", "period", "ai_use_rate", "ai_use_planned",
+                "firm_size_class"],
+   "unit": "state x NAICS x size class x period",
+   "targets": ["ai_adoption_treatment_intensity"],       # a TREATMENT, not an outcome
+   "output_file": "adoption_treatment.parquet",
+   "concordance": "policy_provision -> NAICS sector",
+   "caveat": "aggregate (state-industry-size), not firm-level; adoption exposure = "
+             "treatment risk, not observed job loss",
+   "access": "Census BTOS AI-use supplement tables",
+ },
  # ---------------- employment & wages ----------------
  "qcew": {
    "name": "BLS Quarterly Census of Employment and Wages", "agency": "BLS", "tier": 1,
@@ -167,7 +184,10 @@ SOURCES = {
  },
 }
 
-# five headline trajectories -> which sources feed them
+# the benchmark asset this package CONSTRUCTS (it is not an existing download)
+BENCHMARK = "Governance Trajectory Benchmark (GTB)"
+
+# five headline trajectories -> which OUTCOME sources feed them (treatment = btos)
 TRAJECTORIES = {
  "employment": ["qcew", "qwi_j2j"],
  "innovation": ["patentsview", "ai_patents"],
@@ -175,6 +195,23 @@ TRAJECTORIES = {
  "safety":     ["aiid", "nhtsa", "maude"],
  "trade":      ["comtrade", "bea_io"],
 }
+TREATMENTS = ["btos"]   # AI-adoption treatment that links a proposal to its outcomes
+
+# ---- Dataset B: published causal estimates as trajectory LABELS ----
+# Rather than re-running every DiD from raw panels (Dataset A, expensive), harvest
+# effects already estimated in the economics / policy-evaluation literature. A
+# published estimate is Tier-3 evidence (credible causal estimate from existing
+# research) and is an admissible label IFF it carries a verifiable citation.
+LITERATURE_ORGS = {
+ "nber": "NBER working papers", "aea": "AEA journals (AER/AEJ)",
+ "worldbank": "World Bank policy research", "oecd": "OECD economics/STI",
+ "brookings": "Brookings", "rand": "RAND", "imf": "IMF working papers",
+ "cbo": "US Congressional Budget Office",
+}
+# one row per harvested effect (NO fabricated estimates; every row needs a citation)
+PUBLISHED_ESTIMATE_SCHEMA = ["intervention", "outcome", "population", "method",
+                             "value", "unit", "ci", "horizon", "org", "citation",
+                             "url", "human_verified"]
 
 # phased order of work (from the resource map)
 PHASES = {
@@ -189,15 +226,26 @@ MVP = ["qcew", "ppi", "patentsview", "aiid", "comtrade"]   # + narrow HS semicon
 
 def main():
     out = {
-      "principle": "every trajectory variable has a public real-data source, an "
-                   "exact field spec, a panel unit, a validation target, a frozen "
-                   "snapshot rule, and a classification concordance; no data is "
-                   "fabricated and no result is produced until real files are present",
-      "n_sources": len(SOURCES), "trajectories": TRAJECTORIES,
+      "benchmark": BENCHMARK,
+      "principle": "the GTB is CONSTRUCTED by linking authoritative sources "
+                   "(Congress.gov + BTOS + QCEW + PatentsView + PPI + AIID + Comtrade "
+                   "+ ...), not an existing download; every trajectory variable has a "
+                   "public source, exact field spec, panel unit, validation target, "
+                   "frozen-snapshot rule, and concordance; nothing is fabricated and no "
+                   "result is produced until real files are present",
+      "label_paths": {
+        "A_raw": "raw panels -> own DiD/event-study -> trajectory (expensive)",
+        "B_published": "harvested published causal estimate -> trajectory label "
+                       "(easier; Tier-3; requires citation)"},
+      "n_outcome_sources": len(SOURCES), "trajectories": TRAJECTORIES,
+      "treatments": TREATMENTS, "literature_orgs": LITERATURE_ORGS,
+      "published_estimate_schema": PUBLISHED_ESTIMATE_SCHEMA,
       "phases": PHASES, "mvp": MVP, "sources": SOURCES,
     }
     json.dump(out, open(os.path.join(HERE, "trajectory_sources.json"), "w"), indent=2)
-    print(f"sources: {len(SOURCES)}  trajectories: {len(TRAJECTORIES)}  mvp: {MVP}")
+    print(f"benchmark: {BENCHMARK}")
+    print(f"sources: {len(SOURCES)}  trajectories: {len(TRAJECTORIES)}  "
+          f"treatments: {TREATMENTS}  literature-orgs: {len(LITERATURE_ORGS)}  mvp: {MVP}")
     for k, s in SOURCES.items():
         snap = s.get("snapshot_rule") or s.get("dedup_rule") or ""
         print(f"  [tier{s['tier']}] {k:12s} {s['name']}")

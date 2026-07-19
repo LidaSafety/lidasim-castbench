@@ -1,8 +1,13 @@
 {
   "data_dir": "/home/linh/castbench/datasets/trajectory/raw",
   "present": [],
-  "n_sources": 11,
+  "n_sources": 12,
   "readiness": {
+    "btos": {
+      "present": false,
+      "rows": 0,
+      "output_file": "adoption_treatment.parquet"
+    },
     "qcew": {
       "present": false,
       "rows": 0,

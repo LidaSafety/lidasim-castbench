@@ -193,22 +193,56 @@ industry–size panels, not firm-level); exposure indices are treatment risk, no
 observed loss; MAUDE/AIID are passive/incomplete (no incidence or causality from
 counts alone); prices are hardest to attribute (need clean treatment + control).
 
-## 11b. FLAGSHIP EXPERIMENT — Historical world-state reconstruction (the single highest-value test)
+## 11b. FLAGSHIP ASSET — the Governance Trajectory Benchmark (GTB)
 
-**The headline result of GPS-Bench.** Take a large set of real proposals / major
-policy interventions; initialize GPS using **only information available before each
-one**; reconstruct actor responses, adoption, implementation, and the observed
-world-state trajectories — **employment, innovation, prices, safety, trade** (plus
-worker mobility) — over the following 1–3 years; and compare against what actually
-happened. If GPS reproduces those trajectories with reasonable accuracy, "it can
-analyze new proposals" stops being plausible and becomes *anchored in observed
-historical dynamics*. This ties nearly every component into one validation. (The
-pilot already does this in miniature — `gps_world.py` hindcast: 17 decisions,
-adoption 0.88, public-concern trajectory tracks polls — but only for adoption +
-opinion; the five economic/safety/trade trajectories are the frontier this closes.)
+**Framing (important): the GTB is something we *construct*, not a dataset we download.**
+No existing dataset contains `policy -> actors -> world state -> outcomes`. The GTB is
+built by *linking* authoritative public sources — building that linked asset is the
+contribution, and it is substantially more novel than "we ran a simulator." Each **GTB
+entry** contains: a real proposal; the pre-decision world state; the actors involved;
+the implementation path; the observed post-policy trajectory (employment, innovation,
+prices, trade, safety); and, where available, a **published causal estimate** from the
+economics/policy literature.
 
-**The data is public — no fabrication, but real downloads + entity matching +
-exposure denominators.** Resource map (full field specs in `datasets/trajectory/sources.py`):
+```
+Congress.gov + BTOS + QCEW + PatentsView + PPI + AIID + Comtrade + ...  ->  GTB
+```
+
+Per-trajectory, an entry is a *linkage*, not a lookup:
+
+```
+proposal -> affected industries/actors -> source panel -> observed trajectory
+employment: proposal -> law -> BTOS (AI-adoption treatment) -> QCEW -> employment trajectory
+innovation: proposal -> affected technology -> PatentsView/AIPD -> patent trajectory
+prices:     proposal -> affected products/inputs -> PPI/CPI -> price trajectory
+trade:      proposal -> affected HS6 codes -> UN Comtrade -> trade trajectory
+safety:     proposal -> affected systems -> AIID/NHTSA/MAUDE -> incident trajectory
+```
+
+**The headline experiment.** Initialize GPS using **only information available before
+each proposal**; reconstruct actor responses, adoption, implementation, and the five
+observed trajectories over 1–3 years; compare to what actually happened. If GPS
+reproduces those trajectories, "it can analyze new proposals" stops being plausible and
+becomes *anchored in observed historical dynamics*. (The pilot does this in miniature —
+`gps_world.py` hindcast: 17 decisions, adoption 0.88, public-concern trajectory tracks
+polls — but only for adoption + opinion; the five economic/safety/trade trajectories
+are the frontier the GTB closes.)
+
+**Two label paths — combine both.** Trajectory labels are expensive if you re-run every
+causal design yourself, so the GTB admits two:
+
+| Path | How the label is produced | Cost | Evidence tier |
+|---|---|---|---|
+| **A — raw** | own DiD / event-study / synthetic-control on the linked panels | high | Tier 1–2 |
+| **B — published** | harvest an effect already estimated in the literature (NBER, AEA, World Bank, OECD, Brookings, RAND, IMF, CBO) | low | Tier 3 (requires citation) |
+
+Dataset B turns published policy evaluations into trajectory labels directly:
+`historical intervention -> published causal estimate -> observed trajectory`. Public
+datasets **reproduce** trajectories; published causal papers **validate** them. Both are
+admissible in `stage3_backtest.py` via `estimate.source_type` (`raw_did` needs a
+pre-trend/placebo flag; `published_estimate` needs a verifiable `citation`); each
+harvested effect is one row of `PUBLISHED_ESTIMATE_SCHEMA` and is a **candidate**
+(`human_verified=false`) until checked. Full field specs in `datasets/trajectory/sources.py`:
 
 | Trajectory | Source (tier) | Panel unit | Main validation targets |
 |---|---|---|---|

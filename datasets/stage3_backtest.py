@@ -28,8 +28,12 @@ Normalized episode object (one per policy episode):
      ...}
 }
 Direction is scored per trajectory; magnitude as ordinal-bin distance; a causal
-`estimate` (method + CI + pre-trend) is REQUIRED for an observed cell to count ---
-raw before/after alone does not qualify as a label.
+`estimate` is REQUIRED for an observed cell to count -- raw before/after alone does
+not qualify as a label. Two admissible label paths (set `estimate.source_type`):
+  * "raw_did"            -- own DiD/event-study; needs method + a pre-trend/placebo flag;
+  * "published_estimate" -- an effect harvested from the economics/policy-evaluation
+                            literature (NBER/AEA/World Bank/OECD/Brookings/RAND/IMF/CBO);
+                            needs method + a verifiable `citation`.
 """
 import os, json
 
@@ -56,9 +60,14 @@ def _dir_norm(d):
 
 
 def _observed_counts(cell):
-    """An observed cell counts only if it carries a causal estimate with a pre-trend flag."""
+    """An observed cell counts only with an admissible causal estimate:
+    raw_did needs a pre-trend/placebo flag; published_estimate needs a citation."""
     est = cell.get("estimate") if isinstance(cell, dict) else None
-    return bool(est) and est.get("pretrend_ok") is not None
+    if not est:
+        return False
+    if est.get("source_type") == "published_estimate":
+        return bool(est.get("citation"))
+    return (est.get("pretrend_ok") is not None) or (est.get("placebo_ok") is not None)
 
 
 def score(episodes):
