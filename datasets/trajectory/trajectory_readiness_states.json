@@ -1,0 +1,66 @@
+{
+  "ladder": [
+    "SOURCE_READY",
+    "EPISODE_READY",
+    "SCORABLE",
+    "EXPERT_REVIEWED"
+  ],
+  "traj_crosswalks": {
+    "employment": [
+      "bill_to_naics"
+    ],
+    "innovation": [
+      "company_to_assignee",
+      "cpc_to_naics"
+    ],
+    "prices": [
+      "bill_to_ppi"
+    ],
+    "safety": [
+      "company_to_safety_entity"
+    ],
+    "trade": [
+      "bill_to_hs"
+    ]
+  },
+  "source_states": {
+    "qcew": null,
+    "qwi_j2j": null,
+    "patentsview": null,
+    "ai_patents": null,
+    "cpi": null,
+    "ppi": null,
+    "aiid": null,
+    "nhtsa": null,
+    "maude": null,
+    "comtrade": null,
+    "bea_io": null
+  },
+  "n_source_ready": 0,
+  "n_episodes": 1,
+  "tally": {
+    "SOURCE_READY": 0,
+    "EPISODE_READY": 0,
+    "SCORABLE": 0,
+    "EXPERT_REVIEWED": 0,
+    "below_SOURCE": 1
+  },
+  "episodes": [
+    {
+      "episode_id": "TEST_full_but_no_xwalk",
+      "reached": null,
+      "checks": {
+        "has_cutoff": true,
+        "has_exposure": true,
+        "has_controls": true,
+        "crosswalks_verified": false,
+        "has_scorable_cell": true,
+        "expert_reviewed": false
+      },
+      "blocked_by": [
+        "EPISODE_READY needs crosswalks_verified (['bill_to_naics'])"
+      ]
+    }
+  ],
+  "note": "monotone ladder; no data -> all episodes None. SOURCE_READY never implies EPISODE_READY or SCORABLE."
+}

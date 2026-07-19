@@ -254,13 +254,45 @@ pre-specified prediction → keep nulls → leakage audit). **First executable
 milestone = QCEW + PPI + PatentsView + AIID + a narrow Comtrade semiconductor
 extract** (`MVP` in `sources.py`).
 
+**Readiness ladder (`datasets/trajectory/readiness.py`) — a source being ready is NOT
+an episode being scorable.** Four monotone states, each a hard gate:
+
+| State | Requirements |
+|---|---|
+| `SOURCE_READY` | raw files exist and pass the registry schema check |
+| `EPISODE_READY` | exposure, cutoff, treated units, controls **and** the episode's required crosswalks are human-verified |
+| `SCORABLE` | a causal estimate with uncertainty **and** an identification diagnostic (pre-trend / placebo) exists for ≥1 observed cell |
+| `EXPERT_REVIEWED` | an expert has checked the exposure mapping, causal design, or interpretation |
+
+An episode reaches state N only if it satisfies every requirement up to N; the checker
+names the exact blocker. (Verified: a fully-specified episode carrying a valid DiD
+estimate is still held *below* `EPISODE_READY` when its `bill_to_naics` crosswalk is
+not human-verified — so "the QCEW file downloaded" can never read as "the employment
+claim holds.")
+
 **Status = SCAFFOLD, honestly.** `datasets/trajectory/` (sources registry + crosswalk
-manifest + ingestion readiness) ships with **zero rows** — `ingest.py` reports 0/11
-sources present and activates only when real files are dropped under `$TRAJECTORY_DATA`;
-`stage3_backtest.py` returns 0 scorable episodes until real episodes with causal
-estimates exist. **No trajectory number is populated until its raw files, crosswalks,
-and pre-cutoff exposure definitions are present.** This is what makes the flagship
-claimable without holding the paper hostage to the hardest microdata/entity-linking.
+manifest + ingestion readiness + readiness ladder) ships with **zero rows** — `ingest.py`
+reports 0/11 sources `SOURCE_READY`, and every episode resolves below the ladder until
+real files, human-verified crosswalks, and a causal-estimate layer exist;
+`stage3_backtest.py` returns 0 scorable episodes. **No trajectory number is populated
+until its raw files, crosswalks, and pre-cutoff exposure definitions are present.**
+
+**Episode-construction is now the bottleneck, not scaffolding.** Four requirements
+remain before a first real result: (1) raw MVP source files (QCEW, PPI, PatentsView/
+AIPD, frozen AIID, narrow-HS Comtrade); (2) human-verified crosswalks (bill→NAICS/PPI/
+HS, firm→assignee, firm→AIID entity); (3) **10–20 well-identified historical episodes**
+(policy, cutoff, treatment date, affected units, exposure intensity, controls, expected
+mechanism, horizon) — start small, not 1000; (4) a separate **causal-estimation layer**
+(DiD / event study / synthetic control / ITS + placebo/pre-trend) that emits the
+admissible causal-estimate object `stage3_backtest.py` consumes. Milestones: **A**
+plumbing (1 file + 1 mapping + 1 episode per trajectory → 5 scorable) · **B** mechanism
+(25–50 episodes: direction, sector ranking, horizon, magnitude calibration) · **C**
+benchmark (75–150 episodes, temporal/policy-family holdouts, null+adverse cases,
+econometric + heuristic baselines) · **D** 1000-proposal register for adoption/
+amendment/actor-response, with only the identifiable subset entering the Stage-3
+trajectory set. The 1000 proposals drive adoption; only a smaller subset has enactment
++ definable exposure + pre/post observations + credible controls + measurable
+downstream consequences.
 
 ## 12. GPSBench v1: a benchmark of real legislative proposals (the adoption/decision core)
 
