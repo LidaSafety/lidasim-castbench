@@ -759,53 +759,53 @@ Human-review note & The pathway label is relatively stable; the exact repair sho
 \centering
 \begin{tikzpicture}[
   font=\scriptsize,
-  cell/.style={align=center, text width=2.7cm, inner sep=2pt},
-  hd/.style={draw, rounded corners, fill=black!6, align=center, text width=2.7cm, inner sep=3pt, font=\scriptsize\bfseries},
+  cell/.style={align=left, text width=3.0cm, inner sep=2.5pt},
+  hd/.style={draw, rounded corners, fill=black!6, align=center, text width=3.0cm, inner sep=3pt, font=\scriptsize\bfseries},
   lab/.style={align=left, text width=2.3cm, font=\scriptsize\bfseries},
   fl/.style={-{Latex}, gray}]
-% column centres
-\newcommand{\cA}{3.4}\newcommand{\cB}{6.7}\newcommand{\cC}{10.2}\newcommand{\cD}{14.0}
-% header
-\node[lab] at (0,1.7) {GPS module $\rightarrow$};
-\node[hd] at (\cA,1.7) {1. Will it pass? (adoption)};
-\node[hd] at (\cB,1.7) {2. Will it work? (\textsc{Cast})};
-\node[hd] at (\cC,1.7) {3. Why it fails (pathway)};
-\node[hd] at (\cD,1.7) {4. GPS's fix (repair)};
-\draw[fl] (\cA+1.45,1.7)--(\cB-1.45,1.7);
-\draw[fl] (\cB+1.45,1.7)--(\cC-1.45,1.7);
-\draw[fl] (\cC+1.45,1.7)--(\cD-1.45,1.7);
-% --- row: worker retraining (main example) ---
-\node[lab] at (0,0.4) {Worker retraining {\normalfont(levy)}};
-\node[cell] at (\cA,0.4) {$11\%$: firms resist cost};
-\node[cell] at (\cB,0.4) {no};
-\node[cell] at (\cC,0.4) {work offshores; funds miss workers (coverage, enforcement)};
-\node[cell] at (\cD,0.4) {funded transition fund $+$ displacement reporting};
-% --- side example: GPU export controls ---
-\node[lab] at (0,-0.9) {GPU export controls};
-\node[cell] at (\cA,-0.9) {hard: security vs.\ trade};
-\node[cell] at (\cB,-0.9) {leaks};
-\node[cell] at (\cC,-0.9) {chips reroute via third countries (capability leakage)};
-\node[cell] at (\cD,-0.9) {export licensing $+$ end-use verification};
-% --- side example: deepfake fraud ---
-\node[lab] at (0,-2.2) {Deepfake fraud};
-\node[cell] at (\cA,-2.2) {easy: public feels the harm};
-\node[cell] at (\cB,-2.2) {weak};
-\node[cell] at (\cC,-2.2) {platforms carry no penalty (enforcement gap)};
-\node[cell] at (\cD,-2.2) {provenance labels $+$ platform liability};
-% --- side example: military AI ---
-\node[lab] at (0,-3.5) {Military AI};
-\node[cell] at (\cA,-3.5) {hard: rivalry};
-\node[cell] at (\cB,-3.5) {no};
-\node[cell] at (\cC,-3.5) {restraint cannot be verified (rivalry acceleration)};
-\node[cell] at (\cD,-3.5) {inspection regime before any treaty};
+% column centres (full-width figure)
+\newcommand{\cA}{3.7}\newcommand{\cB}{7.4}\newcommand{\cC}{11.1}\newcommand{\cD}{14.8}
+% header pipeline
+\node[lab] at (0,2.4) {Proposal $\rightarrow$};
+\node[hd] at (\cA,2.4) {1. Will it pass? (adoption)};
+\node[hd] at (\cB,2.4) {2. If so, will it work?---else which pathway \& bottleneck (\textsc{Cast})};
+\node[hd] at (\cC,2.4) {3. Who is affected, $+$/$-$ (consequence)};
+\node[hd] at (\cD,2.4) {4. GPS's fix: the feasible redesign (repair)};
+\draw[fl] (\cA+1.6,2.4)--(\cB-1.6,2.4);
+\draw[fl] (\cB+1.6,2.4)--(\cC-1.6,2.4);
+\draw[fl] (\cC+1.6,2.4)--(\cD-1.6,2.4);
+\draw[gray!40] (-1.2,1.55)--(16.4,1.55);
+% --- MAIN: worker retraining levy ---
+\node[lab] at (0,0.6) {Worker-retraining levy \emph{\normalfont(main story)}};
+\node[cell] at (\cA,0.6) {\textbf{$11\%$}\,---\,firms resist the cost; workers back it; government fears slower growth};
+\node[cell] at (\cB,0.6) {\textbf{no}: work offshores (\emph{coverage}) and the levy carries no penalty (\emph{enforcement gap})};
+\node[cell] at (\cC,0.6) {$-$ firms (cost); $-$ at-risk workers (funds miss them); $+$ workers only if support reaches them};
+\node[cell] at (\cD,0.6) {funded transition fund $+$ displacement reporting $+$ tax incentives \;(\emph{$\approx\!50\%$})};
+% --- SIDE: GPU export controls ---
+\node[lab] at (0,-1.9) {GPU export ban};
+\node[cell] at (\cA,-1.9) {\textbf{hard}\,---\,national security vs.\ trade and jobs};
+\node[cell] at (\cB,-1.9) {\textbf{leaks}: chips reroute through third countries to rivals (\emph{capability leakage / coverage})};
+\node[cell] at (\cC,-1.9) {$-$ chipmakers, cloud, startups; $\pm$ national security; rivals adapt};
+\node[cell] at (\cD,-1.9) {export licensing $+$ end-use verification $+$ third-country routing controls \;(\emph{$\approx\!28\%$})};
+% --- SIDE: deepfake fraud ---
+\node[lab] at (0,-4.1) {Deepfake ban};
+\node[cell] at (\cA,-4.1) {\textbf{easy}\,---\,the public directly feels the harm (scams, elections)};
+\node[cell] at (\cB,-4.1) {\textbf{weak}: platforms hosting synthetic media carry no penalty (\emph{enforcement gap})};
+\node[cell] at (\cC,-4.1) {$+$ fraud victims, the public, election integrity; $-$ platforms, some creators};
+\node[cell] at (\cD,-4.1) {provenance labels $+$ platform liability $+$ takedown duty \;(\emph{$\approx\!77\%$})};
+% --- SIDE: military AI ---
+\node[lab] at (0,-6.3) {LAWS treaty};
+\node[cell] at (\cA,-6.3) {\textbf{hard}\,---\,international rivalry and competitiveness};
+\node[cell] at (\cB,-6.3) {\textbf{no}: neither side can verify the other's restraint, so the race resumes (\emph{rivalry acceleration})};
+\node[cell] at (\cC,-6.3) {$-$ everyone (escalation risk); militaries face first-mover incentives};
+\node[cell] at (\cD,-6.3) {verifiable inspection/test regime \emph{before} any restraint pledge \;(\emph{$\approx\!31\%$})};
 % flow arrows per row
-\foreach \y in {0.4,-0.9,-2.2,-3.5}{
-  \draw[fl] (\cA+1.45,\y)--(\cB-1.45,\y);
-  \draw[fl] (\cB+1.45,\y)--(\cC-1.45,\y);
-  \draw[fl] (\cC+1.45,\y)--(\cD-1.45,\y);}
-\draw[gray!40] (-1.2,1.1)--(15.4,1.1);
+\foreach \y in {0.6,-1.9,-4.1,-6.3}{
+  \draw[fl] (\cA+1.6,\y)--(\cB-1.6,\y);
+  \draw[fl] (\cB+1.6,\y)--(\cC-1.6,\y);
+  \draw[fl] (\cC+1.6,\y)--(\cD-1.6,\y);}
 \end{tikzpicture}
-\caption{The paper's four examples through every GPS module. The main story (worker-retraining bill) and the three side examples each flow left to right through the four questions: will it pass (adoption), will it work (\textsc{Cast}), why it fails (which of the seven pathways), and how to fix it (counterfactual repair). Numbers and pathways are the model's outputs on author-coded measures; the ``obvious'' strong measure is hard to pass \emph{and} fails in a nameable way, so GPS returns the feasible redesign.}
+\caption{\textbf{The paper's four examples through every GPS module.} The main story (worker-retraining bill) and the three side examples each flow left to right: \emph{will it pass} (adoption probability and the political reason), \emph{will it work} (and if not, which of the seven pathways and the binding bottleneck), \emph{who is affected} (signed, from the consequence map), and \emph{how to fix it} (the feasible redesign, with its own adoption probability). In every row the ``obvious'' strong measure is hard to pass \emph{and} fails in a nameable way, so GPS returns a redesign that both passes more easily and closes the failing link. Numbers and pathways are model outputs on author-coded measures, not real-world probabilities.}
 \label{fig:examples}
 \end{figure*}
 
