@@ -107,6 +107,48 @@ scale each layer, and add baselines.*
 
 ---
 
+## 11. Stage-3 / Societal-Outcome Backtest (the Phase-4 empirical core)
+
+The hardest, most valuable layer: validate GPS's *societal-consequence* predictions
+against **observed** historical outcomes. No single dataset covers all five
+outcomes, so the benchmark combines an AI-adoption/policy-shock treatment with
+separate outcome datasets, using proper causal identification (DiD, event study,
+synthetic control) — never raw before/after.
+
+**Core dataset stack** (all public, US-first for reproducibility):
+
+| Outcome | Treatment | Outcome data | GPS backtests |
+|---|---|---|---|
+| Jobs & wages | Census **BTOS** AI-adoption | BLS **QCEW**, Census **QWI/J2J/LODES**; intl **ILOSTAT/ILO GenAI index** | employment, wages, entry/exit, displacement vs.\ reassignment |
+| Productivity | BTOS / OECD ICT adoption | BLS productivity, **OECD STAN**, **EU KLEMS** | output/hour, MFP, unit labor cost, complementarity w/ intangibles |
+| Innovation | AI adoption / policy exposure | **USPTO PatentsView** + **USPTO AI Patent Dataset**; OpenAlex | AI patents, citations, inventor/assignee entry, concentration, cross-border flows |
+| Prices | AI/compute exposure | BLS **CPI/PPI**, **BEA ICT prices**, **BEA/OECD input-output** | producer/compute prices, downstream cost pass-through (rank corr) |
+| Safety | policy / control presence | **AIID/OECD**, **VERIS CDB**, **NHTSA ADS**, **FDA MAUDE/openFDA** | incident type/severity, missing governance link, time-to-response |
+
+**Empirical protocol** (one row per case): unit (state–industry–quarter);
+intervention + date; pre 8–12q / post 4–12q; matched comparison; identification
+(DiD / event study / synthetic control); GPS prediction (outcome, direction,
+stakeholder, horizon, ordinal magnitude); observed outcome; result. Require
+placebo dates and pre-trend tests; never treat raw before/after as proof.
+
+**Minimum viable Stage-3 benchmark (20–30 cases):** 8 jobs, 6 productivity,
+5 innovation, 4 prices, 7 safety. Per case GPS predicts (1) affected outcome,
+(2) direction, (3) most-affected stakeholder, (4) time horizon, (5) ordinal
+magnitude {negligible/small/moderate/large}. **Metrics:** direction accuracy,
+macro-F1 over outcomes, stakeholder recall, Spearman for impact ranking, magnitude
+calibration, end-to-end case accuracy. (Harness: `datasets/stage3_backtest.py` —
+schema + scoring, ready to populate; safety kept as a separate suite because
+incident outcomes are structurally different from economic panels.)
+
+**Strongest single reproducible US panel to start:** BTOS + QCEW + BLS
+productivity + USPTO AIPD + BLS/BEA prices → the defensible claim *"GPS's
+societal-consequence layer is backtested against observed industry-level changes
+in employment, wages, productivity, innovation and prices following variation in
+AI adoption."* Caveats to state up front: BTOS is mostly aggregates (state–
+industry–size panels, not firm-level); exposure indices are treatment risk, not
+observed loss; MAUDE/AIID are passive/incomplete (no incidence or causality from
+counts alone); prices are hardest to attribute (need clean treatment + control).
+
 ### Suggested next concrete steps (in order)
 
 1. Freeze GPS (paper 1) at its current 7-page form.
