@@ -1,21 +1,64 @@
-# GPS-Bench: A Layered Benchmark for AI-Governance World Models
+# GPS-Bench: A Data-Grounded Actor Benchmark for AI-Governance Simulation
 
-*Outline for a second paper (NeurIPS/ICLR Datasets & Benchmarks or AAAI). Scopes
-the five-layer evaluation as its own benchmark contribution, so it need not be
-crammed into the 7-page GPS decision-support paper. Pilot numbers below come from
-the GPS pilot (`datasets/*_results.json`) and are labelled as such — the full
-benchmark's job is to replace author-coded keys with independent ground truth,
-scale each layer, and add baselines.*
+*Outline for a second paper (NeurIPS/ICLR Datasets & Benchmarks or AAAI). Pilot
+numbers cited below come from the GPS pilot (`datasets/*_results.json`) and are
+labelled as such. This second paper's job is to replace the pilot's prompted/
+hand-coded actors and author-coded keys with **empirically grounded, historically
+validated** actors, scale each layer, and add baselines.*
+
+**Candidate titles** (benchmark-forward; the *simulator* is no longer the novelty):
+1. The Governance Actor Benchmark: Learning and Simulating AI Governance from Real
+   Government Decisions.
+2. Learning AI Governance from History: A Benchmark of Real Actors, Policies, and
+   Outcomes.
+3. GPS-Bench: A Data-Grounded Actor Benchmark for AI-Governance Simulation.
 
 ---
 
-## 1. One-line pitch
+## 1. One-line pitch (benchmark-first, simulator-last)
+
+> Existing governance simulators build agents from prompts ("you are an AI company
+> that wants profit") that were never validated. We instead **derive each actor's
+> state from observable historical data and validate it against that actor's real
+> historical actions** before using it in simulation. The scientific object is a
+> benchmark of empirically grounded governance behavior; the simulator is the
+> *execution engine* for the validated actors, not the primary claim.
+
+**The narrative inversion** (simulator moves from first step to last):
+`historical world -> historical actors -> historical proposals -> historical
+outcomes -> derive & validate actor states -> assemble simulator -> evaluate a new
+proposal`. Reviewers no longer have to trust a simulator; they inspect the evidence
+behind each actor.
+
+**Honest framing rule (adopt verbatim):** never say the actors are "learned" (that
+implies recovering each actor's true decision policy; decisions depend on
+unobserved factors and actor classes are internally heterogeneous). Say: *each
+actor is represented by a state derived from observable historical data and
+validated against historical actions before being used in simulation.*
+
+**Central contribution:** *the first benchmark that derives, validates, and
+composes real governance actors from historical data into a simulation capable of
+evaluating counterfactual AI-policy proposals.* Four-level evaluation --- actor
+accuracy -> interaction accuracy -> world-state accuracy -> policy accuracy ---
+mirroring AlphaGo (learn players from real games -> self-play -> new games).
+
+**Section structure** (actors are Section 3, not an appendix; simulator is
+Section 6): (1) Intro: can we predict what happens *before* a bill is debated?
+(2) GPSBench: historical proposals + actors + outcomes + world state + catastrophes.
+(3) Deriving actors (government, companies, workers, citizens, regulators, foreign
+governments) from observable data. (4) Validating each actor against historical
+actions. (5) Learning world-state transitions (employment, innovation, prices,
+safety, capability) from QCEW/BTOS/PatentsView/BLS panels. (6) The historical
+simulator (validated actors + validated transitions). (7) Counterfactual proposals
+(respond -> implement -> fail -> repair). (8) Four-level evaluation.
+
+## 1b. Layered-evaluation view (retained from the earlier framing)
 
 > A governance recommendation is only as trustworthy as the **world model** behind
 > it. GPS-Bench evaluates whether an AI system correctly **perceives, models, and
 > reasons about** the AI-governance world **before** it recommends a policy —
 > across five layers, each a standalone task with its own data, metrics, and
-> baselines.
+> baselines. (Layers L1–L5 below map onto the actor/interaction/world/policy levels.)
 
 ## 2. The gap (why a new benchmark)
 
