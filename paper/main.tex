@@ -427,7 +427,7 @@ Rivera, J.-P.; Mukobi, G.; Reuel, A.; Lamparth, M.; Smith, C.; and Schneider, J.
 \label{app:roadmap}
 GPS is released as an audited \emph{pilot}; the task, structure, and metrics are fixed, and the components scale independently. Table~\ref{tab:roadmap} states the current size and the target for a serious community benchmark. We prioritize the decision-relevant components (adoption, decision sets, gold cases) over raw chain count, and we expand only with real, source-grounded, hand-audited cases---never synthetic fill---because a small audited corpus is worth more than a large generated one. The decision-support benchmark has already grown from 4 to 15 sets, all validated against the single-lens expert panel (14/15; \S Decision-Support Evaluation).
 
-\textbf{Evaluation roadmap: Phase 1 is technical correctness.} The pipeline here validates whether GPS \emph{reasons} correctly---does it perceive the actors, recover the pathway, predict adoption, reproduce history? Three later phases validate whether following GPS produces better \emph{outcomes}. \textbf{Phase 2 (stakeholder \& repair)}: scale the stakeholder-coverage check (currently four policies, author-coded) to independently annotated ground truth with inter-annotator agreement, and validate \emph{repair quality}---today GPS reliably identifies \emph{where} a policy fails but its repair suggestions are advisory, so a repair benchmark (does the proposed fix, once enacted, close the link?) is the next component. \textbf{Phase 3 (prospective)}: a timestamped register of dated predictions on \emph{pending} decisions, resolved after the model cutoff---the only leakage-free test of the decision and simulation stages. \textbf{Phase 4 (societal outcomes)}: the ultimate targets are real-world effects governments care about---did employment improve, did cyber incidents fall, did GPU controls reduce leakage, did deepfake fraud decrease? These are backtestable against \emph{observed} history by pairing an AI-adoption/policy shock with outcome data---adoption surveys (Census BTOS) matched to employment and wages (BLS QCEW), industry productivity (BLS, OECD STAN), AI patents (USPTO AI Patent Dataset), producer and compute prices (BLS PPI, BEA ICT, input--output tables), and incident corpora (AIID, VERIS, NHTSA, FDA MAUDE)---under event-study and difference-in-differences designs (never raw before/after). This Stage-3 outcome backtest is the next benchmark; a 20--30-case minimum-viable version (jobs, productivity, innovation, prices, safety) is scoped in released materials. Stating it makes clear that GPS is Phase 1 of an integrated assessment model for AI policy, not a finished oracle.
+\textbf{Evaluation roadmap: Phase 1 is technical correctness.} The pipeline here validates whether GPS \emph{reasons} correctly---does it perceive the actors, recover the pathway, predict adoption, reproduce history? Three later phases validate whether following GPS produces better \emph{outcomes}. \textbf{Phase 2 (stakeholder \& repair)}: scale the stakeholder-coverage check (currently four policies, author-coded) to independently annotated ground truth with inter-annotator agreement, and validate \emph{repair quality}---today GPS reliably identifies \emph{where} a policy fails but its repair suggestions are advisory, so a repair benchmark (does the proposed fix, once enacted, close the link?) is the next component. \textbf{Phase 3 (prospective)}: a timestamped register of dated predictions on \emph{pending} decisions, resolved after the model cutoff---the only leakage-free test of the decision and simulation stages. \textbf{Phase 4 (societal outcomes)}: the ultimate targets are real-world effects governments care about---did employment improve, did cyber incidents fall, did GPU controls reduce leakage, did deepfake fraud decrease? These are backtestable against \emph{observed} history by pairing an AI-adoption or policy shock with public outcome data under event-study and difference-in-differences designs; the full design---dataset stack, causal protocol, and metrics---is Appendix~\ref{app:stage3}. Stating it makes clear that GPS is Phase 1 of an integrated assessment model for AI policy, not a finished oracle.
 
 \begin{table}[h]
 \centering
@@ -448,6 +448,33 @@ External incident cases & 26 & 75--150 \\
 \caption{Expansion roadmap. The pilot fixes the benchmark; scaling the decision-relevant components (adoption, decision sets, gold) is prioritized, with all growth source-grounded and hand-audited.}
 \label{tab:roadmap}
 \end{table}
+
+\section{Appendix: Stage-3 Societal-Outcome Backtest (Design)}
+\label{app:stage3}
+GPS's Stage-3 predicts \emph{societal consequences}; validating them means comparing predictions against \emph{observed} outcomes. We give the design here---it is the planned next benchmark, not a completed result: the outcome data are external public datasets and the causal analysis is future work. No single dataset covers all outcomes, so the backtest pairs an AI-adoption or policy shock with separate outcome datasets under proper causal identification (Table~\ref{tab:stage3}).
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.12\linewidth}p{0.20\linewidth}p{0.30\linewidth}p{0.26\linewidth}@{}}
+\toprule
+Outcome & Treatment & Outcome datasets (public) & What GPS backtests \\
+\midrule
+Jobs \& wages & Census BTOS AI-adoption & BLS QCEW; Census QWI/J2J/LODES; ILOSTAT & employment, wages, entry/exit, displacement vs.\ reassignment \\[2pt]
+Productivity & BTOS / OECD ICT adoption & BLS productivity; OECD STAN; EU KLEMS & output/hour, multifactor productivity, unit labor cost \\[2pt]
+Innovation & AI adoption / policy exposure & USPTO PatentsView + AI Patent Dataset & AI patents, citations, inventor entry, concentration \\[2pt]
+Prices & AI / compute exposure & BLS CPI/PPI; BEA ICT prices; BEA/OECD input--output & producer/compute prices, downstream pass-through \\[2pt]
+Safety & policy / control presence & AIID/OECD; VERIS; NHTSA ADS; FDA MAUDE & incident type/severity, missing link, time-to-response \\
+\bottomrule
+\end{tabular}
+\caption{Planned Stage-3 outcome-backtest dataset stack: an AI-adoption or policy shock (treatment) matched to observed outcome data, per outcome. This is the \emph{design} for the next benchmark; it is not run in this paper.}
+\label{tab:stage3}
+\end{table}
+
+\textbf{Protocol.} Each case stores: the unit (e.g.\ state--industry--quarter); the intervention and its date; a pre-window (8--12 quarters) and post-window (4--12); a matched low-adoption comparison group; an identification strategy (difference-in-differences, event study, or synthetic control); GPS's prediction (outcome, direction, most-affected stakeholder, time horizon, and ordinal magnitude in \{negligible, small, moderate, large\}); and the observed outcome. Placebo dates and pre-trend tests are required; raw before/after differences are not treated as evidence.
+
+\textbf{Minimum viable benchmark and metrics.} A 20--30-case pilot---roughly 8 jobs, 6 productivity, 5 innovation, 4 prices, 7 safety---scored on direction accuracy, macro-F1 over outcome categories, stakeholder recall, Spearman rank correlation for impact ranking, ordinal magnitude calibration, and end-to-end case accuracy. A released evaluation harness implements this schema and these metrics, ready to populate once the outcome data are assembled. Honest caveats to state up front: BTOS outputs are mostly aggregates (state--industry--size panels, not firm-level); exposure indices are treatment \emph{risk}, not observed loss; incident corpora are passive and incomplete, so counts alone establish neither incidence nor causality; and prices are the hardest outcome to attribute to AI without a clean treatment and control. Safety is kept as a separate suite because incident outcomes are structurally different from economic panels. The strongest single reproducible US panel to start is BTOS $+$ QCEW $+$ BLS productivity $+$ USPTO AI Patent Dataset $+$ BLS/BEA prices.
 
 \section{Appendix: Field Provenance}
 
