@@ -298,6 +298,51 @@ than "prompted LLM agents simulate a government," because the agents themselves
 become part of the benchmark with real-data validation targets. Harness:
 `datasets/actor_policy.py` (four-table schema + scoring, ready to populate).
 
+## 14. Full data architecture (the data-to-agent validation matrix)
+
+**Principle:** every simulated agent has a real-data source + an independent
+validator; every world-state variable an observed historical target; every
+proposal a real database entry; every failure a documented event. The released
+matrix (`datasets/data_validation_matrix.json`; a pilot cut is Table `tab:datamatrix`
+in the paper) lists, per component: derived-from data, prediction, validator,
+temporal split, tier, and status (**pilot** = validated on real data now; **target**
+= specified + released).
+
+**Data families → components** (all public APIs / bulk files):
+- *Proposals & government:* Congress.gov API (bills, sponsors, cosponsors, actions,
+  amendments, votes), GovInfo (official texts/records), Federal Register API
+  (rules/EOs), Regulations.gov (dockets/comments), state (LegiScan/Open States).
+- *Companies:* SEC EDGAR (financial state), LDA lobbying DB (Senate bulk + REST API).
+- *Business/labor:* Census BTOS (AI use + supplements), BLS QCEW (>95% of jobs),
+  Census QWI/J2J, BLS OEWS, O*NET, CPS/ACS, ILOSTAT.
+- *Prices/productivity:* BLS CPI/PPI, BLS labor & multifactor productivity, BEA
+  GDP-by-industry + input-output, OECD STAN, EU KLEMS.
+- *Innovation:* USPTO PatentsView + AI Patent Dataset, OpenAlex, NIH RePORTER, NSF.
+- *Public opinion:* Pew/Gallup/AP-NORC/YouGov archives; GDELT/Media Cloud salience.
+- *Safety:* AIID, OECD AIM, VERIS, MITRE ATLAS, CISA KEV, NHTSA ADS/ADAS, FDA MAUDE/openFDA.
+- *International:* UN Comtrade, Census trade, BIS, OECD TiVA/I-O, World Bank WDI.
+- *Catastrophe analogues:* EM-DAT, UCDP, Correlates of War, GTD, WHO; national inquiries.
+
+**Evidence tiers** (Tier 1 gold → Tier 6 never-gold): 1 official vote/law/inquiry/
+enforcement; 2 government survey/patent/trade/labor/incident DB; 3 documented
+academic dataset; 4 filing/lobbying/testimony; 5 reputable media; 6 LLM label
+(candidate only, external validation required).
+
+**MVP resource bundle for the first actor-grounded version:** Congress.gov +
+GovInfo (proposals/legislators/committees) · Federal Register (regulators) ·
+LDA + SEC EDGAR (companies) · BTOS (business) · QCEW (workers) · PatentsView+AIPD
+(innovation) · BLS/BEA (prices/productivity) · AIID/OECD AIM (safety) · official
+inquiries (failure gold) · UN Comtrade + WDI (international). **Download order:**
+Congress.gov → GovInfo → Fed.Register/Regulations.gov → LDA/EDGAR → BTOS/QCEW →
+PatentsView/AIPD → BLS/BEA → AIID/AIM+inquiries → Comtrade/WDI → NHTSA/FDA/UCDP/COW/EM-DAT.
+
+**Strongest paper claim (paper 2):** *a benchmark that reconstructs governance
+episodes from real proposals, observable actor states, historical actor actions,
+world-state variables and documented failures; each actor and transition is
+evaluated independently on temporally held-out data before being composed into a
+global simulation* --- the global simulator becomes an integration test of
+separately validated components, not unsupported role-play.
+
 ### Suggested next concrete steps (in order)
 
 1. Freeze GPS (paper 1) at its current 7-page form.

@@ -189,7 +189,7 @@ Applied to the retraining levy, the workflow converts its labels into closure fa
 
 
 \section{How We Evaluate GPS}
-``Is GPS good?'' has one structured answer: GPS is a pipeline whose every stage is a concrete decision question with its own test and data (Table~\ref{tab:evalframe}), each mapping to one of \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals, not powered estimates.
+``Is GPS good?'' has one structured answer: GPS is a pipeline whose every stage is a concrete decision question with its own test and data (Table~\ref{tab:evalframe}), each mapping to one of \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation. More broadly, \emph{every agent and transition has a real-data source and an independent validator}---the historical record, not LLM judgment---as the label (Appendix~\ref{app:datamatrix}); this pilot validates the decision-critical rows and releases the rest as the benchmark. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals.
 
 \textbf{Perceive, model, decide---a pipeline, not a single answer.} A recommendation is only as sound as the world GPS starts from, so we evaluate every stage---from \emph{perceiving} the actors, through \emph{modeling} the stakeholders and causal chain, to the \emph{decision}---both in isolation and end-to-end, with all metrics collected in Table~\ref{tab:evalframe}. Because stages depend on each other, we do \emph{not} multiply their accuracies (errors correlate; later stages recover); instead a sensitivity analysis (stable in $98.5\%$ of $\pm0.10$ trials) flags the $2/15$ flip-prone decisions for human review. GPS also attaches a \emph{confidence} to each answer from its validation strength---adoption and hindcast \emph{high}, pathway \emph{medium}, repair \emph{advisory}---so an upstream error is surfaced, not silently propagated (Appendix~\ref{app:sensitivity}).
 
@@ -429,6 +429,64 @@ Rivera, J.-P.; Mukobi, G.; Reuel, A.; Lamparth, M.; Smith, C.; and Schneider, J.
 \appendix
 \renewcommand{\thetable}{A\arabic{table}}
 \setcounter{table}{0}
+
+\section{Appendix: Data-to-Agent Validation Matrix}
+\label{app:datamatrix}
+The benchmark's organizing principle: \emph{every simulated agent has a real-data source and an independent validator; every world-state variable an observed historical target; every proposal a real database entry; every failure a documented event}---so an actor's state is \emph{derived from observable data and scored against its historical actions}, not prompted. Table~\ref{tab:datamatrix} states, per component, the real data it draws on, what it predicts, the independent label it is scored against, and its status: \textbf{pilot} = instantiated and validated on real data in this paper; \textbf{target} = specified with its data source and released as the benchmark, not yet run. The decision-critical components are pilot-validated; the per-actor behavioral components are the released frontier.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.155\linewidth}p{0.215\linewidth}p{0.185\linewidth}p{0.225\linewidth}p{0.075\linewidth}@{}}
+\toprule
+Component & Derived from (real data) & Predicts & Validated against & Status \\
+\midrule
+Actor extraction & bills, hearings, filings, incidents & named actors + role class & explicit source mentions & \textbf{pilot} (F1 $0.73$) \\
+Adoption outcome & pre-cutoff political/public state & pass / fail / stage & Congress.gov status; 48 real decisions & \textbf{pilot} ($0.77$) \\
+Public agent & polls (Pew, AIPI), incidents & policy support / concern & later polling & \textbf{pilot} (partial) \\
+Failure pathway & proposal + actor responses + incidents & governance mechanism & official inquiries; AIID & \textbf{pilot} \\
+Bottleneck & full causal chain & coverage/verif./enforce.\ etc. & inquiry / audit finding & \textbf{pilot} (contested) \\
+World-state transition & actor actions + current state & next-period jobs, opinion & observed 2022--25 history & \textbf{pilot} ($0.88$) \\
+Stakeholder retrieval & proposal + economic graph & who gains / loses & inquiries; impact analyses & \textbf{pilot} ($0.63$) \\
+\midrule
+Legislator agent & sponsorship, votes, district & cosponsor / support / vote & actual roll-call action & target \\
+Committee agent & committee histories & hearing / report / delay & committee timeline + dates & target \\
+Executive / regulator & admin state; Fed.\ Register & sign / veto / rulemake / enforce & executive \& agency records & target \\
+Company agent & SEC EDGAR, LDA lobbying & support / comply / relocate & later filings \& lobbying & target \\
+Business adopter & Census BTOS & AI adoption, workflow change & later BTOS periods & target \\
+Worker agent & occupation, wage, exposure & employment / mobility & QCEW; QWI/J2J & target \\
+Foreign government & trade, capability, alliances & cooperate / evade / retaliate & later trade \& policy & target \\
+Employment transition & AI adoption + policy shock & jobs / wages & QCEW (event study) & target \\
+Innovation transition & policy, R\&D, compute & patents / publications & USPTO PatentsView/AIPD & target \\
+Price transition & input exposure + shock & consumer/producer prices & BLS CPI/PPI; BEA I--O & target \\
+Repair ranking & bottleneck + candidate revisions & best targeted repair & successful amendment / recommendation & target \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Data-to-agent validation matrix.} Each component's real-data source, prediction, and independent validator. \textbf{pilot} rows are validated on real data in this paper (the decision-critical spine); \textbf{target} rows are specified with their data source and released as the benchmark (Congress.gov, SEC EDGAR, LDA, BTOS, QCEW, PatentsView, BLS/BEA, official inquiries), each scored on temporally held-out data. The agents are thus falsifiable predictive models, not role-play.}
+\label{tab:datamatrix}
+\end{table*}
+
+\textbf{Evidence tiers.} Not all sources carry equal weight (Table~\ref{tab:tiers}). Crucially, \emph{LLM-generated labels are never gold} (Tier~6)---only candidate annotations requiring external validation---which is why GPS's validators are the historical record (votes, laws, inquiries, enforcement, government statistics), not model judgments.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{0.09\linewidth}p{0.52\linewidth}p{0.28\linewidth}@{}}
+\toprule
+Tier & Evidence type & Use \\
+\midrule
+1 & official vote, law, regulation, inquiry, enforcement, admin statistics & gold outcome/action label \\
+2 & government survey, patent, trade, labor, incident database & quantitative state \& consequence \\
+3 & independent academic dataset (documented coding) & mechanism / external validation \\
+4 & company filing, lobbying report, testimony & actor state, stance, action \\
+5 & reputable media report & event discovery, supplementary \\
+6 & LLM-generated label & \emph{never gold}; candidate needing validation \\
+\bottomrule
+\end{tabular}
+\caption{Evidence reliability hierarchy. GPS uses Tier-1--2 sources as validators wherever possible and treats LLM output as Tier-6.}
+\label{tab:tiers}
+\end{table}
 
 \section{Appendix: Expansion Roadmap}
 \label{app:roadmap}
