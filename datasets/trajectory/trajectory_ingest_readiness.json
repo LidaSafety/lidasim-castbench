@@ -1,0 +1,64 @@
+{
+  "data_dir": "/home/linh/castbench/datasets/trajectory/raw",
+  "present": [],
+  "n_sources": 11,
+  "readiness": {
+    "qcew": {
+      "present": false,
+      "rows": 0,
+      "output_file": "employment_panel.parquet"
+    },
+    "qwi_j2j": {
+      "present": false,
+      "rows": 0,
+      "output_file": "worker_flows.parquet"
+    },
+    "patentsview": {
+      "present": false,
+      "rows": 0,
+      "output_file": "innovation_panel.parquet"
+    },
+    "ai_patents": {
+      "present": false,
+      "rows": 0,
+      "output_file": "innovation_panel.parquet"
+    },
+    "cpi": {
+      "present": false,
+      "rows": 0,
+      "output_file": "prices_panel.parquet"
+    },
+    "ppi": {
+      "present": false,
+      "rows": 0,
+      "output_file": "prices_panel.parquet"
+    },
+    "aiid": {
+      "present": false,
+      "rows": 0,
+      "output_file": "safety_events.parquet"
+    },
+    "nhtsa": {
+      "present": false,
+      "rows": 0,
+      "output_file": "safety_events.parquet"
+    },
+    "maude": {
+      "present": false,
+      "rows": 0,
+      "output_file": "safety_events.parquet"
+    },
+    "comtrade": {
+      "present": false,
+      "rows": 0,
+      "output_file": "trade_panel.parquet"
+    },
+    "bea_io": {
+      "present": false,
+      "rows": 0,
+      "output_file": "supply_chain.parquet"
+    }
+  },
+  "is_scaffold": true,
+  "note": "no fabricated rows; results require real files under TRAJECTORY_DATA"
+}

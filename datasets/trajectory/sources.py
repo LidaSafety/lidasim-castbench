@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""trajectory/sources.py -- the SOURCE REGISTRY for GPS-Bench's flagship
+historical-trajectory reconstruction (employment, innovation, prices, safety,
+trade + worker mobility + domestic supply chain). This is a SPECIFICATION: for
+each public source it fixes the exact fields to retrieve, the recommended panel
+unit, the validation targets, the output panel file, the evidence tier, the
+frozen-snapshot / dedup rule, and the classification concordance needed to join
+it to policy text. It contains NO data and produces NO results --- it tells the
+ingestion layer (trajectory/ingest.py) what a valid real file must look like.
+
+Nothing here is fabricated: every entry is a description of a publicly accessible
+dataset and the columns it exposes. Emits trajectory_sources.json.
+"""
+import os, json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# tier 1 = official admin statistic / register; tier 2 = government survey / DB
+SOURCES = {
+ # ---------------- employment & wages ----------------
+ "qcew": {
+   "name": "BLS Quarterly Census of Employment and Wages", "agency": "BLS", "tier": 1,
+   "retrieve": ["area_fips", "own_code", "industry_code", "year", "qtr", "qtrly_estabs",
+                "month1_emplvl", "month2_emplvl", "month3_emplvl",
+                "total_qtrly_wages", "avg_wkly_wage", "disclosure_code"],
+   "unit": "state/county FIPS x NAICS x quarter",
+   "targets": ["employment_level", "employment_growth", "total_payroll",
+               "avg_weekly_wage", "establishment_entry_exit"],
+   "output_file": "employment_panel.parquet",
+   "concordance": "policy_provision -> NAICS",
+   "caveat": "public output is aggregated; cannot identify a firm's workers",
+   "access": "downloadable quarterly single-file / by-area CSV (NAICS from 1990); "
+             "open-data CSV slices cover recent ~5y",
+ },
+ # ---------------- worker transitions ----------------
+ "qwi_j2j": {
+   "name": "Census LEHD QWI + Job-to-Job Flows", "agency": "Census LEHD", "tier": 2,
+   "retrieve": ["geography", "industry", "worker_group", "year", "quarter",
+                "Emp", "EmpS", "HirA", "Sep", "EarnBeg", "J2J_origin", "J2J_dest", "J2JHire"],
+   "unit": "state x NAICS x worker group x quarter",
+   "targets": ["hires", "separations", "stable_employment", "job_creation_destruction",
+               "industry_mobility", "earnings_change_around_transition"],
+   "output_file": "worker_flows.parquet",
+   "concordance": "SOC/O*NET occupation -> NAICS",
+   "caveat": "validates the WORKER agent; QCEW validates the broader regional trajectory",
+   "access": "LEHD data site + LED Extraction Tool, CSV with published schema",
+ },
+ # ---------------- innovation ----------------
+ "patentsview": {
+   "name": "USPTO PatentsView (disambiguated)", "agency": "USPTO", "tier": 2,
+   "retrieve": ["patent_id", "application_id", "filing_date", "grant_date",
+                "assignee_id", "assignee_name", "inventor_id", "inventor_location",
+                "assignee_location", "cpc_code", "citation_backward", "citation_forward",
+                "gov_interest"],
+   "unit": "assignee/region x CPC family x year (or quarter)",
+   "targets": ["patent_count", "citation_weighted_patents", "new_assignee_entry",
+               "new_inventor_entry", "inventor_mobility", "industry_concentration",
+               "cross_border_citations"],
+   "output_file": "innovation_panel.parquet",
+   "concordance": "organization -> PatentsView assignee (crosswalk, NOT raw name); CPC -> NAICS",
+   "caveat": "patent lags are long; do NOT score innovation on a <1-2y window",
+   "access": "USPTO Open Data Portal; disambiguated data through 2025-12-31; "
+             "annualized + separate granted / pre-grant datasets",
+ },
+ "ai_patents": {
+   "name": "USPTO AI Patent Dataset (AIPD)", "agency": "USPTO", "tier": 2,
+   "retrieve": ["patent_id", "ai_field", "ai_score", "filing_date", "assignee_id"],
+   "unit": "assignee/region x AI category x year",
+   "targets": ["ai_patent_count", "ai_patent_share", "citations_to_ai_patents",
+               "new_ai_assignees", "geographic_diffusion", "top_assignee_concentration"],
+   "output_file": "innovation_panel.parquet",       # merged with patentsview
+   "concordance": "AI category classification (document-level)",
+   "caveat": "separates AI innovation from general patent growth; long lag (1-5y)",
+   "access": "USPTO AI Patent Dataset (millions of classified US patent documents)",
+ },
+ # ---------------- prices ----------------
+ "cpi": {
+   "name": "BLS Consumer Price Index", "agency": "BLS", "tier": 1,
+   "retrieve": ["series_id", "item_code", "area_code", "year", "period", "value"],
+   "unit": "CPI item category x area x month",
+   "targets": ["consumer_price_direction", "consumer_price_magnitude"],
+   "output_file": "prices_panel.parquet",
+   "concordance": "policy_provision -> CPI item (consumer-expenditure categories, NOT NAICS)",
+   "caveat": "do NOT use aggregate CPI inflation as the label for a targeted tech policy",
+   "access": "CPI databases / flat text files / BLS API (v1 no-reg low-limit, v2 registered)",
+ },
+ "ppi": {
+   "name": "BLS Producer Price Index", "agency": "BLS", "tier": 1,
+   "retrieve": ["series_id", "industry_code", "product_code", "year", "period", "value"],
+   "unit": "NAICS industry or commodity x month",
+   "targets": ["producer_cost", "input_price_transmission", "downstream_pass_through_rank"],
+   "output_file": "prices_panel.parquet",
+   "concordance": "policy_provision -> PPI industry (pc) / commodity (wp) series",
+   "caveat": "PPI (NAICS) aligns with QCEW better than CPI does",
+   "access": "PPI databases; pc = industry, wp = commodity; flat files + API",
+ },
+ # ---------------- safety ----------------
+ "aiid": {
+   "name": "AI Incident Database", "agency": "Responsible AI Collaborative", "tier": 2,
+   "retrieve": ["incident_id", "incident_date", "report_id", "report_publish_date",
+                "implicated_entities", "classifications", "harm_type", "source_url", "description"],
+   "unit": "actor/sector x month/quarter",
+   "targets": ["incident_occurred", "incident_category", "affected_actor",
+               "affected_sector", "harm_type", "reported_mitigation", "reporting_delay"],
+   "output_file": "safety_events.parquet",
+   "concordance": "organization -> AIID implicated entity",
+   "caveat": "curated report DB, NOT an exposure-adjusted denominator; use for "
+             "occurrence/mechanism/harm/pathway, not raw-count causal safety change",
+   "access": "immutable weekly snapshots (CSV/JSON/MongoDB)",
+   "snapshot_rule": "FREEZE two: training = latest snapshot <= cutoff; test = later snapshot",
+ },
+ "nhtsa": {
+   "name": "NHTSA Standing General Order ADS/ADAS crash reports", "agency": "NHTSA", "tier": 1,
+   "retrieve": ["report_id", "report_version", "reporting_entity", "make", "model", "model_year",
+                "system_class", "incident_date", "roadway_surface", "crash_with",
+                "injury_severity", "investigation", "narrative"],
+   "unit": "manufacturer/system x month",
+   "targets": ["crash", "injury", "fatality", "vru_impact", "tow_away",
+               "airbag_deployment", "investigation", "recall_if_linkable"],
+   "output_file": "safety_events.parquet",
+   "concordance": "organization -> reporting entity / make",
+   "caveat": "counts are not rates; needs miles/fleet/geography denominator for per-mile",
+   "access": "current ADS / Level-2 ADAS / Other CSVs + archive (pre 2025-06-16) + definitions",
+   "dedup_rule": "group by report_id; keep latest report_version; flag cross-entity dupes; "
+                 "mark uncertain ADS/ADAS class; preserve raw->clean mapping",
+ },
+ "maude": {
+   "name": "FDA MAUDE / openFDA device adverse events", "agency": "FDA", "tier": 1,
+   "retrieve": ["mdr_report_key", "device_name", "product_code", "manufacturer",
+                "event_type", "date_received", "patient_problem", "device_problem",
+                "narrative", "recall_if_linkable"],
+   "unit": "device/manufacturer x month/quarter",
+   "targets": ["death_reports", "serious_injury_reports", "malfunction_reports",
+               "device_problem_category", "patient_problem_category", "reporting_delay", "recall"],
+   "output_file": "safety_events.parquet",
+   "concordance": "FDA AI-enabled-device list -> product_code/device_name/manufacturer -> MAUDE",
+   "caveat": "passive surveillance: incomplete/inaccurate/delayed/biased; no causality or "
+             "rate from counts alone; safety-signal trajectory only",
+   "access": "monthly MDR ZIPs (base/device/patient/text/problem) OR openFDA API (CC0)",
+ },
+ # ---------------- trade ----------------
+ "comtrade": {
+   "name": "UN Comtrade bilateral merchandise trade", "agency": "UN", "tier": 2,
+   "retrieve": ["reporter", "partner", "year", "month", "hs_revision", "hs_code",
+                "flow", "trade_value", "net_weight", "supp_quantity", "customs_procedure"],
+   "unit": "reporter x partner x HS6 x month",
+   "targets": ["exports_to_restricted_destination", "exports_to_intermediary_countries",
+               "destination_concentration", "unit_value_change", "quantity_change",
+               "domestic_substitution", "supplier_switching", "time_to_rerouting"],
+   "output_file": "trade_panel.parquet",
+   "concordance": "policy_provision -> HS6 (must build a policy-specific HS concordance)",
+   "caveat": "label only policy-relevant HS families as AI-compute, not all electronics",
+   "access": "browser extraction + API; advanced/bulk extraction may need registration/subscription",
+   "snapshot_rule": "store query params + extraction date + data version + raw + cleaned panel",
+ },
+ # ---------------- domestic supply chain ----------------
+ "bea_io": {
+   "name": "BEA input-output accounts", "agency": "BEA", "tier": 1,
+   "retrieve": ["industry", "commodity", "year", "use_value", "direct_requirements",
+                "total_requirements"],
+   "unit": "industry x industry x year",
+   "targets": ["direct_exposure", "indirect_exposure", "spillover_ranking"],
+   "output_file": "supply_chain.parquet",
+   "concordance": "HS -> NAICS/BEA industry; policy_provision -> BEA industry",
+   "caveat": "use for exposure ranking / spillover, not point price effects",
+   "access": "BEA use and requirements tables",
+ },
+}
+
+# five headline trajectories -> which sources feed them
+TRAJECTORIES = {
+ "employment": ["qcew", "qwi_j2j"],
+ "innovation": ["patentsview", "ai_patents"],
+ "prices":     ["cpi", "ppi"],
+ "safety":     ["aiid", "nhtsa", "maude"],
+ "trade":      ["comtrade", "bea_io"],
+}
+
+# phased order of work (from the resource map)
+PHASES = {
+ 1: ["qcew", "ppi", "cpi", "patentsview", "aiid", "comtrade"],   # easiest, cleanest
+ 2: ["qwi_j2j", "ai_patents", "nhtsa", "maude", "bea_io"],       # richer but harder
+ 3: ["causal_episode_reconstruction"],                            # freeze -> exposure -> effect -> compare
+}
+
+# first executable milestone (narrowest defensible panel)
+MVP = ["qcew", "ppi", "patentsview", "aiid", "comtrade"]   # + narrow HS semiconductor extract
+
+
+def main():
+    out = {
+      "principle": "every trajectory variable has a public real-data source, an "
+                   "exact field spec, a panel unit, a validation target, a frozen "
+                   "snapshot rule, and a classification concordance; no data is "
+                   "fabricated and no result is produced until real files are present",
+      "n_sources": len(SOURCES), "trajectories": TRAJECTORIES,
+      "phases": PHASES, "mvp": MVP, "sources": SOURCES,
+    }
+    json.dump(out, open(os.path.join(HERE, "trajectory_sources.json"), "w"), indent=2)
+    print(f"sources: {len(SOURCES)}  trajectories: {len(TRAJECTORIES)}  mvp: {MVP}")
+    for k, s in SOURCES.items():
+        snap = s.get("snapshot_rule") or s.get("dedup_rule") or ""
+        print(f"  [tier{s['tier']}] {k:12s} {s['name']}")
+        print(f"       unit={s['unit']}  -> {s['output_file']}")
+        if snap:
+            print(f"       freeze/dedup: {snap[:80]}")
+    print("Saved -> trajectory_sources.json  (spec, not data)")
+
+
+if __name__ == "__main__":
+    main()

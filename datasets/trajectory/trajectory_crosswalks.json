@@ -1,0 +1,105 @@
+{
+  "required": {
+    "bill_to_naics": {
+      "from": "bill provision",
+      "to": "NAICS industry",
+      "method": "rule + manual for major provisions"
+    },
+    "bill_to_cpi": {
+      "from": "bill provision",
+      "to": "CPI item category",
+      "method": "documented policy->consumer-category map"
+    },
+    "bill_to_ppi": {
+      "from": "bill provision",
+      "to": "PPI industry/commodity series",
+      "method": "NAICS-anchored series selection"
+    },
+    "bill_to_hs": {
+      "from": "bill provision",
+      "to": "HS6 product",
+      "method": "policy-specific HS concordance (not all electronics)"
+    },
+    "company_to_assignee": {
+      "from": "company name",
+      "to": "PatentsView assignee_id",
+      "method": "normalized name + subsidiaries + SEC CIK + location + manual"
+    },
+    "company_to_safety_entity": {
+      "from": "company name",
+      "to": "AIID/NHTSA/FDA entity",
+      "method": "normalized name + device/product code + manual"
+    },
+    "soc_to_naics": {
+      "from": "SOC/O*NET occupation",
+      "to": "NAICS industry",
+      "method": "official BLS SOC-industry matrix"
+    },
+    "cpc_to_naics": {
+      "from": "CPC technology",
+      "to": "NAICS industry",
+      "method": "USPTO/OECD CPC-industry concordance"
+    },
+    "hs_to_bea": {
+      "from": "HS product",
+      "to": "NAICS/BEA industry",
+      "method": "Census HS-NAICS + BEA industry bridge"
+    }
+  },
+  "mapping_schema": [
+    "source_code",
+    "target_code",
+    "confidence",
+    "mapping_method",
+    "evidence",
+    "human_verified"
+  ],
+  "status": {
+    "bill_to_naics": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "bill_to_cpi": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "bill_to_ppi": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "bill_to_hs": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "company_to_assignee": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "company_to_safety_entity": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "soc_to_naics": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "cpc_to_naics": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    },
+    "hs_to_bea": {
+      "present": false,
+      "rows": 0,
+      "human_verified": 0
+    }
+  },
+  "note": "manifest + schema only; LLM-proposed mappings are candidates (human_verified=false), never final gold without review"
+}

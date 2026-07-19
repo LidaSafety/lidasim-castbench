@@ -180,8 +180,9 @@ placebo dates and pre-trend tests; never treat raw before/after as proof.
 magnitude {negligible/small/moderate/large}. **Metrics:** direction accuracy,
 macro-F1 over outcomes, stakeholder recall, Spearman for impact ranking, magnitude
 calibration, end-to-end case accuracy. (Harness: `datasets/stage3_backtest.py` —
-schema + scoring, ready to populate; safety kept as a separate suite because
-incident outcomes are structurally different from economic panels.)
+now takes the normalized **episode object** below and refuses to score any observed
+cell that lacks a causal estimate; safety kept as a separate suite because incident
+outcomes are structurally different from economic panels.)
 
 **Strongest single reproducible US panel to start:** BTOS + QCEW + BLS
 productivity + USPTO AIPD + BLS/BEA prices → the defensible claim *"GPS's
@@ -191,6 +192,75 @@ AI adoption."* Caveats to state up front: BTOS is mostly aggregates (state–
 industry–size panels, not firm-level); exposure indices are treatment risk, not
 observed loss; MAUDE/AIID are passive/incomplete (no incidence or causality from
 counts alone); prices are hardest to attribute (need clean treatment + control).
+
+## 11b. FLAGSHIP EXPERIMENT — Historical world-state reconstruction (the single highest-value test)
+
+**The headline result of GPS-Bench.** Take a large set of real proposals / major
+policy interventions; initialize GPS using **only information available before each
+one**; reconstruct actor responses, adoption, implementation, and the observed
+world-state trajectories — **employment, innovation, prices, safety, trade** (plus
+worker mobility) — over the following 1–3 years; and compare against what actually
+happened. If GPS reproduces those trajectories with reasonable accuracy, "it can
+analyze new proposals" stops being plausible and becomes *anchored in observed
+historical dynamics*. This ties nearly every component into one validation. (The
+pilot already does this in miniature — `gps_world.py` hindcast: 17 decisions,
+adoption 0.88, public-concern trajectory tracks polls — but only for adoption +
+opinion; the five economic/safety/trade trajectories are the frontier this closes.)
+
+**The data is public — no fabrication, but real downloads + entity matching +
+exposure denominators.** Resource map (full field specs in `datasets/trajectory/sources.py`):
+
+| Trajectory | Source (tier) | Panel unit | Main validation targets |
+|---|---|---|---|
+| Employment & wages | BLS **QCEW** (1) | state/county × NAICS × qtr | employment, wages, establishment entry/exit |
+| Worker transitions | Census **QWI/J2J** (2) | state × industry × group × qtr | hires, separations, mobility, earnings |
+| Innovation | USPTO **PatentsView** + **AIPD** (2) | assignee/region × CPC/AI class × yr | patents, citations, entry, concentration |
+| Consumer / producer prices | BLS **CPI/PPI** (1) | item/NAICS × month | price direction, magnitude, pass-through |
+| General AI safety | **AIID** (2) | actor/sector × month | incident count, harm, actor, mechanism |
+| Vehicle AI safety | **NHTSA** ADS/ADAS (1) | manufacturer/system × month | crashes, injury severity, investigations |
+| Medical-AI safety | **FDA MAUDE/openFDA** (1) | device/mfr × month | malfunctions, injuries, deaths, recalls |
+| International trade | **UN Comtrade** (2) | reporter × partner × HS6 × month | diversion, rerouting, unit-value, quantity |
+| Domestic supply chain | **BEA input-output** (1) | industry × industry × yr | direct/indirect exposure, spillover rank |
+
+**Normalized episode object** (scored by `stage3_backtest.py`): `episode_id`,
+`prediction_cutoff`, `policy_exposure[]` (geography × industry/product code ×
+intensity × treatment_start), `predictions{}` per trajectory (direction + ordinal
+magnitude_bin + horizon_months [+ mechanism / affected_partners]), and `observed{}`
+per trajectory carrying a **causal estimate** (method, value, CI, treated/controls,
+pre/post period, **pre-trend flag**, source). *An observed cell counts only with a
+causal estimate — raw before/after is not a label.* Score: per-trajectory direction
+accuracy, ordinal-magnitude bin distance, macro-F1 over outcomes, Spearman for impact
+ranking, end-to-end episode accuracy; **preserve null/failed effects**; run a leakage
+audit per episode.
+
+**Leakage control (reuses §15):** freeze proposal text + actors + world state at the
+cutoff; retrieval restricted to pre-cutoff documents; AIID uses a two-snapshot freeze
+(train ≤ cutoff, test later); NHTSA keeps the latest report version per crash; test in
+original / outcome-masked / neutralized forms. Innovation gets a long window (1–5y);
+never score patents on a 6-month window.
+
+**Crosswalks are the hard part** (`datasets/trajectory/crosswalks.py`, 9 required):
+bill→NAICS/CPI/PPI/HS, company→assignee, company→safety-entity, SOC→NAICS, CPC→NAICS,
+HS→BEA. Every mapping row stores `source_code, target_code, confidence, mapping_method,
+evidence, human_verified`; an LLM-proposed mapping is a **candidate**, never final gold
+without rule-based/manual review.
+
+**Order of work.** *Phase 1 (cleanest):* QCEW, PPI, CPI, PatentsView, AIID frozen
+snapshot, narrow-HS Comtrade semiconductor extract. *Phase 2 (harder):* QWI/J2J,
+entity-level PatentsView, NHTSA/FDA exposure-adjusted, full trade-routing network.
+*Phase 3:* causal episode reconstruction (freeze pre-decision state → define
+exposure → choose controls → estimate observed effect → compare to GPS's
+pre-specified prediction → keep nulls → leakage audit). **First executable
+milestone = QCEW + PPI + PatentsView + AIID + a narrow Comtrade semiconductor
+extract** (`MVP` in `sources.py`).
+
+**Status = SCAFFOLD, honestly.** `datasets/trajectory/` (sources registry + crosswalk
+manifest + ingestion readiness) ships with **zero rows** — `ingest.py` reports 0/11
+sources present and activates only when real files are dropped under `$TRAJECTORY_DATA`;
+`stage3_backtest.py` returns 0 scorable episodes until real episodes with causal
+estimates exist. **No trajectory number is populated until its raw files, crosswalks,
+and pre-cutoff exposure definitions are present.** This is what makes the flagship
+claimable without holding the paper hostage to the hardest microdata/entity-linking.
 
 ## 12. GPSBench v1: a benchmark of real legislative proposals (the adoption/decision core)
 
