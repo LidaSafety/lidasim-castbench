@@ -191,24 +191,27 @@ Applied to the retraining levy, the workflow converts its labels into closure fa
 \section{How We Evaluate GPS}
 ``Is GPS good?'' has one structured answer: GPS is a pipeline whose every stage is a concrete decision question with its own test and data (Table~\ref{tab:evalframe}), each mapping to one of \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals, not powered estimates.
 
-\textbf{Perceive, model, decide---and a pipeline, not a single answer.} A recommendation is only as sound as the world GPS starts from, so we evaluate at three levels. \emph{Perception}: from a case, GPS identifies the involved actor subsets at recall $0.94$ (F1 $0.73$)---it rarely misses an actor. \emph{Modeling}: it recovers a policy's affected stakeholders at $0.63$ and its causal-chain edges at $0.77$--$0.90$ (blind cross-model). \emph{Decision}: each stage is scored in isolation (Table~\ref{tab:evalframe}) \emph{and} the final recommendation end-to-end against a divided expert panel ($14/15$). Because stages depend on each other, we do \emph{not} multiply their accuracies (errors correlate; later stages recover); instead a sensitivity analysis (stable in $98.5\%$ of $\pm0.10$ trials) flags the $2/15$ flip-prone decisions for human review. GPS also attaches a \emph{confidence} to each answer from its validation strength---adoption and hindcast \emph{high}, pathway \emph{medium}, repair \emph{advisory}---so an upstream error is surfaced, not silently propagated (Appendix~\ref{app:sensitivity}).
+\textbf{Perceive, model, decide---a pipeline, not a single answer.} A recommendation is only as sound as the world GPS starts from, so we evaluate every stage---from \emph{perceiving} the actors, through \emph{modeling} the stakeholders and causal chain, to the \emph{decision}---both in isolation and end-to-end, with all metrics collected in Table~\ref{tab:evalframe}. Because stages depend on each other, we do \emph{not} multiply their accuracies (errors correlate; later stages recover); instead a sensitivity analysis (stable in $98.5\%$ of $\pm0.10$ trials) flags the $2/15$ flip-prone decisions for human review. GPS also attaches a \emph{confidence} to each answer from its validation strength---adoption and hindcast \emph{high}, pathway \emph{medium}, repair \emph{advisory}---so an upstream error is surfaced, not silently propagated (Appendix~\ref{app:sensitivity}).
 
 \begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{0.155\linewidth}p{0.15\linewidth}p{0.16\linewidth}p{0.16\linewidth}p{0.20\linewidth}@{}}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.37\linewidth}p{0.26\linewidth}@{}}
 \toprule
-Stage (validity) & Input & Output & Evaluation & Validation data \\
+Stage / layer (validity) & How it is validated (data) & Result \\
 \midrule
-Adoption (predictive) & policy + world state & passage prediction & historical backtest & 48 real 2023--25 decisions \\[2pt]
-\textsc{Cast} / implementation (diagnostic) & adopted policy & failure pathway + bottleneck & silver / gold / SECC & 57 chains; 26 AIID; 11 inquiries \\[2pt]
-Repair & failure pathway & policy modification & objective gain; expert review (future) & 7-scenario sweep; human study (future) \\[2pt]
-Decision (decision) & candidate policies & ranked recommendation & expert-panel plurality & 15 decision sets \\[2pt]
-Simulation (simulation) & world state + policy & future trajectory & hindcast & 17 real 2022--25 decisions \\
+Perception --- world understanding & actor-subset identification, 57 cases & F1 $0.73$ (recall $0.94$) \\[2pt]
+Stakeholder modeling & coverage vs.\ author-coded key, 4 policies & $0.63$ \\[2pt]
+Adoption --- \emph{predictive} & 48 real 2023--25 decisions, neutral & \textbf{$0.77$} (Brier $0.11$) \\[2pt]
+\textsc{Cast} / implementation --- \emph{diagnostic} & pathway \& bottleneck: SECC blind cross-model, silver, gold anchor & pathway $0.77$--$0.90$; gold $8/11$; bottleneck contested \\[2pt]
+Repair & objective improvement; expert review (future) & advisory \\[2pt]
+Decision --- \emph{decision} & expert-panel plurality, 15 sets & \textbf{$14/15$} \\[2pt]
+Simulation --- \emph{simulation} & coupled hindcast, 17 real decisions & \textbf{$0.88$} ($15/17$) \\[2pt]
+Robustness & objective sensitivity; adoption paraphrase & $98.5\%$ stable; $0.78\!\pm\!0.035$ \\
 \bottomrule
 \end{tabular}
-\caption{GPS as a pipeline: each stage's input, output, how it is evaluated, and on what data---so every ``ML component'' is a concrete decision question with its own test. Each maps to one validity dimension; the long-run \emph{policy-ranking} target (did the chosen option later perform better?) awaits the prospective register. Headline results appear in the subsections below.}
+\caption{\textbf{All GPS validation metrics in one place}, by stage and validity layer (the input$\to$output flow is Figure~\ref{fig:gps}). The failure \emph{type} reproduces robustly while the fine-grained repair link is contested (\textsc{Cast} row); repair quality and the long-run \emph{policy-ranking} target await the register (Appendix~\ref{app:roadmap}). Wilson intervals are in the text; small-$n$ rows are plausibility signals, not powered estimates.}
 \label{tab:evalframe}
 \end{table}
 
