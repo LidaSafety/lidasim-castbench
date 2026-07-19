@@ -1,0 +1,314 @@
+{
+  "model": "claude-sonnet-4-6",
+  "n_policies": 4,
+  "overall_stakeholder_recall": 0.633,
+  "n_expected": 30,
+  "n_recovered": 19,
+  "note": "recall of an author-coded expected stakeholder set; LLM blind to the key; anchor not gold",
+  "rows": [
+    {
+      "policy": "Ban exports of advanced AI GPUs to rival states",
+      "coverage_by_tier": {
+        "primary": "2/2",
+        "secondary": "2/3",
+        "tertiary": "3/3"
+      },
+      "predicted": {
+        "primary": [
+          {
+            "who": "Domestic advanced AI GPU manufacturers (e.g., Nvidia, AMD, Intel)",
+            "impact": "mixed"
+          },
+          {
+            "who": "Targeted rival state AI researchers and technology firms",
+            "impact": "-"
+          },
+          {
+            "who": "Targeted rival state governments and military establishments",
+            "impact": "-"
+          },
+          {
+            "who": "Domestic AI chip export divisions and sales teams",
+            "impact": "-"
+          }
+        ],
+        "secondary": [
+          {
+            "who": "Domestic national security and defense agencies",
+            "impact": "+"
+          },
+          {
+            "who": "Allied nation AI industries and researchers (potential alternative suppliers or beneficiaries)",
+            "impact": "mixed"
+          },
+          {
+            "who": "Third-party/neutral countries acting as potential transshipment hubs",
+            "impact": "mixed"
+          },
+          {
+            "who": "Domestic AI companies relying on international GPU supply chains",
+            "impact": "-"
+          },
+          {
+            "who": "Global cloud computing providers with data centers in restricted regions",
+            "impact": "-"
+          },
+          {
+            "who": "Rival state universities and academic AI research institutions",
+            "impact": "-"
+          },
+          {
+            "who": "Domestic semiconductor supply chain partners and component suppliers",
+            "impact": "mixed"
+          }
+        ],
+        "tertiary": [
+          {
+            "who": "Global AI research community (slowed collaborative progress)",
+            "impact": "-"
+          },
+          {
+            "who": "Consumers in rival states dependent on AI-driven services",
+            "impact": "-"
+          },
+          {
+            "who": "International trade and diplomatic relations bodies (WTO, bilateral agreements)",
+            "impact": "mixed"
+          },
+          {
+            "who": "Rival state domestic GPU/chip alternative manufacturers (incentivized self-sufficiency)",
+            "impact": "+"
+          },
+          {
+            "who": "Investors and shareholders in affected GPU firms",
+            "impact": "mixed"
+          },
+          {
+            "who": "Domestic policymakers and export-control enforcement agencies",
+            "impact": "mixed"
+          },
+          {
+            "who": "Global humanitarian and development organizations using AI tools",
+            "impact": "-"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "Fund worker retraining for AI-driven job displacement",
+      "coverage_by_tier": {
+        "primary": "2/2",
+        "secondary": "1/3",
+        "tertiary": "2/3"
+      },
+      "predicted": {
+        "primary": [
+          {
+            "who": "Displaced workers whose jobs are automated",
+            "impact": "+"
+          },
+          {
+            "who": "Retraining program providers (vocational schools, community colleges, bootcamps)",
+            "impact": "+"
+          }
+        ],
+        "secondary": [
+          {
+            "who": "Employers hiring reskilled workers",
+            "impact": "+"
+          },
+          {
+            "who": "Taxpayers funding the program",
+            "impact": "-"
+          },
+          {
+            "who": "AI-adopting companies (face reduced political/regulatory backlash)",
+            "impact": "+"
+          },
+          {
+            "who": "Workers not yet displaced but at risk",
+            "impact": "+"
+          },
+          {
+            "who": "Government agencies administering the fund",
+            "impact": "mixed"
+          }
+        ],
+        "tertiary": [
+          {
+            "who": "Local economies in high-displacement regions",
+            "impact": "+"
+          },
+          {
+            "who": "Competing industries gaining reskilled labor supply",
+            "impact": "+"
+          },
+          {
+            "who": "Social safety net systems (unemployment insurance, welfare)",
+            "impact": "+"
+          },
+          {
+            "who": "AI developers and vendors (legitimization of AI adoption reduces opposition)",
+            "impact": "+"
+          },
+          {
+            "who": "Future generations (shaped labor market and fiscal precedent)",
+            "impact": "mixed"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "Require a license to train frontier AI models",
+      "coverage_by_tier": {
+        "primary": "2/2",
+        "secondary": "1/2",
+        "tertiary": "2/3"
+      },
+      "predicted": {
+        "primary": [
+          {
+            "who": "Large AI developers / frontier AI labs",
+            "impact": "mixed"
+          },
+          {
+            "who": "Regulatory / licensing authority",
+            "impact": "+"
+          },
+          {
+            "who": "AI researchers employed at licensed entities",
+            "impact": "mixed"
+          }
+        ],
+        "secondary": [
+          {
+            "who": "Startup and small AI companies",
+            "impact": "-"
+          },
+          {
+            "who": "Academic and non-profit research institutions",
+            "impact": "-"
+          },
+          {
+            "who": "Open-source AI community",
+            "impact": "-"
+          },
+          {
+            "who": "Cloud computing and hardware providers (e.g., GPU suppliers)",
+            "impact": "mixed"
+          },
+          {
+            "who": "Governments and national security agencies",
+            "impact": "+"
+          },
+          {
+            "who": "Investors and venture capital in AI sector",
+            "impact": "mixed"
+          }
+        ],
+        "tertiary": [
+          {
+            "who": "General public / end users of AI products",
+            "impact": "+"
+          },
+          {
+            "who": "Workers in industries disrupted by AI",
+            "impact": "+"
+          },
+          {
+            "who": "Developing nations and their AI ecosystems",
+            "impact": "-"
+          },
+          {
+            "who": "Civil society and AI safety advocacy groups",
+            "impact": "+"
+          },
+          {
+            "who": "Legal and compliance service providers",
+            "impact": "+"
+          },
+          {
+            "who": "Geopolitical competitors not subject to the policy",
+            "impact": "+"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "Require provenance labels and platform liability for deepfakes",
+      "coverage_by_tier": {
+        "primary": "1/2",
+        "secondary": "1/3",
+        "tertiary": "0/2"
+      },
+      "predicted": {
+        "primary": [
+          {
+            "who": "Deepfake creators (malicious actors)",
+            "impact": "-"
+          },
+          {
+            "who": "Digital media platforms (social media, video hosting services)",
+            "impact": "mixed"
+          },
+          {
+            "who": "Individuals depicted in deepfakes without consent",
+            "impact": "+"
+          }
+        ],
+        "secondary": [
+          {
+            "who": "Legitimate content creators and artists using synthetic media",
+            "impact": "mixed"
+          },
+          {
+            "who": "News and media organizations",
+            "impact": "+"
+          },
+          {
+            "who": "AI/deepfake detection technology companies",
+            "impact": "+"
+          },
+          {
+            "who": "Provenance and digital watermarking technology providers",
+            "impact": "+"
+          },
+          {
+            "who": "Legal and compliance professionals",
+            "impact": "+"
+          },
+          {
+            "who": "Political figures and candidates",
+            "impact": "+"
+          }
+        ],
+        "tertiary": [
+          {
+            "who": "General public and information consumers",
+            "impact": "+"
+          },
+          {
+            "who": "Advertisers and brand sponsors on platforms",
+            "impact": "+"
+          },
+          {
+            "who": "Academic and research institutions studying synthetic media",
+            "impact": "mixed"
+          },
+          {
+            "who": "Regulators and government enforcement agencies",
+            "impact": "mixed"
+          },
+          {
+            "who": "Insurance industry (platform liability underwriters)",
+            "impact": "mixed"
+          },
+          {
+            "who": "Open-source AI model developers",
+            "impact": "mixed"
+          }
+        ]
+      }
+    }
+  ]
+}

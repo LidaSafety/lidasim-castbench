@@ -1,0 +1,48 @@
+{
+  "frontier_license": {
+    "cause": {
+      "pathway": "capability leakage",
+      "who_causes": "an insider or subcontractor at a covered lab moves model weights to an uncovered actor abroad",
+      "harmed_if_fails": "national security, allied states, the labs' own IP",
+      "helped_if_works": "consumers and parents (fewer unsafe deployments), public oversight"
+    },
+    "helped_groups": {
+      "consumers": 0.11,
+      "parents": 0.22
+    },
+    "harmed_groups": {
+      "workers": -0.12,
+      "tech_workers": -0.32,
+      "small_business": -0.2
+    },
+    "positive_outcomes": {
+      "safety": 0.6
+    },
+    "negative_outcomes": {
+      "jobs": -0.3,
+      "cost": -0.1,
+      "innovation": -0.7
+    }
+  },
+  "deepfake_ban": {
+    "cause": {
+      "pathway": "enforcement gap",
+      "who_causes": "platforms hosting synthetic media face no binding penalty or takedown duty",
+      "harmed_if_fails": "scam and fraud victims, especially older and less-technical people",
+      "helped_if_works": "the general public, election integrity, fraud targets"
+    },
+    "helped_groups": {
+      "workers": 0.13,
+      "consumers": 0.37,
+      "parents": 0.49,
+      "small_business": 0.1
+    },
+    "harmed_groups": {},
+    "positive_outcomes": {
+      "safety": 0.9
+    },
+    "negative_outcomes": {
+      "innovation": -0.2
+    }
+  }
+}

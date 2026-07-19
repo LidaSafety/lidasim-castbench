@@ -1,0 +1,45 @@
+{
+  "note": "GPS four-question output on high-stakes scenarios; deterministic; author-coded measure attributes, model outputs not real-world probabilities.",
+  "scenarios": [
+    {
+      "scenario": "Job loss / labor displacement",
+      "recommended": "Funded worker-transition + reskilling",
+      "adoption_prob": 0.5,
+      "composite": 0.15,
+      "naive_strong_option": "Moratorium on workplace automation",
+      "naive_failure_pathway": "governance_lag",
+      "bottleneck": "timeliness",
+      "targeted_repair": "phase-in + transition funding tied to displacement data"
+    },
+    {
+      "scenario": "GPU / AI-chip export control",
+      "recommended": "Export licensing + end-use verification",
+      "adoption_prob": 0.28,
+      "composite": 0.12,
+      "naive_strong_option": "Hard export ban to rival states",
+      "naive_failure_pathway": "capability_leakage",
+      "bottleneck": "coverage",
+      "targeted_repair": "third-country routing controls + on-site end-use checks"
+    },
+    {
+      "scenario": "Military AI / autonomous-weapons escalation (war)",
+      "recommended": "Human-control mandate + testing/verification",
+      "adoption_prob": 0.31,
+      "composite": 0.11,
+      "naive_strong_option": "Binding treaty banning lethal autonomous weapons",
+      "naive_failure_pathway": "rivalry_acceleration",
+      "bottleneck": "verification",
+      "targeted_repair": "verifiable test/inspection regime before any restraint pledge"
+    },
+    {
+      "scenario": "Deepfake voice-clone scams / fraud",
+      "recommended": "Provenance/watermark + disclosure duty",
+      "adoption_prob": 0.77,
+      "composite": 0.28,
+      "naive_strong_option": "Full ban on synthetic voices",
+      "naive_failure_pathway": "enforcement_gap",
+      "bottleneck": "enforcement",
+      "targeted_repair": "platform liability + takedown + provenance standards"
+    }
+  ]
+}
