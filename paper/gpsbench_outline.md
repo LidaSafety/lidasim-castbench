@@ -197,6 +197,64 @@ relevant policy proposals with stakeholders, debate, final status, and (where
 available) implementation/economic/safety outcomes. That, not the 57 pathways, is
 GPSBench's unique contribution.
 
+## 13. Actors as data-grounded behavioral policies (the agentic layer, done right)
+
+The pilot's agentic layer uses prompted LLM personas whose ground truth is
+*internal* (a known weakness the paper states). The principled upgrade: model each
+actor as a **behavioral policy** learned from real episodes and tested on
+temporally held-out ones:
+
+> observed state $s$ (real features) $\rightarrow$ available actions $A$
+> $\rightarrow$ predicted action $\hat a$, scored against the **real historical
+> action** $a$. Train on earlier episodes, test on later.
+
+Do **not** represent an actor with only a prompt ("you are an AI company that
+wants profit"). Use a structured state (e.g. `{actor_type, time, jurisdiction,
+economic_exposure, compliance_cost, reputational_risk, policy_support_history,
+lobbying_intensity, international_mobility, available_actions:[support, oppose,
+seek_amendment, comply, delay, relocate]}`). An LLM may write the rationale, but
+the *selected action* is scored against the observed record.
+
+**Four-table dataset schema** (the reusable core):
+1. **actor** — `actor_id, actor_type, org/group, jurisdiction, industry, attrs, active_start/end`
+2. **actor-state** — one row per (actor, cutoff): `episode_id, cutoff_date, economic/legal exposure, public pressure, alignment, stance_before, resources, available_actions`
+3. **actor-action** — `action_date, action_type, target, intensity, evidence_source`
+4. **outcome** — `outcome_type, observed_value, time_horizon, causal_estimate, evidence_quality`
+
+**Six priority actors for v1** (empirically strongest labels, enough for a full
+loop): **legislators** (Congress.gov sponsorship/votes) → **committees/executive**
+(actions + timing) → **regulators** (Federal Register/Regulations.gov rulemaking &
+enforcement) → **AI/chip/cloud companies** (SEC EDGAR filings + LDA lobbying) →
+**business adopters** (Census BTOS AI-use) → **workers/public** (QCEW/QWI employment,
+polls). Loop: companies state positions & adapt → workers/public feel impacts →
+public support shifts → legislators/committees decide → regulators implement →
+companies comply/evade/relocate → observed economic/safety outcome.
+
+**Per-layer validation targets** (illustrative; see the reviewer's full matrix):
+legislator action (F1/AUROC, member-bill pairs), committee action (survival/
+concordance), executive action (accuracy/Brier), agency response (F1 + time
+error), company stance (macro-F1, EDGAR/LDA), AI adoption (Brier, BTOS), employment
+effect (MAE/direction, QCEW), lobbying intensity (count/ranking, LDA), stakeholder
+retrieval (tier-weighted recall), adoption stage & time-to-progress (macro-F1,
+concordance, Congress.gov), amendment direction (weaken/strengthen/redirect),
+policy ranking (NDCG/regret), historical trajectory (sequence similarity).
+
+**Worked episode (GPU export controls):** executive (tighten controls) · GPU
+producer (lobby + redesign, LDA) · cloud (controlled-access expansion) ·
+restricted-country government (subsidize domestic chips) · foreign buyer
+(third-country routing) · US chip workers (support subsidies, QCEW/opinion) ·
+downstream firms (delay/raise prices, BTOS) · regulator (license/enforce, Commerce).
+Test separately: (1) actors identified? (2) each action predicted? (3) interaction
+*sequence*? (4) who is economically affected? (5) outcome direction? (6) does the
+policy *ranking* survive actor-prediction uncertainty?
+
+**The central claim this unlocks:** *GPS represents governance as a sequence of
+empirically testable actor decisions; its actors are trained on historical states
+and actions and evaluated on temporally held-out policy episodes* --- far stronger
+than "prompted LLM agents simulate a government," because the agents themselves
+become part of the benchmark with real-data validation targets. Harness:
+`datasets/actor_policy.py` (four-table schema + scoring, ready to populate).
+
 ### Suggested next concrete steps (in order)
 
 1. Freeze GPS (paper 1) at its current 7-page form.
