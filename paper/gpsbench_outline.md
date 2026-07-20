@@ -125,7 +125,7 @@ state → predicted action → observed action (`actor_validation.py`). Current 
 | International / trade | Comtrade chip panel | trade direction (export controls) | Comtrade DiD **−60.4%** | dir+mag **1/1** | real n=1 |
 | World-state (coupled) | 10-variable world state | adoption from evolving state | 17 real decisions (hindcast) | **0.88** | real |
 | Stakeholder coverage | proposal + economic graph | who is affected | author-coded key | **0.63** | real (anchor not gold) |
-| Legislator (per-vote) | sponsorship / party / district | cosponsor / vote | roll-call (Congress.gov) | — | TARGET (roll-call pull) |
+| **Legislator (per-vote)** | **party / DW-NOMINATE (Voteview)** | vote Yea/Nay | **516k real House votes (118th)** | **acc 0.936** (base 0.65) | ✅ real (computed) |
 | Regulator | authority / incidents | enforce / delay | Federal Register | — | TARGET |
 
 **Company-actor detail** (GPS company agent: *lobby-on-AI iff high R&D AND tech sector*,
@@ -149,7 +149,7 @@ Status = computed vs target):
 
 | Actor | State (input) | Behavior (ground truth) | Dataset | Task | Metrics | Status |
 |---|---|---|---|---|---|---|
-| Legislator | party, committee, district, prior votes | vote / sponsor / cosponsor | Congress.gov | multi-class | Acc, Macro-F1, AUROC; Brier/ECE | ⏳ target (roll-call) |
+| **Legislator** | **party / DW-NOMINATE (Voteview)** | vote Yea/Nay | Voteview roll-calls | multi-class | **acc 0.936, MacroF1 0.934** (base 0.65) | ✅ **computed (516k votes)** |
 | Committee | membership, jurisdiction, workload | hearing/markup/report/reject/delay | Congress.gov | multi-class | Acc, Macro-F1; Brier | ⏳ target |
 | Executive | admin priorities, economy | sign/veto/order | GovInfo | multi-class | Acc, Macro-F1; ECE | ⏳ target |
 | Regulator | authority, incidents, workload | investigate/enforce/rule/delay | Federal Register | multi-label | Macro-F1, AUROC; Brier | ⏳ target |

@@ -1,0 +1,20 @@
+{
+  "actor": "legislator (per-vote)",
+  "chamber": "US House",
+  "congress": 118,
+  "ground_truth": "Voteview roll-call votes",
+  "n_votes": 516661,
+  "party_line": {
+    "accuracy": 0.936,
+    "macro_f1": 0.934,
+    "beats_baseline": true
+  },
+  "ideology_dwnominate": {
+    "accuracy": 0.658,
+    "macro_f1": 0.656
+  },
+  "baseline_majority": {
+    "accuracy": 0.652,
+    "macro_f1": 0.644
+  }
+}
