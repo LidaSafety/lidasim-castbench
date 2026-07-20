@@ -1,0 +1,302 @@
+{
+  "company_validation": {
+    "predicted_action": "lobby on AI = high R&D AND tech sector (SEC SIC)",
+    "ground_truth": "Senate LDA AI-lobbying filings",
+    "n": 30,
+    "accuracy": 0.7,
+    "precision": 0.556,
+    "recall": 0.909,
+    "confusion": {
+      "tp": 10,
+      "fp": 8,
+      "tn": 11,
+      "fn": 1
+    },
+    "rows": [
+      [
+        "Alphabet Inc.",
+        39.5,
+        "Services-Computer Prog",
+        true,
+        true
+      ],
+      [
+        "Meta Platforms, Inc.",
+        35.3,
+        "Services-Computer Prog",
+        true,
+        true
+      ],
+      [
+        "Apple Inc.",
+        26.3,
+        "Electronic Computers",
+        true,
+        false
+      ],
+      [
+        "Microsoft Corporation",
+        24.5,
+        "Services-Prepackaged S",
+        true,
+        true
+      ],
+      [
+        "INTEL CORPORATION",
+        17.5,
+        "Semiconductors & Relat",
+        true,
+        true
+      ],
+      [
+        "Merck\u00a0& Co., Inc.",
+        13.5,
+        "Pharmaceutical Prepara",
+        false,
+        false
+      ],
+      [
+        "BRISTOL-MYERS SQUIBB COMPANY",
+        9.5,
+        "Pharmaceutical Prepara",
+        false,
+        false
+      ],
+      [
+        "Oracle Corporation",
+        8.6,
+        "Services-Prepackaged S",
+        true,
+        true
+      ],
+      [
+        "Alibaba Group Holding Limited",
+        8.3,
+        "Services-Business Serv",
+        false,
+        false
+      ],
+      [
+        "QUALCOMM INC/DE",
+        8.2,
+        "Radio & Tv Broadcastin",
+        true,
+        false
+      ],
+      [
+        "Ford Motor Co",
+        7.8,
+        "Motor Vehicles & Passe",
+        false,
+        false
+      ],
+      [
+        "NVIDIA CORP",
+        7.3,
+        "Semiconductors & Relat",
+        true,
+        true
+      ],
+      [
+        "ELI LILLY AND COMPANY",
+        7.2,
+        "Pharmaceutical Prepara",
+        false,
+        false
+      ],
+      [
+        "CISCO SYSTEMS, INC.",
+        6.8,
+        "Computer Communication",
+        true,
+        false
+      ],
+      [
+        "INTERNATIONAL BUSINESS MACHINES CORPORATION",
+        6.6,
+        "Computer & office Equi",
+        true,
+        true
+      ],
+      [
+        "Salesforce, Inc.",
+        5.1,
+        "Services-Prepackaged S",
+        true,
+        true
+      ],
+      [
+        "ADVANCED MICRO DEVICES, INC.",
+        5.0,
+        "Semiconductors & Relat",
+        true,
+        false
+      ],
+      [
+        "Broadcom Inc.",
+        4.9,
+        "Semiconductors & Relat",
+        true,
+        false
+      ],
+      [
+        "REGENERON PHARMACEUTICALS, INC.",
+        3.6,
+        "Pharmaceutical Prepara",
+        false,
+        true
+      ],
+      [
+        "Baidu, Inc.",
+        3.4,
+        "Services-Computer Prog",
+        true,
+        false
+      ],
+      [
+        "VMWARE, INC.",
+        3.3,
+        "Services-Prepackaged S",
+        true,
+        false
+      ],
+      [
+        "Moderna, Inc.",
+        3.3,
+        "Biological Products, (",
+        false,
+        false
+      ],
+      [
+        "Micron Technology, Inc.",
+        3.1,
+        "Semiconductors & Relat",
+        true,
+        true
+      ],
+      [
+        "Tesla, Inc.",
+        3.1,
+        "Motor Vehicles & Passe",
+        false,
+        false
+      ],
+      [
+        "Abbott Laboratories",
+        2.9,
+        "Pharmaceutical Prepara",
+        false,
+        false
+      ],
+      [
+        "BOEING CO",
+        2.9,
+        "Aircraft",
+        false,
+        false
+      ],
+      [
+        "UBER TECHNOLOGIES, INC.",
+        2.8,
+        "Services-Business Serv",
+        false,
+        false
+      ],
+      [
+        "Dell Technologies Inc.",
+        2.8,
+        "Electronic Computers",
+        true,
+        true
+      ],
+      [
+        "APPLIED MATERIALS INC /DE",
+        2.8,
+        "Semiconductors & Relat",
+        true,
+        false
+      ],
+      [
+        "Netflix, Inc.",
+        2.7,
+        "Services-Video Tape Re",
+        false,
+        false
+      ]
+    ]
+  },
+  "table": [
+    {
+      "actor": "Perception (actor extraction)",
+      "state_source": "neutral case summary",
+      "predicted": "which actor roles are present",
+      "ground_truth": "coded actor roles (chains)",
+      "metric": "F1 0.727",
+      "status": "real"
+    },
+    {
+      "actor": "Government (adoption)",
+      "state_source": "pre-cutoff political/public state",
+      "predicted": "pass / fail",
+      "ground_truth": "48 real 2023-25 decisions",
+      "metric": "acc 0.77 / Brier 0.11",
+      "status": "real"
+    },
+    {
+      "actor": "Company (lobbying)",
+      "state_source": "SEC R&D + SIC sector",
+      "predicted": "lobby on AI",
+      "ground_truth": "Senate LDA AI filings",
+      "metric": "acc 0.7 P0.556 R0.909",
+      "status": "real (computed here)"
+    },
+    {
+      "actor": "Workers (employment)",
+      "state_source": "QCEW semiconductor panel",
+      "predicted": "employment direction (CHIPS)",
+      "ground_truth": "QCEW DiD +6.6%",
+      "metric": "direction 1/1 (magnitude off 1 bin)",
+      "status": "real n=1"
+    },
+    {
+      "actor": "International/trade",
+      "state_source": "Comtrade chip panel",
+      "predicted": "trade direction (export controls)",
+      "ground_truth": "Comtrade DiD -60.4%",
+      "metric": "direction+magnitude 1/1",
+      "status": "real n=1"
+    },
+    {
+      "actor": "World-state (coupled)",
+      "state_source": "10-var world state",
+      "predicted": "adoption from evolving state",
+      "ground_truth": "17 real decisions (hindcast)",
+      "metric": "0.88",
+      "status": "real"
+    },
+    {
+      "actor": "Stakeholder coverage",
+      "state_source": "proposal + economic graph",
+      "predicted": "who is affected",
+      "ground_truth": "author-coded key",
+      "metric": "0.63",
+      "status": "real (anchor not gold)"
+    },
+    {
+      "actor": "Legislator (per-vote)",
+      "state_source": "sponsorship/party/district",
+      "predicted": "cosponsor/vote",
+      "ground_truth": "roll-call (Congress.gov)",
+      "metric": "-",
+      "status": "TARGET (needs roll-call pull)"
+    },
+    {
+      "actor": "Regulator",
+      "state_source": "authority/incidents",
+      "predicted": "enforce/delay",
+      "ground_truth": "Federal Register",
+      "metric": "-",
+      "status": "TARGET"
+    }
+  ]
+}

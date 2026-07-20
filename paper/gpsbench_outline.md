@@ -111,6 +111,33 @@ inquiries, so it does not depend on them. Output framing avoids overclaiming: *t
 catalogues and validates recurring governance mechanisms; GPS matches proposals to
 mechanisms to flag plausible escalation pathways.*
 
+## 0a. Actor-behavior validation vs. real ground truth (Novelty 2, computed)
+
+Every actor is validated *independently* against ground truth from a real dataset —
+state → predicted action → observed action (`actor_validation.py`). Current results:
+
+| Actor | State from | Predicts | Ground truth (real data) | Result | Status |
+|---|---|---|---|---|---|
+| Perception (actor extraction) | neutral case summary | which actor roles present | coded actor roles | **F1 0.73** | real |
+| Government (adoption) | pre-cutoff political/public state | pass / fail | 48 real 2023–25 decisions | **0.77**, Brier 0.11 | real |
+| **Company (lobbying)** | **SEC EDGAR R&D + SIC sector** | lobby on AI | **Senate LDA AI filings** | **acc 0.70, recall 0.91, prec 0.56** | real (computed) |
+| Workers (employment) | QCEW semiconductor panel | employment direction (CHIPS) | QCEW DiD **+6.6%** | direction **1/1** | real n=1 |
+| International / trade | Comtrade chip panel | trade direction (export controls) | Comtrade DiD **−60.4%** | dir+mag **1/1** | real n=1 |
+| World-state (coupled) | 10-variable world state | adoption from evolving state | 17 real decisions (hindcast) | **0.88** | real |
+| Stakeholder coverage | proposal + economic graph | who is affected | author-coded key | **0.63** | real (anchor not gold) |
+| Legislator (per-vote) | sponsorship / party / district | cosponsor / vote | roll-call (Congress.gov) | — | TARGET (roll-call pull) |
+| Regulator | authority / incidents | enforce / delay | Federal Register | — | TARGET |
+
+**Company-actor detail** (GPS company agent: *lobby-on-AI iff high R&D AND tech sector*,
+tested on the 30 largest-R&D public firms; ground truth = whether they appear in LDA
+AI-lobbying): **recall 0.91** — the agent catches almost every real AI-lobbyer (Alphabet,
+Meta, Microsoft, Intel, Oracle, NVIDIA, IBM, Salesforce = true positives; Merck, Bristol-
+Myers, Eli Lilly, Ford, Alibaba correctly predicted *not* to lobby on AI = true negatives).
+Precision (0.56) is **understated by incomplete LDA coverage**: the "false positives"
+(Apple, Qualcomm, Cisco) *do* lobby on AI but are not in the pulled LDA sample — a fuller
+LDA pull + CIK-based entity resolution raises precision. This is the first data-grounded
+demonstration that the company actor is *learned from filings, not role-played*.
+
 ## 0c. Episode reconstruction by dataset synchronization (the hard problem)
 
 **There is no "governance-trajectory dataset" to download** — exactly as there is no

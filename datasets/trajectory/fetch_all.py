@@ -423,7 +423,7 @@ def fetch_lda():
     rows = []
     for year in (2021, 2022, 2023, 2024):
         page = 1
-        while page <= 3:      # ~300 AI-lobbying filings/yr cap
+        while page <= 12:     # fuller AI-lobbying coverage for a fair ground truth
             url = ("https://lda.senate.gov/api/v1/filings/?"
                    f"filing_year={year}&filing_specific_lobbying_issues=artificial%20intelligence"
                    f"&page_size=100&page={page}")
