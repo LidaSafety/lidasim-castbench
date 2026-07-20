@@ -178,8 +178,52 @@ def fetch_openalex():
                       ["concept", "year", "works_count"], rows) if rows else 0
 
 
+# ---------------- TRADE: UN Comtrade (needs subscription key) ----------------
+def _comtrade_key():
+    k = os.environ.get("COMTRADE_KEY")
+    if k:
+        return k.strip()
+    return open(os.path.expanduser("~/anthropic-key/comtrade-apikey.txt")).read().strip()
+
+
+def fetch_comtrade():
+    key = _comtrade_key()
+    # AI-compute HS families; US reporter; exports+imports; World + partners prone to rerouting
+    cmd = "8542,8471,8523,8486"        # ICs, ADP machines, storage, semiconductor mfg equipment
+    period = "2017,2018,2019,2020,2021,2022,2023"
+    partners_by = "156,490,458,704,702,484,528,410,344,392"  # CN,TW,MY,VN,SG,MX,NL,KR,HK,JP
+    reporter = "842"                                          # USA
+    rows = []
+    calls = [("X", "0"), ("X", partners_by), ("M", "0"), ("M", partners_by)]
+    for flow, partner in calls:
+        url = ("https://comtradeapi.un.org/data/v1/get/C/A/HS?"
+               f"reporterCode={reporter}&period={period}&partnerCode={partner}"
+               f"&cmdCode={cmd}&flowCode={flow}")
+        req = urllib.request.Request(url, headers={"User-Agent": UA,
+                                                   "Ocp-Apim-Subscription-Key": key})
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=45))
+        except Exception:
+            continue
+        for r in d.get("data", []):
+            rows.append({
+                "reporter": r.get("reporterISO") or r.get("reporterDesc") or r.get("reporterCode"),
+                "partner": r.get("partnerISO") or r.get("partnerDesc") or r.get("partnerCode"),
+                "year": r.get("refYear"), "month": r.get("refMonth"),
+                "hs_revision": "HS", "hs_code": r.get("cmdCode"),
+                "flow": r.get("flowCode"), "trade_value": r.get("primaryValue"),
+                "net_weight": r.get("netWgt"), "supp_quantity": r.get("qty"),
+                "customs_procedure": r.get("customsCode"),
+            })
+        time.sleep(1.0)
+    cols = ["reporter", "partner", "year", "month", "hs_revision", "hs_code",
+            "flow", "trade_value", "net_weight", "supp_quantity", "customs_procedure"]
+    return _write_csv("comtrade", "comtrade_ai_compute.csv", cols, rows) if rows else 0
+
+
 SOURCES = {"qcew": fetch_qcew, "ppi": fetch_ppi, "cpi": fetch_cpi,
-           "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex}
+           "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex,
+           "comtrade": fetch_comtrade}
 
 
 def main():

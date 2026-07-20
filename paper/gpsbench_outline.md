@@ -305,16 +305,20 @@ not human-verified — so "the QCEW file downloaded" can never read as "the empl
 claim holds.")
 
 **Real-data pull is now PROVEN (`datasets/trajectory/fetch_all.py`).** Against live
-public APIs the harness has ingested real slices for **6 of 14 sources**, covering
-**4 of the 5 headline trajectories**: employment (**QCEW**, ~80k real rows across 5
-AI-exposed NAICS industries × 2022–24 quarters), innovation (**OpenAlex**, real AI/ML/
-DL/NLP publication counts by year), prices (**BLS PPI** 4 industries + **CPI** 3 series),
-safety (**openFDA/MAUDE** 600 device adverse-event records), plus macro (**World Bank
-WDI**, 10 countries × 4 indicators). Keyless and reproducible. Still needs a key or is
-key-gated: **trade** (UN Comtrade subscription key — the only headline trajectory with
-no real data yet), **innovation-patents** (PatentsView API key / large bulk TSVs),
-O*NET (auth). The real proposal register is live too: **97 real AI bills** from
-Congress.gov (`congress_fetch.py`). The committed repo ships **no raw data** (gitignored:
+public APIs the harness has ingested real slices for **7 of 14 sources, covering ALL
+FIVE headline trajectories**: employment (**QCEW**, ~80k real rows across 5 AI-exposed
+NAICS industries × 2022–24 quarters), innovation (**OpenAlex**, real AI/ML/DL/NLP
+publication counts by year), prices (**BLS PPI** 4 industries + **CPI** 3 series),
+safety (**openFDA/MAUDE** 600 device adverse-event records), **trade (UN Comtrade**,
+616 rows — AI-compute HS families × US exports+imports × 11 partners × 2017–23), plus
+macro (**World Bank WDI**, 10 countries × 4 indicators). The trade slice already shows
+a real policy signal: **US integrated-circuit (HS 8542) exports to China fell $12.3B
+(2021) → $9.4B (2022) → $5.1B (2023)** after the Oct-2022 export controls, while Mexico
+rose (nearshoring) — a ready-made GTB episode for the chip-export case. Key-gated /
+pending: **innovation-patents** (PatentsView API key / bulk TSVs; OpenAlex covers
+innovation meanwhile), O*NET (auth), NHTSA (JS). The real proposal register is live too:
+**97 real AI bills** from Congress.gov (`congress_fetch.py`), enriched with real
+sponsors/parties/policy-areas (`congress_enrich.py`). The committed repo ships **no raw data** (gitignored:
 size + source licensing) — anyone re-runs `fetch_all.py` + `congress_fetch.py` to
 repopulate. The remaining gates are unchanged: human-verified crosswalks (`EPISODE_READY`)
 and causal estimates / Dataset-B harvest (`SCORABLE`); `stage3_backtest.py` still returns
