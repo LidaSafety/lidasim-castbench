@@ -305,20 +305,28 @@ not human-verified — so "the QCEW file downloaded" can never read as "the empl
 claim holds.")
 
 **Real-data pull is now PROVEN (`datasets/trajectory/fetch_all.py`).** Against live
-public APIs the harness has ingested real slices for **7 of 14 sources, covering ALL
-FIVE headline trajectories**: employment (**QCEW**, ~80k real rows across 5 AI-exposed
-NAICS industries × 2022–24 quarters), innovation (**OpenAlex**, real AI/ML/DL/NLP
-publication counts by year), prices (**BLS PPI** 4 industries + **CPI** 3 series),
-safety (**openFDA/MAUDE** 600 device adverse-event records), **trade (UN Comtrade**,
-616 rows — AI-compute HS families × US exports+imports × 11 partners × 2017–23), plus
-macro (**World Bank WDI**, 10 countries × 4 indicators). The trade slice already shows
-a real policy signal: **US integrated-circuit (HS 8542) exports to China fell $12.3B
-(2021) → $9.4B (2022) → $5.1B (2023)** after the Oct-2022 export controls, while Mexico
-rose (nearshoring) — a ready-made GTB episode for the chip-export case. Key-gated /
-pending: **innovation-patents** (PatentsView API key / bulk TSVs; OpenAlex covers
-innovation meanwhile), O*NET (auth), NHTSA (JS). The real proposal register is live too:
-**97 real AI bills** from Congress.gov (`congress_fetch.py`), enriched with real
-sponsors/parties/policy-areas (`congress_enrich.py`). The committed repo ships **no raw data** (gitignored:
+public APIs the harness has ingested real slices for **8 of 14 sources, covering ALL
+FIVE headline trajectories**: employment (**QCEW**, ~80k rows), innovation (**OpenAlex**,
+real AI/ML/DL/NLP publication counts), prices (**BLS PPI** + **CPI**), safety
+(**openFDA/MAUDE** 600 device events + **NHTSA** 3k ADS/ADAS crash records), trade
+(**UN Comtrade**, 3676 rows across 7 reporter countries), plus macro (**World Bank WDI**).
+The trade slice shows a real signal: **US integrated-circuit exports to China $12.3B
+(2021) → $5.1B (2023)** after the Oct-2022 controls; **Netherlands semiconductor-equipment
+exports to China surged to $6.79B (2023)** (front-loading).
+
+**Gap map vs. the resource table (what's still missing and why):**
+
+| Source | Trajectory | Status |
+|---|---|---|
+| QCEW, CPI, PPI, OpenAlex, MAUDE, NHTSA, Comtrade, WDI | employment/prices/innovation/safety/trade/macro | ✅ pulled (keyless) |
+| **Census QWI/J2J** | worker transitions | ❌ needs a free **Census API key** |
+| **USPTO PatentsView / AIPD** | innovation (patents) | ❌ needs a free **PatentsView API key** (OpenAlex has publications meanwhile) |
+| **BEA input-output** | supply chain | ❌ needs a free **BEA API key** |
+| **AIID** | general safety | ❌ keyless but ships as a MongoDB snapshot (bson) — needs extraction |
+| **Comtrade monthly** | trade timing | ⚠️ premium-gated on the current key (annual only) |
+
+The real proposal register is live too: **97 real AI bills** (`congress_fetch.py`),
+enriched with real sponsors/parties/policy-areas (`congress_enrich.py`). The committed repo ships **no raw data** (gitignored:
 size + source licensing) — anyone re-runs `fetch_all.py` + `congress_fetch.py` to
 repopulate. The remaining gates are unchanged: human-verified crosswalks (`EPISODE_READY`)
 and causal estimates / Dataset-B harvest (`SCORABLE`); `stage3_backtest.py` still returns

@@ -239,9 +239,59 @@ def fetch_comtrade():
     return _write_csv("comtrade", "comtrade_ai_compute.csv", cols, uniq) if uniq else 0
 
 
+# ---------------- SAFETY (vehicle): NHTSA Standing General Order ----------------
+def _pick(header, *keywords):
+    """Return the first header column whose lowercased name contains all keywords of any group."""
+    for col in header:
+        cl = col.lower()
+        for group in keywords:
+            if all(k in cl for k in group):
+                return col
+    return None
+
+
+def fetch_nhtsa():
+    base = "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/"
+    files = {"ADS": "SGO-2021-01_Incident_Reports_ADS.csv",
+             "ADAS": "SGO-2021-01_Incident_Reports_ADAS.csv",
+             "OTHER": "SGO-2021-01_Incident_Reports_OTHER.csv"}
+    rows = []
+    for sysclass, fn in files.items():
+        try:
+            text = _get(base + fn).decode("utf-8", "replace").splitlines()
+        except Exception:
+            continue
+        rdr = list(csv.DictReader(text))
+        if not rdr:
+            continue
+        h = list(rdr[0].keys())
+        c = {
+            "report_id": _pick(h, ["report", "id"]),
+            "report_version": _pick(h, ["report", "version"]),
+            "reporting_entity": _pick(h, ["reporting", "entity"]),
+            "make": _pick(h, ["make"]) or "Make",
+            "model": _pick(h, ["model"]) or "Model",
+            "model_year": _pick(h, ["model", "year"]),
+            "incident_date": _pick(h, ["incident", "date"]),
+            "roadway_surface": _pick(h, ["roadway", "surface"], ["surface"]),
+            "crash_with": _pick(h, ["crash", "with"], ["contact", "area"]),
+            "injury_severity": _pick(h, ["highest", "injury"], ["injury", "severity"]),
+            "investigation": _pick(h, ["investigat"]),
+            "narrative": _pick(h, ["narrative"]),
+        }
+        for r in rdr:
+            rows.append({k: (r.get(src, "") if src else "") for k, src in c.items()}
+                        | {"system_class": sysclass})
+        time.sleep(0.3)
+    cols = ["report_id", "report_version", "reporting_entity", "make", "model",
+            "model_year", "system_class", "incident_date", "roadway_surface",
+            "crash_with", "injury_severity", "investigation", "narrative"]
+    return _write_csv("nhtsa", "nhtsa_sgo_incidents.csv", cols, rows) if rows else 0
+
+
 SOURCES = {"qcew": fetch_qcew, "ppi": fetch_ppi, "cpi": fetch_cpi,
            "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex,
-           "comtrade": fetch_comtrade}
+           "comtrade": fetch_comtrade, "nhtsa": fetch_nhtsa}
 
 
 def main():
