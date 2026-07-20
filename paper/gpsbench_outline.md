@@ -1,19 +1,87 @@
-# GPS-Bench: A Data-Grounded Actor Benchmark for AI-Governance Simulation
+# GPS-Bench: The First Trajectory Benchmark for AI Governance
 
-*Outline for a second paper (NeurIPS/ICLR Datasets & Benchmarks or AAAI). Pilot
-numbers cited below come from the GPS pilot (`datasets/*_results.json`) and are
-labelled as such. This second paper's job is to replace the pilot's prompted/
-hand-coded actors and author-coded keys with **empirically grounded, historically
-validated** actors, scale each layer, and add baselines.*
+*Outline for a second paper (NeurIPS/ICLR Datasets & Benchmarks or AAAI). The core
+contribution is the **benchmark construction itself**: the first end-to-end dataset of
+historical governance trajectories (real proposal → grounded actors → observed
+world-state trajectory → documented pathway), with every component validated
+independently against observable evidence before composition. The simulator is the last
+step. Pilot numbers come from the GPS pilot (`datasets/*_results.json`); real-data
+progress (13/16 sources ingested) is tracked in §0.*
 
-**Candidate titles** (benchmark-forward; the *simulator* is no longer the novelty):
-1. The Governance Actor Benchmark: Learning and Simulating AI Governance from Real
-   Government Decisions.
-2. Learning AI Governance from History: A Benchmark of Real Actors, Policies, and
-   Outcomes.
-3. GPS-Bench: A Data-Grounded Actor Benchmark for AI-Governance Simulation.
+**Candidate titles** (trajectory-benchmark-forward; the simulator is no longer the novelty):
+1. GPS-Bench: The First Trajectory Benchmark for AI Governance.
+2. Governance Trajectory Benchmark: Learning and Validating AI-Governance Actors and
+   Outcomes from History.
+3. Learning AI Governance from History: A Benchmark of Real Proposals, Actors, and
+   Observed World-State Trajectories.
 
 ---
+
+## 0. CORE: the first trajectory benchmark for AI governance
+
+This is the paper. We are **not** building "a simulator" — we are building the **first
+end-to-end benchmark of historical governance trajectories**, and *the benchmark
+construction is the scientific contribution*. Simulation is the **last** step. The
+fundamental object is not a collection of bills; it is a collection of **historical
+governance episodes**, each tying a real proposal to observed actor actions and observed
+world-state trajectories.
+
+```
+REAL WORLD -> historical proposals (Congress/GovInfo) -> historical actor + world-state
+datasets -> learn each actor independently -> validate each actor independently ->
+learn world-state transitions -> Historical Governance Trajectory Dataset ->
+reconstruct trajectories (<=2024) -> frozen benchmark (2025+) -> counterfactual simulation
+```
+
+**12-step construction pipeline** (status = what is already built with real data):
+
+1. **Collect historical proposals** — Congress.gov + GovInfo + Federal Register + EOs + state. ✅ *97-bill register (Congress) with real status + sponsors; Federal Register / GovInfo full-text = follow-up.*
+2. **Construct actor states** (each from real data) — gov, company, business, workers, public, regulators, international. ✅ *company (SEC+LDA), workers (QCEW/QWI), international (Comtrade) built; public (polls) + regulators (Fed. Register) = follow-up.*
+3. **Validate every actor** independently (state → predicted action vs observed action). ⚠️ *harness ready (`actor_policy.py`); per-actor validation is the frontier experiment.*
+4. **Construct world state** — employment, innovation, prices, trade, safety, GDP, capability, concern. ✅ *10/16 outcome sources pulled.*
+5. **Learn transitions** World(t)+proposal+actor-responses → World(t+1). ⚠️ *one real transition estimated: chip-export DiD (`chip_export_did.py`, −60.4%).*
+6. **Historical pathways** — AIID/inquiries/GAO/NHTSA/FDA + EM-DAT/UCDP/COW for escalation. ⚠️ *AIID/NHTSA/MAUDE pulled; catastrophe analogues (EM-DAT/UCDP/COW) = follow-up.*
+7. **Historical trajectory dataset** — merge into one episode object (below). ⚠️ *first real episode built (chip export).*
+8. **Validate trajectories** — from pre-introduction info only, predict actor/world/employment/innovation/trade/safety; compare to history (MAE, direction, trajectory similarity). ❌ *flagship experiment; gated on crosswalks + GPS predictor.*
+9. **Historical reconstruction 2010→2024** — can GPS reproduce observed history? ⚠️ *pilot hindcast 15/17 on adoption+opinion; economic trajectories pending.*
+10. **Frozen benchmark 2025+** — store dated predictions before outcomes; evaluate later. ❌ *protocol fixed (§15); register not yet opened.*
+11. **Expert evaluation** — experts judge trajectories/pathways/repairs/recommendations, not the dataset; below real outcomes in the evidence hierarchy. ❌ *design fixed (§15).*
+12. **Counterfactual simulation** — swap the historical bill for a new one, everything else real. ❌ *the product; last step.*
+
+**Episode object (the fundamental row):** `proposal → initial world state → actor states
+→ observed actor actions → observed adoption → observed implementation → observed
+employment / innovation / prices / trade / safety → observed pathway → observed
+catastrophic endpoint (if any)`.
+
+**Final architecture — layer × dataset × learn × validate × STATUS** (STATUS = real-data state now):
+
+| Layer | Dataset | Learn | Validate against | Status |
+|---|---|---|---|---|
+| Proposal | Congress.gov | proposal representation | historical bill outcomes | ✅ 97 bills |
+| Government / vote | Congress.gov | vote | historical votes | ⚠️ register✅, votes pending |
+| Committee | Congress.gov | committee actions | committee timelines | ⚠️ |
+| Executive | EO / Federal Register | executive actions | historical actions | ❌ |
+| Company | **SEC EDGAR** | economic behavior | filings | ✅ 59,942 facts |
+| Lobbying | **LDA** | political behavior | lobbying reports | ✅ 300 AI filings |
+| Business | BTOS | AI adoption | BTOS future | ❌ Tableau-gated |
+| Workers | **QCEW/QWI** | employment | employment | ✅ |
+| Public | Polls (Pew/Gallup) | policy support | future polls | ⚠️ pilot uses polls |
+| Regulators | Federal Register | enforcement | agency records | ❌ |
+| Innovation | PatentsView / **OpenAlex** | innovation | patents / publications | ⚠️ OpenAlex✅, patents=key |
+| Prices | **CPI/PPI** | price changes | price history | ✅ |
+| Trade | **Comtrade** | trade flows | trade history | ✅ 7 reporters |
+| Safety | **AIID/NHTSA/MAUDE** | incidents | incident history | ✅ all 3 |
+| Supply chain | **BEA I-O** | spillover | I-O tables | ✅ 29k |
+| Catastrophes | EM-DAT/UCDP/COW | escalation | historical catastrophes | ❌ |
+| World state | all above | transitions | historical trajectory | ⚠️ 1 DiD done |
+
+**Contribution statement (reframed):** *we construct a benchmark of historical
+governance trajectories by combining real proposals, empirically grounded actors,
+observed world-state transitions, and documented failure pathways — validating every
+component independently against observable historical evidence before composing them
+into a simulator.* This shifts the claim from "here is our simulator" to "here is the
+first end-to-end benchmark for learning and validating governance trajectories," where
+every major component is tied to observable evidence, not role-play.
 
 ## 1. One-line pitch (benchmark-first, simulator-last)
 
