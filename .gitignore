@@ -39,3 +39,6 @@ venv/
 # Eval scratch files
 /tmp/
 anthropic-key/
+
+# GTB raw data (not committed: large + source licensing)
+datasets/trajectory/raw/

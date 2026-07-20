@@ -363,13 +363,19 @@ real object.
 semiconductor/CHIPS policy, export controls, cybersecurity, privacy, critical
 infrastructure, workforce retraining, autonomous vehicles, medical-AI oversight.
 
-**AI seed list (real bills, to verify + code on Congress.gov/GovInfo):** Workforce
-for AI Trust Act (H.R.9334); AI Labeling Act (S.4915); Future of AI Innovation Act
-(S.3952); AWARE Act (H.R.5360); AI Security and Innovation Act; AI Flaw Reporting
-and Security Enhancement Act; AI-Ready Federal Data Guidelines Act; CREATE AI Act;
-LIFT AI Act; Protecting Consumers from Deceptive AI Act. (Identifiers from the
-sources above; each bill's status, stakeholders, and GPS prediction are fields to
-populate — a released harness defines the schema and scoring.)
+**Register now BUILT from the API (`datasets/congress_fetch.py` → `gtb_proposal_register.json`):**
+a title-keyword scan of the 118th–119th Congress (House+Senate) returns **97 real
+AI-governance bills** with their real latest-action status — e.g. Facial Recognition
+and Biometric Technology Moratorium Act, Block Nuclear Launch by Autonomous AI,
+Algorithmic Accountability Act of 2023, Preventing Deep Fake Scams Act, Artificial
+Intelligence Advancement Act. Real status distribution: **87 referred (died in
+committee), 0 enacted as standalone bills** — exactly the "most AI rules never become
+law" label the adoption stage needs. (Correction: the earlier hand-typed seed IDs were
+wrong — H.R.9334/118 is the *Steel Modernization Act*, not an AI bill — so the register
+is built by verified API scan, not by guessing numbers.) Each bill's status is real;
+GPS's per-bill adoption prediction is attached separately (`congress_predictions.json`),
+0 scored until generated. Fields still to add per bill: full text (GovInfo),
+stakeholders, committee timeline.
 
 **Why it is publishable on its own:** no existing dataset pairs 100+ real AI-
 relevant policy proposals with stakeholders, debate, final status, and (where
