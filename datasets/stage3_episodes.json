@@ -1,0 +1,167 @@
+[
+  {
+    "episode_id": "US_advanced_compute_export_controls_2022",
+    "prediction_cutoff": "2022-10-06",
+    "policy_exposure": [
+      {
+        "geography": "US->CHN",
+        "industry_or_product": "8542",
+        "intensity": 0.9,
+        "treatment_start": "2022-10-07"
+      }
+    ],
+    "controls": "US IC exports to non-restricted partners (e.g., MEX, world ex-CHN)",
+    "predictions": {
+      "trade": {
+        "direction": "down",
+        "magnitude_bin": "large",
+        "horizon_months": 24,
+        "source": "gps_mechanism",
+        "archetype": "export_restriction",
+        "rationale": "binding restriction on the covered flow; Cast pathway = capability_leakage (direct flow falls, reroutes to third countries)",
+        "secondary": {
+          "reroute": {
+            "direction": "up",
+            "magnitude_bin": "moderate",
+            "horizon_months": 18
+          }
+        }
+      }
+    },
+    "observed": {
+      "trade": {
+        "direction": "down",
+        "magnitude_bin": "large",
+        "estimate": {
+          "method": "difference-in-differences (annual, log outcome, 2x2)",
+          "outcome": "US integrated-circuit (HS8542) exports, USD",
+          "treated": "partner=China(156)",
+          "control": "partner=Taiwan(490)",
+          "control_selected_by": "smallest |pre-trend| among candidates (transparent, reported below)",
+          "pre_period": "2021",
+          "post_period": "2023",
+          "value_pct": -60.4,
+          "ci": [
+            -71.4,
+            -45.2
+          ],
+          "se_logpts": 0.166,
+          "pretrend_logpts": -0.035,
+          "pretrend_ok": true,
+          "robustness_across_controls": {
+            "Taiwan(490)": {
+              "effect_pct": -60.4,
+              "pretrend_logpts": -0.035
+            },
+            "World-ex-China": {
+              "effect_pct": -55.8,
+              "pretrend_logpts": 0.17
+            },
+            "Allies(JP,KR,NL,TW)": {
+              "effect_pct": -55.9,
+              "pretrend_logpts": 0.209
+            },
+            "Mexico(484)": {
+              "effect_pct": -60.5,
+              "pretrend_logpts": 0.174
+            }
+          },
+          "source_type": "raw_did",
+          "source": "UN Comtrade (own DiD)",
+          "raw": {
+            "2017": 5.29,
+            "2018": 6.1,
+            "2019": 8.15,
+            "2020": 10.16,
+            "2021": 12.27,
+            "2022": 9.42,
+            "2023": 5.13
+          },
+          "limits": [
+            "single treated unit",
+            "reroute-hub leakage into broad controls biases toward zero",
+            "annual granularity (monthly premium-gated on this key)",
+            "control chosen for parallel pre-trend -- a transparent specification choice"
+          ]
+        }
+      }
+    },
+    "provenance": "BIS 87 FR 62186 (2022-10-07); Comtrade real data",
+    "policy_archetype": "export_restriction"
+  },
+  {
+    "episode_id": "US_CHIPS_and_Science_Act_2022",
+    "prediction_cutoff": "2022-08-08",
+    "policy_archetype": "domestic_subsidy",
+    "provenance": "CHIPS and Science Act, Public Law 117-167 (2022-08-09)",
+    "policy_exposure": [
+      {
+        "geography": "US",
+        "industry_or_product": "334413",
+        "intensity": 1.0,
+        "treatment_start": "2022-08-09"
+      }
+    ],
+    "controls": "US computer-services employment (parallel pre-trend); software+services fails pre-trend (reported)",
+    "initial_world_state": {
+      "semiconductor_employment_2022Q2": 199473,
+      "note": "frozen at 2022-08-08 from pre-cutoff QCEW/Comtrade/SEC; companies (Intel/Micron/TSMC/AMD) states from SEC EDGAR facts"
+    },
+    "observed": {
+      "employment": {
+        "direction": "up",
+        "magnitude_bin": "moderate",
+        "estimate": {
+          "method": "difference-in-differences (quarterly QCEW, log employment, 2x2)",
+          "outcome": "US semiconductor (NAICS 334413) employment",
+          "treated": "NAICS 334413",
+          "control": "541511_computer_services",
+          "pre_period": "2022Q2",
+          "post_period": "2024Q2",
+          "value_pct": 6.6,
+          "ci": [
+            3.0,
+            10.3
+          ],
+          "pretrend_logpts": -0.067,
+          "pretrend_ok": true,
+          "robustness_across_controls": {
+            "541511_computer_services": {
+              "effect_pct": 6.6,
+              "pretrend_logpts": -0.067
+            },
+            "511210+541511_software+services": {
+              "effect_pct": 6.6,
+              "pretrend_logpts": 0.322
+            }
+          },
+          "source_type": "raw_did",
+          "source": "BLS QCEW (own DiD)",
+          "initial_level_2022Q2": 199473,
+          "limits": [
+            "semiconductors were already booming pre-CHIPS (2021-22 shortage) -> identification is control-sensitive; the software+services control FAILS the pre-trend (+0.32); computer-services alone passes (-0.07)",
+            "employment effect is lagged (fabs under construction, not yet operational)"
+          ]
+        }
+      }
+    },
+    "predictions": {
+      "innovation": {
+        "direction": "up",
+        "magnitude_bin": "moderate",
+        "horizon_months": 48,
+        "source": "gps_mechanism",
+        "archetype": "domestic_subsidy",
+        "rationale": "capacity/R&D subsidy raises domestic innovation with a long lag"
+      },
+      "employment": {
+        "direction": "up",
+        "magnitude_bin": "small",
+        "horizon_months": 36,
+        "source": "gps_mechanism",
+        "archetype": "domestic_subsidy",
+        "rationale": "construction/operations hiring in covered industries"
+      }
+    }
+  }
+]

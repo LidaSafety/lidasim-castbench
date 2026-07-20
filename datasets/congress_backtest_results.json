@@ -1,0 +1,13 @@
+{
+  "n_real_bills": 97,
+  "status_distribution": {
+    "referred": 87,
+    "other": 10
+  },
+  "n_predictions": 0,
+  "metrics": {
+    "scorable": 0,
+    "note": "register has 97 real bills with real status; attach GPS predictions (congress_predictions.json) to score"
+  },
+  "note": "proposals + outcomes are real (Congress.gov); GPS predictions attached separately; no fabricated predictions"
+}

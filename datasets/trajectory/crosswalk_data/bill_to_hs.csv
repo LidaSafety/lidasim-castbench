@@ -1,0 +1,6 @@
+source_code,target_code,confidence,mapping_method,evidence,human_verified
+advanced_computing_chips,8542,0.9,BIS rule product scope -> HS correlation,BIS 87 FR 62186 (2022-10-07) ECCN 3A090 advanced computing ICs correlate to HS 8542 integrated circuits,false
+advanced_computing_chips,8471,0.6,BIS rule product scope -> HS correlation,ECCN 4A090 computers/servers with covered ICs correlate to HS 8471 automatic data-processing machines,false
+semiconductor_mfg_equipment_control,8486,0.9,BIS rule product scope -> HS correlation,BIS 87 FR 62186 semiconductor manufacturing equipment controls correlate to HS 8486,false
+gpu_export_restriction,8542,0.85,keyword+ECCN -> HS,GPUs are integrated circuits (HS 8542); covered under 3A090 performance thresholds,false
+data_center_storage_control,8523,0.4,keyword -> HS,storage media HS 8523; weak link unless policy names storage,false

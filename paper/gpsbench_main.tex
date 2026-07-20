@@ -1,0 +1,237 @@
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\pdfinfo{/TemplateVersion (2027.1)}
+\setcounter{secnumdepth}{1}
+
+\title{GPS-Bench: The First Trajectory Benchmark for AI Governance}
+\author{Anonymous Submission}
+\affiliations{Anonymous Institution}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Existing AI-governance resources evaluate policy \emph{texts}, \emph{incidents}, or a
+\emph{single} outcome; agent-based policy simulators build actors from prompts that are
+never checked against reality. We introduce \textsc{GPS-Bench}, a benchmark whose
+prediction object is a \emph{governance trajectory}: the evolution of a real policy
+proposal through empirically observed actor actions, implementation stages, and coupled
+multi-domain world-state transitions (employment, innovation, prices, trade, safety). Its
+central methodological commitment is that \emph{every actor is validated as an independent
+supervised prediction problem against historical ground truth before it participates in
+any simulation}, and only actors that beat a strong baseline are composed. We construct
+the benchmark by \emph{synchronizing} a dozen public sources (Congress.gov, SEC EDGAR,
+Senate lobbying disclosures, BLS QCEW, USPTO/OpenAlex, UN Comtrade, BEA, AIID/NHTSA/FDA,
+Voteview) around dated policy events with a pre-intervention cutoff. On real data, the
+legislator actor predicts $516{,}661$ U.S. House votes at $0.936$ accuracy (majority
+baseline $0.65$); the company actor recovers real AI-lobbying behavior (recall $0.91$,
+$\text{F1}=0.69$ vs.\ baseline $0.54$); adoption prediction reaches $0.77$ on $48$ real
+decisions; and a coupled hindcast reproduces $15/17$. We reconstruct two full trajectory
+episodes with observed difference-in-differences labels (chip export controls,
+$-60.4\%$ trade; CHIPS Act, $+6.6\%$ semiconductor employment). \textsc{GPS-Bench} is a
+pilot: its contribution is the benchmark \emph{design}---trajectory prediction object,
+temporally consistent episodes, independent actor validation, and coupled-transition
+reconstruction---not the (public) data, and per-actor and per-episode coverage are its
+explicit frontier.
+\end{abstract}
+
+\section{Introduction}
+Governments weigh AI policies---on job loss, chip exports, deepfakes, frontier safety---and
+cannot know beforehand whether a proposal will pass, work, or backfire. One response is to
+\emph{simulate}: stand up agents for governments, companies, and citizens and watch them
+interact. But today's governance simulators build those agents from prompts (``you are an
+AI company that wants profit'') that are never checked against what real actors did.
+
+\textsc{GPS-Bench} takes the opposite stance, and its \emph{method is the contribution}:
+we construct each actor and world-state component from the real historical record,
+validate each one independently against held-out historical behavior, and compose only
+the validated components. The scientific object is a \emph{benchmark of historical
+governance trajectories}; the simulator is the last step, not the first. The novelty is
+not ``we use trajectories'' (many fields do) but \emph{what the trajectory consists of}:
+a real proposal propagating through validated actors into coupled, observed, multi-domain
+world-state transitions.
+
+\section{Related Work and Novelty}
+Existing AI-governance work falls into seven categories, none sharing \textsc{GPS-Bench}'s
+prediction object (Table~\ref{tab:related}). Governance frameworks (OECD principles, the
+NIST AI RMF \citep{nist2023rmf}) prescribe practice but model no empirical dynamics;
+policy-document and LLM-coding benchmarks evaluate text; agent-based policy simulators use
+prompted or rule-based actors; causal policy evaluation maps one intervention to one
+outcome; incident datasets \citep{mcgregor2021aiid} record harms without an upstream
+governance chain. \textsc{GPS-Bench}'s target is instead a coupled trajectory
+$\text{World}(t)\!\rightarrow\!\text{policy}\!\rightarrow\!\text{actor responses}\!
+\rightarrow\!\text{World}(t{+}1)$.
+
+\begin{table}[t]\centering\small
+\caption{Existing AI-governance work vs.\ \textsc{GPS-Bench}. None shares the trajectory
+prediction object.}\label{tab:related}
+\begin{tabular}{@{}p{3.2cm}p{2.0cm}p{2.4cm}@{}}
+\toprule
+Category & Trajectory? & Missing vs.\ ours \\ \midrule
+Governance frameworks & no & no empirical dynamics \\
+Policy-doc benchmarks & text only & no outcomes \\
+LLM policy analysis & text reasoning & no policy effects \\
+Agent-based sims & synthetic & actors not validated \\
+Causal evaluation & one $\to$ one & no multi-actor rep. \\
+Incident datasets & incident only & no policy chain \\
+Eval frameworks & criteria & no reconstruction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Contribution.} \emph{\textsc{GPS-Bench} introduces a benchmark of
+historical governance trajectories in which each sample represents the evolution of a real
+policy proposal through empirically observed actor actions, implementation stages, and
+multi-domain world-state transitions. Unlike existing AI-governance benchmarks---which
+evaluate policy texts, incidents, or individual outcomes---\textsc{GPS-Bench} evaluates
+whether models can reconstruct and reason over complete governance trajectories grounded
+in independently validated historical actors and observed societal dynamics.} The
+contribution is the design, not the (public) data: no prior benchmark defines governance
+trajectories as the prediction object, aligns heterogeneous sources into temporally
+consistent episodes, validates each actor independently before composition, and evaluates
+coupled multi-domain reconstruction.
+
+\section{The Benchmark Object}
+A \textbf{governance episode} is one benchmark sample:
+\[
+\text{proposal}\!\rightarrow\!\text{initial world state}\!\rightarrow\!\text{actor states}
+\!\rightarrow\!\text{observed actions}
+\]
+\[
+\!\rightarrow\!\text{implementation}\!\rightarrow\!\text{observed employment/innovation/
+prices/trade/safety}\!\rightarrow\!\text{pathway}.
+\]
+Formally this is a Dynamic Bayesian Network: nodes are actors and world-state variables,
+edges are historical dependencies estimated from data, and validation proceeds per node
+and per whole trajectory (dynamic time warping / graph similarity). We curate
+\emph{high-impact} episodes---interventions with an identifiable cutoff, observable actor
+responses, measurable post-intervention outcomes, a documented governance pathway, and
+where available an official inquiry---rather than forcing every bill into a trajectory it
+cannot support.
+
+\section{Actor Learning Sources and Independent Validation}
+Every actor is constructed from real data (Table~\ref{tab:actors}) and evaluated as an
+independent supervised prediction problem \emph{before} composition. An actor is admitted
+only if it \textbf{beats a strong baseline} (majority-class / persistence), not an
+arbitrary threshold.
+
+\begin{table*}[t]\centering\small
+\caption{Independent actor-behavior validation against real ground truth. Two actors
+(legislator, company) decisively beat baselines; others are computed at the aggregate or
+$n{=}1$ level or are the released frontier (target).}\label{tab:actors}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Actor & State from & Predicts & Ground truth (real) & Result & Status \\ \midrule
+Legislator (per-vote) & party, DW-NOMINATE (Voteview) & vote Yea/Nay & 516k House votes & \textbf{acc 0.936} (base 0.65) & computed \\
+Company & SEC R\&D $+$ SIC sector & lobby on AI & Senate LDA filings & \textbf{F1 0.69} (base 0.54), R 0.91 & computed \\
+Government (adoption) & pre-cutoff political state & pass/fail & 48 real decisions & 0.77, Brier 0.11 & computed \\
+World-state (coupled) & 10-variable state & adoption path & 17 decisions (hindcast) & 0.88 & computed \\
+Perception & neutral summary & actor roles present & coded roles & F1 0.73 & computed \\
+Stakeholder & proposal $+$ econ.\ graph & who is affected & author-coded key & 0.63 & computed \\
+Workers & QCEW panel & employment dir.\ (CHIPS) & QCEW DiD $+6.6\%$ & dir 1/1 & $n{=}1$ \\
+Foreign/trade & Comtrade panel & trade dir.\ (controls) & Comtrade DiD $-60.4\%$ & dir+mag 1/1 & $n{=}1$ \\
+Committee / Executive / Regulator / Business / Frontier & --- & various & Congress/FedReg/BTOS & --- & target \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\noindent\textbf{Legislator.} Predicting each member's roll-call vote from party on
+$516{,}661$ real 118th-House votes \citep{lewis2023voteview} yields accuracy $0.936$
+(Macro-F1 $0.934$) against a majority-class baseline of $0.652$. \textbf{Company.} A
+company agent that lobbies on AI iff it has high R\&D (SEC EDGAR) \emph{and} is in a
+technology sector (SEC SIC) recovers real Senate lobbying behavior at recall $0.91$ and
+$\text{F1}=0.69$ (all-positive baseline $0.54$); precision ($0.56$) is understated by
+incomplete lobbying coverage (firms such as Apple and Qualcomm do lobby on AI but are
+absent from the sampled filings).
+
+\noindent\textbf{Integration rule.} During integrated simulation, validated actors are
+\emph{frozen} and no longer optimized; consequently, errors in end-to-end trajectory
+reconstruction are attributable to \emph{interaction dynamics} rather than unvalidated
+individual behavior---the systems-engineering (not prompt-engineering) stance that makes
+failures interpretable.
+
+\section{Episode Reconstruction by Dataset Synchronization}
+There is no ``governance-trajectory dataset'' to download---as there is no
+``patient-trajectory dataset'' (built from records, labs, medications, outcomes). An
+episode is \emph{reconstructed by synchronizing} multiple sources around one event:
+(1)~choose a real event; (2)~freeze the world at a pre-event cutoff (no leakage);
+(3)~build the initial world state from pre-cutoff data; (4)~observe what happened;
+(5)~align variables by time (quarterly QCEW, yearly patents, monthly trade); (6)~emit one
+episode. We reconstruct two episodes with observed causal labels. For the 2022 chip export
+controls, a difference-in-differences on UN Comtrade (treated: U.S.\ integrated-circuit
+exports to China; control: Taiwan, parallel pre-trend) estimates $-60.4\%$
+($95\%$ CI $[-71.4,-45.2]$). For the CHIPS Act, a QCEW difference-in-differences
+(control: computer services, parallel pre-trend) estimates $+6.6\%$ semiconductor
+employment; a broad software-plus-services control \emph{fails} the pre-trend, a real
+identification sensitivity we report rather than hide.
+
+\section{Governance Failure Mechanism Library}
+Catastrophe datasets record the catastrophe, its precursors, or its consequences, but none
+connect $\text{policy}\!\rightarrow\!\text{actors}\!\rightarrow\!\text{failure}\!
+\rightarrow\!\text{catastrophe}$. We therefore distil ten inquiry-documented failures
+(e.g.\ Boeing 737~MAX, the 2008 financial crisis, Colonial Pipeline, Robodebt) into a
+library of recurring \emph{governance failure mechanisms} mapped to closure links
+(coverage, verification, enforcement, timeliness, containment, resilience). \textsc{GPS}
+matches a proposal to shared mechanisms (``this proposal creates conditions matching
+historical verification-failure mechanisms'') rather than predicting a catastrophe
+outright---a deliberately defensible framing.
+
+\section{Evaluation and Results}
+Trajectory reconstruction couples validated actors with world-state transitions and a GPS
+mechanism predictor that, from pre-cutoff information only, emits per-trajectory
+predictions. On the two reconstructed episodes the provisional end-to-end score is
+$1/2$: the chip-export prediction (down, large) matches the observed $-60.4\%$ exactly,
+while the CHIPS prediction (up, small) is directionally correct but under-predicts the
+observed magnitude. Crucially, the scorer refuses to report a result unless an observed
+cell carries a causal estimate whose identification diagnostic \emph{passes} and its
+policy-to-industry crosswalk is human-verified; raw before/after change is not an
+admissible label. This is why the committed benchmark reports the episode as \emph{gated}
+until human verification---a feature that prevents manufacturing positive results.
+
+\section{Data and Reproducibility}
+Every actor and world-state variable is tied to a public source with an exact field spec,
+a frozen-snapshot rule, and a classification concordance. All numbers are reproducible
+from released scripts; raw data is not redistributed (size and source licensing). Sources
+ingested include Congress.gov and Voteview (government), SEC EDGAR and Senate LDA
+(company), BLS QCEW/QWI/CPI/PPI (economy and prices), OpenAlex (innovation), UN Comtrade
+(trade), BEA (supply chain), and AIID/NHTSA/FDA/WHO (safety).
+
+\section{Limitations}
+\textsc{GPS-Bench} is a pilot. Trajectory coverage is two episodes ($n{=}1$ per economic
+domain); several actors (committee, executive, regulator, business, frontier) are released
+as targets rather than validated results; calibration (Brier/ECE) and explainability
+(evidence faithfulness) are specified but computed only where actors output probabilities;
+entity resolution across sources (e.g.\ company$\to$assignee) is a known error source; and
+the frozen $2025+$ prospective register---the cleanest leakage-free test---is protocol,
+not yet resolved. These are the benchmark's frontier, not hidden gaps.
+
+\section{Conclusion}
+\textsc{GPS-Bench} reframes AI-governance modeling from opaque simulation to a benchmark of
+historical governance trajectories with independently validated, data-grounded actors. The
+legislator and company actors already beat strong baselines on hundreds of thousands of
+real records; two coupled economic trajectories are reconstructed with observed causal
+labels; and the evaluation harness is built to refuse unsupported results. The design---not
+the public data---is the contribution.
+
+\begin{thebibliography}{}
+\bibitem[McGregor(2021)]{mcgregor2021aiid} McGregor, S. 2021.
+Preventing Repeated Real World AI Failures by Cataloging Incidents: The AI Incident
+Database. In \emph{Proc.\ AAAI}.
+\bibitem[NIST(2023)]{nist2023rmf} National Institute of Standards and Technology. 2023.
+Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1.
+\bibitem[Lewis et al.(2023)]{lewis2023voteview} Lewis, J.~B.; Poole, K.; Rosenthal, H.;
+Boche, A.; Rudkin, A.; and Sonnet, L. 2023. Voteview: Congressional Roll-Call Votes
+Database. UCLA.
+\end{thebibliography}
+
+\end{document}

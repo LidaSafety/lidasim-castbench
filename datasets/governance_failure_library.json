@@ -1,0 +1,150 @@
+{
+  "name": "Governance Failure Mechanism Library (GFL)",
+  "purpose": "catalogue recurring governance failure MECHANISMS from real inquiry-documented failures; match proposals to mechanisms, NOT predict catastrophes; each event has an official inquiry",
+  "closure_links": [
+    "coverage",
+    "verification",
+    "enforcement",
+    "timeliness",
+    "containment",
+    "resilience"
+  ],
+  "n_entries": 10,
+  "mechanism_distribution": {
+    "coverage": 3,
+    "verification": 4,
+    "enforcement": 4,
+    "timeliness": 1,
+    "containment": 2,
+    "resilience": 3
+  },
+  "library": [
+    {
+      "event": "Boeing 737 MAX (MCAS)",
+      "domain": "aviation",
+      "year": 2019,
+      "mechanism": [
+        "verification",
+        "enforcement"
+      ],
+      "failure": "delegated certification (ODA) let a single-sensor MCAS through without independent review",
+      "repair": "independent certification review; ODA reform; MCAS redesign",
+      "inquiry": "US House Transportation & Infrastructure Committee, Final Report on the 737 MAX (2020); NTSB/JATR",
+      "human_verified": false
+    },
+    {
+      "event": "COVID-19 response",
+      "domain": "public health",
+      "year": 2020,
+      "mechanism": [
+        "timeliness",
+        "coverage"
+      ],
+      "failure": "delayed detection, surveillance gaps and weak international reporting/coordination",
+      "repair": "early genomic surveillance; IHR reform; standing response capacity",
+      "inquiry": "national COVID commissions (e.g., US 'Lessons from the COVID War', 2023); IPPPR (WHO)",
+      "human_verified": false
+    },
+    {
+      "event": "Colonial Pipeline ransomware",
+      "domain": "cyber / critical infrastructure",
+      "year": 2021,
+      "mechanism": [
+        "containment",
+        "resilience"
+      ],
+      "failure": "no network segmentation / MFA; single compromised credential halted fuel supply",
+      "repair": "TSA pipeline security directives; mandatory MFA, segmentation, incident reporting",
+      "inquiry": "GAO cyber reports; TSA Security Directive Pipeline-2021-01/02",
+      "human_verified": false
+    },
+    {
+      "event": "Global Financial Crisis",
+      "domain": "finance",
+      "year": 2008,
+      "mechanism": [
+        "coverage",
+        "enforcement"
+      ],
+      "failure": "regulatory arbitrage and excess leverage in shadow-banking outside the perimeter",
+      "repair": "Basel III capital/liquidity; Dodd-Frank stress tests; expanded perimeter",
+      "inquiry": "Financial Crisis Inquiry Commission Report (2011)",
+      "human_verified": false
+    },
+    {
+      "event": "AI deepfake election robocall",
+      "domain": "AI / elections",
+      "year": 2024,
+      "mechanism": [
+        "verification"
+      ],
+      "failure": "no provenance/verification of synthetic media before wide distribution",
+      "repair": "content provenance (C2PA); platform labeling; caller-ID authentication; liability",
+      "inquiry": "FCC enforcement action & ruling on AI-voice robocalls (2024); NH AG investigation",
+      "human_verified": false
+    },
+    {
+      "event": "Dutch childcare benefits (toeslagenaffaire)",
+      "domain": "algorithmic governance",
+      "year": 2019,
+      "mechanism": [
+        "verification",
+        "resilience"
+      ],
+      "failure": "opaque risk-scoring, no recourse; wrongful fraud labels at scale",
+      "repair": "algorithm register; human review; recourse rights",
+      "inquiry": "Dutch Parliamentary inquiry 'Ongekend onrecht' (2020)",
+      "human_verified": false
+    },
+    {
+      "event": "Robodebt automated welfare recovery",
+      "domain": "algorithmic welfare",
+      "year": 2019,
+      "mechanism": [
+        "coverage",
+        "enforcement"
+      ],
+      "failure": "unlawful income-averaging automated debt assessment without legal basis",
+      "repair": "scheme abolished; debts refunded; legal-basis requirement",
+      "inquiry": "Royal Commission into the Robodebt Scheme (Australia, 2023)",
+      "human_verified": false
+    },
+    {
+      "event": "Post Office Horizon",
+      "domain": "software / justice",
+      "year": 2019,
+      "mechanism": [
+        "verification"
+      ],
+      "failure": "no independent verification of accounting-software errors; convictions on faulty data",
+      "repair": "convictions overturned; statutory inquiry; disclosure duties",
+      "inquiry": "Post Office Horizon IT Inquiry (UK, ongoing since 2020)",
+      "human_verified": false
+    },
+    {
+      "event": "Fukushima Daiichi",
+      "domain": "nuclear",
+      "year": 2011,
+      "mechanism": [
+        "containment",
+        "resilience"
+      ],
+      "failure": "regulatory capture; inadequate tsunami/backup provisioning",
+      "repair": "independent regulator (NRA); revised siting/backup standards",
+      "inquiry": "National Diet Fukushima Nuclear Accident Independent Investigation (NAIIC, 2012)",
+      "human_verified": false
+    },
+    {
+      "event": "Facebook / Cambridge Analytica",
+      "domain": "data / privacy",
+      "year": 2018,
+      "mechanism": [
+        "enforcement"
+      ],
+      "failure": "unenforced limits on third-party data sharing / consent",
+      "repair": "FTC $5B order + privacy program; GDPR enforcement",
+      "inquiry": "US FTC settlement (2019); UK ICO investigation",
+      "human_verified": false
+    }
+  ]
+}

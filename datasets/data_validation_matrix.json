@@ -1,0 +1,233 @@
+{
+  "principle": "every agent has a real-data source + an independent validator; every world-state variable an observed historical target; every proposal a real database entry; every failure a documented event",
+  "tiers": {
+    "1": "official vote / law / regulation / inquiry / enforcement / admin statistics",
+    "2": "government survey / patent / trade / labor / incident database",
+    "3": "independent academic dataset with documented coding",
+    "4": "company filing / lobbying report / testimony",
+    "5": "reputable media report",
+    "6": "LLM-generated label (never gold; candidate needing external validation)"
+  },
+  "n_components": 24,
+  "n_pilot_validated": 7,
+  "n_benchmark_target": 17,
+  "note": "specification, not results; pilot=validated on real data now, target=released benchmark",
+  "matrix": [
+    {
+      "component": "actor_extraction",
+      "derived_from": "bills, hearings, filings, incidents",
+      "predicts": "named actors + role class",
+      "validated_against": "explicit source mentions",
+      "split": "document holdout",
+      "tier": 1,
+      "status": "pilot"
+    },
+    {
+      "component": "adoption_outcome",
+      "derived_from": "pre-cutoff political/public state",
+      "predicts": "pass/fail/stage",
+      "validated_against": "Congress.gov status; 48 real decisions",
+      "split": "policy-family/temporal",
+      "tier": 1,
+      "status": "pilot"
+    },
+    {
+      "component": "public_agent",
+      "derived_from": "polls (Pew, AIPI), incidents",
+      "predicts": "policy support/concern",
+      "validated_against": "later polling",
+      "split": "temporal",
+      "tier": 1,
+      "status": "pilot_partial"
+    },
+    {
+      "component": "failure_pathway",
+      "derived_from": "proposal + actor responses + incidents",
+      "predicts": "governance mechanism",
+      "validated_against": "official inquiries; AIID",
+      "split": "domain/temporal",
+      "tier": 1,
+      "status": "pilot"
+    },
+    {
+      "component": "bottleneck",
+      "derived_from": "full causal chain",
+      "predicts": "coverage/verification/enforcement/...",
+      "validated_against": "inquiry/audit finding",
+      "split": "case holdout",
+      "tier": 1,
+      "status": "pilot_contested"
+    },
+    {
+      "component": "world_state_transition",
+      "derived_from": "actor actions + current state",
+      "predicts": "next-period jobs/opinion",
+      "validated_against": "observed 2022-25 history",
+      "split": "hindcast",
+      "tier": 2,
+      "status": "pilot"
+    },
+    {
+      "component": "stakeholder_retrieval",
+      "derived_from": "proposal + economic graph",
+      "predicts": "who gains/loses",
+      "validated_against": "inquiries; impact analyses",
+      "split": "policy-stakeholder",
+      "tier": 1,
+      "status": "pilot"
+    },
+    {
+      "component": "legislator_agent",
+      "derived_from": "sponsorship, votes, district",
+      "predicts": "cosponsor/support/vote",
+      "validated_against": "actual roll-call action",
+      "split": "temporal bill-family",
+      "tier": 1,
+      "status": "target"
+    },
+    {
+      "component": "committee_agent",
+      "derived_from": "committee histories",
+      "predicts": "hearing/report/delay",
+      "validated_against": "committee timeline + dates",
+      "split": "temporal committee",
+      "tier": 1,
+      "status": "target"
+    },
+    {
+      "component": "executive_agent",
+      "derived_from": "administration state, statements",
+      "predicts": "sign/veto/oppose/order",
+      "validated_against": "actual executive action",
+      "split": "administration/time",
+      "tier": 1,
+      "status": "target"
+    },
+    {
+      "component": "regulator_agent",
+      "derived_from": "Federal Register, authority, incidents",
+      "predicts": "rulemaking/inspect/enforce",
+      "validated_against": "Fed. Register + enforcement records",
+      "split": "temporal agency",
+      "tier": 1,
+      "status": "target"
+    },
+    {
+      "component": "company_agent",
+      "derived_from": "SEC EDGAR, LDA lobbying",
+      "predicts": "support/comply/relocate/redesign",
+      "validated_against": "later filings + lobbying + operations",
+      "split": "company-policy holdout",
+      "tier": 4,
+      "status": "target"
+    },
+    {
+      "component": "business_adopter",
+      "derived_from": "Census BTOS",
+      "predicts": "AI adoption, workflow change",
+      "validated_against": "later BTOS periods",
+      "split": "future period/industry",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "worker_agent",
+      "derived_from": "occupation, wage, exposure (OEWS/O*NET)",
+      "predicts": "employment/mobility/retraining",
+      "validated_against": "QCEW; QWI/J2J",
+      "split": "region-industry-time",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "foreign_government",
+      "derived_from": "trade, capability, alliances, policy",
+      "predicts": "cooperate/evade/retaliate/subsidize",
+      "validated_against": "later trade + policy actions",
+      "split": "country-policy holdout",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "adversarial_actor",
+      "derived_from": "historical incidents, vulnerabilities",
+      "predicts": "attack/theft/evasion/target",
+      "validated_against": "later incident records (VERIS, KEV)",
+      "split": "incident-family",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "supply_chain_model",
+      "derived_from": "BEA/OECD input-output, trade networks",
+      "predicts": "affected industries + countries",
+      "validated_against": "observed trade/output effects",
+      "split": "shock/industry",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "employment_transition",
+      "derived_from": "AI adoption + policy shock",
+      "predicts": "jobs/wages",
+      "validated_against": "QCEW; QWI (event study)",
+      "split": "event-study",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "productivity_transition",
+      "derived_from": "AI use + investment",
+      "predicts": "output/hour, MFP",
+      "validated_against": "BLS/BEA/OECD/EU-KLEMS",
+      "split": "industry-year",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "innovation_transition",
+      "derived_from": "policy, R&D, compute",
+      "predicts": "patents/publications",
+      "validated_against": "USPTO PatentsView/AIPD; OpenAlex",
+      "split": "technology-time",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "price_transition",
+      "derived_from": "input exposure + policy shock",
+      "predicts": "consumer/producer prices",
+      "validated_against": "BLS CPI/PPI; BEA I-O",
+      "split": "sector-time",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "safety_transition",
+      "derived_from": "deployment + controls",
+      "predicts": "incident probability/severity",
+      "validated_against": "AIID/OECD AIM/NHTSA/FDA",
+      "split": "incident-time",
+      "tier": 2,
+      "status": "target"
+    },
+    {
+      "component": "repair_ranking",
+      "derived_from": "bottleneck + candidate revisions",
+      "predicts": "best targeted repair",
+      "validated_against": "successful amendment / official recommendation",
+      "split": "policy-family",
+      "tier": 1,
+      "status": "target"
+    },
+    {
+      "component": "end_to_end_simulator",
+      "derived_from": "initial state + proposal",
+      "predicts": "adoption/implementation/consequences",
+      "validated_against": "full historical episode",
+      "split": "held-out episode",
+      "tier": 1,
+      "status": "target"
+    }
+  ]
+}

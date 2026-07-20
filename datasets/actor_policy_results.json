@@ -1,0 +1,18 @@
+{
+  "is_scaffold": true,
+  "actor_types": [
+    "legislator",
+    "committee",
+    "executive",
+    "regulator",
+    "company",
+    "business_adopter",
+    "worker_public"
+  ],
+  "split": "2025-01",
+  "metrics": {
+    "test_episodes": 0,
+    "note": "no test episode (cutoff>=2025-01) has both a prediction and a real label yet"
+  },
+  "note": "harness only; registry of action spaces, no real episodes"
+}

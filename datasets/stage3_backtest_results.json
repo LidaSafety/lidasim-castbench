@@ -1,12 +1,38 @@
 {
-  "is_demo": true,
+  "is_demo": false,
   "metrics": {
-    "n": 2,
-    "direction_accuracy": 0.5,
-    "outcome_match": 1.0,
-    "stakeholder_recall": 1.0,
-    "mean_magnitude_bins_off": 1.0,
-    "end_to_end_case_accuracy": 0.5
+    "episodes": 2,
+    "scorable_episodes": 0,
+    "dropped_cells_no_causal_estimate": 0,
+    "gated_unverified_crosswalk": 2,
+    "by_trajectory": {
+      "employment": {
+        "n": 0,
+        "direction_accuracy": null,
+        "mean_magnitude_bins_off": null
+      },
+      "innovation": {
+        "n": 0,
+        "direction_accuracy": null,
+        "mean_magnitude_bins_off": null
+      },
+      "prices": {
+        "n": 0,
+        "direction_accuracy": null,
+        "mean_magnitude_bins_off": null
+      },
+      "safety": {
+        "n": 0,
+        "direction_accuracy": null,
+        "mean_magnitude_bins_off": null
+      },
+      "trade": {
+        "n": 0,
+        "direction_accuracy": null,
+        "mean_magnitude_bins_off": null
+      }
+    },
+    "end_to_end_episode_accuracy": null
   },
-  "note": "harness only; demo=placeholder schema, not results"
+  "note": "harness only; demo=placeholder schema. An observed cell counts only with a causal estimate (method+CI+pre-trend); raw before/after does not qualify. No fabricated results."
 }

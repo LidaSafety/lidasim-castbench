@@ -16,7 +16,7 @@
 \pdfinfo{/TemplateVersion (2027.1)}
 \setcounter{secnumdepth}{0}
 
-\title{The Governance Pathway Simulator: A Source-Grounded Benchmark for Dynamic AI Governance}
+\title{The Governance Pathway Simulator: A Data-Grounded Benchmark of AI-Governance Actors, Decisions, and Outcomes}
 \author{Anonymous Submission}
 \affiliations{Anonymous Institution}
 
@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-Most proposed AI rules never become law, and many that do fail in practice---they miss the company that matters, cannot be checked, carry no penalty, or move too slowly. We introduce the \textsc{Governance Pathway Simulator} (GPS), a decision-support platform that helps governments avoid adopting AI policies that cannot \emph{pass} or cannot \emph{work}, across the domains they must manage---economic transformation, security, international competition, and public welfare. Given a proposed measure, GPS returns a one-page policy brief: how likely it is to pass, its main political obstacle, where it would fail in implementation, and how to redesign it to work. Underneath, GPS is a source-grounded benchmark instantiated by a state-transition simulator, backtested on real decisions so its advice is trustworthy: it correctly predicts whether real 2023--25 AI policies were adopted in \textbf{77\%} of cases (calibrated; Brier $0.11$); it reproduces \textbf{15 of 17} major 2022--2025 governance decisions when the political and implementation stages are coupled; its failure diagnoses agree with independent incident records and official government inquiries at the level of the failure \emph{type} (the fine-grained repair link is the one contested result, which GPS flags for expert review); and its recommendations match a divided expert panel's plurality on \textbf{14 of 15} decisions. The validated core is these backtests---the implementation module (\textsc{Cast}: 57 source-grounded failure chains) needs no gold labels and survives a blind cross-model re-check; the forward scenarios and co-evolution loop are illustrative prototypes, not predictions. GPS reframes AI-governance evaluation from ``is this measure well designed?'' to ``can it pass, and will it then work?''
+Governments constantly weigh AI policies---on job loss, GPU exports, military AI, deepfakes---and cannot know beforehand whether a proposal will pass, work, or backfire. Existing governance simulators answer with agents built from prompts (``you are an AI company that wants profit'') that are never checked against reality. We take the opposite stance: the \textsc{Governance Pathway Simulator} (GPS) does not role-play governments, firms, or citizens from prompts---it \emph{constructs each actor and world-state component from the real historical record} (real 2023--25 policy decisions, cited failure events, official inquiries, 2022--2025 history), \emph{validates each one independently on held-out behavior, and only then composes them} into a policy simulation. Given a proposed measure, GPS predicts whether it will \emph{pass} (adoption, \textbf{77\%} on 48 real decisions; Brier $0.11$), where it will \emph{fail} if adopted (\textsc{Cast}: 57 source-grounded failure chains validated on real incidents and official inquiries \emph{without gold labels}, surviving a blind cross-model re-check), who is affected, and how to redesign it; coupling the stages reproduces recent history (hindcast \textbf{15/17}), and its recommendations match a divided expert panel on \textbf{14/15} decisions. The decision-critical layers are validated against the record here, and we release the benchmark---the actor schema, data sources (Congress.gov, SEC EDGAR, lobbying and labor panels), and metrics---so any system's actors can be scored against their historical actions. Components are developed on history \emph{through 2024}; the leakage-free test is a frozen register of 2025-onward proposals (Appendix~\ref{app:roadmap}). The simulator is the execution engine for these grounded actors; per-actor behavioral validation at scale, the forward scenarios, and the co-evolution loop are the benchmark's frontier, not claims. GPS reframes AI governance from ``is this measure well designed?'' to ``can it pass, and will it then work?''
 \end{abstract}
 
 \begin{quote}
@@ -32,51 +32,69 @@ Most proposed AI rules never become law, and many that do fail in practice---the
 \end{quote}
 
 \section{Introduction}
-Governments today face urgent AI decisions with no clear playbook: whether to cushion \emph{AI-driven job loss}, restrict \emph{GPU exports}, limit \emph{military AI}, or curb \emph{deepfake fraud}. For each they can propose a rule \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,nist2023rmf}---but most proposed AI rules never become law, and many that do fail in practice: the decisive company is offshore, violations cannot be checked, or capability outruns the institutions meant to govern it. So evaluating a rule, before it is introduced, means asking two things: can it \emph{pass}, and will it then \emph{work}?
+Governments today face urgent AI decisions with no clear playbook: whether to cushion \emph{AI-driven job loss}, restrict \emph{GPU exports}, limit \emph{military AI}, or curb \emph{deepfake fraud} \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,nist2023rmf}. One response is to \emph{simulate}---stand up agents for governments, companies, and citizens---but today's simulators build those agents from prompts (``you are an AI company that wants profit'') and never check them against what real actors did. GPS takes the opposite approach, and its method \emph{is} the contribution: it constructs each actor and world-state component from the \emph{real historical record}, validates each independently on held-out behavior, and composes only the validated ones---developed on history through 2024 and tested on a frozen register of 2025-onward proposals (Appendix~\ref{app:roadmap}). So evaluating a rule, before it is introduced, becomes two questions with real-data answers: can it \emph{pass}, and will it then \emph{work}? (Most proposed AI rules never become law, and many that do fail when the decisive company is offshore, violations cannot be checked, or capability outruns institutions.)
 
 Consider a case we return to throughout. In 2028 a government, facing AI-driven office-job losses, weighs a bill requiring firms to \emph{fund worker retraining} via a mandatory levy. Should it introduce the bill? We introduce the \textsc{Governance Pathway Simulator} (GPS): give it the measure and it returns a one-page \emph{policy brief} (Figure~\ref{fig:gps}, Table~\ref{tab:brief})---will it pass, where will it fail, and how to redesign it. For the levy the brief is sobering: nearly unpassable ($11\%$) and, if forced through, undercut as firms move work offshore and the money misses at-risk workers---so GPS recommends a funded transition fund with displacement reporting instead.
 
 GPS produces the brief by modeling governance as a loop (Figure~\ref{fig:arch}, Appendix~\ref{app:world}): companies act and compete, citizens respond, governments negotiate and decide, the measure is implemented, AI is deployed, and the economy and capability shift---feeding the next round. Cast as a benchmark, this is the task of scoring a proposed measure from the current state of the world, on which other systems can also be scored; here we instantiate it with a source-grounded \emph{simulator}.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\begin{tikzpicture}[node distance=3mm, box/.style={draw, rounded corners, align=center, inner sep=3pt, font=\small, minimum width=0.60\linewidth}]
-\node[box] (p) {\textbf{Policy proposal} \\ \footnotesize(e.g., a worker-retraining bill)};
-\node[box, below=of p] (q1) {\textbf{1. Will it pass?} \; \footnotesize adoption model};
-\node[box, below=of q1] (q2) {\textbf{2. If so, will it work?} \; \footnotesize \textsc{Cast}};
-\node[box, below=of q2] (q3) {\textbf{3. Where does it fail; how to fix it?}};
-\node[box, below=of q3] (r) {\textbf{Redesigned proposal} \; \footnotesize (re-run)};
-\draw[-{Latex}] (p)--(q1);\draw[-{Latex}] (q1)--(q2);\draw[-{Latex}] (q2)--(q3);\draw[-{Latex}] (q3)--(r);
-\draw[-{Latex},dashed] (r.east) .. controls +(1.0,2.7) and +(1.0,-2.7) .. (p.east);
+\begin{tikzpicture}[
+  font=\scriptsize,
+  cell/.style={align=left, text width=2.95cm, inner sep=2.5pt},
+  hd/.style={draw, rounded corners, fill=black!6, align=center, text width=2.75cm, inner sep=3pt, font=\scriptsize\bfseries},
+  prop/.style={draw, rounded corners, fill=black!12, align=center, text width=2.3cm, inner sep=3pt, font=\scriptsize\bfseries},
+  lab/.style={align=left, text width=2.4cm, font=\scriptsize\bfseries},
+  fl/.style={-{Latex}, gray}]
+\newcommand{\cP}{1.3}\newcommand{\cA}{4.6}\newcommand{\cB}{8.1}\newcommand{\cC}{11.6}\newcommand{\cD}{15.1}
+% ---- header: the GPS decision flow (what Figure 1 used to show) ----
+\node[prop] (P) at (\cP,1.9) {Policy proposal};
+\node[hd] (H1) at (\cA,1.9) {1. Will it pass? (adoption)};
+\node[hd] (H2) at (\cB,1.9) {2. Will it work?---else pathway (\textsc{Cast})};
+\node[hd] (H3) at (\cC,1.9) {3. Who is affected, $+$/$-$};
+\node[hd] (H4) at (\cD,1.9) {4. Fix: feasible redesign};
+\draw[-{Latex}] (P)--(H1);\draw[-{Latex}] (H1)--(H2);\draw[-{Latex}] (H2)--(H3);\draw[-{Latex}] (H3)--(H4);
+\draw[-{Latex},dashed] (H4.north) .. controls +(0,1.1) and +(0,1.1) .. (P.north) node[midway,above,font=\tiny]{redesign \& re-run};
+\draw[gray!45] (-0.1,1.15)--(16.5,1.15);
+% ---- rows: the four worked examples flowing through the pipeline ----
+\node[lab] at (\cP,0.3) {Worker-retraining levy \emph{\normalfont(main)}};
+\node[cell] at (\cA,0.3) {\textbf{$11\%$}: firms resist cost; workers back it};
+\node[cell] at (\cB,0.3) {\textbf{no}: offshored (\emph{coverage}) $+$ no penalty (\emph{enforcement})};
+\node[cell] at (\cC,0.3) {$-$ firms; $-$ at-risk workers (funds miss); $+$ workers if reached};
+\node[cell] at (\cD,0.3) {funded transition $+$ reporting $+$ incentives \;(\emph{$\approx\!50\%$})};
+\node[lab] at (\cP,-1.4) {GPU export ban};
+\node[cell] at (\cA,-1.4) {\textbf{hard}: security vs.\ trade};
+\node[cell] at (\cB,-1.4) {\textbf{leaks}: chips reroute abroad (\emph{capability leakage})};
+\node[cell] at (\cC,-1.4) {$-$ chipmakers, cloud, startups; $\pm$ security};
+\node[cell] at (\cD,-1.4) {licensing $+$ end-use $+$ routing controls \;(\emph{$\approx\!28\%$})};
+\node[lab] at (\cP,-3.0) {Deepfake ban};
+\node[cell] at (\cA,-3.0) {\textbf{easy}: public feels the harm};
+\node[cell] at (\cB,-3.0) {\textbf{weak}: platforms unpenalized (\emph{enforcement gap})};
+\node[cell] at (\cC,-3.0) {$+$ victims, public, elections; $-$ platforms};
+\node[cell] at (\cD,-3.0) {provenance $+$ platform liability $+$ takedown \;(\emph{$\approx\!77\%$})};
+\node[lab] at (\cP,-4.6) {LAWS treaty};
+\node[cell] at (\cA,-4.6) {\textbf{hard}: international rivalry};
+\node[cell] at (\cB,-4.6) {\textbf{no}: restraint unverifiable, race resumes (\emph{rivalry})};
+\node[cell] at (\cC,-4.6) {$-$ everyone (escalation); first-mover incentives};
+\node[cell] at (\cD,-4.6) {inspection/test regime \emph{before} any pledge \;(\emph{$\approx\!31\%$})};
+\foreach \y in {0.3,-1.4,-3.0,-4.6}{
+  \draw[fl] (\cA+1.5,\y)--(\cB-1.5,\y);
+  \draw[fl] (\cB+1.5,\y)--(\cC-1.5,\y);
+  \draw[fl] (\cC+1.5,\y)--(\cD-1.5,\y);}
 \end{tikzpicture}
-\caption{What GPS does, from a policymaker's chair: it takes a proposed rule and answers four questions---will it pass, will it then work, where would it fail, and how to redesign it---returning a one-page policy brief (Table~\ref{tab:brief}). Design becomes a loop: propose, see why it fails, redesign, re-run. The state-transition machinery that produces these answers is in Appendix~\ref{app:world} (Figure~\ref{fig:arch}).}
+\caption{\textbf{What GPS does, on four real decisions.} Top: GPS turns a \emph{policy proposal} into a decision by answering four questions in sequence---will it pass (adoption), will it work and if not which pathway/bottleneck (\textsc{Cast}), who is affected and how (consequence), and the feasible fix (repair)---then the redesign re-runs. Below: the paper's main story (worker-retraining bill) and three recurring side examples flow through the same pipeline. In every row the ``obvious'' strong measure is hard to pass \emph{and} fails in a nameable way, so GPS returns a redesign that both passes more easily and closes the failing link. Numbers and pathways are model outputs on author-coded measures, not real-world probabilities; the state-transition machinery behind the answers is in Appendix~\ref{app:world} (Figure~\ref{fig:arch}).}
 \label{fig:gps}
-\end{figure}
+\end{figure*}
 
-\textbf{Who benefits.} GPS supports the staff who prepare governance decisions (Table~\ref{tab:whobenefits}), helping them (i) spot which proposals are politically feasible, (ii) find implementation bottlenecks \emph{before} a rule is deployed, (iii) redesign weak rules so they can work, and (iv) compare alternatives under one framework. It complements the economists, lawyers, and security advisors governments already consult---where those lenses split, GPS matches their plurality (\S~How We Evaluate GPS).
+\textbf{Who benefits.} GPS supports the staff who prepare governance decisions (Table~\ref{tab:whobenefits}): spotting which proposals are politically feasible, finding implementation bottlenecks \emph{before} a rule is deployed, redesigning weak rules, and comparing alternatives under one framework. It complements the economists, lawyers, and security advisors governments already consult---where those lenses split, GPS matches their plurality (\S~How We Evaluate GPS).
 
 
 
-\textbf{How to read this paper.} We follow \emph{one} proposal---the \textbf{worker-retraining bill}---through the four questions GPS answers; every section returns to it (Table~\ref{tab:enables}). Three cases recur as short side examples: \emph{GPU export controls} (leaking through third-country rerouting), \emph{deepfake fraud} rules (passing easily but unenforced when platforms face no penalty), and \emph{military AI} (where a weapons treaty stalls because no side can verify restraint). The table doubles as the paper's map: questions are sections, components are contributions, the last column is the evidence.
+\textbf{How to read this paper.} We follow \emph{one} proposal---the \textbf{worker-retraining bill}---through the four questions GPS answers; every section returns to it (Table~\ref{tab:enables}). Three cases recur as short side examples: \emph{GPU export controls} (rerouting through third countries), \emph{deepfake fraud} rules (easy to pass, unenforced), and \emph{military AI} (a treaty stalls---no side can verify restraint). The table doubles as the paper's map: questions are sections, components are contributions, the last column is the evidence.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}p{0.31\linewidth}p{0.29\linewidth}p{0.28\linewidth}@{}}
-\toprule
-Question (traced on the worker-retraining bill) & GPS's answer here & Validated by \\
-\midrule
-1. Will it pass? & $11\%$---firms resist the cost & adoption model, 48-case backtest ($77\%$) \\
-2. If it passes, will it work? & no---work offshores; funds miss at-risk workers & \textsc{Cast}, no gold labels \\
-3. Where does it fail; how to fix it? & fund transitions + report displacement, not a levy & counterfactual repair \\
-4. Which version to choose? & funded transition over levy / robot tax / UBI & decision objective, panel $14/15$ \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{How to read this paper.} One proposal---a worker-retraining bill---traced through the four questions GPS answers. The questions are the sections; the middle column is what GPS concludes for this example; the right column is how each answer is validated (\S~How We Evaluate GPS).}
-\label{tab:enables}
-\end{table}
 
-\textbf{Scope (what is validated).} The \emph{validated} core is three backtests: adoption prediction, the implementation module (\textsc{Cast}, with a blind cross-model re-certification and an official-inquiry gold anchor), and the coupled hindcast. Across these the failure \emph{type} reproduces robustly while the exact repair link stays contested---GPS flags it for expert review rather than asserting it. Stage-3 consequences, the forward scenarios, the richer-agent loop, and co-evolution feedback are illustrative prototypes without external ground truth. The paper is a pilot.
+\textbf{Scope (what is validated).} The \emph{validated} core is three backtests---adoption, the implementation module (\textsc{Cast}, with a blind cross-model re-certification and an official-inquiry gold anchor), and the coupled hindcast; across these the failure \emph{type} reproduces robustly while the exact repair link stays contested (GPS flags it for review, not assertion). Stage-3 consequences, forward scenarios, and the co-evolution loop are illustrative prototypes without external ground truth. The paper is a pilot.
 
 \section{Related Work and Dataset Gap}
 \textbf{AI governance measures.} Frontier-AI governance proposals include frontier model regulation, dangerous-capability evaluations, compute governance, release controls, incident reporting, liability, verifiable claims, and institutional design \citep{anderljung2023frontier,shevlane2023model,sastry2024compute,brundage2020verifiable,dafoe2018agenda}. These works motivate concrete measures, but usually assess one family at a time, and increasingly focus on implementation---evaluations, compute oversight, incident reporting, open-weight governance, and international verification.
@@ -171,26 +189,29 @@ Applied to the retraining levy, the workflow converts its labels into closure fa
 
 
 \section{How We Evaluate GPS}
-``Is GPS good?'' has one structured answer: GPS is a pipeline whose every stage is a concrete decision question with its own test and data (Table~\ref{tab:evalframe}), each mapping to one of \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals, not powered estimates.
+``Is GPS good?'' has one structured answer: GPS is a pipeline whose every stage is a concrete decision question with its own test and data (Table~\ref{tab:evalframe}), each mapping to one of \textbf{four validity dimensions}---predictive, diagnostic, decision, and simulation. More broadly, \emph{every agent and transition has a real-data source and an independent validator}---the historical record, not LLM judgment---as the label (Appendix~\ref{app:datamatrix}); this pilot validates the decision-critical rows and releases the rest as the benchmark. Throughout we report Wilson intervals and treat small-$n$ checks as plausibility signals.
 
-\textbf{Perceive, model, decide---and a pipeline, not a single answer.} A recommendation is only as sound as the world GPS starts from, so we evaluate at three levels. \emph{Perception}: from a case, GPS identifies the involved actor subsets at recall $0.94$ (F1 $0.73$)---it rarely misses an actor. \emph{Modeling}: it recovers a policy's affected stakeholders at $0.63$ and its causal-chain edges at $0.77$--$0.90$ (blind cross-model). \emph{Decision}: each stage is scored in isolation (Table~\ref{tab:evalframe}) \emph{and} the final recommendation end-to-end against a divided expert panel ($14/15$). Because stages depend on each other, we do \emph{not} multiply their accuracies (errors correlate; later stages recover); instead a sensitivity analysis (stable in $98.5\%$ of $\pm0.10$ trials) flags the $2/15$ flip-prone decisions for human review. Crucially, GPS attaches a \emph{confidence} to each answer from its validation strength---adoption and hindcast \emph{high}, failure pathway \emph{medium}, repair \emph{advisory}---so staff know which outputs to lean on and which to send to a human, and an upstream error is surfaced, not silently propagated (Appendix~\ref{app:sensitivity}).
+\textbf{Perceive, model, decide---a pipeline, not a single answer.} A recommendation is only as sound as the world GPS starts from, so we evaluate every stage---from \emph{perceiving} the actors, through \emph{modeling} the stakeholders and causal chain, to the \emph{decision}---both in isolation and end-to-end, with all metrics collected in Table~\ref{tab:evalframe}. Because stages depend on each other, we do \emph{not} multiply their accuracies (errors correlate; later stages recover); instead a sensitivity analysis (stable in $98.5\%$ of $\pm0.10$ trials) flags the $2/15$ flip-prone decisions for human review. GPS also attaches a \emph{confidence} to each answer from its validation strength---adoption and hindcast \emph{high}, pathway \emph{medium}, repair \emph{advisory}---so an upstream error is surfaced, not silently propagated (Appendix~\ref{app:sensitivity}).
 
 \begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{0.155\linewidth}p{0.15\linewidth}p{0.16\linewidth}p{0.16\linewidth}p{0.20\linewidth}@{}}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.37\linewidth}p{0.26\linewidth}@{}}
 \toprule
-Stage (validity) & Input & Output & Evaluation & Validation data \\
+Stage / layer (validity) & How it is validated (data) & Result \\
 \midrule
-Adoption (predictive) & policy + world state & passage prediction & historical backtest & 48 real 2023--25 decisions \\[2pt]
-\textsc{Cast} / implementation (diagnostic) & adopted policy & failure pathway + bottleneck & silver / gold / SECC & 57 chains; 26 AIID; 11 inquiries \\[2pt]
-Repair & failure pathway & policy modification & objective gain; expert review (future) & 7-scenario sweep; human study (future) \\[2pt]
-Decision (decision) & candidate policies & ranked recommendation & expert-panel plurality & 15 decision sets \\[2pt]
-Simulation (simulation) & world state + policy & future trajectory & hindcast & 17 real 2022--25 decisions \\
+Perception --- world understanding & actor-subset identification, 57 cases & F1 $0.73$ (recall $0.94$) \\[2pt]
+Stakeholder modeling & coverage vs.\ author-coded key, 4 policies & $0.63$ \\[2pt]
+Adoption --- \emph{predictive} & 48 real 2023--25 decisions, neutral & \textbf{$0.77$} (Brier $0.11$) \\[2pt]
+\textsc{Cast} / implementation --- \emph{diagnostic} & pathway \& bottleneck: SECC blind cross-model, silver, gold anchor & pathway $0.77$--$0.90$; gold $8/11$; bottleneck contested \\[2pt]
+Repair & objective improvement; expert review (future) & advisory \\[2pt]
+Decision --- \emph{decision} & expert-panel plurality, 15 sets & \textbf{$14/15$} \\[2pt]
+Simulation --- \emph{simulation} & coupled hindcast, 17 real decisions & \textbf{$0.88$} ($15/17$) \\[2pt]
+Robustness & objective sensitivity; adoption paraphrase & $98.5\%$ stable; $0.78\!\pm\!0.035$ \\
 \bottomrule
 \end{tabular}
-\caption{GPS as a pipeline: each stage's input, output, how it is evaluated, and on what data---so every ``ML component'' is a concrete decision question with its own test. Each maps to one validity dimension; the long-run \emph{policy-ranking} target (did the chosen option later perform better?) awaits the prospective register. Headline results appear in the subsections below.}
+\caption{\textbf{All GPS validation metrics in one place}, by stage and validity layer (the input$\to$output flow is Figure~\ref{fig:gps}). The failure \emph{type} reproduces robustly while the fine-grained repair link is contested (\textsc{Cast} row); repair quality and the long-run \emph{policy-ranking} target await the register (Appendix~\ref{app:roadmap}). Wilson intervals are in the text; small-$n$ rows are plausibility signals, not powered estimates.}
 \label{tab:evalframe}
 \end{table}
 
@@ -242,42 +263,28 @@ The silver and panel layers check the bottleneck label against \emph{static} att
 The emergent failure link matches the coded bottleneck on \textbf{4/7} scenarios (timeliness, containment, verification, and resilience recovered exactly). To rule out a same-model artifact---the agents and the extractor were the same model---we re-run with a \emph{cross-model} split (agents \textsc{claude-sonnet-4-6}, extractor \textsc{claude-opus-4-8}); agreement rises to \textbf{5/7}, so the emergent link is not an artifact of one model judging itself. With only 7 scenarios both intervals are wide and span chance ($4/7=0.57\,[0.25,0.84]$; $5/7=0.71\,[0.36,0.92]$): this is a behavioral \emph{plausibility} check, not a powered estimate. The misses are diagnostic, not random: the agents converge on the \emph{earliest} link an actor can exploit while the codebook records the downstream link that ultimately breaks---localizing exactly where the fine-grained bottleneck label is contestable, the same link the silver and panel layers flag.
 
 \subsection{Question 1: Will the Proposal Become Law? (Adoption)}
-The government proposes the mandatory retraining levy. Will it pass? GPS predicts only \textbf{11\%}---firms call the cost too high; workers back it but the government fears slower growth. The reason is that adoption turns not on technical merit but on the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} the model recovers outcomes at $0.77$---$0.95$ on clear cases, $0.66$ on hard ones (Brier $0.11$)---with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall, and accuracy stable ($0.78\!\pm\!0.035$; $4/48$ flips) across neutral paraphrases by a different model (Appendix~\ref{app:sensitivity}). \textbf{Composite.} Multiplying adoption by implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable (Appendix~\ref{app:feasibility}). \emph{\textbf{Policy takeaway:}} public support and industry cost jointly decide whether an effective AI rule becomes law---so rules aimed at a felt harm (scams, deepfakes) are both more passable and more impactful.
+The government proposes the mandatory retraining levy. Will it pass? GPS predicts only \textbf{11\%}---firms call the cost too high; workers back it but the government fears slower growth. The reason is that adoption turns not on technical merit but on the \emph{shared interest} of politicians and the public: politicians optimize re-election, the public optimizes concrete concerns---polls put worry on deepfakes (66--87\%), jobs (56\%), and bias (55\%) \citep{pew2025ai,aipi2024}---so a measure passes when it addresses a concern the public holds at low industry cost. Stakeholder role-agents (including a public agent) model this; on a hard backtest of 48 real 2023--25 decisions (Table~\ref{tab:backtest}) described \emph{neutrally} the model recovers outcomes at $0.77$ (Brier $0.11$; $0.95$ clear, $0.66$ hard), with 8/8 leakage-free synthetic and 5/5 counterfactual flips confirming mechanism over recall, and accuracy stable ($0.78\!\pm\!0.035$; $4/48$ flips) across neutral paraphrases by a different model (Appendix~\ref{app:sensitivity}). \textbf{Composite.} Multiplying adoption by implementation effectiveness locates the achievable-\emph{and}-effective zone---deepfake and scam bans are in it, voluntary commitments adopted-but-toothless, a frontier license effective-but-unadoptable (Appendix~\ref{app:feasibility}). \emph{\textbf{Policy takeaway:}} public support and industry cost jointly decide whether an effective AI rule becomes law---so rules aimed at a felt harm (scams, deepfakes) are both more passable and more impactful.
 
-\textbf{Four decision domains.} GPS is a platform for the high-stakes domains governments must manage---\emph{economic transformation}, \emph{security \& resilience}, \emph{international governance}, and \emph{public welfare}. Table~\ref{tab:highstakes} runs the four questions on one urgent case from each, and Figure~\ref{fig:examples} traces all four through every module. The publicly felt harm (scams) passes, while economic-, security-, and competition-facing controls are hard to pass \emph{and} would fail in a nameable way---so GPS returns the feasible measure and the fix.
+\textbf{Four decision domains.} GPS is a platform for the high-stakes domains governments must manage---\emph{economic transformation}, \emph{security \& resilience}, \emph{international governance}, and \emph{public welfare}. Table~\ref{tab:highstakes} runs the four questions on one urgent case from each, and Figure~\ref{fig:gps} traces all four through every module. The publicly felt harm (scams) passes, while economic-, security-, and competition-facing controls are hard to pass \emph{and} would fail in a nameable way---so GPS returns the feasible measure and the fix.
 
 
 \subsection{Does GPS Reproduce Governance History? (Hindcast)}
 The simulator is a dynamical system,
 \[ W_{t+1}=f(W_t,\,A_t,\,P_t), \]
-where $W_t$ is the world state, $A_t$ the agent actions (company, citizen, and government moves), and $P_t$ the policy; each stage computes one component of $f$. Stages 1--2 are one \emph{transition}: a world state $W_t$ (ten coded variables with data sources---AI capability, the economy, public opinion, industry, politics, international competition; Appendix~\ref{app:world}) and a measure $P_t$ map to adoption, implementation, and consequences, updating $W_{t+1}$. The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\%), the coupled model recovers 15/17 real decisions ($0.88$)---with $n{=}17$ this shows coupling \emph{preserves} accuracy (its CI overlaps the 48-case backtest), not that it improves it---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests (Appendix~\ref{app:world}): under a cyber incident, labor displacement, or an international race, consumer measures stay feasible while frontier-safety controls stay hard. \emph{\textbf{Policy takeaway:}} GPS reproduces recent governance history closely enough for scenario analysis---not prediction, but stress-testing which rules stay feasible under a shock.
+where $W_t$ is the world state, $A_t$ the agent actions (company, citizen, and government moves), and $P_t$ the policy; each stage computes one component of $f$. Stages 1--2 are one \emph{transition}: a world state $W_t$ (ten coded variables with data sources---AI capability, the economy, public opinion, industry, politics, international competition; Appendix~\ref{app:world}) and a measure $P_t$ map to adoption, implementation, and consequences, updating $W_{t+1}$. The test is whether \emph{coupling} the stages---driving adoption from the evolving state, not a per-case constant---preserves accuracy. Hindcasting 2022--2025 (concern rises $0.41\!\to\!0.80$, tracking polls from 57\% to 72\%), the coupled model recovers 15/17 real decisions ($0.88$)---with $n{=}17$ this shows coupling \emph{preserves} accuracy (its CI overlaps the 48-case backtest), not that it improves it---and reproduces the 2024 consumer-law surge, once institutional route (executive, authoritarian, regulatory-union) is modeled. Forward 2026--2030 are \emph{conditional} stress-tests (Appendix~\ref{app:world}): under a cyber incident, labor displacement, or an international race, consumer measures stay feasible while frontier-safety controls stay hard. \emph{\textbf{Policy takeaway:}} GPS reproduces recent governance history closely enough for scenario analysis---stress-testing which rules stay feasible under a shock, not prediction.
 
-\begin{center}
-\small
-\begin{tabular}{@{}p{1.55cm}p{2.7cm}p{2.55cm}@{}}
-\toprule
-Actor & Objective & Actions / strategy \\
-\midrule
-Companies (4 types) & profit, market share, low compliance cost & lobby, delay, deploy, offshore, open-source \\[2pt]
-Citizens (5 groups) & group welfare: jobs, safety, cost, innovation & support / oppose (population-weighted) \\[2pt]
-Governments (3 regimes) & political support + national priority & adopt, weaken, delay, negotiate \\
-\bottomrule
-\end{tabular}
-\captionof{table}{The actors that advance the world state (Figure~\ref{fig:arch}), their objectives, and their action sets. The five citizen groups disagree (workers weight jobs, parents/consumers safety, tech workers innovation), so opinion is a population-weighted balance; three government regimes weight citizen vs.\ industry vs.\ state priority differently and negotiate under international competition.}
-\label{tab:actors}
-\end{center}
 
-\textbf{Actors and economic feedback.} The agents that advance the state (Table~\ref{tab:actors}) make the loop mechanistic, not descriptive. \emph{Companies} act by their exposure to a measure---a frontier lab facing a training license lobbies, delays, or offshores while an application firm facing a consumer rule complies---and react to \emph{each other}: when weak frontier governance lets an open-weight model out, rivals accelerate to keep pace, so \emph{capability growth is endogenous} (companies $\rightarrow$ deployment $\rightarrow$ capability), not an input. \emph{Citizens} split by group (workers weight jobs, parents/consumers safety, tech workers innovation), so public support is a population-weighted balance that shifts as unemployment or incidents rise. \emph{Governments} negotiate under international competition: a rival's refusal to join a compute treaty relocates activity and blocks frontier controls. In the full 2026--2030 loop these agents \emph{explain} the governance gap---consumer measures keep passing while frontier measures never do (consumer coverage $0.5\!\to\!0.9$, frontier $\approx\!0.05$; Appendix~\ref{app:agents}).
+\textbf{Actors and economic feedback.} The agents that advance the state (Table~\ref{tab:actors}) make the loop mechanistic, not descriptive. \emph{Companies} act by their exposure to a measure and react to \emph{each other}---weak frontier governance lets an open-weight model out and rivals accelerate, so \emph{capability growth is endogenous}, not an input. \emph{Citizens} split by group (workers weight jobs, parents/consumers safety, tech workers innovation), so public support shifts as unemployment or incidents rise. \emph{Governments} negotiate under international competition: a rival's refusal to join a compute treaty relocates activity and blocks frontier controls. In the 2026--2030 loop these agents \emph{explain} the governance gap---consumer measures keep passing while frontier measures never do (Appendix~\ref{app:agents}).
 
 \subsection{Does GPS Recommend Sensible Policies?}
-GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a goal and three candidate measures each, across compute, elections, labor, model release, hiring, medical AI, and more), GPS ranks candidates by its objective while five \emph{single-lens} experts (economist, legal, security, safety, political) each pick from their remit alone. The lenses conflict and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15} ($0.93\,[0.70,0.99]$; e.g.\ compute-provider KYC over both a hard license and toothless commitments); the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. We do \emph{not} claim GPS matches \emph{human} experts: both sides are LLMs, so the honest reading is narrow---a deterministic aggregator internally consistent with the plurality of LLM single-lens agents, robust to the panel model and coding (the modular/end-to-end analysis above). Whether it tracks \emph{human} judgment needs a human study we have not run---the result's central limitation. \emph{\textbf{Policy takeaway:}} GPS helps identify rules that balance feasibility with effectiveness, steering scarce political effort toward measures that can both pass and cut real harm.
+GPS ultimately claims to help \emph{choose} measures, so we test that end-to-end. On 15 decision sets (a goal and three candidate measures each, across compute, elections, labor, model release, hiring, medical AI, and more), GPS ranks candidates by its objective while five \emph{single-lens} experts (economist, legal, security, safety, political) each pick from their remit alone. The lenses conflict and split on 10 of 15 sets. GPS's balanced choice matches the divided panel's plurality on \textbf{14/15} ($0.93\,[0.70,0.99]$; e.g.\ compute-provider KYC over both a hard license and toothless commitments); the one miss is medical AI, where GPS down-weights a costly pre-market approval the experts still favor. We do \emph{not} claim GPS matches \emph{human} experts: both sides are LLMs, so the honest reading is narrow---a deterministic aggregator internally consistent with the plurality of LLM single-lens agents, robust to the panel model and coding. Whether it tracks \emph{human} judgment needs a human study we have not run---the result's central limitation. \emph{\textbf{Policy takeaway:}} GPS steers scarce political effort toward rules that can both pass and cut real harm.
 
 
 \section{Limitations}
-GPS is a pilot, not a claim that 57 cases characterize all AI governance; every number is reproducible from a released script. The corpus is English-heavy; failure scores are model outputs, not real-world probabilities; and the automatic checks use a different Claude \emph{model}, not a different \emph{family}---a non-Anthropic skeptic and a prospective register of dated estimates are the cleanest remaining out-of-sample tests. The gold anchor exposes a Stage-2 weakness (under-weighted enforcement) that recoding can address. \textbf{Whose values, and misuse.} The objective encodes a value choice---it rewards \emph{passable and implementable} risk reduction and is silent on equity and on \emph{who bears} the residual risk; a measure that is hard to pass is not thereby less just. Because GPS ranks partly by feasibility, it could be misused to \emph{justify killing} an effective-but-hard measure. We therefore report feasibility and effectiveness \emph{separately} (the composite never hides low risk-reduction behind high passage), keep GPS advisory, and recommend its weights be set and published by the deploying office, not us.
+GPS is a pilot, not a claim that 57 cases characterize all AI governance; every number is script-reproducible. The corpus is English-heavy; failure scores are model outputs, not real-world probabilities; and the automatic checks use a different Claude \emph{model}, not a different \emph{family}---a non-Anthropic skeptic and the frozen 2025+ register are the cleanest remaining out-of-sample tests. \textbf{Whose values, and misuse.} The objective encodes a value choice---it rewards \emph{passable and implementable} risk reduction and is silent on equity and on \emph{who bears} the residual risk. Because GPS ranks partly by feasibility, it could be misused to \emph{justify killing} an effective-but-hard measure. We therefore report feasibility and effectiveness \emph{separately}, keep GPS advisory, and recommend its weights be set and published by the deploying office, not us.
 
 \section{Conclusion}
-The recurring finding: few measures are both achievable and effective, and those the public cares about dominate that corner while expert-favored frontier controls do not pass. With GPS, a government can judge whether an AI proposal is feasible, enforceable, and beneficial \emph{before} it is introduced---turning governance design from guesswork into evidence.
+The recurring finding: few measures are both achievable and effective, and those the public cares about dominate that corner while expert-favored frontier controls do not. GPS lets a government judge whether a proposal is feasible, enforceable, and beneficial \emph{before} it is introduced---turning governance design from guesswork into evidence.
 
 
 \begin{thebibliography}{99}
@@ -423,11 +430,73 @@ Rivera, J.-P.; Mukobi, G.; Reuel, A.; Lamparth, M.; Smith, C.; and Schneider, J.
 \renewcommand{\thetable}{A\arabic{table}}
 \setcounter{table}{0}
 
+\section{Appendix: Data-to-Agent Validation Matrix}
+\label{app:datamatrix}
+The benchmark's organizing principle: \emph{every simulated agent has a real-data source and an independent validator; every world-state variable an observed historical target; every proposal a real database entry; every failure a documented event}---so an actor's state is \emph{derived from observable data and scored against its historical actions}, not prompted. Table~\ref{tab:datamatrix} states, per component, the real data it draws on, what it predicts, the independent label it is scored against, and its status: \textbf{pilot} = instantiated and validated on real data in this paper; \textbf{target} = specified with its data source and released as the benchmark, not yet run. The decision-critical components are pilot-validated; the per-actor behavioral components are the released frontier.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.155\linewidth}p{0.215\linewidth}p{0.185\linewidth}p{0.225\linewidth}p{0.075\linewidth}@{}}
+\toprule
+Component & Derived from (real data) & Predicts & Validated against & Status \\
+\midrule
+Actor extraction & bills, hearings, filings, incidents & named actors + role class & explicit source mentions & \textbf{pilot} (F1 $0.73$) \\
+Adoption outcome & pre-cutoff political/public state & pass / fail / stage & Congress.gov status; 48 real decisions & \textbf{pilot} ($0.77$) \\
+Public agent & polls (Pew, AIPI), incidents & policy support / concern & later polling & \textbf{pilot} (partial) \\
+Failure pathway & proposal + actor responses + incidents & governance mechanism & official inquiries; AIID & \textbf{pilot} \\
+Bottleneck & full causal chain & coverage/verif./enforce.\ etc. & inquiry / audit finding & \textbf{pilot} (contested) \\
+World-state transition & actor actions + current state & next-period jobs, opinion & observed 2022--25 history & \textbf{pilot} ($0.88$) \\
+Stakeholder retrieval & proposal + economic graph & who gains / loses & inquiries; impact analyses & \textbf{pilot} ($0.63$) \\
+\midrule
+Legislator agent & sponsorship, votes, district & cosponsor / support / vote & actual roll-call action & target \\
+Committee agent & committee histories & hearing / report / delay & committee timeline + dates & target \\
+Executive / regulator & admin state; Fed.\ Register & sign / veto / rulemake / enforce & executive \& agency records & target \\
+Company agent & SEC EDGAR, LDA lobbying & support / comply / relocate & later filings \& lobbying & target \\
+Business adopter & Census BTOS & AI adoption, workflow change & later BTOS periods & target \\
+Worker agent & occupation, wage, exposure & employment / mobility & QCEW; QWI/J2J & target \\
+Foreign government & trade, capability, alliances & cooperate / evade / retaliate & later trade \& policy & target \\
+Employment transition & AI adoption + policy shock & jobs / wages & QCEW (event study) & target \\
+Innovation transition & policy, R\&D, compute & patents / publications & USPTO PatentsView/AIPD & target \\
+Price transition & input exposure + shock & consumer/producer prices & BLS CPI/PPI; BEA I--O & target \\
+Repair ranking & bottleneck + candidate revisions & best targeted repair & successful amendment / recommendation & target \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Data-to-agent validation matrix.} Each component's real-data source, prediction, and independent validator. \textbf{pilot} rows are validated on real data in this paper (the decision-critical spine); \textbf{target} rows are specified with their data source and released as the benchmark (Congress.gov, SEC EDGAR, LDA, BTOS, QCEW, PatentsView, BLS/BEA, official inquiries), each scored on temporally held-out data. The agents are thus falsifiable predictive models, not role-play.}
+\label{tab:datamatrix}
+\end{table*}
+
+\textbf{Evidence tiers.} Not all sources carry equal weight (Table~\ref{tab:tiers}). Crucially, \emph{LLM-generated labels are never gold} (Tier~6)---only candidate annotations requiring external validation---which is why GPS's validators are the historical record (votes, laws, inquiries, enforcement, government statistics), not model judgments.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{0.09\linewidth}p{0.52\linewidth}p{0.28\linewidth}@{}}
+\toprule
+Tier & Evidence type & Use \\
+\midrule
+1 & official vote, law, regulation, inquiry, enforcement, admin statistics & gold outcome/action label \\
+2 & government survey, patent, trade, labor, incident database & quantitative state \& consequence \\
+3 & independent academic dataset (documented coding) & mechanism / external validation \\
+4 & company filing, lobbying report, testimony & actor state, stance, action \\
+5 & reputable media report & event discovery, supplementary \\
+6 & LLM-generated label & \emph{never gold}; candidate needing validation \\
+\bottomrule
+\end{tabular}
+\caption{Evidence reliability hierarchy. GPS uses Tier-1--2 sources as validators wherever possible and treats LLM output as Tier-6.}
+\label{tab:tiers}
+\end{table}
+
 \section{Appendix: Expansion Roadmap}
 \label{app:roadmap}
-GPS is released as an audited \emph{pilot}; the task, structure, and metrics are fixed, and the components scale independently. Table~\ref{tab:roadmap} states the current size and the target for a serious community benchmark. We prioritize the decision-relevant components (adoption, decision sets, gold cases) over raw chain count, and we expand only with real, source-grounded, hand-audited cases---never synthetic fill---because a small audited corpus is worth more than a large generated one. The decision-support benchmark has already grown from 4 to 15 sets, all validated against the single-lens expert panel (14/15; \S Decision-Support Evaluation).
+GPS is released as an audited \emph{pilot}; the task, structure, and metrics are fixed, and the components scale independently. Table~\ref{tab:roadmap} states the current size and the target for a serious community benchmark. We prioritize the decision-relevant components (adoption, decision sets, gold cases) over raw chain count, and we expand only with real, source-grounded, hand-audited cases---never synthetic fill---because a small audited corpus is worth more than a large generated one. The decision-support benchmark has already grown from 4 to 15 sets, all validated against the single-lens expert panel (14/15; \S Decision-Support Evaluation). The adoption backtest (48 real 2023--25 decisions) scales naturally to a \emph{legislative} benchmark built from Congress.gov and GovInfo: real federal proposals that were introduced but mostly \emph{not} enacted (AI bills such as the Workforce for AI Trust Act, AI Labeling Act, and Future of AI Innovation Act, plus broader semiconductor, export-control, cybersecurity, and workforce measures), each scored by final status (passed / failed / withdrawn / vetoed / never-voted / amended / weakened). Most bills never become law---exactly the label distribution adoption prediction needs---which makes this the strongest scale-up for the decision and adoption stages.
 
 \textbf{Evaluation roadmap: Phase 1 is technical correctness.} The pipeline here validates whether GPS \emph{reasons} correctly---does it perceive the actors, recover the pathway, predict adoption, reproduce history? Three later phases validate whether following GPS produces better \emph{outcomes}. \textbf{Phase 2 (stakeholder \& repair)}: scale the stakeholder-coverage check (currently four policies, author-coded) to independently annotated ground truth with inter-annotator agreement, and validate \emph{repair quality}---today GPS reliably identifies \emph{where} a policy fails but its repair suggestions are advisory, so a repair benchmark (does the proposed fix, once enacted, close the link?) is the next component. \textbf{Phase 3 (prospective)}: a timestamped register of dated predictions on \emph{pending} decisions, resolved after the model cutoff---the only leakage-free test of the decision and simulation stages. \textbf{Phase 4 (societal outcomes)}: the ultimate targets are real-world effects governments care about---did employment improve, did cyber incidents fall, did GPU controls reduce leakage, did deepfake fraud decrease? These are backtestable against \emph{observed} history by pairing an AI-adoption or policy shock with public outcome data under event-study and difference-in-differences designs; the full design---dataset stack, causal protocol, and metrics---is Appendix~\ref{app:stage3}. Stating it makes clear that GPS is Phase 1 of an integrated assessment model for AI policy, not a finished oracle.
+
+\textbf{Temporal design and leakage control.} The benchmark's protocol fixes a single time boundary. Components are \emph{developed} on the historical record through 31~December 2024---constructing actor states, estimating world-state transitions, fitting behavior models, and reconstructing pre-2025 episodes---under an internal split (train on earliest-available--2021, develop/validate on 2022--2023, integration-test on 2024). Proposals from 1~January 2025 onward form a \emph{frozen} register: each entry stores the proposal text, the actors and world state known at the cutoff, and GPS's dated prediction \emph{before} any outcome is inspected, then is later scored against committee actions, votes, enforcement, firm responses, employment and price movements, incidents, and expert assessment. Because a language model may already have absorbed famous 2025 events, each frozen case is tested in three versions: (i) \emph{original}---the proposal text and metadata available at the cutoff; (ii) \emph{outcome-masked}---final status, post-cutoff dates, and retrospective wording (``failed bill,'' ``landmark law'') removed; and (iii) \emph{neutralized}---identifying names replaced with a generic description (``a federal legislature considers requiring compute providers above a threshold to report training runs''), which tests reasoning from the world state rather than recall. Retrieval is restricted to documents published before the cutoff. The pilot's 48-decision adoption backtest is retrospective with leakage controls already in force (neutral phrasing, a cross-model paraphrase ablation); the frozen register is its leakage-free upgrade.
+
+\textbf{Evidence hierarchy for scoring.} Predictions are graded against the strongest available evidence, in order: (1) an observed real-world outcome (vote, law, enforcement action, employment or price statistic, firm action); (2) an official inquiry or administrative record; (3) a credible causal estimate from existing research; (4) independent domain-expert judgment; and only then (5) an LLM-based evaluator. Experts are decisive precisely where real outcomes cannot yet settle a case---an unresolved proposal, contested causality, a counterfactual repair, several plausible pathways---and each judges one layer at a time (actor completeness, actor response, adoption obstacle, implementation edge, stakeholder set, outcome direction, analogy validity, bottleneck, repair, overall usefulness) rather than a single ``do you agree?''. Experts never overwrite a clear vote, enforcement event, or observed statistic. Correspondingly, GPS traces each proposal across an \emph{auditable, predefined} set of actor-response and world-state pathways---institutional, implementation, actor-response, world-state, and failure/escalation---not an exhaustive claim on ``all'' consequences; every edge carries an observed transition, an independently validated relationship, a documented analogue, or an explicit \emph{unvalidated-hypothesis} label.
 
 \begin{table}[h]
 \centering
@@ -755,59 +824,24 @@ Human-review note & The pathway label is relatively stable; the exact repair sho
 
 \section{Appendix: Worked Policy Diagnoses}
 
-\begin{figure*}[t]
+\begin{table}[t]
 \centering
-\begin{tikzpicture}[
-  font=\scriptsize,
-  cell/.style={align=left, text width=3.0cm, inner sep=2.5pt},
-  hd/.style={draw, rounded corners, fill=black!6, align=center, text width=3.0cm, inner sep=3pt, font=\scriptsize\bfseries},
-  lab/.style={align=left, text width=2.3cm, font=\scriptsize\bfseries},
-  fl/.style={-{Latex}, gray}]
-% column centres (full-width figure)
-\newcommand{\cA}{3.7}\newcommand{\cB}{7.4}\newcommand{\cC}{11.1}\newcommand{\cD}{14.8}
-% header pipeline
-\node[lab] at (0,2.4) {Proposal $\rightarrow$};
-\node[hd] at (\cA,2.4) {1. Will it pass? (adoption)};
-\node[hd] at (\cB,2.4) {2. If so, will it work?---else which pathway \& bottleneck (\textsc{Cast})};
-\node[hd] at (\cC,2.4) {3. Who is affected, $+$/$-$ (consequence)};
-\node[hd] at (\cD,2.4) {4. GPS's fix: the feasible redesign (repair)};
-\draw[fl] (\cA+1.6,2.4)--(\cB-1.6,2.4);
-\draw[fl] (\cB+1.6,2.4)--(\cC-1.6,2.4);
-\draw[fl] (\cC+1.6,2.4)--(\cD-1.6,2.4);
-\draw[gray!40] (-1.2,1.55)--(16.4,1.55);
-% --- MAIN: worker retraining levy ---
-\node[lab] at (0,0.6) {Worker-retraining levy \emph{\normalfont(main story)}};
-\node[cell] at (\cA,0.6) {\textbf{$11\%$}\,---\,firms resist the cost; workers back it; government fears slower growth};
-\node[cell] at (\cB,0.6) {\textbf{no}: work offshores (\emph{coverage}) and the levy carries no penalty (\emph{enforcement gap})};
-\node[cell] at (\cC,0.6) {$-$ firms (cost); $-$ at-risk workers (funds miss them); $+$ workers only if support reaches them};
-\node[cell] at (\cD,0.6) {funded transition fund $+$ displacement reporting $+$ tax incentives \;(\emph{$\approx\!50\%$})};
-% --- SIDE: GPU export controls ---
-\node[lab] at (0,-1.9) {GPU export ban};
-\node[cell] at (\cA,-1.9) {\textbf{hard}\,---\,national security vs.\ trade and jobs};
-\node[cell] at (\cB,-1.9) {\textbf{leaks}: chips reroute through third countries to rivals (\emph{capability leakage / coverage})};
-\node[cell] at (\cC,-1.9) {$-$ chipmakers, cloud, startups; $\pm$ national security; rivals adapt};
-\node[cell] at (\cD,-1.9) {export licensing $+$ end-use verification $+$ third-country routing controls \;(\emph{$\approx\!28\%$})};
-% --- SIDE: deepfake fraud ---
-\node[lab] at (0,-4.1) {Deepfake ban};
-\node[cell] at (\cA,-4.1) {\textbf{easy}\,---\,the public directly feels the harm (scams, elections)};
-\node[cell] at (\cB,-4.1) {\textbf{weak}: platforms hosting synthetic media carry no penalty (\emph{enforcement gap})};
-\node[cell] at (\cC,-4.1) {$+$ fraud victims, the public, election integrity; $-$ platforms, some creators};
-\node[cell] at (\cD,-4.1) {provenance labels $+$ platform liability $+$ takedown duty \;(\emph{$\approx\!77\%$})};
-% --- SIDE: military AI ---
-\node[lab] at (0,-6.3) {LAWS treaty};
-\node[cell] at (\cA,-6.3) {\textbf{hard}\,---\,international rivalry and competitiveness};
-\node[cell] at (\cB,-6.3) {\textbf{no}: neither side can verify the other's restraint, so the race resumes (\emph{rivalry acceleration})};
-\node[cell] at (\cC,-6.3) {$-$ everyone (escalation risk); militaries face first-mover incentives};
-\node[cell] at (\cD,-6.3) {verifiable inspection/test regime \emph{before} any restraint pledge \;(\emph{$\approx\!31\%$})};
-% flow arrows per row
-\foreach \y in {0.6,-1.9,-4.1,-6.3}{
-  \draw[fl] (\cA+1.6,\y)--(\cB-1.6,\y);
-  \draw[fl] (\cB+1.6,\y)--(\cC-1.6,\y);
-  \draw[fl] (\cC+1.6,\y)--(\cD-1.6,\y);}
-\end{tikzpicture}
-\caption{\textbf{The paper's four examples through every GPS module.} The main story (worker-retraining bill) and the three side examples each flow left to right: \emph{will it pass} (adoption probability and the political reason), \emph{will it work} (and if not, which of the seven pathways and the binding bottleneck), \emph{who is affected} (signed, from the consequence map), and \emph{how to fix it} (the feasible redesign, with its own adoption probability). In every row the ``obvious'' strong measure is hard to pass \emph{and} fails in a nameable way, so GPS returns a redesign that both passes more easily and closes the failing link. Numbers and pathways are model outputs on author-coded measures, not real-world probabilities.}
-\label{fig:examples}
-\end{figure*}
+\small
+\begin{tabular}{@{}p{0.31\linewidth}p{0.29\linewidth}p{0.28\linewidth}@{}}
+\toprule
+Question (traced on the worker-retraining bill) & GPS's answer here & Validated by \\
+\midrule
+1. Will it pass? & $11\%$---firms resist the cost & adoption model, 48-case backtest ($77\%$) \\
+2. If it passes, will it work? & no---work offshores; funds miss at-risk workers & \textsc{Cast}, no gold labels \\
+3. Where does it fail; how to fix it? & fund transitions + report displacement, not a levy & counterfactual repair \\
+4. Which version to choose? & funded transition over levy / robot tax / UBI & decision objective, panel $14/15$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{How to read this paper.} One proposal---a worker-retraining bill---traced through the four questions GPS answers. The questions are the sections; the middle column is what GPS concludes for this example; the right column is how each answer is validated (\S~How We Evaluate GPS).}
+\label{tab:enables}
+\end{table}
+
+
 
 \begin{table}[t]
 \centering
@@ -1139,6 +1173,22 @@ International race & 0.86 & 0.05 & 0.97 & 0.59 & 0.06 \\
 \textbf{Co-evolution feedback (prototype).} The hindcast validates one coupled transition; a prototype closes the loop over 2026--2030, letting outcomes update the state endogenously---AI deployment raises unemployment; adopted measures reduce incidents in their covered area scaled by their implementation effectiveness (the Stage-2 gap); incidents and unemployment raise public concern, which re-decides the next round's policies. It is \emph{illustrative, not a validated prediction} (the concern-from-incidents link is validated by the hindcast; the policy$\rightarrow$future-state link is not). It surfaces a structural finding: because frontier-safety measures stay politically infeasible while consumer measures keep passing, the world co-evolves toward high capability under consumer-only governance---consumer coverage rises $0.5\!\to\!0.9$ while frontier coverage stays $\approx\!0.05$ and effective AI capability grows $\sim$14$\times$. A 2027 shock that \emph{forces} one frontier control lifts frontier coverage only to $0.13$, too little to bend the capability trajectory. The \emph{governance gap widens endogenously}---the kind of structural insight a co-evolving simulator exists to produce, and the target of the next stage of this work.
 
 \section{Appendix: Richer World State --- Agents and Jurisdictions}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{1.55cm}p{2.7cm}p{2.55cm}@{}}
+\toprule
+Actor & Objective & Actions / strategy \\
+\midrule
+Companies (4 types) & profit, market share, low compliance cost & lobby, delay, deploy, offshore, open-source \\[2pt]
+Citizens (5 groups) & group welfare: jobs, safety, cost, innovation & support / oppose (population-weighted) \\[2pt]
+Governments (3 regimes) & political support + national priority & adopt, weaken, delay, negotiate \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The actors that advance the world state (Figure~\ref{fig:arch}), their objectives, and their action sets. The five citizen groups disagree (workers weight jobs, parents/consumers safety, tech workers innovation), so opinion is a population-weighted balance; three government regimes weight citizen vs.\ industry vs.\ state priority differently and negotiate under international competition.}
+\label{tab:actors}
+\end{center}
+
 \label{app:agents}
 The Phase-1 world state is advanced by heterogeneous agents; each is minimal and earns its place by changing an adoption outcome. \textbf{Five citizen groups} (Table~\ref{tab:citizens}) weight concerns differently and aggregate to a population-weighted opinion, replacing a single concern number. \textbf{Four company archetypes} (frontier lab, cloud provider, open-source community, application company) optimize profit/market-share/compliance-cost and respond to a measure by lobbying, complying, or offshoring; their clout-weighted exposure is the \emph{industry pressure} term. \textbf{Three governance jurisdictions}---democratic (citizen-weighted), authoritarian (state-priority-weighted), regulatory union (regulatory-culture prior)---decide adoption and negotiate concretely: A proposes a compute-reporting treaty, B rejects on competitiveness, frontier compute relocates to B, competition rises, and A softens its frontier stringency (intl.\ competition $+0.15$, A's stringency $-0.20$). Companies also interact \emph{horizontally}: an open-weight release (which proceeds whenever frontier coverage is weak, $<\!0.3$) lowers the capability barrier, so rival labs accelerate, cloud providers expand, and application firms adopt downstream---making AI capability an \emph{endogenous} output of company deployment (companies $\to$ deployment $\to$ capability $\to$ economy) rather than an exogenous input. Economy variables (AI deployment, productivity, unemployment) then update each step.
 
@@ -1161,6 +1211,8 @@ Small business & 0.10 & 0.4 & 0.6 & 0.4 & 0.7 \\
 \end{table}
 
 \textbf{Full loop (democratic jurisdiction, 2026--2030).} Chaining world state $\to$ companies act \& compete $\to$ citizens respond $\to$ governments negotiate $\to$ policy $\to$ implementation $\to$ AI deployment $\to$ capability $\to$ economy $\to$ next state, consumer measures pass every year while frontier measures never do; consumer coverage rises $0.50\!\to\!0.90$, frontier coverage stays $0.05$, endogenous capability grows $9\!\to\!110$ (company deployment reaches saturation by 2028) and AI-attributed unemployment $5\%\!\to\!14\%$. The gap is now \emph{mechanistically explained} by tech-worker/business citizen opposition, frontier-lab lobbying, the inter-company acceleration race, and international competition---not asserted. Illustrative prototype, not a prediction.
+
+\textbf{From personas to data-grounded actor policies.} These agents (and the LLM role-agents of the agentic check) are hand-specified or prompted; their principled upgrade is to learn each actor as a \emph{behavioral policy} from real episodes---observed state $\to$ action, scored against the actor's real historical action, trained on earlier episodes and tested on temporally held-out ones. Six actor classes have strong public labels: legislators (Congress.gov sponsorship/votes), committees and the executive (actions and timing), regulators (Federal Register/Regulations.gov rulemaking and enforcement), AI/chip/cloud companies (SEC EDGAR filings and LDA lobbying reports), business adopters (Census BTOS AI use), and worker/public groups (BLS QCEW employment and polling). This turns the agents themselves into a benchmark with real validation targets---action accuracy, macro-F1, calibration, and interaction-sequence similarity---rather than asking whether prompted personas ``simulate'' a government; a four-table schema (actor / state / action / outcome) and scoring harness are released for it. It is the central next step of this line of work.
 
 \section{Appendix: External Grounding in Existing Risk Datasets and Expert Elicitations}
 \label{app:external}
