@@ -415,13 +415,23 @@ paper over.
 **First real GTB episode built + correctly gated (`datasets/stage3_episodes.json`).**
 The Oct-2022 US advanced-computing export controls, with real exposure (HS 8542, US→CHN)
 and the observed trade change pulled straight from Comtrade — **US IC exports to China
-$12.3B (2021) → $5.1B (2023), −58.1%**. The readiness ladder holds it **below
-`EPISODE_READY`, blocked precisely on `crosswalks_verified (['bill_to_hs'])`** (the
-bill→HS crosswalk is a candidate awaiting human review), and even once verified it stays
-below `SCORABLE` because −58.1% is a raw pre/post, not yet a causal estimate with a
-control and pre-trend. The pipeline runs end-to-end on real data; the guards refuse a
-premature result. Candidate crosswalks for review: `trajectory/crosswalk_data/`
-(bill→HS, bill→NAICS for the chip/compute domain, each with BIS-rule evidence).
+$12.3B (2021) → $5.1B (2023), −58.1%**. **A real causal label is now attached (`chip_export_did.py`, Dataset A).** A
+difference-in-differences on the real Comtrade panel — treated = US IC exports to
+China, control = **Taiwan** (flattest pre-trend among candidates; robustness across
+World-ex-China/allies/Mexico all give −56% to −60%) — estimates the export-control
+effect at **−60.4% (95% CI −71.4 to −45.2), pre-trend −0.035 log-pts (parallel, passes)**.
+That is an admissible `SCORABLE`-quality observed label (method + CI + a *passing*
+identification diagnostic). The guard was tightened so a *failed* pre-trend no longer
+qualifies (the broad World-ex-China control fails and is correctly rejected).
+
+Yet the readiness ladder still holds the episode **below `EPISODE_READY`, blocked on
+`crosswalks_verified (['bill_to_hs'])`** — the bill→HS crosswalk is a candidate awaiting
+human review — and `stage3_backtest` reports **0 scored** because the episode's
+*prediction* is a labelled placeholder, not yet produced by a GPS trajectory predictor
+(so no fake result is emitted). Two concrete gates remain to the first real scored
+episode: (1) a human verifies the bill→HS crosswalk (`trajectory/crosswalk_data/`),
+(2) GPS generates its own pre-cutoff prediction. The observed side is real; the pipeline
+runs end-to-end on real data; the guards refuse a premature result.
 
 **Why it is publishable on its own:** no existing dataset pairs 100+ real AI-
 relevant policy proposals with stakeholders, debate, final status, and (where

@@ -67,7 +67,8 @@ def _observed_counts(cell):
         return False
     if est.get("source_type") == "published_estimate":
         return bool(est.get("citation"))
-    return (est.get("pretrend_ok") is not None) or (est.get("placebo_ok") is not None)
+    # own DiD: the identification diagnostic must PASS, not merely have been run
+    return (est.get("pretrend_ok") is True) or (est.get("placebo_ok") is True)
 
 
 def score(episodes):
@@ -80,6 +81,8 @@ def score(episodes):
         for t in TRAJ:
             if t not in preds or t not in obs:
                 continue
+            if isinstance(preds[t], dict) and preds[t].get("source") == "placeholder":
+                continue      # not a GPS-generated prediction -> never scored
             if not _observed_counts(obs[t]):
                 dropped_no_estimate += 1
                 continue

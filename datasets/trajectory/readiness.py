@@ -58,8 +58,9 @@ def _cell_scorable(cell):
     has_uncertainty = (est.get("ci") is not None) or (est.get("se") is not None)
     if est.get("source_type") == "published_estimate":
         return has_method and has_uncertainty and bool(est.get("citation"))
-    has_diagnostic = est.get("pretrend_ok") is not None or est.get("placebo_ok") is not None
-    return has_method and has_uncertainty and has_diagnostic
+    # own DiD: the identification diagnostic must PASS, not merely have been run
+    diagnostic_passed = est.get("pretrend_ok") is True or est.get("placebo_ok") is True
+    return has_method and has_uncertainty and diagnostic_passed
 
 
 def classify_episode(ep):
