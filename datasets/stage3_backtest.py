@@ -59,6 +59,25 @@ def _dir_norm(d):
             "rerouting": "rerouting"}.get(str(d).lower(), str(d).lower())
 
 
+import csv as _csv
+_TRAJ_XWALK = {"trade": "bill_to_hs", "employment": "bill_to_naics", "prices": "bill_to_ppi",
+               "innovation": "cpc_to_naics", "safety": "company_to_safety_entity"}
+
+
+def _crosswalk_verified(traj):
+    """EPISODE_READY gate: is the trajectory's required crosswalk human-verified?"""
+    name = _TRAJ_XWALK.get(traj)
+    if not name:
+        return False
+    path = os.path.join(HERE, "trajectory", "crosswalk_data", f"{name}.csv")
+    if not os.path.exists(path):
+        return False
+    for r in _csv.DictReader(open(path)):
+        if str(r.get("human_verified", "")).lower() in ("1", "true", "yes"):
+            return True
+    return False
+
+
 def _observed_counts(cell):
     """An observed cell counts only with an admissible causal estimate:
     raw_did needs a pre-trend/placebo flag; published_estimate needs a citation."""
@@ -75,6 +94,7 @@ def score(episodes):
     per = {t: {"n": 0, "dir_hit": 0, "mag_off": 0, "mag_n": 0} for t in TRAJ}
     e2e_num = e2e_den = 0
     dropped_no_estimate = 0
+    gated_unverified_crosswalk = 0
     for ep in episodes:
         preds, obs = ep.get("predictions", {}), ep.get("observed", {})
         ep_cells, ep_ok = 0, 0
@@ -83,6 +103,9 @@ def score(episodes):
                 continue
             if isinstance(preds[t], dict) and preds[t].get("source") == "placeholder":
                 continue      # not a GPS-generated prediction -> never scored
+            if not _crosswalk_verified(t):
+                gated_unverified_crosswalk += 1     # EPISODE_READY gate not met
+                continue
             if not _observed_counts(obs[t]):
                 dropped_no_estimate += 1
                 continue
@@ -101,7 +124,8 @@ def score(episodes):
             e2e_den += 1
             e2e_num += int(ep_ok == ep_cells)
     out = {"episodes": len(episodes), "scorable_episodes": e2e_den,
-           "dropped_cells_no_causal_estimate": dropped_no_estimate, "by_trajectory": {}}
+           "dropped_cells_no_causal_estimate": dropped_no_estimate,
+           "gated_unverified_crosswalk": gated_unverified_crosswalk, "by_trajectory": {}}
     for t in TRAJ:
         n = per[t]["n"]
         out["by_trajectory"][t] = {

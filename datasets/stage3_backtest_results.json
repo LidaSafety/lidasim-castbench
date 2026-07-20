@@ -3,7 +3,8 @@
   "metrics": {
     "episodes": 1,
     "scorable_episodes": 0,
-    "dropped_cells_no_causal_estimate": 1,
+    "dropped_cells_no_causal_estimate": 0,
+    "gated_unverified_crosswalk": 1,
     "by_trajectory": {
       "employment": {
         "n": 0,
