@@ -396,10 +396,62 @@ def fetch_aiid():
     return _write_csv("aiid", "aiid_incidents.csv", cols, rows) if rows else 0
 
 
+# ---------------- COMPANY actor: SEC EDGAR ----------------
+def fetch_sec_edgar():
+    concepts = {"Revenues": "revenue", "ResearchAndDevelopmentExpense": "rnd",
+                "Assets": "assets", "NetIncomeLoss": "net_income"}
+    periods = ["CY2019", "CY2020", "CY2021", "CY2022", "CY2023"]
+    rows = []
+    for concept, label in concepts.items():
+        for per in periods:
+            url = f"https://data.sec.gov/api/xbrl/frames/us-gaap/{concept}/USD/{per}.json"
+            try:
+                d = _get_json(url)
+            except Exception:
+                continue
+            for r in d.get("data", []):
+                rows.append({"cik": r.get("cik"), "company": r.get("entityName"),
+                             "concept": label, "period": per,
+                             "value": r.get("val"), "unit": "USD"})
+            time.sleep(0.2)
+    return _write_csv("sec_edgar", "sec_edgar_facts.csv",
+                      ["cik", "company", "concept", "period", "value", "unit"], rows) if rows else 0
+
+
+# ---------------- POLITICAL-COMPANY actor: Senate LDA lobbying ----------------
+def fetch_lda():
+    rows = []
+    for year in (2021, 2022, 2023, 2024):
+        page = 1
+        while page <= 3:      # ~300 AI-lobbying filings/yr cap
+            url = ("https://lda.senate.gov/api/v1/filings/?"
+                   f"filing_year={year}&filing_specific_lobbying_issues=artificial%20intelligence"
+                   f"&page_size=100&page={page}")
+            try:
+                d = _get_json(url)
+            except Exception:
+                break
+            for r in d.get("results", []):
+                rows.append({
+                    "filing_uuid": r.get("filing_uuid"),
+                    "registrant": (r.get("registrant") or {}).get("name"),
+                    "client": (r.get("client") or {}).get("name"),
+                    "year": year, "period": r.get("filing_period"),
+                    "income": r.get("income"), "expenses": r.get("expenses")})
+            if not d.get("next"):
+                break
+            page += 1
+            time.sleep(0.4)
+    return _write_csv("lda_lobbying", "lda_ai_lobbying.csv",
+                      ["filing_uuid", "registrant", "client", "year", "period",
+                       "income", "expenses"], rows) if rows else 0
+
+
 SOURCES = {"qcew": fetch_qcew, "ppi": fetch_ppi, "cpi": fetch_cpi,
            "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex,
            "comtrade": fetch_comtrade, "nhtsa": fetch_nhtsa,
-           "qwi_j2j": fetch_qwi, "bea_io": fetch_bea_io, "aiid": fetch_aiid}
+           "qwi_j2j": fetch_qwi, "bea_io": fetch_bea_io, "aiid": fetch_aiid,
+           "sec_edgar": fetch_sec_edgar, "lda_lobbying": fetch_lda}
 
 
 def main():

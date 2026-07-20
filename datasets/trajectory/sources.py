@@ -34,6 +34,30 @@ SOURCES = {
              "treatment risk, not observed job loss",
    "access": "Census BTOS AI-use supplement tables",
  },
+ # ---------------- COMPANY actor (learned from filings) ----------------
+ "sec_edgar": {
+   "name": "SEC EDGAR XBRL financial facts", "agency": "SEC", "tier": 1,
+   "role": "actor",
+   "retrieve": ["cik", "company", "concept", "period", "value", "unit"],
+   "unit": "company (CIK) x financial concept x period",
+   "targets": ["company_state: revenue, R&D, assets, exposure -> support/comply/relocate/redesign"],
+   "output_file": "sec_edgar_facts.parquet",
+   "concordance": "company name -> CIK (company_tickers.json); CIK -> LDA/PatentsView",
+   "caveat": "learns the COMPANY actor state; foreign-exposure needs 10-K text parsing (segments)",
+   "access": "data.sec.gov XBRL frames + companyfacts (keyless, User-Agent required)",
+ },
+ # ---------------- POLITICAL-COMPANY actor (lobbying behavior) ----------------
+ "lda_lobbying": {
+   "name": "Senate LDA lobbying disclosures", "agency": "US Senate", "tier": 1,
+   "role": "actor",
+   "retrieve": ["filing_uuid", "registrant", "client", "year", "period", "income", "expenses"],
+   "unit": "client/registrant x issue x quarter",
+   "targets": ["political behavior: lobby? on what? support/oppose; intensity ($)"],
+   "output_file": "lda_lobbying.parquet",
+   "concordance": "client name -> SEC CIK (company crosswalk)",
+   "caveat": "learns the political behavior of the COMPANY actor; income/expenses often null",
+   "access": "lda.senate.gov/api/v1 (keyless, rate-limited)",
+ },
  # ---------------- employment & wages ----------------
  "qcew": {
    "name": "BLS Quarterly Census of Employment and Wages", "agency": "BLS", "tier": 1,
@@ -217,6 +241,10 @@ TRAJECTORIES = {
  "trade":      ["comtrade", "bea_io"],
 }
 TREATMENTS = ["btos"]   # AI-adoption treatment that links a proposal to its outcomes
+# ACTOR-learning sources: each constructs an actor's state from real data before simulation
+ACTOR_SOURCES = {"government": "congress", "company": ["sec_edgar", "lda_lobbying"],
+                 "business": "btos", "workers": ["qcew", "qwi_j2j"],
+                 "innovation": ["patentsview", "ai_patents", "openalex"]}
 
 # ---- Dataset B: published causal estimates as trajectory LABELS ----
 # Rather than re-running every DiD from raw panels (Dataset A, expensive), harvest

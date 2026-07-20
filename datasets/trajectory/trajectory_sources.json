@@ -5,7 +5,7 @@
     "A_raw": "raw panels -> own DiD/event-study -> trajectory (expensive)",
     "B_published": "harvested published causal estimate -> trajectory label (easier; Tier-3; requires citation)"
   },
-  "n_outcome_sources": 14,
+  "n_outcome_sources": 16,
   "trajectories": {
     "employment": [
       "qcew",
@@ -106,6 +106,51 @@
       "concordance": "policy_provision -> NAICS sector",
       "caveat": "aggregate (state-industry-size), not firm-level; adoption exposure = treatment risk, not observed job loss",
       "access": "Census BTOS AI-use supplement tables"
+    },
+    "sec_edgar": {
+      "name": "SEC EDGAR XBRL financial facts",
+      "agency": "SEC",
+      "tier": 1,
+      "role": "actor",
+      "retrieve": [
+        "cik",
+        "company",
+        "concept",
+        "period",
+        "value",
+        "unit"
+      ],
+      "unit": "company (CIK) x financial concept x period",
+      "targets": [
+        "company_state: revenue, R&D, assets, exposure -> support/comply/relocate/redesign"
+      ],
+      "output_file": "sec_edgar_facts.parquet",
+      "concordance": "company name -> CIK (company_tickers.json); CIK -> LDA/PatentsView",
+      "caveat": "learns the COMPANY actor state; foreign-exposure needs 10-K text parsing (segments)",
+      "access": "data.sec.gov XBRL frames + companyfacts (keyless, User-Agent required)"
+    },
+    "lda_lobbying": {
+      "name": "Senate LDA lobbying disclosures",
+      "agency": "US Senate",
+      "tier": 1,
+      "role": "actor",
+      "retrieve": [
+        "filing_uuid",
+        "registrant",
+        "client",
+        "year",
+        "period",
+        "income",
+        "expenses"
+      ],
+      "unit": "client/registrant x issue x quarter",
+      "targets": [
+        "political behavior: lobby? on what? support/oppose; intensity ($)"
+      ],
+      "output_file": "lda_lobbying.parquet",
+      "concordance": "client name -> SEC CIK (company crosswalk)",
+      "caveat": "learns the political behavior of the COMPANY actor; income/expenses often null",
+      "access": "lda.senate.gov/api/v1 (keyless, rate-limited)"
     },
     "qcew": {
       "name": "BLS Quarterly Census of Employment and Wages",

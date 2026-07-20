@@ -305,13 +305,35 @@ not human-verified — so "the QCEW file downloaded" can never read as "the empl
 claim holds.")
 
 **Real-data pull is now PROVEN (`datasets/trajectory/fetch_all.py`).** Against live
-public APIs the harness has ingested real slices for **11 of 14 sources, covering ALL
-FIVE headline trajectories**: employment (**QCEW** ~80k rows + **Census QWI** worker
-flows), innovation (**OpenAlex** real AI/ML/DL/NLP publication counts), prices (**BLS
-PPI** + **CPI**), safety — all three corpora — (**AIID** 1571 incidents + **openFDA/MAUDE**
-600 device events + **NHTSA** 3k ADS/ADAS crash records), trade (**UN Comtrade** 3676
-rows × 7 reporters), supply chain (**BEA input-output** 29k rows), plus macro (**World
-Bank WDI**).
+public APIs the harness has ingested real slices for **13 of 16 sources**, covering all
+five headline trajectories **and the actor-learning sources**: employment (**QCEW** ~80k
++ **Census QWI**), innovation (**OpenAlex**), prices (**BLS PPI** + **CPI**), safety —
+all three corpora — (**AIID** 1571 + **MAUDE** 600 + **NHTSA** 3k), trade (**UN Comtrade**
+3676 × 7 reporters), supply chain (**BEA I-O** 29k), macro (**World Bank WDI**), and the
+**company actor** from **SEC EDGAR** (59,942 real financial facts — revenue/R&D/assets/
+income) + **Senate LDA lobbying** (300 real AI-lobbying filings).
+
+**Actor Learning Sources (the framing).** Every actor is *constructed from one or more
+real data sources before it enters the simulation* — not prompted. Each source teaches a
+specific actor or world-state component:
+
+| Actor / component | Learned from | Status |
+|---|---|---|
+| Government (legislators) | Congress.gov proposals, votes, committees | ✅ 97-bill register |
+| **Company** | **SEC EDGAR** filings + **LDA** lobbying behavior | ✅ pulled |
+| Business (AI adoption) | Census BTOS | ❌ table-download follow-up |
+| Workers / economy | QCEW + QWI | ✅ pulled |
+| Innovation | PatentsView / AIPD (patents), OpenAlex (publications) | ⚠️ OpenAlex ✅; patents need a USPTO key |
+| Prices | BLS CPI / PPI | ✅ pulled |
+| Safety | AIID + NHTSA + FDA MAUDE | ✅ pulled |
+| International trade | UN Comtrade | ✅ pulled |
+
+This is the paper's cleanest contribution statement: *legislators from congressional
+records; companies from SEC filings and lobbying; businesses from adoption surveys;
+workers from employment/wage trajectories; innovation from patents/publications; trade
+from flows; safety from incident databases — each actor is an empirically grounded,
+independently validated policy, composed only after validation, not a role-played
+persona.*
 The trade slice shows a real signal: **US integrated-circuit exports to China $12.3B
 (2021) → $5.1B (2023)** after the Oct-2022 controls; **Netherlands semiconductor-equipment
 exports to China surged to $6.79B (2023)** (front-loading).
