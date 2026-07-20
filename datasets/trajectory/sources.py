@@ -90,6 +90,16 @@ SOURCES = {
    "caveat": "separates AI innovation from general patent growth; long lag (1-5y)",
    "access": "USPTO AI Patent Dataset (millions of classified US patent documents)",
  },
+ "openalex": {
+   "name": "OpenAlex scholarly works (AI research output)", "agency": "OpenAlex", "tier": 2,
+   "retrieve": ["concept", "year", "works_count"],
+   "unit": "AI concept x year (extendable to institution/country)",
+   "targets": ["ai_publication_count", "research_growth", "diffusion"],
+   "output_file": "innovation_panel.parquet",       # merged with patent innovation
+   "concordance": "OpenAlex concept id; ROR/country for geo splits",
+   "caveat": "publications lead patents; a research-output proxy, not commercialization",
+   "access": "OpenAlex API (keyless, polite pool with mailto)",
+ },
  # ---------------- prices ----------------
  "cpi": {
    "name": "BLS Consumer Price Index", "agency": "BLS", "tier": 1,
@@ -170,6 +180,17 @@ SOURCES = {
    "access": "browser extraction + API; advanced/bulk extraction may need registration/subscription",
    "snapshot_rule": "store query params + extraction date + data version + raw + cleaned panel",
  },
+ # ---------------- international / macro controls ----------------
+ "wdi": {
+   "name": "World Bank World Development Indicators", "agency": "World Bank", "tier": 2,
+   "retrieve": ["country", "indicator", "year", "value"],
+   "unit": "country x indicator x year",
+   "targets": ["gdp", "hi_tech_exports_share", "rd_expenditure", "macro_controls"],
+   "output_file": "wdi_panel.parquet",
+   "concordance": "country ISO3; indicator code",
+   "caveat": "macro controls / cross-country context, not a policy-effect label by itself",
+   "access": "World Bank API v2 (keyless, JSON)",
+ },
  # ---------------- domestic supply chain ----------------
  "bea_io": {
    "name": "BEA input-output accounts", "agency": "BEA", "tier": 1,
@@ -190,7 +211,7 @@ BENCHMARK = "Governance Trajectory Benchmark (GTB)"
 # five headline trajectories -> which OUTCOME sources feed them (treatment = btos)
 TRAJECTORIES = {
  "employment": ["qcew", "qwi_j2j"],
- "innovation": ["patentsview", "ai_patents"],
+ "innovation": ["patentsview", "ai_patents", "openalex"],
  "prices":     ["cpi", "ppi"],
  "safety":     ["aiid", "nhtsa", "maude"],
  "trade":      ["comtrade", "bea_io"],

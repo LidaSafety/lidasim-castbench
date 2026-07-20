@@ -5,7 +5,7 @@
     "A_raw": "raw panels -> own DiD/event-study -> trajectory (expensive)",
     "B_published": "harvested published causal estimate -> trajectory label (easier; Tier-3; requires citation)"
   },
-  "n_outcome_sources": 12,
+  "n_outcome_sources": 14,
   "trajectories": {
     "employment": [
       "qcew",
@@ -13,7 +13,8 @@
     ],
     "innovation": [
       "patentsview",
-      "ai_patents"
+      "ai_patents",
+      "openalex"
     ],
     "prices": [
       "cpi",
@@ -229,6 +230,26 @@
       "caveat": "separates AI innovation from general patent growth; long lag (1-5y)",
       "access": "USPTO AI Patent Dataset (millions of classified US patent documents)"
     },
+    "openalex": {
+      "name": "OpenAlex scholarly works (AI research output)",
+      "agency": "OpenAlex",
+      "tier": 2,
+      "retrieve": [
+        "concept",
+        "year",
+        "works_count"
+      ],
+      "unit": "AI concept x year (extendable to institution/country)",
+      "targets": [
+        "ai_publication_count",
+        "research_growth",
+        "diffusion"
+      ],
+      "output_file": "innovation_panel.parquet",
+      "concordance": "OpenAlex concept id; ROR/country for geo splits",
+      "caveat": "publications lead patents; a research-output proxy, not commercialization",
+      "access": "OpenAlex API (keyless, polite pool with mailto)"
+    },
     "cpi": {
       "name": "BLS Consumer Price Index",
       "agency": "BLS",
@@ -405,6 +426,28 @@
       "caveat": "label only policy-relevant HS families as AI-compute, not all electronics",
       "access": "browser extraction + API; advanced/bulk extraction may need registration/subscription",
       "snapshot_rule": "store query params + extraction date + data version + raw + cleaned panel"
+    },
+    "wdi": {
+      "name": "World Bank World Development Indicators",
+      "agency": "World Bank",
+      "tier": 2,
+      "retrieve": [
+        "country",
+        "indicator",
+        "year",
+        "value"
+      ],
+      "unit": "country x indicator x year",
+      "targets": [
+        "gdp",
+        "hi_tech_exports_share",
+        "rd_expenditure",
+        "macro_controls"
+      ],
+      "output_file": "wdi_panel.parquet",
+      "concordance": "country ISO3; indicator code",
+      "caveat": "macro controls / cross-country context, not a policy-effect label by itself",
+      "access": "World Bank API v2 (keyless, JSON)"
     },
     "bea_io": {
       "name": "BEA input-output accounts",

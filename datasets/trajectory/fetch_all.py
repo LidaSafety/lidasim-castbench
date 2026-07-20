@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""fetch_all.py -- pull REAL, targeted, keyless extracts for as many GTB sources as
+possible and normalize each into the registry schema under raw/<key>/. Idempotent
+(skips a source whose output already exists), robust (per-source try/except), and
+honest (writes only what the API returns; no fabricated rows). Respects the BLS
+public API v1 unregistered budget (~25 requests/day) by keeping series counts small.
+
+Confirmed keyless here: QCEW (employment), BLS PPI/CPI (prices), openFDA (medical
+safety), World Bank WDI (macro). Needs a key (skipped): Comtrade, PatentsView, O*NET.
+Run: python fetch_all.py ; then `python ingest.py` for the SOURCE_READY count.
+"""
+import os, csv, json, time, urllib.request, urllib.parse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW = os.path.join(HERE, "raw")
+UA = "GPSBench-research/1.0 (academic benchmark)"
+
+
+def _get(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _get_json(url, timeout=30):
+    return json.loads(_get(url, timeout))
+
+
+def _write_csv(key, fname, cols, rows):
+    d = os.path.join(RAW, key)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, fname), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader(); w.writerows(rows)
+    return len(rows)
+
+
+def _exists(key):
+    d = os.path.join(RAW, key)
+    return os.path.isdir(d) and any(f.endswith(".csv") for f in os.listdir(d))
+
+
+# ---------------- EMPLOYMENT: QCEW ----------------
+def fetch_qcew():
+    inds = {"334413": "semiconductors", "334111": "computers",
+            "511210": "software_publishers", "518210": "data_processing_hosting",
+            "541511": "custom_programming"}
+    quarters = [(y, q) for y in (2022, 2023, 2024) for q in (1, 2, 3, 4)]
+    total = 0
+    for naics, name in inds.items():
+        for y, q in quarters:
+            try:
+                raw = _get(f"https://data.bls.gov/cew/data/api/{y}/{q}/industry/{naics}.csv")
+            except Exception:
+                continue
+            text = raw.decode("utf-8", "replace").splitlines()
+            rdr = list(csv.DictReader(text))
+            if rdr:
+                total += _write_csv("qcew", f"qcew_{naics}_{y}q{q}.csv", list(rdr[0].keys()), rdr)
+            time.sleep(0.15)
+    return total
+
+
+# ---------------- PRICES: BLS PPI + CPI (api v1, keyless, small) ----------------
+def _bls_series(series, y0, y1):
+    url = f"https://api.bls.gov/publicAPI/v1/timeseries/data/{series}?startyear={y0}&endyear={y1}"
+    d = _get_json(url)
+    if d.get("status") != "REQUEST_SUCCEEDED":
+        return []
+    s = d["Results"]["series"][0]
+    return [p for p in s.get("data", []) if p.get("period", "").startswith("M")]
+
+
+def fetch_ppi():
+    series = {"PCU334413334413": "334413", "PCU334111334111": "334111",
+              "PCU511210511210": "511210", "PCU518210518210": "518210"}
+    rows = []
+    for sid, ind in series.items():
+        try:
+            for p in _bls_series(sid, 2018, 2024):
+                rows.append({"series_id": sid, "industry_code": ind, "product_code": ind,
+                             "year": p["year"], "period": p["period"], "value": p["value"]})
+            time.sleep(0.3)
+        except Exception:
+            continue
+    return _write_csv("ppi", "ppi_industries.csv",
+                      ["series_id", "industry_code", "product_code", "year", "period", "value"], rows) if rows else 0
+
+
+def fetch_cpi():
+    # all-items + IT commodities/services (real CPI-U series)
+    series = {"CUUR0000SA0": "SA0", "CUUR0000SEEE": "SEEE", "CUUR0000SERA": "SERA"}
+    rows = []
+    for sid, item in series.items():
+        try:
+            for p in _bls_series(sid, 2018, 2024):
+                rows.append({"series_id": sid, "item_code": item, "area_code": "0000",
+                             "year": p["year"], "period": p["period"], "value": p["value"]})
+            time.sleep(0.3)
+        except Exception:
+            continue
+    return _write_csv("cpi", "cpi_series.csv",
+                      ["series_id", "item_code", "area_code", "year", "period", "value"], rows) if rows else 0
+
+
+# ---------------- SAFETY: openFDA device adverse events (MAUDE) ----------------
+def fetch_maude():
+    rows = []
+    # keyless openFDA caps limit at 100 without an api_key; page in 100s
+    for skip in range(0, 600, 100):
+        try:
+            url = ("https://api.fda.gov/device/event.json?"
+                   f"search=date_received:[20200101+TO+20241231]&limit=100&skip={skip}")
+            d = _get_json(url)
+        except Exception:
+            break
+        for r in d.get("results", []):
+            dev = (r.get("device") or [{}])[0]
+            txt = (r.get("mdr_text") or [{}])
+            rows.append({
+                "mdr_report_key": r.get("mdr_report_key"),
+                "device_name": dev.get("brand_name") or dev.get("generic_name"),
+                "product_code": dev.get("device_report_product_code"),
+                "manufacturer": dev.get("manufacturer_d_name"),
+                "event_type": r.get("event_type"),
+                "date_received": r.get("date_received"),
+                "patient_problem": ";".join(str(x) for x in (r.get("patient_problem_flag") or []) if x),
+                "device_problem": ";".join(str(x) for x in (r.get("product_problems") or []) if x),
+                "narrative": (txt[0].get("text", "")[:200] if txt else ""),
+                "recall_if_linkable": "",
+            })
+        time.sleep(0.3)
+    cols = ["mdr_report_key", "device_name", "product_code", "manufacturer", "event_type",
+            "date_received", "patient_problem", "device_problem", "narrative", "recall_if_linkable"]
+    return _write_csv("maude", "openfda_device_events.csv", cols, rows) if rows else 0
+
+
+# ---------------- MACRO: World Bank WDI ----------------
+def fetch_wdi():
+    indicators = {"NY.GDP.MKTP.CD": "gdp_usd", "TX.VAL.TECH.MF.ZS": "hitech_exports_pct",
+                  "GB.XPD.RSDV.GD.ZS": "rd_pct_gdp", "IT.NET.USER.ZS": "internet_users_pct"}
+    countries = "USA;CHN;JPN;DEU;KOR;GBR;FRA;IND;TWN;NLD"
+    rows = []
+    for ind, name in indicators.items():
+        try:
+            url = (f"https://api.worldbank.org/v2/country/{countries}/indicator/{ind}"
+                   f"?format=json&date=2010:2024&per_page=1000")
+            d = _get_json(url)
+            series = d[1] if isinstance(d, list) and len(d) > 1 and d[1] else []
+            for p in series:
+                if p.get("value") is not None:
+                    rows.append({"country": p["countryiso3code"], "indicator": ind,
+                                 "year": p["date"], "value": p["value"]})
+            time.sleep(0.2)
+        except Exception:
+            continue
+    return _write_csv("wdi", "wdi_panel.csv", ["country", "indicator", "year", "value"], rows) if rows else 0
+
+
+# ---------------- INNOVATION: OpenAlex AI research output ----------------
+def fetch_openalex():
+    # AI-related concepts: artificial intelligence, machine learning, deep learning, NLP
+    concepts = {"C154945302": "artificial_intelligence", "C119857082": "machine_learning",
+                "C108583219": "deep_learning", "C204321447": "natural_language_processing"}
+    rows = []
+    for cid, name in concepts.items():
+        try:
+            url = (f"https://api.openalex.org/works?filter=concepts.id:{cid},"
+                   "from_publication_date:2012-01-01&group_by=publication_year"
+                   "&mailto=research@example.edu")
+            d = _get_json(url)
+            for g in d.get("group_by", []):
+                rows.append({"concept": name, "year": g["key"], "works_count": g["count"]})
+            time.sleep(0.3)
+        except Exception:
+            continue
+    return _write_csv("openalex", "openalex_ai_works.csv",
+                      ["concept", "year", "works_count"], rows) if rows else 0
+
+
+SOURCES = {"qcew": fetch_qcew, "ppi": fetch_ppi, "cpi": fetch_cpi,
+           "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex}
+
+
+def main():
+    results = {}
+    for key, fn in SOURCES.items():
+        if _exists(key) and key != "ppi":     # ppi refresh to multi-industry
+            results[key] = "exists (skipped)"
+            continue
+        try:
+            n = fn()
+            results[key] = f"{n} rows"
+        except Exception as e:
+            results[key] = f"ERROR {type(e).__name__}: {e}"
+    print("=" * 60)
+    print("  REAL DATASET PULL (keyless sources)")
+    print("=" * 60)
+    for k, v in results.items():
+        print(f"  {k:8s}: {v}")
+    json.dump(results, open(os.path.join(HERE, "fetch_all_results.json"), "w"), indent=2)
+    print("Saved -> fetch_all_results.json  (raw data under raw/, gitignored)")
+
+
+if __name__ == "__main__":
+    main()

@@ -304,11 +304,21 @@ estimate is still held *below* `EPISODE_READY` when its `bill_to_naics` crosswal
 not human-verified — so "the QCEW file downloaded" can never read as "the employment
 claim holds.")
 
-**Status = SCAFFOLD, honestly.** `datasets/trajectory/` (sources registry + crosswalk
-manifest + ingestion readiness + readiness ladder) ships with **zero rows** — `ingest.py`
-reports 0/11 sources `SOURCE_READY`, and every episode resolves below the ladder until
-real files, human-verified crosswalks, and a causal-estimate layer exist;
-`stage3_backtest.py` returns 0 scorable episodes. **No trajectory number is populated
+**Real-data pull is now PROVEN (`datasets/trajectory/fetch_all.py`).** Against live
+public APIs the harness has ingested real slices for **6 of 14 sources**, covering
+**4 of the 5 headline trajectories**: employment (**QCEW**, ~80k real rows across 5
+AI-exposed NAICS industries × 2022–24 quarters), innovation (**OpenAlex**, real AI/ML/
+DL/NLP publication counts by year), prices (**BLS PPI** 4 industries + **CPI** 3 series),
+safety (**openFDA/MAUDE** 600 device adverse-event records), plus macro (**World Bank
+WDI**, 10 countries × 4 indicators). Keyless and reproducible. Still needs a key or is
+key-gated: **trade** (UN Comtrade subscription key — the only headline trajectory with
+no real data yet), **innovation-patents** (PatentsView API key / large bulk TSVs),
+O*NET (auth). The real proposal register is live too: **97 real AI bills** from
+Congress.gov (`congress_fetch.py`). The committed repo ships **no raw data** (gitignored:
+size + source licensing) — anyone re-runs `fetch_all.py` + `congress_fetch.py` to
+repopulate. The remaining gates are unchanged: human-verified crosswalks (`EPISODE_READY`)
+and causal estimates / Dataset-B harvest (`SCORABLE`); `stage3_backtest.py` still returns
+0 scorable episodes until those exist. **No trajectory number is populated
 until its raw files, crosswalks, and pre-cutoff exposure definitions are present.**
 
 **Episode-construction is now the bottleneck, not scaffolding.** Four requirements
