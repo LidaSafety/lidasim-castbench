@@ -20,7 +20,13 @@
       "latest_action_date": "2023-03-07",
       "latest_action": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Accountability, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/1404?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/1404?format=json",
+      "introduced_date": "2023-03-07",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Rep. Jayapal, Pramila [D-WA-7]",
+      "sponsor_party": "D",
+      "sponsor_state": "WA",
+      "cosponsor_count": 14
     },
     {
       "congress": 118,
@@ -30,7 +36,13 @@
       "latest_action_date": "2023-04-26",
       "latest_action": "Referred to the Committee on Armed Services, and in addition to the Committee on Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/2894?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/2894?format=json",
+      "introduced_date": "2023-04-26",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Rep. Lieu, Ted [D-CA-36]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 25
     },
     {
       "congress": 118,
@@ -40,7 +52,13 @@
       "latest_action_date": "2023-10-25",
       "latest_action": "Placed on the Union Calendar, Calendar No. 195.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/hr/3369?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/3369?format=json",
+      "introduced_date": "2023-05-16",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Harder, Josh [D-CA-9]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 2
     },
     {
       "congress": 118,
@@ -50,7 +68,13 @@
       "latest_action_date": "2023-07-17",
       "latest_action": "Referred to the House Committee on Foreign Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/4683?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/4683?format=json",
+      "introduced_date": "2023-07-17",
+      "policy_area": "International Affairs",
+      "sponsor": "Rep. Jackson, Jeff [D-NC-14]",
+      "sponsor_party": "D",
+      "sponsor_state": "NC",
+      "cosponsor_count": 9
     },
     {
       "congress": 118,
@@ -60,7 +84,13 @@
       "latest_action_date": "2023-07-21",
       "latest_action": "Referred to the Subcommittee on Health.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/4704?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/4704?format=json",
+      "introduced_date": "2023-07-18",
+      "policy_area": "Health",
+      "sponsor": "Rep. Eshoo, Anna G. [D-CA-16]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 5
     },
     {
       "congress": 118,
@@ -70,7 +100,13 @@
       "latest_action_date": "2023-09-22",
       "latest_action": "Referred to the Subcommittee on Innovation, Data, and Commerce.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/5628?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/5628?format=json",
+      "introduced_date": "2023-09-21",
+      "policy_area": "Commerce",
+      "sponsor": "Rep. Clarke, Yvette D. [D-NY-9]",
+      "sponsor_party": "D",
+      "sponsor_state": "NY",
+      "cosponsor_count": 15
     },
     {
       "congress": 118,
@@ -80,7 +116,13 @@
       "latest_action_date": "2023-09-28",
       "latest_action": "Referred to the House Committee on Financial Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/5808?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/5808?format=json",
+      "introduced_date": "2023-09-28",
+      "policy_area": "Finance and Financial Sector",
+      "sponsor": "Rep. Pettersen, Brittany [D-CO-7]",
+      "sponsor_party": "D",
+      "sponsor_state": "CO",
+      "cosponsor_count": 10
     },
     {
       "congress": 118,
@@ -90,7 +132,13 @@
       "latest_action_date": "2023-10-26",
       "latest_action": "Referred to the Committee on the Judiciary, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/6092?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/6092?format=json",
+      "introduced_date": "2023-10-26",
+      "policy_area": "Crime and Law Enforcement",
+      "sponsor": "Rep. Lieu, Ted [D-CA-36]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 5
     },
     {
       "congress": 118,
@@ -100,7 +148,13 @@
       "latest_action_date": "2023-11-15",
       "latest_action": "Referred to the Committee on Foreign Affairs, and in addition to the Committees on Armed Services, and Intelligence (Permanent Select), for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/6425?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/6425?format=json",
+      "introduced_date": "2023-11-15",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Rep. Gallagher, Mike [R-WI-8]",
+      "sponsor_party": "R",
+      "sponsor_state": "WI",
+      "cosponsor_count": 7
     },
     {
       "congress": 118,
@@ -110,7 +164,13 @@
       "latest_action_date": "2023-12-15",
       "latest_action": "Referred to the Subcommittee on Communications and Technology.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/6791?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/6791?format=json",
+      "introduced_date": "2023-12-14",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Blunt Rochester, Lisa [D-DE-At Large]",
+      "sponsor_party": "D",
+      "sponsor_state": "DE",
+      "cosponsor_count": 5
     },
     {
       "congress": 118,
@@ -120,7 +180,13 @@
       "latest_action_date": "2024-01-10",
       "latest_action": "Referred to the Committee on Oversight and Accountability, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/6936?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/6936?format=json",
+      "introduced_date": "2024-01-10",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Rep. Lieu, Ted [D-CA-36]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 4
     },
     {
       "congress": 118,
@@ -130,7 +196,13 @@
       "latest_action_date": "2024-02-02",
       "latest_action": "Referred to the Subcommittee on Environment, Manufacturing, and Critical Materials.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/7197?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/7197?format=json",
+      "introduced_date": "2024-02-01",
+      "policy_area": "Environmental Protection",
+      "sponsor": "Rep. Eshoo, Anna G. [D-CA-16]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 4
     },
     {
       "congress": 118,
@@ -140,7 +212,13 @@
       "latest_action_date": "2024-03-08",
       "latest_action": "Referred to the Committee on Armed Services, and in addition to the Committee on Appropriations, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/7603?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/7603?format=json",
+      "introduced_date": "2024-03-08",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Rep. Schweikert, David [R-AZ-1]",
+      "sponsor_party": "R",
+      "sponsor_state": "AZ",
+      "cosponsor_count": null
     },
     {
       "congress": 118,
@@ -150,7 +228,13 @@
       "latest_action_date": "2024-04-09",
       "latest_action": "Referred to the House Committee on the Judiciary.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/7913?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/7913?format=json",
+      "introduced_date": "2024-04-09",
+      "policy_area": "Commerce",
+      "sponsor": "Rep. Schiff, Adam B. [D-CA-28]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": null
     },
     {
       "congress": 118,
@@ -160,7 +244,13 @@
       "latest_action_date": "2024-04-15",
       "latest_action": "Referred to the House Committee on the Judiciary.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/8005?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/8005?format=json",
+      "introduced_date": "2024-04-15",
+      "policy_area": "Crime and Law Enforcement",
+      "sponsor": "Rep. Langworthy, Nicholas A. [R-NY-23]",
+      "sponsor_party": "R",
+      "sponsor_state": "NY",
+      "cosponsor_count": 24
     },
     {
       "congress": 118,
@@ -170,7 +260,13 @@
       "latest_action_date": "2024-06-11",
       "latest_action": "Referred to the House Committee on Foreign Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/8700?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/8700?format=json",
+      "introduced_date": "2024-06-11",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Torres, Norma J. [D-CA-35]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": null
     },
     {
       "congress": 118,
@@ -180,7 +276,13 @@
       "latest_action_date": "2024-07-08",
       "latest_action": "Referred to the House Committee on Energy and Commerce.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/8939?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/8939?format=json",
+      "introduced_date": "2024-07-08",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Allen, Rick W. [R-GA-12]",
+      "sponsor_party": "R",
+      "sponsor_state": "GA",
+      "cosponsor_count": null
     },
     {
       "congress": 118,
@@ -190,7 +292,13 @@
       "latest_action_date": "2024-07-15",
       "latest_action": "Referred to the Subcommittee on Oversight, Investigations, and Accountability.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/9043?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/9043?format=json",
+      "introduced_date": "2024-07-15",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Jackson Lee, Sheila [D-TX-18]",
+      "sponsor_party": "D",
+      "sponsor_state": "TX",
+      "cosponsor_count": null
     },
     {
       "congress": 118,
@@ -200,7 +308,13 @@
       "latest_action_date": "2024-07-15",
       "latest_action": "Referred to the Committee on Oversight and Accountability, and in addition to the Committee on Homeland Security, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/9044?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/9044?format=json",
+      "introduced_date": "2024-07-15",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Rep. Jackson Lee, Sheila [D-TX-18]",
+      "sponsor_party": "D",
+      "sponsor_state": "TX",
+      "cosponsor_count": null
     },
     {
       "congress": 118,
@@ -210,7 +324,13 @@
       "latest_action_date": "2024-09-11",
       "latest_action": "Ordered to be Reported (Amended) by Voice Vote.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/hr/9197?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/9197?format=json",
+      "introduced_date": "2024-07-30",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Collins, Mike [R-GA-10]",
+      "sponsor_party": "R",
+      "sponsor_state": "GA",
+      "cosponsor_count": 4
     },
     {
       "congress": 118,
@@ -220,7 +340,13 @@
       "latest_action_date": "2024-09-25",
       "latest_action": "Ordered to be Reported (Amended) by Voice Vote.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/hr/9671?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/9671?format=json",
+      "introduced_date": "2024-09-18",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Williams, Brandon [R-NY-22]",
+      "sponsor_party": "R",
+      "sponsor_state": "NY",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -230,7 +356,13 @@
       "latest_action_date": "2024-10-11",
       "latest_action": "Referred to the House Committee on the Judiciary.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/hr/9954?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/hr/9954?format=json",
+      "introduced_date": "2024-10-11",
+      "policy_area": "Crime and Law Enforcement",
+      "sponsor": "Rep. Beyer, Donald S. [D-VA-8]",
+      "sponsor_party": "D",
+      "sponsor_state": "VA",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -240,7 +372,13 @@
       "latest_action_date": "2023-03-07",
       "latest_action": "Read twice and referred to the Committee on the Judiciary.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/681?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/681?format=json",
+      "introduced_date": "2023-03-07",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Markey, Edward J. [D-MA]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 5
     },
     {
       "congress": 118,
@@ -250,7 +388,13 @@
       "latest_action_date": "2023-05-01",
       "latest_action": "Read twice and referred to the Committee on Armed Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/1394?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/1394?format=json",
+      "introduced_date": "2023-05-01",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Markey, Edward J. [D-MA]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 3
     },
     {
       "congress": 118,
@@ -260,7 +404,13 @@
       "latest_action_date": "2023-06-14",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/1993?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/1993?format=json",
+      "introduced_date": "2023-06-14",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Hawley, Josh [R-MO]",
+      "sponsor_party": "R",
+      "sponsor_state": "MO",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -270,7 +420,13 @@
       "latest_action_date": "2023-07-18",
       "latest_action": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/2346?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/2346?format=json",
+      "introduced_date": "2023-07-18",
+      "policy_area": "Health",
+      "sponsor": "Sen. Budd, Ted [R-NC]",
+      "sponsor_party": "R",
+      "sponsor_state": "NC",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -280,7 +436,13 @@
       "latest_action_date": "2023-07-19",
       "latest_action": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/2399?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/2399?format=json",
+      "introduced_date": "2023-07-19",
+      "policy_area": "Health",
+      "sponsor": "Sen. Markey, Edward J. [D-MA]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -290,7 +452,13 @@
       "latest_action_date": "2023-07-26",
       "latest_action": "Read twice and referred to the Committee on Armed Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/2502?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/2502?format=json",
+      "introduced_date": "2023-07-26",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Rounds, Mike [R-SD]",
+      "sponsor_party": "R",
+      "sponsor_state": "SD",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -300,7 +468,13 @@
       "latest_action_date": "2023-09-21",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/2892?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/2892?format=json",
+      "introduced_date": "2023-09-21",
+      "policy_area": "Commerce",
+      "sponsor": "Sen. Wyden, Ron [D-OR]",
+      "sponsor_party": "D",
+      "sponsor_state": "OR",
+      "cosponsor_count": 11
     },
     {
       "congress": 118,
@@ -310,7 +484,13 @@
       "latest_action_date": "2023-10-03",
       "latest_action": "Read twice and referred to the Committee on Armed Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/3004?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/3004?format=json",
+      "introduced_date": "2023-10-03",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Manchin, Joe, III [D-WV]",
+      "sponsor_party": "D",
+      "sponsor_state": "WV",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -320,7 +500,13 @@
       "latest_action_date": "2023-10-17",
       "latest_action": "Read twice and referred to the Committee on Armed Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/3050?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/3050?format=json",
+      "introduced_date": "2023-10-17",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Rounds, Mike [R-SD]",
+      "sponsor_party": "R",
+      "sponsor_state": "SD",
+      "cosponsor_count": 4
     },
     {
       "congress": 118,
@@ -330,7 +516,13 @@
       "latest_action_date": "2023-11-02",
       "latest_action": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/3205?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/3205?format=json",
+      "introduced_date": "2023-11-02",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Sen. Moran, Jerry [R-KS]",
+      "sponsor_party": "R",
+      "sponsor_state": "KS",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -340,7 +532,13 @@
       "latest_action_date": "2024-12-18",
       "latest_action": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 723.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/s/3312?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/3312?format=json",
+      "introduced_date": "2023-11-15",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Thune, John [R-SD]",
+      "sponsor_party": "R",
+      "sponsor_state": "SD",
+      "cosponsor_count": 7
     },
     {
       "congress": 118,
@@ -350,7 +548,13 @@
       "latest_action_date": "2024-02-01",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/3732?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/3732?format=json",
+      "introduced_date": "2024-02-01",
+      "policy_area": "Environmental Protection",
+      "sponsor": "Sen. Markey, Edward J. [D-MA]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 6
     },
     {
       "congress": 118,
@@ -360,7 +564,13 @@
       "latest_action_date": "2024-12-18",
       "latest_action": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 725.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/s/4178?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4178?format=json",
+      "introduced_date": "2024-04-18",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Cantwell, Maria [D-WA]",
+      "sponsor_party": "D",
+      "sponsor_state": "WA",
+      "cosponsor_count": 8
     },
     {
       "congress": 118,
@@ -370,7 +580,13 @@
       "latest_action_date": "2024-08-01",
       "latest_action": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 487.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/s/4487?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4487?format=json",
+      "introduced_date": "2024-06-11",
+      "policy_area": "Commerce",
+      "sponsor": "Sen. Cantwell, Maria [D-WA]",
+      "sponsor_party": "D",
+      "sponsor_state": "WA",
+      "cosponsor_count": 2
     },
     {
       "congress": 118,
@@ -380,7 +596,13 @@
       "latest_action_date": "2024-07-11",
       "latest_action": "Read twice and referred to the Committee on Rules and Administration.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/4714?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4714?format=json",
+      "introduced_date": "2024-07-11",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Sen. Merkley, Jeff [D-OR]",
+      "sponsor_party": "D",
+      "sponsor_state": "OR",
+      "cosponsor_count": 4
     },
     {
       "congress": 118,
@@ -390,7 +612,13 @@
       "latest_action_date": "2024-12-18",
       "latest_action": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 726.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/s/4596?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4596?format=json",
+      "introduced_date": "2024-06-20",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Young, Todd [R-IN]",
+      "sponsor_party": "R",
+      "sponsor_state": "IN",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -400,7 +628,13 @@
       "latest_action_date": "2024-07-24",
       "latest_action": "Read twice and referred to the Committee on Armed Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/4758?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4758?format=json",
+      "introduced_date": "2024-07-24",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Rounds, Mike [R-SD]",
+      "sponsor_party": "R",
+      "sponsor_state": "SD",
+      "cosponsor_count": null
     },
     {
       "congress": 118,
@@ -410,7 +644,13 @@
       "latest_action_date": "2024-07-30",
       "latest_action": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/4870?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4870?format=json",
+      "introduced_date": "2024-07-30",
+      "policy_area": "Finance and Financial Sector",
+      "sponsor": "Sen. Rounds, Mike [R-SD]",
+      "sponsor_party": "R",
+      "sponsor_state": "SD",
+      "cosponsor_count": 3
     },
     {
       "congress": 118,
@@ -420,7 +660,13 @@
       "latest_action_date": "2024-07-30",
       "latest_action": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/4862?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4862?format=json",
+      "introduced_date": "2024-07-30",
+      "policy_area": "Health",
+      "sponsor": "Sen. Rounds, Mike [R-SD]",
+      "sponsor_party": "R",
+      "sponsor_state": "SD",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -430,7 +676,13 @@
       "latest_action_date": "2024-08-01",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/4976?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4976?format=json",
+      "introduced_date": "2024-08-01",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Rubio, Marco [R-FL]",
+      "sponsor_party": "R",
+      "sponsor_state": "FL",
+      "cosponsor_count": 2
     },
     {
       "congress": 118,
@@ -440,7 +692,13 @@
       "latest_action_date": "2024-12-18",
       "latest_action": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 727.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/118/s/4769?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/4769?format=json",
+      "introduced_date": "2024-07-24",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Hickenlooper, John W. [D-CO]",
+      "sponsor_party": "D",
+      "sponsor_state": "CO",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -450,7 +708,13 @@
       "latest_action_date": "2024-09-24",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/5152?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/5152?format=json",
+      "introduced_date": "2024-09-24",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Markey, Edward J. [D-MA]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -460,7 +724,13 @@
       "latest_action_date": "2024-12-19",
       "latest_action": "Read twice and referred to the Committee on Finance.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/5620?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/5620?format=json",
+      "introduced_date": "2024-12-19",
+      "policy_area": "Taxation",
+      "sponsor": "Sen. Warner, Mark R. [D-VA]",
+      "sponsor_party": "D",
+      "sponsor_state": "VA",
+      "cosponsor_count": 1
     },
     {
       "congress": 118,
@@ -470,7 +740,13 @@
       "latest_action_date": "2024-12-19",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/118/s/5616?format=json"
+      "url": "https://api.congress.gov/v3/bill/118/s/5616?format=json",
+      "introduced_date": "2024-12-19",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Romney, Mitt [R-UT]",
+      "sponsor_party": "R",
+      "sponsor_state": "UT",
+      "cosponsor_count": 4
     },
     {
       "congress": 119,
@@ -480,7 +756,13 @@
       "latest_action_date": "2025-01-13",
       "latest_action": "Referred to the House Committee on Energy and Commerce.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/334?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/334?format=json",
+      "introduced_date": "2025-01-13",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Allen, Rick W. [R-GA-12]",
+      "sponsor_party": "R",
+      "sponsor_state": "GA",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -490,7 +772,13 @@
       "latest_action_date": "2025-02-27",
       "latest_action": "Referred to the House Committee on Financial Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/1734?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/1734?format=json",
+      "introduced_date": "2025-02-27",
+      "policy_area": "Finance and Financial Sector",
+      "sponsor": "Rep. Pettersen, Brittany [D-CO-7]",
+      "sponsor_party": "D",
+      "sponsor_state": "CO",
+      "cosponsor_count": 11
     },
     {
       "congress": 119,
@@ -500,7 +788,13 @@
       "latest_action_date": "2025-11-20",
       "latest_action": "Received in the Senate and Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/1736?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/1736?format=json",
+      "introduced_date": "2025-02-27",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Rep. Pfluger, August [R-TX-11]",
+      "sponsor_party": "R",
+      "sponsor_state": "TX",
+      "cosponsor_count": 3
     },
     {
       "congress": 119,
@@ -510,7 +804,13 @@
       "latest_action_date": "2025-05-06",
       "latest_action": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committees on Education and Workforce, Small Business, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/3210?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/3210?format=json",
+      "introduced_date": "2025-05-06",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Espaillat, Adriano [D-NY-13]",
+      "sponsor_party": "D",
+      "sponsor_state": "NY",
+      "cosponsor_count": 4
     },
     {
       "congress": 119,
@@ -520,7 +820,13 @@
       "latest_action_date": "2026-02-24",
       "latest_action": "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/3679?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/3679?format=json",
+      "introduced_date": "2025-06-03",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Collins, Mike [R-GA-10]",
+      "sponsor_party": "R",
+      "sponsor_state": "GA",
+      "cosponsor_count": 4
     },
     {
       "congress": 119,
@@ -530,7 +836,13 @@
       "latest_action_date": "2025-06-05",
       "latest_action": "Referred to the House Committee on Oversight and Government Reform.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/3782?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/3782?format=json",
+      "introduced_date": "2025-06-05",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Rep. Ogles, Andrew [R-TN-5]",
+      "sponsor_party": "R",
+      "sponsor_state": "TN",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -540,7 +852,13 @@
       "latest_action_date": "2025-07-23",
       "latest_action": "Referred to the Committee on the Judiciary, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/4695?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/4695?format=json",
+      "introduced_date": "2025-07-23",
+      "policy_area": "Crime and Law Enforcement",
+      "sponsor": "Rep. Lieu, Ted [D-CA-36]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 5
     },
     {
       "congress": 119,
@@ -550,7 +868,13 @@
       "latest_action_date": "2025-12-19",
       "latest_action": "Referred to the Subcommittee on Oversight and Investigations.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/5388?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/5388?format=json",
+      "introduced_date": "2025-09-16",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Rep. Baumgartner, Michael [R-WA-5]",
+      "sponsor_party": "R",
+      "sponsor_state": "WA",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -560,7 +884,13 @@
       "latest_action_date": "2025-09-19",
       "latest_action": "Referred to the House Committee on Energy and Commerce.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/5511?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/5511?format=json",
+      "introduced_date": "2025-09-19",
+      "policy_area": "Commerce",
+      "sponsor": "Rep. Clarke, Yvette D. [D-NY-9]",
+      "sponsor_party": "D",
+      "sponsor_state": "NY",
+      "cosponsor_count": 30
     },
     {
       "congress": 119,
@@ -570,7 +900,13 @@
       "latest_action_date": "2025-12-01",
       "latest_action": "Referred to the House Committee on Energy and Commerce.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/6334?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/6334?format=json",
+      "introduced_date": "2025-12-01",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Auchincloss, Jake [D-MA-4]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -580,7 +916,13 @@
       "latest_action_date": "2025-12-02",
       "latest_action": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/6356?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/6356?format=json",
+      "introduced_date": "2025-12-02",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Clarke, Yvette D. [D-NY-9]",
+      "sponsor_party": "D",
+      "sponsor_state": "NY",
+      "cosponsor_count": 28
     },
     {
       "congress": 119,
@@ -590,7 +932,13 @@
       "latest_action_date": "2026-01-20",
       "latest_action": "Referred to the House Committee on Energy and Commerce.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/7151?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/7151?format=json",
+      "introduced_date": "2026-01-20",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Barrag\u00e1n, Nanette Diaz [D-CA-44]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -600,7 +948,13 @@
       "latest_action_date": "2026-01-22",
       "latest_action": "Referred to the Committee on the Judiciary, and in addition to the Committee on Oversight and Government Reform, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/7226?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/7226?format=json",
+      "introduced_date": "2026-01-22",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Rep. Moore, Blake D. [R-UT-1]",
+      "sponsor_party": "R",
+      "sponsor_state": "UT",
+      "cosponsor_count": 2
     },
     {
       "congress": 119,
@@ -610,7 +964,13 @@
       "latest_action_date": "2026-04-21",
       "latest_action": "Sponsor introductory remarks on measure. (CR H3000-3001)",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/119/hr/8382?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/8382?format=json",
+      "introduced_date": "2026-04-20",
+      "policy_area": "Commerce",
+      "sponsor": "Rep. Moore, Blake D. [R-UT-1]",
+      "sponsor_party": "R",
+      "sponsor_state": "UT",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -620,7 +980,13 @@
       "latest_action_date": "2026-05-14",
       "latest_action": "Referred to the House Committee on Science, Space, and Technology.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/8819?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/8819?format=json",
+      "introduced_date": "2026-05-14",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Lieu, Ted [D-CA-36]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": 3
     },
     {
       "congress": 119,
@@ -630,7 +996,13 @@
       "latest_action_date": "2026-06-24",
       "latest_action": "Received in the Senate and Read twice and referred to the Committee on Small Business and Entrepreneurship.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/8881?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/8881?format=json",
+      "introduced_date": "2026-05-19",
+      "policy_area": "Commerce",
+      "sponsor": "Rep. Finstad, Brad [R-MN-1]",
+      "sponsor_party": "R",
+      "sponsor_state": "MN",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -640,7 +1012,13 @@
       "latest_action_date": "2026-06-08",
       "latest_action": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9183?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9183?format=json",
+      "introduced_date": "2026-06-08",
+      "policy_area": "Environmental Protection",
+      "sponsor": "Rep. Beyer, Donald S. [D-VA-8]",
+      "sponsor_party": "D",
+      "sponsor_state": "VA",
+      "cosponsor_count": 18
     },
     {
       "congress": 119,
@@ -650,7 +1028,13 @@
       "latest_action_date": "2026-06-15",
       "latest_action": "Referred to the House Committee on Oversight and Government Reform.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9323?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9323?format=json",
+      "introduced_date": "2026-06-15",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Rivas, Luz M. [D-CA-29]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -660,7 +1044,13 @@
       "latest_action_date": "2026-06-24",
       "latest_action": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9442?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9442?format=json",
+      "introduced_date": "2026-06-24",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Ocasio-Cortez, Alexandria [D-NY-14]",
+      "sponsor_party": "D",
+      "sponsor_state": "NY",
+      "cosponsor_count": 11
     },
     {
       "congress": 119,
@@ -670,7 +1060,13 @@
       "latest_action_date": "2026-06-29",
       "latest_action": "Referred to the House Committee on Science, Space, and Technology.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9506?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9506?format=json",
+      "introduced_date": "2026-06-29",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Rep. Begich, Nicholas J. [R-AK-At Large]",
+      "sponsor_party": "R",
+      "sponsor_state": "AK",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -680,7 +1076,13 @@
       "latest_action_date": "2026-07-07",
       "latest_action": "Referred to the Subcommittee on Border Security and Enforcement.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9566?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9566?format=json",
+      "introduced_date": "2026-06-30",
+      "policy_area": "Immigration",
+      "sponsor": "Rep. Schweikert, David [R-AZ-1]",
+      "sponsor_party": "R",
+      "sponsor_state": "AZ",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -690,7 +1092,13 @@
       "latest_action_date": "2026-07-09",
       "latest_action": "Referred to the House Committee on Energy and Commerce.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9619?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9619?format=json",
+      "introduced_date": "2026-07-09",
+      "policy_area": null,
+      "sponsor": "Rep. Foushee, Valerie P. [D-NC-4]",
+      "sponsor_party": "D",
+      "sponsor_state": "NC",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -700,7 +1108,13 @@
       "latest_action_date": "2026-07-15",
       "latest_action": "Referred to the House Committee on the Judiciary.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9715?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9715?format=json",
+      "introduced_date": "2026-07-15",
+      "policy_area": null,
+      "sponsor": "Rep. Schweikert, David [R-AZ-1]",
+      "sponsor_party": "R",
+      "sponsor_state": "AZ",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -710,7 +1124,13 @@
       "latest_action_date": "2026-07-15",
       "latest_action": "Referred to the Committee on Agriculture, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/hr/9706?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/hr/9706?format=json",
+      "introduced_date": "2026-07-15",
+      "policy_area": null,
+      "sponsor": "Rep. Gottheimer, Josh [D-NJ-5]",
+      "sponsor_party": "D",
+      "sponsor_state": "NJ",
+      "cosponsor_count": 9
     },
     {
       "congress": 119,
@@ -720,7 +1140,13 @@
       "latest_action_date": "2025-01-29",
       "latest_action": "Read twice and referred to the Committee on the Judiciary.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/321?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/321?format=json",
+      "introduced_date": "2025-01-29",
+      "policy_area": "Crime and Law Enforcement",
+      "sponsor": "Sen. Hawley, Josh [R-MO]",
+      "sponsor_party": "R",
+      "sponsor_state": "MO",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -730,7 +1156,13 @@
       "latest_action_date": "2025-02-10",
       "latest_action": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/501?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/501?format=json",
+      "introduced_date": "2025-02-10",
+      "policy_area": "Health",
+      "sponsor": "Sen. Budd, Ted [R-NC]",
+      "sponsor_party": "R",
+      "sponsor_state": "NC",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -740,7 +1172,13 @@
       "latest_action_date": "2025-03-25",
       "latest_action": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/1110?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/1110?format=json",
+      "introduced_date": "2025-03-25",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Sen. Husted, Jon [R-OH]",
+      "sponsor_party": "R",
+      "sponsor_state": "OH",
+      "cosponsor_count": 6
     },
     {
       "congress": 119,
@@ -750,7 +1188,13 @@
       "latest_action_date": "2025-04-03",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/1290?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/1290?format=json",
+      "introduced_date": "2025-04-03",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Peters, Gary C. [D-MI]",
+      "sponsor_party": "D",
+      "sponsor_state": "MI",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -760,7 +1204,13 @@
       "latest_action_date": "2025-05-07",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/1638?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/1638?format=json",
+      "introduced_date": "2025-05-07",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Cassidy, Bill [R-LA]",
+      "sponsor_party": "R",
+      "sponsor_state": "LA",
+      "cosponsor_count": 3
     },
     {
       "congress": 119,
@@ -770,7 +1220,13 @@
       "latest_action_date": "2025-05-08",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/1699?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/1699?format=json",
+      "introduced_date": "2025-05-08",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Young, Todd [R-IN]",
+      "sponsor_party": "R",
+      "sponsor_state": "IN",
+      "cosponsor_count": 5
     },
     {
       "congress": 119,
@@ -780,7 +1236,13 @@
       "latest_action_date": "2025-06-18",
       "latest_action": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/2117?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/2117?format=json",
+      "introduced_date": "2025-06-18",
+      "policy_area": "Finance and Financial Sector",
+      "sponsor": "Sen. Husted, Jon [R-OH]",
+      "sponsor_party": "R",
+      "sponsor_state": "OH",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -790,7 +1252,13 @@
       "latest_action_date": "2025-06-25",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/2164?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/2164?format=json",
+      "introduced_date": "2025-06-25",
+      "policy_area": "Commerce",
+      "sponsor": "Sen. Wyden, Ron [D-OR]",
+      "sponsor_party": "D",
+      "sponsor_state": "OR",
+      "cosponsor_count": 7
     },
     {
       "congress": 119,
@@ -800,7 +1268,13 @@
       "latest_action_date": "2025-07-22",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/2381?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/2381?format=json",
+      "introduced_date": "2025-07-22",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Cornyn, John [R-TX]",
+      "sponsor_party": "R",
+      "sponsor_state": "TX",
+      "cosponsor_count": 2
     },
     {
       "congress": 119,
@@ -810,7 +1284,13 @@
       "latest_action_date": "2025-07-31",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/2615?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/2615?format=json",
+      "introduced_date": "2025-07-31",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Hickenlooper, John W. [D-CO]",
+      "sponsor_party": "D",
+      "sponsor_state": "CO",
+      "cosponsor_count": 3
     },
     {
       "congress": 119,
@@ -820,7 +1300,13 @@
       "latest_action_date": "2025-07-31",
       "latest_action": "Read twice and referred to the Committee on Armed Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/2606?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/2606?format=json",
+      "introduced_date": "2025-07-31",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Rounds, Mike [R-SD]",
+      "sponsor_party": "R",
+      "sponsor_state": "SD",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -830,7 +1316,13 @@
       "latest_action_date": "2025-09-29",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/2938?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/2938?format=json",
+      "introduced_date": "2025-09-29",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Hawley, Josh [R-MO]",
+      "sponsor_party": "R",
+      "sponsor_state": "MO",
+      "cosponsor_count": 2
     },
     {
       "congress": 119,
@@ -840,7 +1332,13 @@
       "latest_action_date": "2025-11-19",
       "latest_action": "Read twice and referred to the Select Committee on Intelligence.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/3202?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/3202?format=json",
+      "introduced_date": "2025-11-19",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Young, Todd [R-IN]",
+      "sponsor_party": "R",
+      "sponsor_state": "IN",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -850,7 +1348,13 @@
       "latest_action_date": "2025-12-02",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/3308?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/3308?format=json",
+      "introduced_date": "2025-12-02",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Markey, Edward J. [D-MA]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 4
     },
     {
       "congress": 119,
@@ -860,7 +1364,13 @@
       "latest_action_date": "2025-12-03",
       "latest_action": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/3336?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/3336?format=json",
+      "introduced_date": "2025-12-03",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Hassan, Margaret Wood [D-NH]",
+      "sponsor_party": "D",
+      "sponsor_state": "NH",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -870,7 +1380,13 @@
       "latest_action_date": "2025-12-10",
       "latest_action": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/3410?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/3410?format=json",
+      "introduced_date": "2025-12-10",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Sen. Kim, Andy [D-NJ]",
+      "sponsor_party": "D",
+      "sponsor_state": "NJ",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -880,7 +1396,13 @@
       "latest_action_date": "2025-12-16",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/3495?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/3495?format=json",
+      "introduced_date": "2025-12-16",
+      "policy_area": "Commerce",
+      "sponsor": "Sen. Klobuchar, Amy [D-MN]",
+      "sponsor_party": "D",
+      "sponsor_state": "MN",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -890,7 +1412,13 @@
       "latest_action_date": "2026-02-12",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/3888?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/3888?format=json",
+      "introduced_date": "2026-02-12",
+      "policy_area": "Commerce",
+      "sponsor": "Sen. Moran, Jerry [R-KS]",
+      "sponsor_party": "R",
+      "sponsor_state": "KS",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -900,7 +1428,13 @@
       "latest_action_date": "2026-03-19",
       "latest_action": "Star Print ordered on the bill.",
       "status": "other",
-      "url": "https://api.congress.gov/v3/bill/119/s/3952?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/3952?format=json",
+      "introduced_date": "2026-02-26",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Young, Todd [R-IN]",
+      "sponsor_party": "R",
+      "sponsor_state": "IN",
+      "cosponsor_count": 3
     },
     {
       "congress": 119,
@@ -910,7 +1444,13 @@
       "latest_action_date": "2026-03-16",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4098?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4098?format=json",
+      "introduced_date": "2026-03-16",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Sen. Budd, Ted [R-NC]",
+      "sponsor_party": "R",
+      "sponsor_state": "NC",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -920,7 +1460,13 @@
       "latest_action_date": "2026-03-25",
       "latest_action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4214?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4214?format=json",
+      "introduced_date": "2026-03-25",
+      "policy_area": "Science, Technology, Communications",
+      "sponsor": "Sen. Sanders, Bernard [I-VT]",
+      "sponsor_party": "I",
+      "sponsor_state": "VT",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -930,7 +1476,13 @@
       "latest_action_date": "2026-04-27",
       "latest_action": "Read twice and referred to the Committee on the Judiciary.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4402?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4402?format=json",
+      "introduced_date": "2026-04-27",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Schiff, Adam B. [D-CA]",
+      "sponsor_party": "D",
+      "sponsor_state": "CA",
+      "cosponsor_count": null
     },
     {
       "congress": 119,
@@ -940,7 +1492,13 @@
       "latest_action_date": "2026-06-08",
       "latest_action": "Read twice and referred to the Committee on Armed Services.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4707?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4707?format=json",
+      "introduced_date": "2026-06-08",
+      "policy_area": "Armed Forces and National Security",
+      "sponsor": "Sen. Coons, Christopher A. [D-DE]",
+      "sponsor_party": "D",
+      "sponsor_state": "DE",
+      "cosponsor_count": 1
     },
     {
       "congress": 119,
@@ -950,7 +1508,13 @@
       "latest_action_date": "2026-06-09",
       "latest_action": "Read twice and referred to the Committee on Environment and Public Works.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4727?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4727?format=json",
+      "introduced_date": "2026-06-09",
+      "policy_area": "Environmental Protection",
+      "sponsor": "Sen. Markey, Edward J. [D-MA]",
+      "sponsor_party": "D",
+      "sponsor_state": "MA",
+      "cosponsor_count": 4
     },
     {
       "congress": 119,
@@ -960,7 +1524,13 @@
       "latest_action_date": "2026-06-11",
       "latest_action": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4762?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4762?format=json",
+      "introduced_date": "2026-06-11",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Sen. Scott, Rick [R-FL]",
+      "sponsor_party": "R",
+      "sponsor_state": "FL",
+      "cosponsor_count": 2
     },
     {
       "congress": 119,
@@ -970,7 +1540,13 @@
       "latest_action_date": "2026-06-11",
       "latest_action": "Read twice and referred to the Committee on Rules and Administration.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4774?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4774?format=json",
+      "introduced_date": "2026-06-11",
+      "policy_area": "Government Operations and Politics",
+      "sponsor": "Sen. Merkley, Jeff [D-OR]",
+      "sponsor_party": "D",
+      "sponsor_state": "OR",
+      "cosponsor_count": 5
     },
     {
       "congress": 119,
@@ -980,7 +1556,32 @@
       "latest_action_date": "2026-06-24",
       "latest_action": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
       "status": "referred",
-      "url": "https://api.congress.gov/v3/bill/119/s/4916?format=json"
+      "url": "https://api.congress.gov/v3/bill/119/s/4916?format=json",
+      "introduced_date": "2026-06-24",
+      "policy_area": "Health",
+      "sponsor": "Sen. Kelly, Mark [D-AZ]",
+      "sponsor_party": "D",
+      "sponsor_state": "AZ",
+      "cosponsor_count": 2
     }
-  ]
+  ],
+  "sponsor_party_distribution": {
+    "D": 53,
+    "R": 43,
+    "I": 1
+  },
+  "policy_area_distribution": {
+    "Armed Forces and National Security": 15,
+    "Science, Technology, Communications": 35,
+    "International Affairs": 1,
+    "Health": 6,
+    "Commerce": 10,
+    "Finance and Financial Sector": 4,
+    "Crime and Law Enforcement": 5,
+    "Government Operations and Politics": 12,
+    "Environmental Protection": 4,
+    "Taxation": 1,
+    "Immigration": 1,
+    "null": 3
+  }
 }
