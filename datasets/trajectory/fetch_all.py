@@ -289,9 +289,76 @@ def fetch_nhtsa():
     return _write_csv("nhtsa", "nhtsa_sgo_incidents.csv", cols, rows) if rows else 0
 
 
+# ---------------- WORKER TRANSITIONS: Census QWI ----------------
+def _keyfile(name):
+    k = os.environ.get(name.upper().replace("-", "_"))
+    if k:
+        return k.strip()
+    return open(os.path.expanduser(f"~/anthropic-key/{name}.txt")).read().strip()
+
+
+def fetch_qwi():
+    key = _keyfile("census-api-key")
+    inds = ["3344", "5112", "5415", "5182"]     # semiconductors, software, computer svcs, data proc
+    states = ["06", "48", "53", "36", "25", "51"]   # CA, TX, WA, NY, MA, VA (state:* unsupported)
+    quarters = [f"{y}-Q{q}" for y in (2022, 2023) for q in (1, 2, 3, 4)]
+    rows = []
+    for st in states:
+        for ind in inds:
+            for t in quarters:
+                url = ("https://api.census.gov/data/timeseries/qwi/sa?"
+                       f"get=Emp,EmpS,HirA,Sep,EarnBeg&for=state:{st}&"
+                       f"time={t}&industry={ind}&ownercode=A05&seasonadj=U&sex=0&agegrp=A00"
+                       f"&education=E0&race=A0&ethnicity=A0&firmage=0&firmsize=0&key={key}")
+                try:
+                    arr = _get_json(url)
+                except Exception:
+                    continue
+                hdr = arr[0]
+                for rec in arr[1:]:
+                    d = dict(zip(hdr, rec))
+                    y, q = t.split("-Q")
+                    rows.append({"geography": d.get("state"), "industry": ind, "worker_group": "all",
+                                 "year": y, "quarter": q, "Emp": d.get("Emp"), "EmpS": d.get("EmpS"),
+                                 "HirA": d.get("HirA"), "Sep": d.get("Sep"), "EarnBeg": d.get("EarnBeg"),
+                                 "J2J_origin": "", "J2J_dest": "", "J2JHire": ""})
+                time.sleep(0.1)
+    cols = ["geography", "industry", "worker_group", "year", "quarter", "Emp", "EmpS",
+            "HirA", "Sep", "EarnBeg", "J2J_origin", "J2J_dest", "J2JHire"]
+    return _write_csv("qwi_j2j", "qwi_worker_flows.csv", cols, rows) if rows else 0
+
+
+# ---------------- SUPPLY CHAIN: BEA input-output ----------------
+def fetch_bea_io():
+    key = _keyfile("bea-api-key")
+    rows = []
+    # TableID 61 = Total Requirements (Industry-by-Industry, Summary); 259 = Use of Commodities
+    for table, valcol in (("61", "total_requirements"), ("259", "use_value")):
+        for year in ("2020", "2021", "2022"):
+            url = (f"https://apps.bea.gov/api/data/?UserID={key}&method=GetData"
+                   f"&datasetname=InputOutput&TableID={table}&Year={year}&ResultFormat=JSON")
+            try:
+                d = _get_json(url)
+                res = d["BEAAPI"]["Results"]
+                res = res[0] if isinstance(res, list) else res
+                recs = res["Data"]
+            except Exception:
+                continue
+            for r in recs:
+                rows.append({"industry": r.get("RowCode"), "commodity": r.get("ColCode"),
+                             "year": r.get("Year") or year,
+                             "use_value": r.get("DataValue") if valcol == "use_value" else "",
+                             "direct_requirements": "",
+                             "total_requirements": r.get("DataValue") if valcol == "total_requirements" else ""})
+            time.sleep(0.3)
+    cols = ["industry", "commodity", "year", "use_value", "direct_requirements", "total_requirements"]
+    return _write_csv("bea_io", "bea_io_tables.csv", cols, rows) if rows else 0
+
+
 SOURCES = {"qcew": fetch_qcew, "ppi": fetch_ppi, "cpi": fetch_cpi,
            "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex,
-           "comtrade": fetch_comtrade, "nhtsa": fetch_nhtsa}
+           "comtrade": fetch_comtrade, "nhtsa": fetch_nhtsa,
+           "qwi_j2j": fetch_qwi, "bea_io": fetch_bea_io}
 
 
 def main():
