@@ -156,6 +156,71 @@ simulator (validated actors + validated transitions). (7) Counterfactual proposa
 > across five layers, each a standalone task with its own data, metrics, and
 > baselines. (Layers L1–L5 below map onto the actor/interaction/world/policy levels.)
 
+## 1e. Related work & the defensible novelty claim
+
+**The novelty is not "we use trajectories" (many fields do) — it is *what the trajectory
+consists of*.** Existing AI-governance work falls into seven categories, none of which
+share GPS-Bench's prediction object:
+
+| Category | Representative work | Trajectory? | Missing vs. GPS-Bench |
+|---|---|---|---|
+| Governance frameworks | OECD AI Principles, NIST AI RMF, EU AI Act analyses, governance SLRs | ❌ | no empirical actor / world-state dynamics |
+| Policy-document benchmarks | ATDIE-Bench, REPolicyQA | policy text only | no downstream implementation or outcomes |
+| LLM policy analysis | regulatory coding / QA benchmarks | text reasoning | no historical policy effects |
+| Agent-based policy sims | Governance-in-silico, digital twins | synthetic | actors prompted/rule-based, not historically validated |
+| Causal policy evaluation | economics/public-policy literature | one intervention → one outcome | no multi-actor governance representation |
+| AI incident datasets | AIID, OECD AIM, NHTSA, MAUDE | incident trajectory | no upstream policy / governance chain |
+| AI-governance eval frameworks | evaluation & governance frameworks (e.g. Ho et al.) | eval criteria | no historical reconstruction benchmark |
+
+*(Citations are author-provided and to be verified before submission: the AI-governance
+SLR (doi 10.1007/s43681-024-00653-w), ATDIE-Bench (JAGP), Governance-in-Silico (DRS 2024),
+"The Law of Evaluation" (SSRN 6271818).)*
+
+**The prediction object is the difference.** Existing work predicts a *single* target —
+`policy → risk score`, `document → compliance`, `incident → severity`, or `policy → one
+outcome (e.g. employment)`. GPS-Bench's target is a **coupled multi-domain governance
+trajectory**: `proposal → government → company → implementation → worker / trade /
+innovation / safety → observed world trajectory`.
+
+**Eight novelty axes** (each defensible, none is "the first simulator"):
+1. **Governance trajectories, not policy outcomes** — *how a policy propagates through a
+   governance system* is the benchmark, not just "what happens because of it."
+2. **Trajectories composed of independently validated actors** — companies from SEC+LDA,
+   government from Congress votes, workers from QCEW — validated *before* composition (no
+   known AI-governance simulator validates every actor independently first).
+3. **Multi-domain coupled trajectories** — employment × innovation × prices × trade ×
+   safety × opinion simultaneously, evaluating *interactions*, not isolated effects.
+4. **Historical reconstruction** — from pre-proposal information only, reconstruct the
+   subsequent trajectory (forecasting, not retrospective explanation).
+5. **Governance-episode representation** — each sample is a full episode, not a document/
+   incident/regulation/survey row.
+6. **Independent validation hierarchy** — component-validated (systems engineering), not
+   end-to-end prompt evaluation.
+7. **Historical world-state trajectories** — `World(t) → policy → World(t+1) → World(t+2)`
+   as the prediction target (unusual for AI governance).
+8. **Integration of heterogeneous evidence** — government + filings + surveys + employment
+   + innovation + trade + safety aligned into one temporally consistent trajectory.
+
+**Do NOT claim:** "the first AI-governance simulator" or "the first policy-trajectory
+dataset" — indefensible (many simulators / digital twins / ABMs exist).
+
+**The defensible contribution statement (use verbatim):** *GPS-Bench introduces a
+benchmark of historical governance trajectories in which each sample represents the
+evolution of a real policy proposal through empirically observed actor actions,
+implementation stages, and multi-domain world-state transitions. Unlike existing AI
+governance benchmarks — which primarily evaluate policy texts, incidents, or individual
+outcomes — GPS-Bench evaluates whether models can reconstruct and reason over complete
+governance trajectories grounded in independently validated historical actors and
+observed societal dynamics.*
+
+**Reviewer rebuttal — "couldn't someone just combine Congress.gov + QCEW + PatentsView +
+AIID themselves?"** The answer is *not* "we collected the data" (it's all public). It is:
+*no existing benchmark (i) defines governance trajectories as the prediction object,
+(ii) aligns heterogeneous sources into temporally consistent policy episodes, (iii)
+validates actor behavior independently before composition, and (iv) evaluates
+reconstruction of coupled multi-domain transitions rather than isolated outcomes.* **The
+contribution is the benchmark design, not the datasets.**
+
 ## 2. The gap (why a new benchmark)
 
 - Existing governance/AI-policy resources score a **final answer** (does a measure
