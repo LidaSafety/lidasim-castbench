@@ -204,6 +204,19 @@ SOURCES = {
    "access": "browser extraction + API; advanced/bulk extraction may need registration/subscription",
    "snapshot_rule": "store query params + extraction date + data version + raw + cleaned panel",
  },
+ # ---------------- catastrophe analogue (mechanism library input) ----------------
+ "who_don": {
+   "name": "WHO Disease Outbreak News", "agency": "WHO", "tier": 2,
+   "role": "analogue",
+   "retrieve": ["id", "title", "publication_date", "summary"],
+   "unit": "outbreak event x date",
+   "targets": ["pandemic/outbreak analogue -> timeliness/coordination mechanisms (GFL)"],
+   "output_file": "who_don.parquet",
+   "concordance": "n/a (mechanism analogue, not a policy-effect label)",
+   "caveat": "used as a MECHANISM analogue for the GFL, not a catastrophe label; "
+             "EM-DAT/UCDP/GTD are token/registration-gated (not pulled)",
+   "access": "who.int/api/emergencies/diseaseoutbreaknews (keyless OData)",
+ },
  # ---------------- international / macro controls ----------------
  "wdi": {
    "name": "World Bank World Development Indicators", "agency": "World Bank", "tier": 2,

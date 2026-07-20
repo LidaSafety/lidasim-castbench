@@ -5,7 +5,7 @@
     "A_raw": "raw panels -> own DiD/event-study -> trajectory (expensive)",
     "B_published": "harvested published causal estimate -> trajectory label (easier; Tier-3; requires citation)"
   },
-  "n_outcome_sources": 16,
+  "n_outcome_sources": 17,
   "trajectories": {
     "employment": [
       "qcew",
@@ -471,6 +471,26 @@
       "caveat": "label only policy-relevant HS families as AI-compute, not all electronics",
       "access": "browser extraction + API; advanced/bulk extraction may need registration/subscription",
       "snapshot_rule": "store query params + extraction date + data version + raw + cleaned panel"
+    },
+    "who_don": {
+      "name": "WHO Disease Outbreak News",
+      "agency": "WHO",
+      "tier": 2,
+      "role": "analogue",
+      "retrieve": [
+        "id",
+        "title",
+        "publication_date",
+        "summary"
+      ],
+      "unit": "outbreak event x date",
+      "targets": [
+        "pandemic/outbreak analogue -> timeliness/coordination mechanisms (GFL)"
+      ],
+      "output_file": "who_don.parquet",
+      "concordance": "n/a (mechanism analogue, not a policy-effect label)",
+      "caveat": "used as a MECHANISM analogue for the GFL, not a catastrophe label; EM-DAT/UCDP/GTD are token/registration-gated (not pulled)",
+      "access": "who.int/api/emergencies/diseaseoutbreaknews (keyless OData)"
     },
     "wdi": {
       "name": "World Bank World Development Indicators",

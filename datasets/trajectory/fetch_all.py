@@ -447,11 +447,26 @@ def fetch_lda():
                        "income", "expenses"], rows) if rows else 0
 
 
+# ---------------- catastrophe analogue: WHO Disease Outbreak News ----------------
+def fetch_who():
+    try:
+        d = _get_json("https://www.who.int/api/emergencies/diseaseoutbreaknews")
+    except Exception:
+        return 0
+    rows = []
+    for r in d.get("value", []):
+        rows.append({"id": r.get("Id"), "title": r.get("Title"),
+                     "publication_date": (r.get("PublicationDateAndTime") or "")[:10],
+                     "summary": (r.get("Summary") or "")[:200]})
+    return _write_csv("who_don", "who_don.csv",
+                      ["id", "title", "publication_date", "summary"], rows) if rows else 0
+
+
 SOURCES = {"qcew": fetch_qcew, "ppi": fetch_ppi, "cpi": fetch_cpi,
            "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex,
            "comtrade": fetch_comtrade, "nhtsa": fetch_nhtsa,
            "qwi_j2j": fetch_qwi, "bea_io": fetch_bea_io, "aiid": fetch_aiid,
-           "sec_edgar": fetch_sec_edgar, "lda_lobbying": fetch_lda}
+           "sec_edgar": fetch_sec_edgar, "lda_lobbying": fetch_lda, "who_don": fetch_who}
 
 
 def main():

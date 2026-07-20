@@ -40,7 +40,7 @@ reconstruct trajectories (<=2024) -> frozen benchmark (2025+) -> counterfactual 
 3. **Validate every actor** independently (state → predicted action vs observed action). ⚠️ *harness ready (`actor_policy.py`); per-actor validation is the frontier experiment.*
 4. **Construct world state** — employment, innovation, prices, trade, safety, GDP, capability, concern. ✅ *10/16 outcome sources pulled.*
 5. **Learn transitions** World(t)+proposal+actor-responses → World(t+1). ⚠️ *one real transition estimated: chip-export DiD (`chip_export_did.py`, −60.4%).*
-6. **Historical pathways** — AIID/inquiries/GAO/NHTSA/FDA + EM-DAT/UCDP/COW for escalation. ⚠️ *AIID/NHTSA/MAUDE pulled; catastrophe analogues (EM-DAT/UCDP/COW) = follow-up.*
+6. **Historical pathways → Governance Failure Mechanism Library (GFL)** — see below. ✅ *GFL built (10 inquiry-documented failures); AIID/NHTSA/MAUDE/WHO-DON pulled; EM-DAT/UCDP/GTD token-gated.*
 7. **Historical trajectory dataset** — merge into one episode object (below). ⚠️ *first real episode built (chip export).*
 8. **Validate trajectories** — from pre-introduction info only, predict actor/world/employment/innovation/trade/safety; compare to history (MAE, direction, trajectory similarity). ❌ *flagship experiment; gated on crosswalks + GPS predictor.*
 9. **Historical reconstruction 2010→2024** — can GPS reproduce observed history? ⚠️ *pilot hindcast 15/17 on adoption+opinion; economic trajectories pending.*
@@ -72,7 +72,7 @@ catastrophic endpoint (if any)`.
 | Trade | **Comtrade** | trade flows | trade history | ✅ 7 reporters |
 | Safety | **AIID/NHTSA/MAUDE** | incidents | incident history | ✅ all 3 |
 | Supply chain | **BEA I-O** | spillover | I-O tables | ✅ 29k |
-| Catastrophes | EM-DAT/UCDP/COW | escalation | historical catastrophes | ❌ |
+| Catastrophes → **GFL** | official inquiries (+AIID/NHTSA/FDA/WHO) | failure *mechanisms* | mechanism match | ✅ GFL (10 entries) |
 | World state | all above | transitions | historical trajectory | ⚠️ 1 DiD done |
 
 **Contribution statement (reframed):** *we construct a benchmark of historical
@@ -82,6 +82,33 @@ component independently against observable historical evidence before composing 
 into a simulator.* This shifts the claim from "here is our simulator" to "here is the
 first end-to-end benchmark for learning and validating governance trajectories," where
 every major component is tied to observable evidence, not role-play.
+
+## 0b. Governance Failure Mechanism Library (GFL) — catastrophe data done right
+
+**Novelty claim.** Many catastrophe datasets exist (EM-DAT, UCDP, COW, GTD, AIID, NHTSA,
+FDA/MAUDE, WHO, OECD-AIM, official inquiries), but *none is a governance-trajectory
+dataset*: they record the catastrophe, its precursors, or its consequences — never
+`policy → actors → implementation → governance failure → catastrophe`. GPS-Bench does
+**not** use them as labels (that would overclaim causal prediction of rare events).
+Instead it distils them into a **Governance Failure Mechanism Library**: each real,
+inquiry-documented failure contributes one or more recurring *governance failure
+mechanisms*, mapped to Cast's closure links (coverage / verification / enforcement /
+timeliness / containment / resilience). GPS then asks **"does this proposal create the
+same mechanism?"** — not "will it cause the same catastrophe?".
+
+Built now (`datasets/governance_failure_library.py`, 10 entries, each with an official
+inquiry): 737 MAX (verification/enforcement → certification-oversight), 2008 crisis
+(coverage/enforcement → regulatory arbitrage), Colonial Pipeline (containment/resilience),
+COVID-19 (timeliness/coverage → delayed detection), Dutch childcare & Robodebt & Post
+Office Horizon (algorithmic verification/recourse), Fukushima (containment/resilience →
+capture), Cambridge Analytica (enforcement), AI deepfake robocall (verification →
+provenance). A `match(links_at_risk)` returns the historical mechanisms a proposal shares
+— e.g. a proposal weak on verification+enforcement matches 737 MAX, the 2008 crisis,
+Robodebt, Post Office Horizon. **Access reality:** WHO-DON is keyless (pulled); EM-DAT
+(key), UCDP (token), GTD (registration) are gated; the GFL is built from public
+inquiries, so it does not depend on them. Output framing avoids overclaiming: *the GFL
+catalogues and validates recurring governance mechanisms; GPS matches proposals to
+mechanisms to flag plausible escalation pathways.*
 
 ## 1. One-line pitch (benchmark-first, simulator-last)
 
