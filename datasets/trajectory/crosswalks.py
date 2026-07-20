@@ -47,7 +47,7 @@ def load_crosswalk(name, path=None):
     if name not in REQUIRED:
         raise KeyError(f"unknown crosswalk {name}; known: {list(REQUIRED)}")
     path = path or os.environ.get(f"XWALK_{name.upper()}",
-                                  os.path.join(HERE, "crosswalks", f"{name}.csv"))
+                                  os.path.join(HERE, "crosswalk_data", f"{name}.csv"))
     if not os.path.exists(path):
         return [], False
     rows = []

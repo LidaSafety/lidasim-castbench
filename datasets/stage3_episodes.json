@@ -1,0 +1,39 @@
+[
+  {
+    "episode_id": "US_advanced_compute_export_controls_2022",
+    "prediction_cutoff": "2022-10-06",
+    "policy_exposure": [
+      {
+        "geography": "US->CHN",
+        "industry_or_product": "8542",
+        "intensity": 0.9,
+        "treatment_start": "2022-10-07"
+      }
+    ],
+    "controls": "US IC exports to non-restricted partners (e.g., MEX, world ex-CHN)",
+    "predictions": {
+      "trade": {
+        "direction": "down",
+        "magnitude_bin": "large",
+        "horizon_months": 24,
+        "affected_partners": [
+          "CHN"
+        ]
+      }
+    },
+    "observed": {
+      "trade": {
+        "direction": "down",
+        "magnitude_bin": "large",
+        "raw_prepost": {
+          "2021_usd": 12265289590.0,
+          "2023_usd": 5134039304.0,
+          "change_pct": -58.1,
+          "source": "UN Comtrade HS8542 US->CHN exports"
+        },
+        "estimate": null
+      }
+    },
+    "provenance": "BIS 87 FR 62186 (2022-10-07); Comtrade real data"
+  }
+]

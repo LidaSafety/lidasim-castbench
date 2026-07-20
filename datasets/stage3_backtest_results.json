@@ -1,5 +1,5 @@
 {
-  "is_demo": true,
+  "is_demo": false,
   "metrics": {
     "episodes": 1,
     "scorable_episodes": 0,

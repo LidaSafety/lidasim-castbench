@@ -391,6 +391,28 @@ GPS's per-bill adoption prediction is attached separately (`congress_predictions
 0 scored until generated. Fields still to add per bill: full text (GovInfo),
 stakeholders, committee timeline.
 
+**Empirical finding — standalone AI bills almost never become law.** A scan of *all*
+enacted public laws in the 117th–119th Congresses returns **0 AI-specific standalone
+laws** (the lone keyword hit is a false positive — the *Uyghur Forced Labor* act
+matching "autonomous [region]"). AI provisions ride on NDAA/appropriations. Consequence
+for the benchmark: the pure Congress-bill register has near-zero adoption *variance*
+(87/97 die in committee, ~0 enacted), so it is a strong "most rules die" asset but **not
+a discriminative adoption benchmark on its own** — adoption variance must come from the
+other policy instruments the pilot's 48-decision set already spans (executive orders,
+agency rules, state laws, the EU AI Act). This is a real result, not a limitation to
+paper over.
+
+**First real GTB episode built + correctly gated (`datasets/stage3_episodes.json`).**
+The Oct-2022 US advanced-computing export controls, with real exposure (HS 8542, US→CHN)
+and the observed trade change pulled straight from Comtrade — **US IC exports to China
+$12.3B (2021) → $5.1B (2023), −58.1%**. The readiness ladder holds it **below
+`EPISODE_READY`, blocked precisely on `crosswalks_verified (['bill_to_hs'])`** (the
+bill→HS crosswalk is a candidate awaiting human review), and even once verified it stays
+below `SCORABLE` because −58.1% is a raw pre/post, not yet a causal estimate with a
+control and pre-trend. The pipeline runs end-to-end on real data; the guards refuse a
+premature result. Candidate crosswalks for review: `trajectory/crosswalk_data/`
+(bill→HS, bill→NAICS for the chip/compute domain, each with BIS-rule evidence).
+
 **Why it is publishable on its own:** no existing dataset pairs 100+ real AI-
 relevant policy proposals with stakeholders, debate, final status, and (where
 available) implementation/economic/safety outcomes. That, not the 57 pathways, is

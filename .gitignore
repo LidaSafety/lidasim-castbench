@@ -44,3 +44,4 @@ anthropic-key/
 datasets/trajectory/raw/
 datasets/trajectory/fetch_all_results.json
 datasets/trajectory/trajectory_ingest_readiness.json
+datasets/trajectory/trajectory_readiness_states.json

@@ -1,0 +1,6 @@
+source_code,target_code,confidence,mapping_method,evidence,human_verified
+semiconductor_manufacturing,334413,0.95,NAICS official title match,NAICS 334413 = Semiconductor and Related Device Manufacturing,false
+ai_compute_hardware,334111,0.7,NAICS official title match,NAICS 334111 = Electronic Computer Manufacturing,false
+semiconductor_mfg_equipment,333242,0.9,NAICS official title match,NAICS 333242 = Semiconductor Machinery Manufacturing,false
+worker_retraining_levy,000000,0.3,economy-wide,no single NAICS; displacement spans service-sector industries,false
+software_ai_services,541511,0.6,NAICS official title match,NAICS 541511 = Custom Computer Programming Services,false
