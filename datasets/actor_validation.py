@@ -70,11 +70,22 @@ def company_validation(top_k=30):
     n = tp + fp + tn + fn
     prec = tp / (tp + fp) if tp + fp else None
     rec = tp / (tp + fn) if tp + fn else None
+    pos = tp + fn                                          # firms that actually lobbied
+    # baselines (acceptance rule: must beat these): majority-class + all-positive
+    maj_acc = max(pos, n - pos) / n if n else None         # predict the majority class
+    allpos_rec = 1.0 if pos else None                      # "predict everyone lobbies" -> recall 1 but prec=pos/n
+    allpos_prec = pos / n if n else None
+    f1 = (2 * prec * rec / (prec + rec)) if prec and rec else None
+    allpos_f1 = (2 * allpos_prec * allpos_rec / (allpos_prec + allpos_rec)) if allpos_prec and allpos_rec else None
     return {"predicted_action": "lobby on AI = high R&D AND tech sector (SEC SIC)",
             "ground_truth": "Senate LDA AI-lobbying filings",
             "n": n, "accuracy": round((tp + tn) / n, 3) if n else None,
             "precision": round(prec, 3) if prec is not None else None,
             "recall": round(rec, 3) if rec is not None else None,
+            "f1": round(f1, 3) if f1 else None,
+            "baseline_majority_acc": round(maj_acc, 3) if maj_acc else None,
+            "baseline_allpositive_f1": round(allpos_f1, 3) if allpos_f1 else None,
+            "beats_baseline": bool(f1 and allpos_f1 and f1 > allpos_f1 and (tp + tn) / n > maj_acc),
             "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn}, "rows": rows}
 
 

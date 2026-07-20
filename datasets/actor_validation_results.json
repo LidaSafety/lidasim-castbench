@@ -6,6 +6,10 @@
     "accuracy": 0.7,
     "precision": 0.556,
     "recall": 0.909,
+    "f1": 0.69,
+    "baseline_majority_acc": 0.633,
+    "baseline_allpositive_f1": 0.537,
+    "beats_baseline": true,
     "confusion": {
       "tp": 10,
       "fp": 8,

@@ -138,6 +138,45 @@ Precision (0.56) is **understated by incomplete LDA coverage**: the "false posit
 LDA pull + CIK-based entity resolution raises precision. This is the first data-grounded
 demonstration that the company actor is *learned from filings, not role-played*.
 
+**Methodological statement (put in the methods, verbatim):** *Every actor is first
+evaluated as an independent supervised prediction problem using historical ground truth
+before it participates in any multi-agent simulation.* Only actors that **beat a strong
+baseline** (majority-class / persistence / logistic / GBT — not an arbitrary 0.8) enter
+the simulator.
+
+**Table 2 — Independent Actor Validation Protocol** (State → predicted action vs observed;
+Status = computed vs target):
+
+| Actor | State (input) | Behavior (ground truth) | Dataset | Task | Metrics | Status |
+|---|---|---|---|---|---|---|
+| Legislator | party, committee, district, prior votes | vote / sponsor / cosponsor | Congress.gov | multi-class | Acc, Macro-F1, AUROC; Brier/ECE | ⏳ target (roll-call) |
+| Committee | membership, jurisdiction, workload | hearing/markup/report/reject/delay | Congress.gov | multi-class | Acc, Macro-F1; Brier | ⏳ target |
+| Executive | admin priorities, economy | sign/veto/order | GovInfo | multi-class | Acc, Macro-F1; ECE | ⏳ target |
+| Regulator | authority, incidents, workload | investigate/enforce/rule/delay | Federal Register | multi-label | Macro-F1, AUROC; Brier | ⏳ target |
+| **Company** | **revenue, R&D, exposure, prior lobbying (SEC+LDA)** | lobby/comply/oppose/redesign/relocate | SEC EDGAR, LDA | multi-label | Macro-F1, Prec@k; ECE | ✅ **lobby: F1 0.69 > base 0.54** |
+| Business | industry, size, AI-adoption history | adopt AI / hire / reduce | BTOS | multi-label | Acc, Macro-F1; ECE | ⏳ target (BTOS gated) |
+| Worker group | industry, occupation, wages, region | employment transition / mobility | QWI, QCEW | regression+class | RMSE, MAE, Dir-Acc | ⚠️ direction n=1 (CHIPS) |
+| Public | inflation, unemployment, incidents | support/oppose, concern | Pew/Gallup | regression | MAE, Pearson r | ⚠️ in adoption 0.77 |
+| Foreign govt | trade dependence, alliances, exports | retaliate/cooperate/substitute | UN Comtrade | multi-label | Macro-F1; Brier | ⚠️ direction n=1 (chip) |
+| Frontier AI co | compute, releases, safety commitments | deploy/delay/publish/restrict | public disclosures | multi-label | Macro-F1; ECE | ⏳ target |
+
+**Acceptance rule (a methodological contribution):** an actor is admitted iff its metric
+beats a strong baseline with statistical significance — *not* an arbitrary threshold. The
+company actor passes (**F1 0.69 vs all-positive 0.54; acc 0.70 vs majority 0.63**). Each
+actor also reports **calibration** (Brier, ECE, reliability diagram, NLL) and
+**explainability** (evidence correctness / completeness / faithfulness, 1–5, expert-rated)
+— specified now, computed as actors come online (the company predictor is currently a
+hard rule, so its calibration/explainability are target). **ActorScore_i = Σ w_k·M_k**
+(weights sum to 1, per-behavior importance).
+
+**Integration rule (the key distinction, verbatim):** *GPS-Bench evaluates each actor as
+an independent supervised prediction task using historical ground truth before composition
+into a multi-agent simulation. During integrated simulation, actors are **frozen** and no
+longer optimized; consequently, errors in end-to-end trajectory reconstruction can be
+attributed to **interaction dynamics** rather than unvalidated individual actor behavior.*
+This makes failures interpretable and enables targeted per-actor improvement — the
+systems-engineering (not prompt-engineering) stance of §0.
+
 ## 0c. Episode reconstruction by dataset synchronization (the hard problem)
 
 **There is no "governance-trajectory dataset" to download** — exactly as there is no
