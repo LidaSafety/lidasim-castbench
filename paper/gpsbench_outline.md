@@ -111,6 +111,51 @@ inquiries, so it does not depend on them. Output framing avoids overclaiming: *t
 catalogues and validates recurring governance mechanisms; GPS matches proposals to
 mechanisms to flag plausible escalation pathways.*
 
+## 0c. Episode reconstruction by dataset synchronization (the hard problem)
+
+**There is no "governance-trajectory dataset" to download** — exactly as there is no
+"patient-trajectory dataset" (researchers build it from records + labs + meds +
+outcomes). A GPS-Bench episode is **reconstructed by synchronizing multiple historical
+datasets around one policy event** (`build_episode.py`). Six steps: (1) choose a real
+event; (2) freeze the world at a **prediction cutoff** before it (no leakage); (3) build
+the initial world state from pre-cutoff data (Congress + SEC/LDA + QCEW + PatentsView +
+Comtrade + AIID); (4) observe what actually happened after; (5) **align by time** — the
+variables arrive at different cadences (QCEW quarterly, patents yearly, Comtrade monthly)
+and must be synchronized to the event; (6) emit one episode = one benchmark sample.
+
+**Two episodes reconstructed from real data so far** (`stage3_episodes.json`):
+- **Chip export controls (2022-10)** — trade trajectory; GPS predicts down/large; observed
+  DiD −60.4% (Taiwan control, pre-trend passes). *Exact match.*
+- **CHIPS & Science Act (2022-08)** — employment trajectory reconstructed from QCEW; GPS
+  predicts up/**small**; observed DiD **+6.6%** (computer-services control, pre-trend
+  passes; the software+services control **fails** the pre-trend — a real identification
+  sensitivity, since semiconductors were already booming pre-CHIPS). *Direction right,
+  magnitude under-predicted.*
+- **Provisional benchmark score (both crosswalks verified): end-to-end 0.5** (1 exact,
+  1 partial) — a realistic result, not a suspicious 1.0; the committed scorer stays gated
+  (0 scored) until the crosswalks are human-verified.
+
+**Curated Governance Episodes, not every bill.** Most bills have no measurable world
+impact; forcing them into trajectories is dishonest. The benchmark is a **curated
+collection of ~100 high-impact interventions** (CHIPS Act, AI Executive Order, GPU export
+controls, EU AI Act, GDPR, DSA, …), each satisfying six inclusion criteria: (1) a clearly
+identifiable intervention; (2) a well-defined pre-intervention cutoff; (3) observable
+actor responses; (4) measurable post-intervention world-state variables; (5) a documented
+governance pathway (implementation/amendments/enforcement); (6) where available, an
+official inquiry or published causal evaluation. Honest framing: *GPS-Bench is a curated
+set of governance episodes with sufficiently observable interventions, actor responses,
+and downstream outcomes to support reproducible trajectory reconstruction* — episodes are
+chosen for **evidence availability**, not by forcing every proposal into a trajectory it
+cannot support.
+
+**Formulation — a Dynamic Bayesian Network.** Nodes = {government, company, workers,
+regulators, trade, innovation, prices, safety}; edges = learned historical dependencies
+(`government → company → employment → innovation → trade`); each node has real
+observations and each edge is estimated from history. Validation is **per node** (govt →
+Congress votes, company → SEC/LDA, employment → QCEW, trade → Comtrade, innovation →
+patents) **and per whole trajectory** (Dynamic Time Warping / graph similarity) — the
+component-then-composition hierarchy of §0.
+
 ## 1. One-line pitch (benchmark-first, simulator-last)
 
 > Existing governance simulators build agents from prompts ("you are an AI company
