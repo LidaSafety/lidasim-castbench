@@ -305,12 +305,13 @@ not human-verified — so "the QCEW file downloaded" can never read as "the empl
 claim holds.")
 
 **Real-data pull is now PROVEN (`datasets/trajectory/fetch_all.py`).** Against live
-public APIs the harness has ingested real slices for **10 of 14 sources, covering ALL
+public APIs the harness has ingested real slices for **11 of 14 sources, covering ALL
 FIVE headline trajectories**: employment (**QCEW** ~80k rows + **Census QWI** worker
 flows), innovation (**OpenAlex** real AI/ML/DL/NLP publication counts), prices (**BLS
-PPI** + **CPI**), safety (**openFDA/MAUDE** 600 device events + **NHTSA** 3k ADS/ADAS
-crash records), trade (**UN Comtrade** 3676 rows × 7 reporters), supply chain (**BEA
-input-output** 29k rows), plus macro (**World Bank WDI**).
+PPI** + **CPI**), safety — all three corpora — (**AIID** 1571 incidents + **openFDA/MAUDE**
+600 device events + **NHTSA** 3k ADS/ADAS crash records), trade (**UN Comtrade** 3676
+rows × 7 reporters), supply chain (**BEA input-output** 29k rows), plus macro (**World
+Bank WDI**).
 The trade slice shows a real signal: **US integrated-circuit exports to China $12.3B
 (2021) → $5.1B (2023)** after the Oct-2022 controls; **Netherlands semiconductor-equipment
 exports to China surged to $6.79B (2023)** (front-loading).
@@ -322,8 +323,9 @@ exports to China surged to $6.79B (2023)** (front-loading).
 | QCEW, CPI, PPI, OpenAlex, MAUDE, NHTSA, Comtrade, WDI | employment/prices/innovation/safety/trade/macro | ✅ pulled (keyless) |
 | **Census QWI** | worker transitions | ✅ pulled (Census key) |
 | **BEA input-output** | supply chain | ✅ pulled (BEA key) |
+| **AIID** | general safety | ✅ pulled (dated snapshot → incidents.csv, 1571 incidents) |
 | **USPTO PatentsView / AIPD** | innovation (patents) | ❌ needs a free **PatentsView/USPTO API key** (OpenAlex has publications meanwhile) |
-| **AIID** | general safety | ❌ keyless but ships as a MongoDB snapshot (bson) — needs extraction |
+| **Census BTOS** | AI-adoption treatment | ⚠️ follow-up (check Census API / table download) |
 | **Census J2J origin-destination** | worker mobility | ⚠️ QWI pulled; J2J flow tables are a separate follow-up |
 | **Comtrade monthly** | trade timing | ⚠️ premium-gated on the current key (annual only) |
 

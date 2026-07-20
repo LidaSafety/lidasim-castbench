@@ -355,10 +355,51 @@ def fetch_bea_io():
     return _write_csv("bea_io", "bea_io_tables.csv", cols, rows) if rows else 0
 
 
+# ---------------- SAFETY (general): AI Incident Database snapshot ----------------
+# A fixed, dated immutable snapshot (frozen-snapshot rule). Update the URL to advance.
+AIID_SNAPSHOT = ("https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/"
+                 "backup-20260713110347.tar.bz2")
+
+
+def fetch_aiid():
+    import tarfile
+    d = os.path.join(RAW, "aiid")
+    os.makedirs(d, exist_ok=True)
+    tarp = os.path.join(d, "snapshot.tar.bz2")
+    if not os.path.exists(tarp):
+        try:
+            data = _get(AIID_SNAPSHOT, timeout=180)
+            open(tarp, "wb").write(data)
+        except Exception:
+            return 0
+    # extract the ready-made incidents.csv from the mongodump snapshot
+    member = "mongodump_full_snapshot/incidents.csv"
+    with tarfile.open(tarp, "r:bz2") as t:
+        f = t.extractfile(member)
+        text = f.read().decode("utf-8", "replace").splitlines()
+    src = list(csv.DictReader(text))
+    rows = []
+    for r in src:
+        rows.append({
+            "incident_id": r.get("incident_id"),
+            "incident_date": r.get("date"),
+            "report_id": (r.get("reports") or "").strip("[]").split(",")[0].strip() if r.get("reports") else "",
+            "report_publish_date": "",
+            "implicated_entities": " | ".join(x for x in [r.get("Alleged deployer of AI system"),
+                                    r.get("Alleged developer of AI system")] if x),
+            "classifications": "",
+            "harm_type": r.get("Alleged harmed or nearly harmed parties"),
+            "source_url": "", "description": (r.get("description") or "")[:200],
+        })
+    cols = ["incident_id", "incident_date", "report_id", "report_publish_date",
+            "implicated_entities", "classifications", "harm_type", "source_url", "description"]
+    return _write_csv("aiid", "aiid_incidents.csv", cols, rows) if rows else 0
+
+
 SOURCES = {"qcew": fetch_qcew, "ppi": fetch_ppi, "cpi": fetch_cpi,
            "maude": fetch_maude, "wdi": fetch_wdi, "openalex": fetch_openalex,
            "comtrade": fetch_comtrade, "nhtsa": fetch_nhtsa,
-           "qwi_j2j": fetch_qwi, "bea_io": fetch_bea_io}
+           "qwi_j2j": fetch_qwi, "bea_io": fetch_bea_io, "aiid": fetch_aiid}
 
 
 def main():
