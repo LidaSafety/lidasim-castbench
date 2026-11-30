@@ -82,10 +82,8 @@ def main():
     chains_all_ok = 0
     results = []
     for r in rows:
-        try:
-            o = parse(anthropic(prompt_for(r)))
-        except Exception as e:
-            o = {}
+        # A failed API call must stop the run, not count as five refuted edges.
+        o = parse(anthropic(prompt_for(r)))
         verd = [str(o.get(f"e{i+1}", "refuted")).lower().startswith("ok") for i in range(5)]
         for e, v in zip(EDGES, verd):
             per_edge[e][0] += int(v); per_edge[e][1] += 1
