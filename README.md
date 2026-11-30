@@ -145,10 +145,10 @@ societal outcomes are the public concerns that drive Stage 1.
 ```bash
 # Deterministic (no API)
 python3 closure_forms.py                        # Stage 2: internal consistency
-python3 datasets/secc.py                         # Stage 2: SECC edge certification
 python3 datasets/verify_integrity.py             # dataset grounding + leakage checks
 python3 datasets/lifecycle_composite.py          # composite grid + enforcement tie-break check
 # Needs ANTHROPIC_API_KEY
+python3 datasets/secc.py                         # Stage 2: SECC edge certification
 python3 datasets/silver_benchmark.py             # Stage 2: silver alignment
 python3 datasets/gold_inquiry.py                 # Stage 2: gold anchor (official inquiries)
 python3 datasets/feasibility_hardtest.py         # Stage 1: 28-case neutral backtest
